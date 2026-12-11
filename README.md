@@ -16,7 +16,7 @@ This repository is completely independent. Its source code, issues, version hist
 
 ## Toolbar popup, full settings page, 48 service switches and 88 feature switches
 
-The toolbar popup is the quick-control page. It includes the master switch, all 48 Google service switches and all 87 individual feature switches. Select **Open full settings** to open the dedicated, full-size options page. Both pages use the same browser storage and update supported pages that are already open.
+The toolbar popup is the quick-control page. It includes the master switch, all 48 Google service switches and all 88 individual feature switches. Select **Open full settings** to open the dedicated, full-size options page. Both pages use the same browser storage and update supported pages that are already open.
 
 - **Hide all AI** turns every service and feature switch on or off.
 - The **Google services** section has a separate switch for each supported Google product. Turning a service off makes all AI controls on that service visible, without changing its individual feature settings.
