@@ -67,7 +67,51 @@ The manifest includes every domain currently published by Google at [google.com/
 
 The 1.4.0 handoff's 12 individually configurable switches and options page are still separate work and are not claimed as implemented here.
 
+## Desktop browser support
+
+The extension is intended for desktop browsers that support Chromium/Chrome extensions, plus Firefox as a separate browser family. The operating-system matrix below records where each browser is available; it does **not** mean that every browser has already passed manual testing.
+
+| Browser | Extension family / Chrome Web Store | macOS | Windows | Linux |
+|---|---|:---:|:---:|:---:|
+| Google Chrome | Chromium; Chrome Web Store | Yes | Yes | Yes |
+| Microsoft Edge | Chromium; Chrome Web Store (allow installation from other stores if prompted) | Yes | Yes | Yes |
+| Brave | Chromium; Chrome Web Store | Yes | Yes | Yes |
+| Vivaldi | Chromium; Chrome Web Store | Yes | Yes | Yes |
+| Opera One | Chromium; Chrome Web Store via the Opera “Install Chrome Extensions” add-on | Yes | Yes | Yes |
+| Opera GX | Chromium; Chrome Web Store via the Opera “Install Chrome Extensions” add-on | Yes | Yes | Yes |
+| Arc | Chromium; Chrome extensions / Chrome Web Store | Yes | Yes | No |
+| Chromium | Chromium; Chrome Web Store availability depends on the build and distribution | Yes* | Yes* | Yes* |
+| Mozilla Firefox | Firefox Add-ons; not the Chrome Web Store | Yes | Yes | Yes |
+
+`Yes` means the browser has a desktop version for that operating system. `Yes*` for Chromium means community or distribution builds are available; packaging, updates and Chrome Web Store integration can differ between builds. Arc is included as a compatibility target where it remains available, but it has no Linux version. Browser availability and store behaviour can change, so this matrix must be reviewed when the supported browser versions are updated.
+
+**Chrome Web Store browsers:** Chrome, Edge, Brave, Vivaldi, Opera One, Opera GX and Arc are the named Chrome-extension compatibility targets. Chromium builds are an additional compatibility target, not a guarantee that every Chromium package exposes the Web Store. Opera-based browsers may require Opera's official “Install Chrome Extensions” add-on before Chrome Web Store items can be installed.
+
+**Firefox:** Firefox remains supported separately using the Firefox extension format and Firefox Add-ons distribution. Chrome Web Store packages are not installed directly in Firefox.
+
+**Mobile browsers are outside this project's support target.** The extension is for desktop browser installations on macOS, Windows and Linux.
+
+### Browser testing status
+
+- The current automated tests validate the extension code; they do not prove compatibility with every browser.
+- Chrome and Firefox manual testing has not yet been completed.
+- Edge, Brave, Vivaldi, Opera One, Opera GX, Arc and Chromium still require browser-specific manual checks.
+- A browser is not considered verified merely because it is Chromium-based or can install Chrome Web Store extensions.
+- Record the browser name, exact version, operating system, installation method and test result when each manual check is completed.
+
 ## Install for local testing
+
+### Chromium-based browsers
+
+For Chrome, Edge, Brave, Vivaldi, Opera/Opera GX, Arc and Chromium builds that support unpacked extensions:
+
+1. Download or clone this repository.
+2. Open the browser's extensions management page. This is usually `chrome://extensions`; Edge uses `edge://extensions`.
+3. Turn on **Developer mode**.
+4. Select **Load unpacked**.
+5. Choose the repository folder containing `manifest.json`.
+
+For Opera and Opera GX, Chrome Web Store installation may require the official **Install Chrome Extensions** add-on from Opera's add-ons store. Local unpacked installation uses the browser's extensions management page.
 
 ### Google Chrome
 
@@ -112,7 +156,7 @@ Additional manual browser checks are documented in [TESTING.md](TESTING.md). Con
 - A control whose accessible label, tooltip, title, or interactive text does not include a recognised feature name may not be detected. AI panels are hidden only when their semantic container or accessible name exposes a supported heading; unlabelled or differently structured AI answer panels may remain visible.
 - Broad text matching can hide a control whose label contains “Gemini” even if that particular control is not an AI action; selectors and behaviour need ongoing review.
 - The current implementation does not provide per-feature settings, an options page, or instant user-controlled toggles. Those remain separate from this host-coverage expansion.
-- Automated tests cannot prove that every current Google interface variant is correctly handled. Chrome and Firefox manual testing is required.
+- Automated tests cannot prove that every current Google interface variant is correctly handled. Manual testing is required in each supported browser.
 - Hiding a page control does not disable Gemini in a Google account, change Google's services, or alter data stored by Google.
 
 ## Preparing for public release
@@ -121,7 +165,7 @@ Before submitting to the Chrome Web Store or Firefox Add-ons, the project needs:
 
 1. The intended feature set implemented and reflected consistently in the source code and manifest.
 2. The version in `manifest.json`, `package.json`, documentation, and release notes aligned.
-3. Automated checks passing and current Chrome and Firefox manual testing recorded.
+3. Automated checks passing and current manual testing recorded for each browser in the supported browser matrix.
 4. Store-ready extension icons, screenshots, descriptions, support details, and a privacy disclosure that matches the actual code.
 5. A review of every requested host permission and every supported Google product.
 6. A clean, reproducible release package containing only the files required by the extension.
