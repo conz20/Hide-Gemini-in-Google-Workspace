@@ -297,7 +297,7 @@
     const role = String(readAttribute(element, "role") || "").toLowerCase();
     const text = elementText(element);
 
-    if (/Gemini\\s+agents?|\\bminis\\b|coworker\\s+agents?/i.test(text)) return "workspaceAgent";
+    if (/Gemini\s+agents?|\bminis\b|coworker\s+agents?/i.test(text)) return "workspaceAgent";
     if (service === "search" || service === "shopping") {
       if (/Try\s+it\s+on|Virtual\s+try[- ]?on/i.test(text)) return "shoppingTryOn";
       if (/AI\s+Mode/i.test(text)) return "aimode";
