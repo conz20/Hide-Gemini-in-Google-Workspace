@@ -1,6 +1,6 @@
 # Hide Gemini in Google Workspace
 
-Hide Gemini in Google Workspace is an independent, free browser-extension project for Google Chrome and Mozilla Firefox. It hides Gemini-labelled controls on supported Google Workspace pages so the surrounding Google interface is less distracting.
+Hide Gemini in Google Workspace is an independent, free desktop browser-extension project for Chromium-based browsers that support Chrome extensions and Mozilla Firefox. It hides Gemini-labelled controls on supported Google Workspace pages so the surrounding Google interface is less distracting.
 
 This repository is separate from every other project. Its source code, version numbers, releases, documentation, testing, and maintenance belong to this repository alone.
 
