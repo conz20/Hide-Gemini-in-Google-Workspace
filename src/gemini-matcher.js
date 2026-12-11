@@ -159,6 +159,16 @@
     /\bAsk\s+Advis[eo]r\b/i, /\bGemini\b/i, /\bAI\s+insights?\b/i,
     /\bAI\s+analytics?\b/i
   ]);
+  const VOICE_PATTERNS = Object.freeze([
+    /\\bTake\\s+notes\\s+for\\s+me\\b/i, /\\bAI\\s+call\\s+notes?\\b/i,
+    /\\bCall\\s+summary\\b/i, /\\bCall\\s+transcription\\b/i
+  ]);
+  const WORKSPACE_STUDIO_PATTERNS = Object.freeze([
+    /\\bDescribe\\s+a\\s+task\\s+for\\s+Gemini\\b/i,
+    /\\bCreate\\s+(?:a\\s+)?flow\\s+with\\s+Gemini\\b/i,
+    /\\bWorkspace\\s+Studio\\b/i, /\\bAI[-\\s]+powered\\s+steps?\\b/i,
+    /\\bCreate\\s+flows?\\s+with\\s+Gemini\\b/i
+  ]);
 
   function readAttribute(element, name) {
     return element && typeof element.getAttribute === "function" ? element.getAttribute(name) : null;
@@ -223,7 +233,8 @@
       forms: FORMS_PATTERNS, maps: MAPS_PATTERNS, photos: PHOTOS_PATTERNS,
       calendar: CALENDAR_PATTERNS, youtube: YOUTUBE_PATTERNS,
       youtubeStudio: YOUTUBE_STUDIO_PATTERNS, vids: VIDS_PATTERNS, ads: ADS_PATTERNS,
-      cloud: CLOUD_PATTERNS, developers: DEVELOPERS_PATTERNS, analytics: ANALYTICS_PATTERNS
+      cloud: CLOUD_PATTERNS, developers: DEVELOPERS_PATTERNS, analytics: ANALYTICS_PATTERNS,
+      voice: VOICE_PATTERNS, workspaceStudio: WORKSPACE_STUDIO_PATTERNS
     };
     return map[service] || [];
   }
@@ -311,6 +322,14 @@
       if (/Photo\s+to\s+video|Photo\s+remix|Video\s+remix|Magic\s+Editor|Reimagine|AI\s+(?:create|edit|enhance)/i.test(text)) return "photosCreate";
     }
     if (service === "calendar") return "calendarGemini";
+    if (service === "voice") return "voiceNotes";
+    if (service === "workspaceStudio") return "workspaceStudioAI";
+    if (service === "flowApp") return "flowApp";
+    if (service === "flowMusicApp") return "flowMusicApp";
+    if (service === "projectGenieApp") return "projectGenieApp";
+    if (service === "staxApp") return "staxApp";
+    if (service === "learnYourWayApp") return "learnYourWayApp";
+    if (service === "vantageApp") return "vantageApp";
     if (service === "vids") {
       if (/AI avatars?|AI voice[-\s]?overs?|Slides to Vids/i.test(text)) return "vidsVoice";
       if (/images?|background|music/i.test(text)) return "vidsMedia";
@@ -364,7 +383,13 @@
       pomelliApp: "pomelliApp",
       stitchApp: "stitchApp",
       opalApp: "opalApp",
-      julesApp: "julesApp"
+      julesApp: "julesApp",
+      flowApp: "flowApp",
+      flowMusicApp: "flowMusicApp",
+      projectGenieApp: "projectGenieApp",
+      staxApp: "staxApp",
+      learnYourWayApp: "learnYourWayApp",
+      vantageApp: "vantageApp"
     }[service];
     return Boolean(wholePageFeature && (!settings.features || settings.features[wholePageFeature] !== false));
   }
