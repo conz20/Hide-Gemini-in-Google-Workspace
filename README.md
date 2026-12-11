@@ -6,12 +6,12 @@ This repository is separate from every other project. Its source code, version n
 
 ## Current version and release status
 
-- **Repository version: `0.1.0`** — this is the version currently declared by both `manifest.json` and `package.json`.
-- **Planned specification: `1.4.0`** — the separate 1.4.0 handoff describes 12 individually configurable feature switches, an options page, and further per-site controls. This coverage expansion adds several named AI controls, but those settings and the full 1.4.0 specification are not yet implemented.
-- The README deliberately reports the version that the checked-in application actually uses. Do not describe this repository as version 1.4.0 until the implementation, manifest, package metadata, tests, and release files have all been brought into agreement.
-
-The current code is an early development build. It is **not yet verified as ready for public Chrome Web Store or Firefox Add-ons publication**. Automated tests are available, but current browser-interface coverage still needs manual verification.
-
+- **Repository version: `0.1.0`** in both `manifest.json` and `package.json`. This is an unreleased development version, not a published store release.
+- The `main` branch contains the current service-specific content-script implementation. It does not yet include the toolbar popup or individually configurable switches.
+- **Draft work is separate:** [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) proposes a different interface with one popup, 48 service/app switches and 87 individual AI feature switches. It remains a draft and has not been merged into `main`; those controls must not be treated as part of the current `main` build.
+- An earlier `1.4.0` handoff describes 12 feature switches and a separate options page. That specification is not implemented on `main`, and its relationship to the newer pull-request #5 design still needs to be reconciled before a release.
+- The latest recorded validation of the current `main` head, commit [`7dc44f5`](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/commit/7dc44f5e466e6fd0c409b783d72ae34b25970228), was [GitHub Actions run #48774502777](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48774502777) on 11 December 2026. JavaScript syntax checks passed and all 25 automated tests passed (0 failures).
+- Manual testing in current Chrome and Firefox has not yet been completed. The project is not being described as approved or published by either browser's extension store.
 ## What the current implementation does
 
 The content script checks accessible labels, titles, tooltips and interactive control text. Matching is **service-specific**: the same word can be hidden on one Google product and left alone on another. It also hides selected, clearly labelled AI panels when a semantic section, region, dialog or sidebar starts with a recognised AI feature heading. The content script watches page changes so controls and panels added or updated after the initial scan can be detected.
@@ -87,7 +87,7 @@ A temporary Firefox add-on is removed when Firefox restarts. Public Firefox dist
 
 ## Privacy and permissions
 
-The current manifest does not request additional browser API permissions. The extension has no background worker and does not use storage, account access, analytics, telemetry, advertising, crash reporting, remote AI, external network requests, or remotely hosted code.
+The current `main` manifest requests no additional browser API permissions and declares no separate `host_permissions` list. Page access is limited to the explicit Google host and route patterns in the content-script matches in `manifest.json`. The extension has no background worker and does not use extension storage, account access, analytics, telemetry, advertising, crash reporting, remote AI, external network requests, or remotely hosted code.
 
 Page access is limited to the Google host patterns listed in `manifest.json`. The extension examines interface-control labels and text in the current page to identify matching controls. It does not need or intentionally collect the contents of emails, documents, chats, calendars, or files.
 
