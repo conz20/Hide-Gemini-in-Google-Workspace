@@ -447,3 +447,11 @@ test("hides Firebase Studio's legacy AI workspace by default until its own switc
   assert.equal(matcher.shouldHidePage(context, { features: { firebaseStudioApp: false } }), false);
   assert.equal(matcher.shouldHidePage(context, { services: { firebaseStudioApp: false }, features: { firebaseStudioApp: true } }), false);
 });
+
+test("hides Google Shopping AI virtual try-on on Search and Shopping hosts", () => {
+  for (const context of [on("www.google.com", "/shopping/tryon"), on("shopping.google.com", "/")]) {
+    const control = makeElement({ tagName: "BUTTON", textContent: "Try it on" });
+    assert.equal(matcher.shouldHideElement(control, context, { features: { shoppingTryOn: true } }), true);
+    assert.equal(matcher.shouldHideElement(control, context, { features: { shoppingTryOn: false } }), false);
+  }
+});
