@@ -65,25 +65,35 @@ RUN_BROWSER_E2E=1 node --test tests/browser-extension.test.js
 
 Use several domains from Google's published [supported Search domain list](https://www.google.com/supported_domains). Confirm that access is limited to the homepage, `/search` and `/ai` routes on apex and `www` hosts.
 
-## Other Chromium browsers
+## Manual checks for the six Chrome Web Store target browsers
 
-The only planned store listing is the Google Chrome Web Store. Validate the shared extension package separately in Chrome, Microsoft Edge, Brave, Vivaldi, Opera and Opera GX. Check popup display, preference persistence, settings change propagation, page matching, and browser errors. For Opera One and Opera GX, follow the current **Add to Opera** prompt. Opera's help page and forum guidance describe different setup flows across versions, so install a helper add-on only if the current browser's own instructions require it. Confirm that the local-storage fallback works and that preferences remain after restarting the browser. Do not claim compatibility for a browser until it has been tested. Arc is not a target.
+**Current result:** individual manual testing has not yet been completed for any of the six 1.4.0 targets. Do not describe Opera GX or any other browser as individually verified until its own result is recorded.
 
-## Other browser manual checks
+| Browser | Exact version and operating system | Installation method | Result |
+|---|---|---|---|
+| Google Chrome | Not yet recorded | Not yet tested | Not tested |
+| Microsoft Edge | Not yet recorded | Not yet tested | Not tested |
+| Brave | Not yet recorded | Not yet tested | Not tested |
+| Vivaldi | Not yet recorded | Not yet tested | Not tested |
+| Opera One | Not yet recorded | Not yet tested | Not tested |
+| Opera GX | Not yet recorded | Not yet tested | Not tested |
 
-Test the packaged extension separately in Chrome, Edge, Brave, Vivaldi, Opera and Opera GX. Check the popup, options page, preference persistence, changes between views, content-script injection, dynamic updates and browser console errors. In Opera One and Opera GX, follow the current **Add to Opera** prompt and install a helper only if the browser's own instructions require it. Confirm the local-storage fallback and that settings remain after a restart. Do not claim a browser is supported until its manual checks are recorded. Arc is not a target. Do not mark a browser verified based only on its Chromium engine or its ability to install Chrome Web Store items. Record the browser name, exact version, operating system, installation method, date and pass/fail result.
+For pre-release testing, use the exact unpacked build from the candidate release commit:
 
+1. Install the unpacked extension using each browser's own extensions page and developer-mode / load-unpacked feature.
+2. Confirm that the extension loads without manifest, permission or content-script errors.
+3. Open the toolbar popup. Confirm the master control, all 48 Google service switches and all 88 feature switches load.
+4. Select **Open full settings**. Confirm the full settings page opens and shows the same saved preferences.
+5. Turn one service switch off and on. Confirm only the relevant service's AI controls are revealed and hidden again.
+6. Turn individual features off and on. Confirm the chosen feature changes without resetting unrelated switches.
+7. Confirm settings persist after closing and reopening the popup and after restarting the browser.
+8. Check representative pages from Search, Gmail, Drive, Docs, Sheets, Slides, Meet, Chat, YouTube and other listed Google services. Confirm labelled AI controls are hidden and ordinary navigation, document, email and calendar actions remain available.
+9. Check dynamic page changes and inspect the browser's extension manager and developer console for errors.
+10. Record the browser's exact version, operating system, package commit, installation method, date, result and any relevant error details.
 
-## Manual Firefox check (current 0.1.0 main-branch build only)
+For Edge, allow extensions from other stores when prompted and follow Microsoft's Chrome Web Store installation steps. Brave and Vivaldi have their own Chrome Web Store installation guidance. For Opera One and Opera GX, follow Opera's current instructions; its official help currently describes installing **Install Chrome extensions** from the Opera add-ons store before selecting **Add to Opera** in the Chrome Web Store. Use the method actually required by the tested browser version, and record it.
 
-Firefox is not part of the planned 1.4.0 Chromium / Chrome Web Store release. These steps apply only to the older 0.1.0 implementation on `main`:
-
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Choose **Load Temporary Add-on**.
-3. Select this repository's `manifest.json` file.
-4. Repeat the checks for the current main-branch implementation and inspect the Firefox console for extension errors.
-
-A temporary Firefox add-on is removed when Firefox restarts. Public Firefox distribution requires a signed add-on. Keep these results separate from 1.4.0 Chromium browser results.
+After the Chrome Web Store listing is published, separately verify that the item can be installed from the live listing in each of the six browsers. A successful unpacked test or the ability to install another Chrome Web Store item does not prove that this extension works correctly. Keep the six results separate. In particular, **Opera GX must have its own test result** and must not inherit Opera One's result.
 
 ## Chrome's native AI controls
 
