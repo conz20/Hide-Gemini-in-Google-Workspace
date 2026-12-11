@@ -24,7 +24,7 @@ The current `manifest.json` grants page access to these Google hosts:
 
 | Google service | Host coverage |
 |---|---|
-| Google Search | Search homepage, `/search` results and `/ai` AI Mode routes on `google.com` and `google.com.au` (www and apex hosts) |
+| Google Search | Search homepage, `/search` results and `/ai` AI Mode routes on every domain in Google's published supported-domain list (both apex and `www` hosts) |
 | Gmail | `mail.google.com` |
 | Google Drive | `drive.google.com` |
 | Google Docs, Sheets and Slides | `docs.google.com` |
@@ -41,7 +41,7 @@ The current `manifest.json` grants page access to these Google hosts:
 | Google Cloud Console | `console.cloud.google.com` |
 | Google Developers | `developers.google.com` |
 
-This branch expands the manifest from 9 existing Google service host groups to 16 service groups, covering all 14 services in the requested list while preserving Calendar, Keep, Sites, and Forms. Google Search is limited to Google's named Search domains rather than all websites; Google account sign-in pages and unrelated third-party sites are not added.
+The manifest includes every domain currently published by Google at [google.com/supported_domains](https://www.google.com/supported_domains), with both the apex and `www` hostname forms. For each domain, access is restricted to the Search homepage, `/search` routes and `/ai` routes; it does not grant access to every page on those domains. Google has announced that it is redirecting country-code Search domains to `google.com`, but legacy and still-listed regional addresses are included for coverage. This list follows Google's published list and may need updating if Google adds domains. Unrelated websites and Google account sign-in pages are not added.
 
 The 1.4.0 handoff's 12 individually configurable switches and options page are still separate work and are not claimed as implemented here.
 
