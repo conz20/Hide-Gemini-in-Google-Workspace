@@ -92,6 +92,11 @@ jobs:
           node-version: 26
           package-manager-cache: false
 
+      - name: Install the official browser package
+        env:
+          BROWSER_ID: ${{ matrix.browser.id }}
+        run: bash scripts/install-ci-browser.sh "$BROWSER_ID"
+
       - name: Build and unpack the exact Chrome Web Store package
         run: |
           npm run package
@@ -100,11 +105,6 @@ jobs:
 
       - name: Install pinned Playwright
         run: npm install --no-save --no-package-lock playwright@1.66.0
-
-      - name: Install the official browser package
-        env:
-          BROWSER_ID: ${{ matrix.browser.id }}
-        run: bash scripts/install-ci-browser.sh "$BROWSER_ID"
 
       - name: Record browser executable and version
         env:
