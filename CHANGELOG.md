@@ -2,8 +2,9 @@
 
 ## Unreleased - Broad Google AI controls and feature settings
 
-- Expanded the popup from the original 12 controls to 84 individually configurable feature switches grouped by Google product.
-- Added 46 independent Google service switches, a master **Hide all AI** switch, and an **Other clearly labelled AI controls** catch-all switch.
+- Expanded the popup from the original 12 controls to 86 individually configurable feature switches grouped by Google product.
+- Added 48 independent Google service switches, a master **Hide all AI** switch, and an **Other clearly labelled AI controls** catch-all switch.
+- Added Google Shopping's AI virtual try-on on Search and Shopping pages, plus Firebase Studio as a legacy browser-based AI development environment.
 - Added coverage for Gmail Help me schedule, Drive Catch me up and Organize my files, Docs personalized documents and summaries, Sheets generated insights, Slides generated and edited slides, Meet backgrounds/Studio effects/adaptive audio, Chat answers/summaries/files/translation and Forms question generation/response summaries.
 - Added Google Maps Ask Maps and Gemini navigation, Google Photos Ask Photos and AI creation/editing, YouTube AI dubbing, Google Vids AI video/voice/image features, and Google Labs.
 - Added Google Voice AI call notes and Gemini-built automation flows in Workspace Studio.
@@ -11,6 +12,7 @@
 - Added individual hiding for Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Literature Insights, Hypothesis Generation, Computational Discovery and Stitch Loop.
 - Added dedicated page hiding for Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal, Jules, Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Google Labs Science tools and Stitch Loop with individual switches to reveal each site again.
 - Removed Mixboard from the catalogue after its announced shutdown on September 28, 2026.
+- Documented Firebase Studio's shutdown date of March 22, 2027; existing workspaces only remain available until then.
 - Documented the browser-level AI controls that must be switched off separately in Chrome Settings; a normal extension cannot change Chrome's own toolbar or on-device AI settings.
 - Documented that Ask Photos is currently unavailable on the web, so its native mobile feature cannot be hidden by this desktop extension.
 - Added Jules as a legacy AI app target. Google has announced its wind-down for December 31, 2026.
