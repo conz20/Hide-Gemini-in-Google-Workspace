@@ -289,9 +289,9 @@
   }
 
   function serviceFor(context) {
-    const host = String(context && context.hostname || '').toLowerCase().replace(/^www\\./, '').replace(/\\.$/, '');
+    const host = String(context && context.hostname || '').toLowerCase().replace(/^www\./, '').replace(/\.$/, '');
     const path = String(context && context.pathname || '/');
-    if (/^google\\.[a-z.]+$/.test(host)) return 'search';
+    if (/^google\.[a-z.]+$/.test(host)) return 'search';
     if (host === 'mail.google.com') return 'gmail';
     if (host === 'drive.google.com') return 'drive';
     if (host === 'docs.google.com') return path.startsWith('/spreadsheets') ? 'sheets' : path.startsWith('/presentation') ? 'slides' : 'docs';
