@@ -126,11 +126,36 @@ test("loads the extension in Chromium and verifies live feature and service swit
     const ordinaryGeminiNews = gmail.locator("#gemini-news");
     const dynamicControl = gmail.locator("#dynamic-control");
     for (const control of [iconAi, ariaLabelledAi, aiOverview, genericAiOverview]) {
-      await gmail.waitForFunction((id) => {
-        const element = document.querySelector(id);
-        return element && element.getAttribute("data-hide-gemini-google-workspace") === "true";
-      }, await control.evaluate((element) => "#" + element.id));
-      assert.equal(await control.isVisible(), false);
+      const selector = await control.evaluate((element) => "#" + element.id);
+      try {
+        await gmail.waitForFunction((id) => {
+          const element = document.querySelector(id);
+          return element && element.getAttribute("data-hide-gemini-google-workspace") === "true";
+        }, selector, { timeout: 6000 });
+      } catch (error) {
+        const details = await control.evaluate((element) => ({
+          id: element.id,
+          tagName: element.tagName,
+          textContent: element.textContent,
+          attributes: Array.from(element.attributes).map((attribute) => [attribute.name, attribute.value]),
+          ancestors: (() => {
+            const items = [];
+            let current = element;
+            while (current && items.length < 5) {
+              items.push({
+                tagName: current.tagName,
+                id: current.id,
+                textContent: (current.textContent || "").slice(0, 180),
+                hidden: current.getAttribute("data-hide-gemini-google-workspace")
+              });
+              current = current.parentElement;
+            }
+            return items;
+          })()
+        }));
+        throw new Error("AI fixture was not hidden for " + selector + ": " + JSON.stringify(details), { cause: error });
+      }
+      assert.equal(await control.isVisible(), false, selector);
     }
     assert.equal(await ordinaryTooltip.isVisible(), true);
     assert.equal(await ordinaryGeminiNews.isVisible(), true);
