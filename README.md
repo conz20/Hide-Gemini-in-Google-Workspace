@@ -13,7 +13,7 @@ This repository is completely independent. Its source code, issues, version hist
 - The extension is not yet a published Chrome Web Store product.
 - Automated tests are being expanded alongside the feature coverage. Current Google pages still require manual testing in each supported browser.
 
-## One popup, 48 service switches and 86 individual AI feature switches
+## One popup, 48 service switches and 87 individual AI feature switches
 
 The toolbar popup is one scrollable page. There is no separate settings page.
 
@@ -27,19 +27,19 @@ The toolbar popup is one scrollable page. There is no separate settings page.
 - Choices are stored with the browser's extension sync storage. The extension does not operate its own account or sync server.
 - Changes are applied to open supported Google pages without requiring a page refresh.
 
-The 86 individual feature switches cover:
+The 87 individual feature switches cover:
 
 | Google product | Individual controls |
 |---|---|
-| Shared Google AI controls | Gemini side panels, Ask Gemini buttons, and other clearly labelled AI controls |
+| Shared Google AI controls | Gemini side panels, Ask Gemini buttons, the new Gemini agent and Workspace minis, and other clearly labelled AI controls |
 | Google Search | AI Overviews and answers, AI Mode, Personal Intelligence |
-| Gmail | Help me write, proofreading and AI replies, AI Inbox and summaries, Gmail Live and voice AI, Help me schedule |
-| Google Drive | Ask Gemini, Gemini context-menu actions, AI Overviews and file summaries, audio overviews, Catch me up, Organize my files |
-| Google Docs | AI writing and editing, Refine, AI menu entries, generated audio, personalized documents, summaries, AI content and images |
-| Google Sheets | AI function, AI columns, Fill with Gemini, enhanced Smart Fill, Canvas, AI analysis and generated insights |
-| Google Slides | AI side tools, generated and edited slides, generated images and visuals, video generation and background removal |
+| Gmail | Help me write, proofreading and AI replies, AI Inbox and summaries, Gmail Live and voice AI, Help me schedule, Gemini agent and minis |
+| Google Drive | Ask Gemini, Gemini context-menu actions, AI Overviews and file summaries, audio overviews, Catch me up, Organize my files, Gemini agent and minis |
+| Google Docs | AI writing and editing, Refine, AI menu entries, generated audio, personalized documents, summaries, AI content and images, Gemini agent and minis |
+| Google Sheets | AI function, AI columns, Fill with Gemini, enhanced Smart Fill, Canvas, AI analysis and generated insights, Gemini agent and minis |
+| Google Slides | AI side tools, generated and edited slides, generated images and visuals, video generation and background removal, Gemini agent and minis |
 | Google Meet | Ask Gemini, AI meeting notes and summaries, speech translation and translated captions, generated backgrounds, Studio effects and adaptive audio |
-| Google Chat | Ask Gemini, AI Overviews, answers, conversation and file summaries, action items and automatic translation |
+| Google Chat | Ask Gemini, AI Overviews, answers, conversation and file summaries, action items, automatic translation, Gemini agent and minis |
 | Google Keep | Voice-based AI note creation and Gemini writing |
 | Google Forms | Create forms with Gemini, generate questions and summarize responses |
 | YouTube | Ask YouTube, AI video summaries and AI dubbing |
