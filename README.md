@@ -13,7 +13,7 @@ This repository is completely independent. Its source code, issues, version hist
 - The extension is not yet a published Chrome Web Store product.
 - Automated tests are being expanded alongside the feature coverage. Current Google pages still require manual testing in each supported browser.
 
-## One popup, 37 service switches and 63 individual AI feature switches
+## One popup, 44 service switches and 70 individual AI feature switches
 
 The toolbar popup is one scrollable page. There is no separate settings page.
 
@@ -27,7 +27,7 @@ The toolbar popup is one scrollable page. There is no separate settings page.
 - Choices are stored with the browser's extension sync storage. The extension does not operate its own account or sync server.
 - Changes are applied to open supported Google pages without requiring a page refresh.
 
-The 63 individual feature switches cover:
+The 70 individual feature switches cover:
 
 | Google product | Individual controls |
 |---|---|
@@ -54,7 +54,7 @@ The 63 individual feature switches cover:
 | Workspace Studio | Gemini-built automation flows and AI-powered workflow steps |
 | Google Vids | AI video creation, voiceovers, avatars, images, music and background removal |
 | Standalone Google AI apps | Gemini, NotebookLM, Google AI Studio and Google Labs |
-| Google Labs apps | Pomelli, Stitch, Opal, Jules (legacy), Google Flow, Flow Music, Project Genie, Stax, Learn Your Way and Vantage |
+| Google Labs apps | Pomelli, Stitch, Opal, Jules (legacy), Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop |
 
 The standalone AI destinations and experiments are hidden behind a notice by default. Turn their individual feature switches off to open them normally, or turn off the corresponding service switch. The service switch takes precedence and leaves the entire destination visible. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service.
 
@@ -93,7 +93,7 @@ The current manifest grants access only to the listed Google hosts and Search ro
 | Gemini | `gemini.google.com` |
 | NotebookLM | `notebooklm.google.com` |
 | Google AI Studio | `aistudio.google.com` |
-| Google Labs | `labs.google` |
+| Google Labs | `labs.google` (including its named experiment paths) |
 | Google Vids | `vids.google.com` |
 | Google Voice | `voice.google.com` |
 | Workspace Studio | `studio.workspace.google.com` |
@@ -102,6 +102,8 @@ The current manifest grants access only to the listed Google hosts and Search ro
 | Stax | `stax.withgoogle.com` |
 | Learn Your Way | `learnyourway.withgoogle.com` |
 | Vantage | `research.google.com/p/vantage` |
+| Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench | Their named paths on `labs.google` |
+| Stitch Loop | `stitch.google` |
 | Project Genie | `labs.google/projectgenie` |
 | Pomelli | `labs.google.com` |
 | Stitch | `stitch.withgoogle.com` |
