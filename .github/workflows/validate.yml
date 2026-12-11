@@ -104,7 +104,12 @@ jobs:
           unzip -q dist/*.zip -d dist/unpacked
 
       - name: Install pinned Playwright
+        if: matrix.browser.id != 'vivaldi'
         run: npm install --no-save --no-package-lock playwright@1.66.0
+
+      - name: Install pinned Puppeteer for Vivaldi
+        if: matrix.browser.id == 'vivaldi'
+        run: npm install --no-save --no-package-lock puppeteer-core@26.1.0
 
       - name: Install Chrome for Testing
         if: matrix.browser.id == 'chrome'
@@ -138,6 +143,7 @@ jobs:
           "$executable_path" --version
 
       - name: Test the extension in the installed browser
+        if: matrix.browser.id != 'vivaldi'
         env:
           RUN_BROWSER_E2E: "1"
           BROWSER_ID: ${{ matrix.browser.id }}
@@ -146,6 +152,14 @@ jobs:
           CAPTURE_STORE_SCREENSHOTS: ${{ matrix.browser.id == 'chrome' && '1' || '0' }}
           STORE_SCREENSHOT_DIR: dist/store-screenshots
         run: dbus-run-session -- xvfb-run -a node --test tests/browser-extension.test.js
+
+      - name: Test the extension in Vivaldi
+        if: matrix.browser.id == 'vivaldi'
+        env:
+          RUN_VIVALDI_E2E: "1"
+          BROWSER_EXECUTABLE_PATH: ${{ env.BROWSER_EXECUTABLE_PATH }}
+          EXTENSION_PATH: dist/unpacked
+        run: dbus-run-session -- xvfb-run -a node --test tests/vivaldi-extension.test.js
 
       - name: Render the required Chrome Web Store promotional image
         if: matrix.browser.id == 'chrome'
