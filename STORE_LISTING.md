@@ -6,7 +6,7 @@
 
 **Name:** Hide Gemini in Google Workspace
 
-**Short description:** Hide visible Google AI controls and labelled AI panels across supported Google services.
+**Short description:** Hide visible Google AI controls and labelled AI panels across supported Google services, including Google Flow Music.
 
 **Category:** Productivity
 
@@ -20,7 +20,7 @@ Hide Gemini in Google Workspace helps you hide visible AI buttons, side panels, 
 
 Use the toolbar popup for quick changes or open the full settings page for all controls. Hide all supported AI features, switch off hiding for a whole Google service, or control individual features separately. **On means hide. Off means show.** Changes apply to supported pages that are already open, including controls added after a page loads.
 
-**Privacy and local processing:** On supported Google pages, the extension checks the current page address (hostname and path) and visible website interface text—such as control labels, accessible names and descriptions, titles, tooltips and text content within clearly labelled AI panels—locally in your browser to decide what to hide. It does not save or send page addresses or page text to the developer or an extension server. Your settings are stored by your browser using sync storage when available, or local extension storage otherwise. By choosing to install this extension after reviewing this disclosure, you consent to this limited local processing for the single purpose described above. Do not install it if you do not agree. See the linked privacy policy for the full explanation.
+**Privacy and local processing:** On supported Google service pages and Google Flow Music, the extension checks the current page address (hostname and path) and visible website interface text—such as control labels, accessible names and descriptions, titles, tooltips and text content within clearly labelled AI panels—locally in your browser to decide what to hide. It does not save or send page addresses or page text to the developer or an extension server. Your settings are stored by your browser using sync storage when available, or local extension storage otherwise. By choosing to install this extension after reviewing this disclosure, you consent to this limited local processing for the single purpose described above. Do not install it if you do not agree. See the linked privacy policy for the full explanation.
 
 The extension does not disable Google's underlying AI services, change Google account settings, bypass AI safety guardrails or service restrictions, or prevent invisible AI processing that happens on Google's servers. It only changes the visibility of matching controls and panels in your browser. Hide Gemini in Google Workspace is an independent project and is not affiliated with Google.
 
@@ -31,7 +31,7 @@ Hide recognisable AI controls and selected AI panels on the supported Google web
 ## Permission explanations
 
 - **storage:** saves the user's service and individual feature preferences.
-- **Website access / content-script match patterns:** allows the content script to check visible interface controls and panels only on the exact HTTPS Google hosts and routes listed in manifest.json. The current page hostname and path are checked locally so the extension applies only the matching rules for supported Google services and Search routes.
+- **Website access / content-script match patterns:** allows the content script to check visible interface controls and panels only on the exact HTTPS Google-owned hosts and routes listed in manifest.json, plus the official Google Flow Music hosts `flowmusic.app` and `www.flowmusic.app`. The current page hostname and path are checked locally so the extension applies only the matching rules for supported Google services and Search routes.
 
 The extension has no background service worker, does not load remote code and does not make network requests from its own source.
 
@@ -45,7 +45,7 @@ The dashboard declarations must match the extension's actual local processing an
 
 | Chrome Web Store data category | Exact information accessed | Purpose | Stored or shared by the extension? |
 |---|---|---|---|
-| **Web browsing activity** | Current page hostname and pathname on the supported HTTPS Google pages. Query strings and URL fragments are not read. | Decide whether the current page and route have hiding rules. | Not saved as browsing history or logs; not sent to the developer or an extension server; not shared with third parties. |
+| **Web browsing activity** | Current page hostname and pathname on the supported HTTPS Google service hosts and Google Flow Music hosts. Query strings and URL fragments are not read. | Decide whether the current page and route have hiding rules. | Not saved as browsing history or logs; not sent to the developer or an extension server; not shared with third parties. |
 | **Website content** | Visible interface text and labels used by the matcher: accessible names and descriptions, visible control text, titles, tooltips and text content within clearly labelled AI panels. | Identify the AI controls and panels the user chose to hide. | Processed locally in the active tab; not saved, transmitted or shared by the extension. |
 | **Settings / preferences** | Service and individual-feature on/off preferences chosen by the user. | Remember the user's choices. | Stored under one extension settings key in browser sync storage when available, otherwise browser local extension storage. Browser-managed sync may synchronise these preferences according to the user's browser settings. |
 
