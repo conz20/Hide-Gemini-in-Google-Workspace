@@ -23,7 +23,7 @@ async function installThroughExtensionsPage(context, extensionPath, extensionsPa
   const chooserPromise = extensionsPage.waitForEvent("filechooser", { timeout: 10000 });
   await loadUnpackedButton.click();
   const chooser = await chooserPromise;
-  await chooser.setFiles(extensionPath);
+  await chooser.element().then((input) => input.setInputFiles(extensionPath));
   await extensionsPage.getByText("Hide Gemini in Google Workspace", { exact: true }).waitFor({ timeout: 15000 });
   await extensionsPage.close();
 }
