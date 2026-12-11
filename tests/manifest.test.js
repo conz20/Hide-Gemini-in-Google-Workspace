@@ -277,8 +277,9 @@ test("popup is a single scrollable local settings page", () => {
   assert.match(popup, /id="master"/);
   assert.match(popup, /id="services"/);
   assert.ok(styles.includes("overflow-y:auto"));
-  assert.ok(script.includes("chrome.storage.local"));
+  assert.ok(script.includes("chrome.storage.sync"));
   assert.ok(script.includes("Google Search"));
+  for (const feature of ["panel","askbutton","bottombar","refine","menus","listen","sidetools","drivechip","drivemenu","compose","overview","aimode"]) assert.ok(script.includes(`"${feature}"`), `Missing ${feature} toggle`);
   assert.ok(script.includes("Google Cloud Console"));
   assert.equal(manifest.options_page, undefined);
   assert.equal(manifest.options_ui, undefined);
