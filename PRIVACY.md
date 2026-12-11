@@ -1,22 +1,38 @@
 # Privacy
 
-Hide Gemini in Google Workspace is designed to work locally in the browser.
+Hide Gemini in Google Workspace is designed to detect visible Google AI controls inside the browser. It does not inspect or collect users' Google account content for transmission.
 
-## What it does
+## What the extension reads
 
-The extension checks interface-control labels, titles, tooltips and visible text of interactive controls on the exact Google sites listed in `manifest.json`. Search access remains limited to the homepage, `/search` and `/ai` routes on the published domain list. Feature matching is specific to each Google service and covers the AI controls and labelled panels documented in the README. The extension also checks the first 240 characters of semantic section/region/dialog/sidebar containers for a small set of recognised AI panel headings. It does not hide controls merely because they contain a generic word such as “AI”, “Ask”, “Search”, “Write”, or “Reply”.
+On the exact hosts listed in \`manifest.json\`, the content script checks:
+- Accessible names and labels on controls.
+- Titles and tooltip text.
+- Text inside interactive controls.
+- The headings and opening text of clearly labelled semantic AI panels.
+
+It does not scan ordinary paragraphs or document content as a general data-collection activity. Page text is examined only in the current browser page to decide whether a visible control or labelled AI panel should be hidden. No page text is sent to an extension server.
+
+## What the extension stores
+
+The extension stores the user's on/off feature switches under one settings key in \`chrome.storage.sync\`. This is the browser's built-in extension sync storage. When browser extension sync is enabled, the browser may synchronise these preferences between the user's browser profiles. The extension does not run its own account system or sync server.
 
 ## What it does not do
 
-- It stores only the user's on/off preferences in `chrome.storage.sync`, using the browser's built-in extension settings sync. The extension does not send preferences to its own servers or any third-party service.
-- It does not store or transmit account information, email, document contents, calendar events, chat messages or files. Local matching is performed in the current page only; no page text is sent anywhere.
+- It does not collect or transmit emails, documents, chats, calendar events, files, photos or account details.
 - It does not use analytics, telemetry, advertising, crash reporting or remote AI services.
-- It does not make network requests.
-- It does not use cookies, browser history, bookmarks or web-page `localStorage`. The browser's extension sync storage is used only for the user's settings.
-- It requests only the `storage` permission. It does not request tabs, history, bookmarks or broad additional host permissions.
+- Its own source code does not make network requests.
+- It does not use cookies, browser history, bookmarks or web-page \`localStorage\`.
+- It does not load remotely hosted scripts or code.
+- It does not request tabs, history, bookmarks or broad all-site host permissions.
 
-The extension has page access only on the specific Google host and route patterns listed in `manifest.json`. Google Search coverage follows Google's published supported-domain list and is limited to Search routes; the extension does not have access to all pages on those domains or to unrelated websites. It uses no background worker and no remote code.
+The only additional browser API permission is \`storage\`. Page access is restricted to the Google hosts and Search routes listed in \`manifest.json\`.
+
+## What it hides
+
+The extension hides visible AI-labelled controls and selected AI panels. On the dedicated Google AI destinations Gemini, NotebookLM, Google AI Studio and Google Labs, it replaces the page contents with a notice when that destination's hide switch is on. The user can turn that switch off in the popup to show the page again.
 
 ## Limitations
 
-Google may change its page layout or accessibility labels. A control without one of the recognised names may not be recognised until the extension is updated. AI panels are detected only when their accessible name or semantic panel heading matches a supported feature label; unlabelled or differently structured generated responses can remain visible. The extension hides matching interface controls and selected panels; it does not remove Gemini from a Google account, disable Google's services or alter data stored by Google. Calendar invitations and RSVP actions are not targeted by Gmail-specific rules.
+Google may change labels, accessible names or page layouts. Unlabelled AI surfaces, invisible background AI processing and controls that do not expose recognisable names may remain. Hiding a control does not disable the underlying Google AI service, change the user's account settings or delete data held by Google.
+
+Chrome's own browser toolbar and internal Settings pages are outside the scope of normal web extensions. The extension cannot hide Chrome's native Gemini toolbar button; that must be changed in Chrome Settings.
