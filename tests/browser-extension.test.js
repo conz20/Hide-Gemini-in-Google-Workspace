@@ -6,23 +6,31 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 
-test("loads the extension in Chromium and verifies live feature and service switches", {
+test("loads the extension in the selected Chromium-based browser and verifies live feature and service switches", {
   skip: process.env.RUN_BROWSER_E2E !== "1"
 }, async () => {
   const { chromium } = require("playwright");
   const extensionPath = path.resolve(__dirname, "..");
-  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "hide-gemini-chromium-"));
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "hide-gemini-browser-"));
+  const executablePath = process.env.BROWSER_EXECUTABLE_PATH || undefined;
+  const browserLabel = process.env.BROWSER_LABEL || (executablePath ? path.basename(executablePath) : "Playwright Chromium");
   let context;
 
   try {
     context = await chromium.launchPersistentContext(userDataDir, {
-      channel: "chromium",
-      headless: true,
+      ...(executablePath ? { executablePath } : { channel: "chromium" }),
+      headless: process.env.BROWSER_HEADLESS !== "0",
       args: [
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+        "--no-first-run",
+        "--no-default-browser-check",
         "--disable-extensions-except=" + extensionPath,
         "--load-extension=" + extensionPath
       ]
     });
+    const browser = context.browser();
+    console.log("[browser-test] " + browserLabel + " " + (browser ? browser.version() : "version unavailable"));
 
     const preferencesPaths = [
       path.join(userDataDir, "Default", "Preferences"),
@@ -229,6 +237,23 @@ test("loads the extension in Chromium and verifies live feature and service swit
     assert.equal(await optionsPage.locator("#services input[type=checkbox]").count(), 48);
     assert.equal(await optionsPage.locator("#features input[type=checkbox]").count(), 88);
     assert.equal(await optionsPage.locator("#feature-compose").isChecked(), true);
+    assert.equal(await optionsPage.locator(".privacy-notice").count(), 1);
+
+    if (process.env.CAPTURE_STORE_SCREENSHOTS === "1") {
+      const screenshotDir = process.env.STORE_SCREENSHOT_DIR || path.join(extensionPath, "dist", "store-screenshots");
+      fs.mkdirSync(screenshotDir, { recursive: true });
+      await optionsPage.setViewportSize({ width: 1280, height: 800 });
+      await optionsPage.evaluate(() => window.scrollTo(0, 0));
+      await optionsPage.screenshot({
+        path: path.join(screenshotDir, "settings-services-1280x800.png"),
+        fullPage: false
+      });
+      await optionsPage.locator("#features").evaluate((element) => element.scrollIntoView({ block: "start" }));
+      await optionsPage.screenshot({
+        path: path.join(screenshotDir, "settings-features-1280x800.png"),
+        fullPage: false
+      });
+    }
   } finally {
     if (context) await context.close();
     fs.rmSync(userDataDir, { recursive: true, force: true });
