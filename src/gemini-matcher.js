@@ -72,7 +72,7 @@
     ...DOCS_COMMON_PATTERNS,
     /\b(?:Generate|Create)\s+(?:an?\s+)?(?:AI\s+)?images?\b/i,
     /\bAI\s+image\s+generation\b/i,
-    /\b(?:Generate|Create)\s+(?:an?\s+)?(?:AI\s+)?tables?\b/i,
+    /\b(?:Generate|Create)\s+(?:an?\s+)?(?:AI\s+)?tables?\s+(?:with|using)\s+(?:AI|Gemini)\b/i,
     /\bAI\s+tables?\b/i
   ]);
 
@@ -225,12 +225,12 @@
     }
     if (hostname === "docs.google.com") {
       if (pathname.startsWith("/spreadsheets")) {
-        return [/^\s*(?:AI\s+summary|Spreadsheet\s+summary|AI\s+analysis)\b/i];
+        return [/^\s*(?:Gemini|AI\s+summary|Spreadsheet\s+summary|AI\s+analysis)\b/i];
       }
       if (pathname.startsWith("/presentation")) {
-        return [/^\s*(?:AI\s+summary|Presentation\s+summary)\b/i];
+        return [/^\s*(?:Gemini|AI\s+summary|Presentation\s+summary)\b/i];
       }
-      return [/^\s*(?:AI\s+summary|Document\s+summary)\b/i];
+      return [/^\s*(?:Gemini|AI\s+summary|Document\s+summary)\b/i];
     }
     if (hostname === "meet.google.com") {
       return [/^\s*(?:AI\s+meeting\s+notes|Meeting\s+summary|Summary\s+so\s+far)\b/i];
