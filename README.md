@@ -11,8 +11,8 @@ This repository is completely independent. Its source code, issues, version hist
 - Development version: `1.4.0` in the development branch's manifest and package metadata. This is not a public release.
 - The expanded implementation remains in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on `feature/in-popup-ai-toggles`; `main` has not been changed.
 - The development branch now combines the original full settings-page requirement with the expanded 48 Google service switches and 88 individual AI feature switches.
-- Latest development branch head: `c7bb567ceebd19524d6b5dad958a31d0e7a695aa`. The expanded implementation remains in draft [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5); the public `main` branch has not been changed.
-- GitHub Actions run [#48801032369](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48801032369) passed JavaScript syntax checks, **68 automated tests passed, 0 failed, 1 skipped**, and the headless Chromium smoke test passed. The 1.4.0 ZIP was built, verified and uploaded as a [workflow artifact](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48801032369/artifacts/16529322897).
+- The expanded implementation is being developed on `feature/in-popup-ai-toggles` and remains in draft [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5). It has not been merged into `main`.
+- The latest fully completed validation run is recorded in the pull request. GitHub Actions runs JavaScript syntax checks, unit tests, package verification and a synthetic headless Chromium smoke test. Live Google-page and per-browser manual testing are still required.
 - The Chromium fixture is synthetic and local; it does not prove that every live Google interface is covered. Manual testing in Chrome, Edge, Brave, Vivaldi, Opera and Opera GX, and Chrome Web Store submission, are still outstanding.
 
 ## Toolbar popup, full settings page, 48 service switches and 88 feature switches
@@ -137,13 +137,30 @@ A browser extension cannot remove Chrome's own address-bar buttons, toolbar cont
 
 These controls are separate from the extension. The extension does not change Chrome settings, disconnect Google apps, disable Google's AI models or change your Google account.
 
-## Install for local testing in Chrome
+## Install for local testing
+
+### Chromium-based desktop browsers
+
+For Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX:
 
 1. Download or clone this repository.
-2. Open `chrome://extensions`.
+2. Open the browser's extensions management page. This is usually `chrome://extensions`; Microsoft Edge uses `edge://extensions`.
 3. Turn on **Developer mode**.
 4. Select **Load unpacked**.
 5. Choose the repository folder containing `manifest.json`.
+
+Opera One and Opera GX may require Opera's official **Install Chrome Extensions** add-on to install items from the Chrome Web Store. Local unpacked testing uses the browser's extensions management page.
+
+### Firefox (current 0.1.0 main-branch build only)
+
+These temporary-install steps apply only to the older 0.1.0 code on `main`. Firefox is not part of the planned 1.4.0 Chromium / Chrome Web Store release.
+
+1. Download or clone this repository.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Select **Load Temporary Add-on**.
+4. Choose this repository's `manifest.json` file.
+
+A temporary Firefox add-on is removed when Firefox restarts. Public Firefox distribution requires a signed add-on.
 
 ## Supported desktop browsers and operating systems
 
@@ -159,6 +176,8 @@ The planned release is one Chromium Manifest V3 extension package, with one Goog
 | [Opera GX](https://www.opera.com/gx) | Chromium extension target; verify the current GX Chrome Web Store installation flow separately | Yes | Yes | Yes |
 
 Yes means the browser vendor provides a desktop version for that operating system. It does **not** mean Hide Gemini has passed a manual test there. Manual testing in all six browsers remains outstanding.
+
+**Compatibility notes:** Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX are the six named targets for the planned 1.4.0 Chromium release. Arc and standalone Chromium builds are not targets. Firefox is a separate browser family; the older 0.1.0 build on `main` has temporary Firefox installation instructions, but this does not establish Firefox as a target for 1.4.0. A browser's ability to install Chrome Web Store extensions does not prove that this extension itself works correctly there.
 
 The Chrome Web Store is the only planned extension-store listing. Microsoft documents Chrome Web Store installation in Edge; Brave and Vivaldi document Chrome Web Store support. Opera's help page describes its **Install Chrome Extensions** add-on. Check the current Opera One and Opera GX installation flow because browser behaviour can change between versions. See the official guidance for [Edge](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge), [Brave](https://brave.com/learn/using-chrome-extensions-in-brave/), [Vivaldi](https://help.vivaldi.com/desktop/appearance-customization/extensions/) and [Opera](https://help.opera.com/en/latest/customization/).
 
