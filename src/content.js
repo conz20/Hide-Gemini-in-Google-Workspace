@@ -107,7 +107,7 @@
           const references = (
             (candidate.getAttribute("aria-labelledby") || "") + " " +
             (candidate.getAttribute("aria-describedby") || "")
-          ).split(/\\s+/);
+          ).split(/\s+/);
           if (references.includes(current.id)) roots.add(candidate);
         });
       }
@@ -173,6 +173,7 @@
           : record.target.parentElement);
         if (parent) rootsToScan.add(parent);
       } else if (record.type === "attributes") {
+        addLabelledCandidates(record.target, rootsToScan);
         rootsToScan.add(record.target);
       } else if (record.type === "characterData") {
         const parent = nearestCandidate(record.target.parentElement);
