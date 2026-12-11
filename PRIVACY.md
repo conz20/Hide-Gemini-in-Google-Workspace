@@ -6,7 +6,7 @@ Hide Gemini in Google Workspace has one purpose: hide recognisable AI controls a
 
 To provide that feature, the extension processes the following information locally in the active browser tab:
 
-- **Current page address:** the page hostname and path (not the query string or URL fragment). This is used to check whether the current page is one of the supported Google sites and routes, and to apply the matching rules for that page.
+- **Current page address:** the page hostname and path (not the query string or URL fragment). This is used to check whether the current page is one of the supported Google service sites or the official Google Flow Music site, and to apply the matching rules for that page.
 - **Website content displayed in the interface:** accessible names and labels, text referenced by accessible-name and description attributes, title and tooltip text, text inside interactive controls, and text content within clearly labelled AI panels. This is used to decide which visible controls or panels should be hidden.
 
 This information is processed in the browser for the extension's single purpose. The Chrome Web Store listing discloses this processing before installation. By choosing to install the extension after reviewing that disclosure, the user gives affirmative consent to this limited local processing. Do not install or enable the extension if you do not agree. The extension does not save page addresses or page text as browsing history, logs or analytics. It does not send page addresses, page text, emails, documents, chats, files, photos or account content to the developer or to an extension-operated server. It does not share this information with advertisers or data brokers.
@@ -20,7 +20,7 @@ The extension stores only the user's service and individual feature on/off prefe
 ## Permissions and access
 
 - **storage:** saves the service and feature preferences described above.
-- **Website access:** the content script runs only on the exact HTTPS Google hosts and routes listed in manifest.json. The patterns cover supported Google services and the documented Search routes; they do not grant access to unrelated websites or every page on every Google domain.
+- **Website access:** the content script runs only on the exact HTTPS Google-owned hosts and routes listed in manifest.json, plus the official Google Flow Music hosts `flowmusic.app` and `www.flowmusic.app`. The patterns cover supported Google services and the documented Search routes; they do not grant access to unrelated websites or every page on every Google domain.
 
 The extension does not request tabs, history, bookmarks or all-sites permissions. It has no background service worker, does not load remotely hosted code, and its own extension source does not make network requests.
 
