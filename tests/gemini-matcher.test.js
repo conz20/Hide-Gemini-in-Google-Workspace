@@ -583,3 +583,112 @@ test("does not hide controls merely because ordinary text mentions Gemini or AI"
   assert.equal(button("AI", docs), true);
 });
 
+test("hides the December 2026 Gemini agent and personal/team mini controls", () => {
+  const contexts = [
+    on("mail.google.com"),
+    on("chat.google.com"),
+    on("drive.google.com"),
+    on("docs.google.com", "/document/d/x/edit"),
+    on("docs.google.com", "/spreadsheets/d/x/edit"),
+    on("docs.google.com", "/presentation/d/x/edit")
+  ];
+  const labels = [
+    "Your Gemini agent",
+    "Personal mini",
+    "Team mini",
+    "Coworker minis",
+    "Mini agent",
+    "Mini agents",
+    "Create a personal mini",
+    "Manage team minis",
+    "Invite a coworker mini",
+    "Mention a mini",
+    "Create a Gemini agent",
+    "Ask the Gemini agent",
+    "Delegate to Gemini",
+    "Delegate work to Gemini",
+    "Hand off work to Gemini",
+    "Send to Gemini"
+  ];
+  for (const context of contexts) {
+    for (const label of labels) {
+      const control = makeElement({ tagName: "BUTTON", textContent: label });
+      assert.equal(
+        matcher.shouldHideElement(control, context, { features: { workspaceAgent: true } }),
+        true,
+        label + " on " + context.hostname
+      );
+      assert.equal(
+        matcher.shouldHideElement(control, context, { features: { workspaceAgent: false, otherAI: true } }),
+        false,
+        label + " respects the Workspace agent switch"
+      );
+    }
+  }
+});
+
+test("hides the new AI Inbox task and catch-up sections with the Gmail Inbox switch", () => {
+  const gmail = on("mail.google.com");
+  for (const label of [
+    "AI Inbox",
+    "Suggested to-dos",
+    "Suggested to-do",
+    "Topics to catch up on",
+    "Topic to catch up on",
+    "Bundled for you",
+    "Priority tasks"
+  ]) {
+    const control = makeElement({ tagName: "BUTTON", textContent: label });
+    assert.equal(
+      matcher.shouldHideElement(control, gmail, { features: { gmailInbox: true } }),
+      true,
+      label + " is hidden"
+    );
+    assert.equal(
+      matcher.shouldHideElement(control, gmail, { features: { gmailInbox: false } }),
+      false,
+      label + " respects the Gmail Inbox switch"
+    );
+  }
+  assert.equal(button("To-do list", gmail), false);
+  assert.equal(button("Topics", gmail), false);
+});
+
+test("hides automated Google Meet recap cards in Chat without hiding ordinary recap text", () => {
+  const chat = on("chat.google.com");
+  for (const label of [
+    "Automated meeting recap",
+    "Meeting recap",
+    "Meeting recaps",
+    "Recap from Google Meet",
+    "Recaps from Meet"
+  ]) {
+    const control = makeElement({ tagName: "BUTTON", textContent: label });
+    assert.equal(
+      matcher.shouldHideElement(control, chat, { features: { chatSummaries: true } }),
+      true,
+      label + " is hidden"
+    );
+    assert.equal(
+      matcher.shouldHideElement(control, chat, { features: { chatSummaries: false } }),
+      false,
+      label + " respects the Chat summaries switch"
+    );
+  }
+
+  const recapCard = makeElement({
+    tagName: "ARTICLE",
+    textContent: "Meeting recap Key decisions and assigned next steps.",
+    heading: { textContent: "Meeting recap" }
+  });
+  assert.equal(matcher.shouldHideElement(recapCard, chat), true);
+  assert.equal(matcher.shouldHideElement(recapCard, chat, { features: { chatSummaries: false } }), false);
+
+  const ordinaryMessage = makeElement({
+    tagName: "ARTICLE",
+    textContent: "I posted my own meeting recap in this conversation."
+  });
+  assert.equal(matcher.shouldHideElement(ordinaryMessage, chat), false);
+  assert.equal(button("Meeting recap", on("docs.google.com", "/document/d/x/edit")), false);
+});
+
