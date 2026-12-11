@@ -29,7 +29,9 @@ The only additional browser API permission is `storage`. Page access is restrict
 
 ## What it hides
 
-The extension hides visible AI-labelled controls and selected AI panels. On the dedicated Google AI destinations Gemini, NotebookLM, Google AI Studio and Google Labs, it replaces the page contents with a notice when that destination's hide switch is on. The user can turn that switch off in the popup to show the page again.
+The extension hides visible AI-labelled controls and selected AI panels. On the dedicated Google AI destinations Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal and Jules, it replaces the page contents with a notice when that destination's hide switch is on. The user can turn that switch off in the popup to show the page again.
+
+Jules is included as a legacy destination only. Google has announced that it will wind down on December 31, 2026.
 
 ## Limitations
 
