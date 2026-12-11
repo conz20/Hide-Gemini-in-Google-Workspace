@@ -2,13 +2,15 @@
   "use strict";
 
   const LABEL_ATTRIBUTES = Object.freeze([
-    "aria-label", "title", "data-tooltip", "data-original-title", "data-tooltip-text", "data-tooltip-content", "data-tooltip-label", "data-title", "data-label"
+    "aria-label", "title", "data-tooltip", "data-original-title", "data-tooltip-text",
+    "data-tooltip-content", "data-tooltip-label", "data-title", "data-label"
+  ]);
   const REFERENCE_LABEL_ATTRIBUTES = Object.freeze(["aria-labelledby", "aria-describedby"]);
   const PANEL_HEADING_PATTERNS = Object.freeze([
     /^AI\s+Overview\b/i, /^AI[-\s]+generated\s+(?:answer|response|summary)\b/i,
-    /^AI\s+(?:answer|response|summary|inbox)\b/i, /^Gemini(?:\s+(?:assistant|response|summary|side\s+panel))?\b/i,
+    /^AI\s+(?:answer|response|summary|inbox)\b/i,
+    /^Gemini(?:\s+(?:assistant|response|summary|side\s+panel))?\b/i,
     /^Ask\s+(?:Maps|Photos|YouTube|Studio)\b/i
-  ]);
   ]);
   const INTERACTIVE_ROLES = new Set([
     "button", "link", "menuitem", "menuitemcheckbox", "menuitemradio",
