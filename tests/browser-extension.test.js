@@ -38,6 +38,7 @@ async function launchVivaldiWithCdp(chromium, executablePath, userDataDir, exten
     "--no-first-run",
     "--no-default-browser-check",
     "--remote-debugging-port=0",
+    "--remote-allow-origins=*",
     "--disable-extensions-except=" + extensionPath,
     "--load-extension=" + extensionPath,
     "about:blank"
