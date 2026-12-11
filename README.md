@@ -205,7 +205,7 @@ Run the automated checks:
 npm test
 ```
 
-The GitHub Actions workflow checks JavaScript syntax, runs the unit tests, packages the extension, and launches the unpacked extension separately in current vendor builds of Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. Each browser test checks the popup, options page and live feature/service switches against local synthetic Google-page fixtures. The matrix records each browser version and creates genuine extension-settings screenshots in Chrome. These tests do not sign in to Google, inspect live Google pages or verify installation from the published Chrome Web Store listing. See [TESTING.md](TESTING.md).
+The GitHub Actions workflow checks JavaScript syntax, runs the unit tests, packages the extension, and launches the exact ZIP separately in Google's official Chrome for Testing build and the current Linux vendor builds of Edge, Brave, Vivaldi, Opera One and Opera GX. Each browser test checks the popup, options page and service/feature switches against local synthetic fixtures. The Chrome job also creates two genuine 1280×800 settings screenshots and renders the required 440×280 Chrome Web Store promotional image. These assets are uploaded together as the `chrome-web-store-listing-assets` artifact. The tests do not sign in to Google, inspect live Google pages or verify installation from the published store listing. See [TESTING.md](TESTING.md).
 
 ## Important limitations
 
@@ -225,7 +225,7 @@ Before the one Chrome Web Store listing is submitted, all of the following must 
 3. The listing prominently explains that the extension locally processes the current supported page address and visible interface text to identify AI controls, and explains what is and is not transmitted.
 4. The Chrome Web Store Privacy practices declarations match the actual manifest, source code and PRIVACY.md, including the limited local use of website content and page-address information.
 5. The privacy policy is published at the linked public URL and the link is tested.
-6. At least one genuine screenshot from the real extension is captured at an accepted Chrome Web Store size (1280×800 or 640×400). More screenshots can be added, up to five. Do not use synthetic Google pages, mock-ups or fabricated testimonials as product screenshots.
+6. Upload at least one genuine 1280×800 or 640×400 screenshot from the real extension (two 1280×800 settings screenshots are generated in the Chrome job). Do not use synthetic Google pages, mock-ups or fabricated testimonials as product screenshots.
 7. The 128×128 PNG store icon is present in the ZIP, the name, description, category, support details and permission justifications are checked, and the archive contains only required release files.
 8. The developer dashboard account, distribution settings and final listing details are completed by the account owner.
 
