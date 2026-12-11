@@ -14,9 +14,30 @@ The current code is an early development build. It is **not yet verified as read
 
 ## What the current implementation does
 
-The content script checks page-control accessible labels, titles, tooltips, and interactive text. It hides controls that identify Gemini directly and a small set of documented Gemini-powered controls that use different names: Google Search **AI Mode** and **AI Overviews**; YouTube **Ask YouTube**; YouTube Studio **Ask Studio**; Analytics and Google Ads **Ask Advisor/Ask Adviser**; and Google Developers **Side Panel Chat**, **Code Explain**, and **Search Summaries**. Generic controls such as “AI”, “Ask”, or “Search” are not hidden by themselves. Matching controls are hidden with a dedicated CSS attribute.
+The content script checks accessible labels, titles, tooltips and interactive control text. Matching is **service-specific**: the same word can be hidden on one Google product and left alone on another. It also hides selected, clearly labelled AI panels when a semantic section, region, dialog or sidebar starts with a recognised AI feature heading. The content script watches page changes so controls and panels added or updated after the initial scan can be detected.
 
-The content script also watches page changes so matching controls added or updated after the initial scan can be detected.
+### AI features covered
+
+| Google service | AI controls and panels targeted |
+|---|---|
+| Google Search | AI Mode, AI Overviews, labelled AI answer/response panels, AI tools, model picker, Google Labs link, and clearly labelled AI promotions |
+| Gmail | Gemini controls, email/conversation/search summaries, Help me write, Proofread and AI editing, Suggested replies, AI Inbox, Automate/Studio, and clear upgrade offers |
+| YouTube | Ask AI, Ask YouTube, video summaries and AI discovery |
+| Google Drive | AI Overviews, file/folder summaries, catch-up suggestions, Audio Overviews, AI search and prompt suggestions, and upgrade offers |
+| Google Docs | Gemini controls/sidebar, Help me write, Proofread/editing, AI summaries, image and table/column generation, floating prompts, AI search suggestions, and Listen to this tab |
+| Google Sheets | Gemini controls/sidebar, AI tables/columns, analysis suggestions, Canvas, writing/editing, summaries, floating prompts and AI search suggestions |
+| Google Slides | Gemini controls/sidebar, slide/image generation, writing/editing, summaries, Turn into video, floating prompts, AI search suggestions and Listen to this tab |
+| Google Meet | Take notes for me, in-person AI notes, meeting summaries and Summary so far |
+| Google Chat | Gemini-labelled controls, including Ask Gemini |
+| YouTube Studio | Ask Studio, channel assistant, catch-ups, inspiration/brainstorming and AI thumbnails |
+| Google Analytics | Gemini controls and Ask Advisor/Ask Adviser |
+| Google Ads | Gemini/Advisor controls, AI asset generation and the AI ad-creation assistant |
+| Google Cloud Console | Gemini controls and Code Assist |
+| Google Developers | AI summaries, Gemini controls, AI code help, Side Panel Chat, Code Explain and Search Summaries |
+
+Google Ads is **not** hidden as a whole website. The extension targets the AI tools and panels so the normal advertising account and campaign interface remains available. Google Calendar is also not given Gmail's AI-specific matching rules; ordinary invitations and RSVP actions are intended to stay visible.
+
+The matcher avoids broad words such as “AI”, “Ask”, “Search”, “Write”, “Reply” or “Create” by themselves. Some labels such as a standalone “Upgrade” are only targeted on the relevant product pages, not across Google generally.
 
 ### Current supported websites
 
@@ -87,7 +108,7 @@ Additional manual browser checks are documented in [TESTING.md](TESTING.md). Con
 ## Known limitations
 
 - Google can change its interface, labels, tooltips, and page structure at any time.
-- A control whose accessible label, tooltip, title, or interactive text does not include one of the recognised feature names may not be detected. Some AI response panels are page content rather than controls and are not removed by this matcher.
+- A control whose accessible label, tooltip, title, or interactive text does not include a recognised feature name may not be detected. AI panels are hidden only when their semantic container or accessible name exposes a supported heading; unlabelled or differently structured AI answer panels may remain visible.
 - Broad text matching can hide a control whose label contains “Gemini” even if that particular control is not an AI action; selectors and behaviour need ongoing review.
 - The current implementation does not provide per-feature settings, an options page, or instant user-controlled toggles. Those remain separate from this host-coverage expansion.
 - Automated tests cannot prove that every current Google interface variant is correctly handled. Chrome and Firefox manual testing is required.

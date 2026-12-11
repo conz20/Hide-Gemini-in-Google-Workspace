@@ -4,11 +4,11 @@ Hide Gemini in Google Workspace is designed to work locally in the browser.
 
 ## What it does
 
-The extension checks interface-control labels, titles, tooltips and the visible text of interactive controls on the exact Google sites listed in `manifest.json`, including Google's currently published Search-domain list. Search matching is restricted to the homepage, `/search` and `/ai` routes on each listed apex and `www` host. It hides controls that mention “Gemini” and a small set of explicitly recognised feature names: AI Mode and AI Overviews in Search; Ask YouTube; Ask Studio; Ask Advisor/Ask Adviser; and Side Panel Chat, Code Explain and Search Summaries on Google Developers. It does not hide generic controls merely because they say “AI”, “Ask”, or “Search”.
+The extension checks interface-control labels, titles, tooltips and visible text of interactive controls on the exact Google sites listed in `manifest.json`. Search access remains limited to the homepage, `/search` and `/ai` routes on the published domain list. Feature matching is specific to each Google service and covers the AI controls and labelled panels documented in the README. The extension also checks the first 240 characters of semantic section/region/dialog/sidebar containers for a small set of recognised AI panel headings. It does not hide controls merely because they contain a generic word such as “AI”, “Ask”, “Search”, “Write”, or “Reply”.
 
 ## What it does not do
 
-- It does not collect or transmit account information, email, document contents, calendar events, chat messages or files.
+- It does not store or transmit account information, email, document contents, calendar events, chat messages or files. Local matching is performed in the current page only; no page text is sent anywhere.
 - It does not use analytics, telemetry, advertising, crash reporting or remote AI services.
 - It does not make network requests.
 - It does not use cookies, browser history, bookmarks, local storage or sync.
@@ -18,4 +18,4 @@ The extension has page access only on the specific Google host and route pattern
 
 ## Limitations
 
-Google may change its page layout or accessibility labels. A control without one of the recognised names may not be recognised until the extension is updated. The extension hides matching interface controls; it does not remove Gemini from Google's account, disable Google's services, remove every AI-generated response or alter data stored by Google.
+Google may change its page layout or accessibility labels. A control without one of the recognised names may not be recognised until the extension is updated. AI panels are detected only when their accessible name or semantic panel heading matches a supported feature label; unlabelled or differently structured generated responses can remain visible. The extension hides matching interface controls and selected panels; it does not remove Gemini from a Google account, disable Google's services or alter data stored by Google. Calendar invitations and RSVP actions are not targeted by Gmail-specific rules.
