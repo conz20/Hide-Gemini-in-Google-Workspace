@@ -93,9 +93,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         "<button id=\"dynamic-control\">Save</button>" +
         "<button id=\"normal-reply\">Reply</button></body></html>"
     }));
-    const gmail = process.env.BROWSER_ID === "vivaldi"
-      ? await createVivaldiPage(context, vivaldiPort, "about:blank")
-      : await context.newPage();
+    const gmail = await context.newPage();
     console.log("[browser-test] opening-gmail-fixture");
     await gmail.goto("https://mail.google.com/", { waitUntil: "domcontentloaded", timeout: 15000 });
     const aiControl = gmail.locator("#help-me-write");
@@ -159,9 +157,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         "<main id=\"flow-app\"><h1>Google Flow Music</h1><button id=\"music-generation\">Music generation</button>" +
         "<button id=\"normal-play\">Play</button></main></body></html>"
     }));
-    const flowMusic = process.env.BROWSER_ID === "vivaldi"
-      ? await createVivaldiPage(context, vivaldiPort, "about:blank")
-      : await context.newPage();
+    const flowMusic = await context.newPage();
     console.log("[browser-test] opening-flowmusic-fixture");
     await flowMusic.goto("https://flowmusic.app/", { waitUntil: "domcontentloaded", timeout: 15000 });
     await flowMusic.waitForFunction(() =>
