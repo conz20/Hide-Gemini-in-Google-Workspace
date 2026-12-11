@@ -13,14 +13,15 @@ The suite covers the 87 popup feature switches, service-aware detection, shared 
 ## Popup and preference checks
 
 1. Open the extension popup from the browser toolbar.
-2. Confirm there is one scrollable page with **Hide all AI**, a Google services section and an Individual AI features section.
-3. Confirm the Google services section has one switch for each supported Google product, and the individual feature switches are grouped by product.
-4. Turn one service off and confirm all AI features on that service become visible. Turn it back on; its individual feature choices should still be remembered.
-5. Turn one individual feature off and confirm only that AI feature becomes visible. Other switches should continue hiding their own features.
-6. Check the shared **Gemini agent and minis** switch on Gmail, Chat, Docs, Sheets, Slides and Drive. Turn it off and confirm Gemini agents and minis appear while other enabled AI features remain hidden.
-6. Turn on **Other clearly labelled AI controls** and confirm a newly labelled test control such as **AI-powered helper** is hidden. Turn that switch off and confirm the test control is visible.
-7. Close and reopen the popup. Confirm the choices are retained.
-8. Turn **Hide all AI** off, then on again. Confirm all service and feature switches move with the master setting.
+2. Confirm the popup is one scrollable quick-control page with **Hide all AI**, Google services and Individual AI features.
+3. Select **Open full settings** and confirm the dedicated options page opens in its own tab with the same switches.
+4. Confirm the Google services section has one switch for each supported Google product, and the individual feature switches are grouped by product.
+5. Turn one service off and confirm all AI features on that service become visible. Turn it back on; its individual feature choices should still be remembered.
+6. Turn one individual feature off and confirm only that AI feature becomes visible. Other switches should continue hiding their own features.
+7. Check the shared **Gemini agent and minis** switch on Gmail, Chat, Docs, Sheets, Slides and Drive. Turn it off and confirm Gemini agents and minis appear while other enabled AI features remain hidden.
+8. Turn on **Other clearly labelled AI controls** and confirm a newly labelled test control such as **AI-powered helper** is hidden. Turn that switch off and confirm the test control is visible.
+9. Change a switch in the options page and confirm the popup reflects the same change. Close and reopen both views; confirm all choices are retained.
+10. Turn **Hide all AI** off, then on again. Confirm all service and feature switches move with the master setting.
 
 ## Google product checks
 
@@ -47,6 +48,17 @@ On each product, confirm the listed AI features are hidden when their switches a
 
 Also confirm that ordinary page content, normal navigation, ordinary Search/Write/Reply/Create actions, normal Colab notebook actions, email content and Calendar invitations/RSVP actions remain available. Ask Photos and Translate AI conversation practice are mobile-only and cannot be browser-tested here. Mixboard is shut down and is no longer in the active feature catalogue.
 
+## Automated Chromium browser smoke test
+
+GitHub Actions installs a pinned Playwright version and a Playwright-managed Chromium build on an Ubuntu runner. The smoke test loads the extension unpacked, verifies the popup and options page, checks the 48 service and 87 feature switches, and tests a labelled Gmail AI control being hidden and revealed by its feature and service switches. The Gmail page is a local test fixture; this does not claim that the live Google interface was manually verified.
+
+To run it on a supported Linux or Windows development machine with Playwright installed:
+
+```sh
+npx playwright install chromium
+RUN_BROWSER_E2E=1 node --test tests/browser-extension.test.js
+```
+
 ## Search host checks
 
 Use several domains from Google's published [supported Search domain list](https://www.google.com/supported_domains). Confirm that access is limited to the homepage, `/search` and `/ai` routes on apex and `www` hosts.
@@ -54,6 +66,10 @@ Use several domains from Google's published [supported Search domain list](https
 ## Other Chromium browsers
 
 The only planned store listing is the Google Chrome Web Store. Validate the shared extension package separately in Chrome, Microsoft Edge, Brave, Vivaldi, Opera and Opera GX. Check popup display, preference persistence, settings change propagation, page matching, and browser errors. In Opera, confirm that the local-storage fallback works and that preferences remain after restarting the browser. Do not claim compatibility for a browser until it has been tested. Arc is not a target.
+
+## Other browser manual checks
+
+Test the packaged extension separately in Chrome, Edge, Brave, Vivaldi, Opera and Opera GX. Check the popup, options page, preference persistence, changes between views, content-script injection, dynamic updates and browser console errors. In Opera, confirm the local-storage fallback and that settings remain after a restart. Do not claim a browser is supported until its manual checks are recorded. Arc is not a target.
 
 ## Chrome's native AI controls
 

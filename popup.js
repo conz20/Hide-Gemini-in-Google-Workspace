@@ -204,6 +204,11 @@ const master = document.getElementById("master");
 const serviceList = document.getElementById("services");
 const list = document.getElementById("features");
 const status = document.getElementById("status");
+const openOptionsButton = document.getElementById("open-options");
+if (openOptionsButton && chrome.runtime && typeof chrome.runtime.openOptionsPage === "function") {
+  openOptionsButton.addEventListener("click", () => chrome.runtime.openOptionsPage());
+}
+
 const storageSelection = globalThis.HideGeminiStorage
   ? globalThis.HideGeminiStorage.getStorageArea(globalThis.chrome)
   : null;

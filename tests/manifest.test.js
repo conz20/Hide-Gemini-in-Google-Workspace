@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
+const { existsSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
 
 const manifest = JSON.parse(readFileSync(join(__dirname, "..", "manifest.json"), "utf8"));
@@ -200,7 +200,16 @@ const supportedSearchDomains = [
 test("uses Manifest V3 and the expected extension identity", () => {
   assert.equal(manifest.manifest_version, 3);
   assert.equal(manifest.name, "Hide Gemini in Google Workspace");
-  assert.equal(manifest.version, "0.1.0");
+  assert.equal(manifest.version, "1.4.0");
+});
+
+test("includes the required extension icon sizes", () => {
+  for (const size of [16, 32, 48, 128]) {
+    const filename = "icon-" + size + ".png";
+    assert.ok(existsSync(join(__dirname, "..", "icons", filename)), "Missing " + size + "px icon");
+    assert.ok(manifest.icons[String(size)], "Manifest is missing the " + size + "px icon");
+  }
+  assert.equal(manifest.action.default_icon, "icons/icon-32.png");
 });
 
 test("covers every Google Search domain in Google's published supported-domain list", () => {
@@ -309,8 +318,16 @@ test("popup is one scrollable page with service-level and feature-level switches
   assert.ok(script.includes("const SERVICE_LIST"));
   for (const service of ["search","shopping","gmail","drive","sheets","slides","calendar","meet","chat","keep","sites","forms","youtube","youtubeStudio","maps","photos","ads","cloud","developers","analytics","vids","firebaseStudioApp","geminiApp","notebooklmApp","aiStudioApp","labsApp","pomelliApp","stitchApp","opalApp","julesApp","voice","workspaceStudio","flowApp","flowMusicApp","projectGenieApp","staxApp","learnYourWayApp","vantageApp","pillowfortApp","tabletopApp","discoApp","playgroundApp","puttyApp","labsScienceApp","stitchLoopApp","colab","ccApp"]) assert.ok(script.includes(`["${service}"`), `Missing ${service} service switch`);
   for (const feature of ["panel","askbutton","otherAI","workspaceAgent","bottombar","refine","menus","listen","sidetools","drivechip","drivemenu","compose","overview","aimode","searchPersonal","gmailInbox","gmailVoice","driveOverview","driveAudio","docsCreate","sheetsFunction","sheetsFill","sheetsCanvas","sheetsAnalyze","slidesVideo","slidesImages","meetNotes","meetTranslation","chatGemini","keepVoice","formsGemini","youtubeAsk","youtubeSummary","youtubeDubbing","studioAssistant","studioAssets","mapsAsk","mapsNavigation","photosAsk","photosCreate","calendarGemini","adsCreate","cloudAssist","developerAI","analyticsAI","geminiApp","notebooklmApp","aiStudioApp","labsApp","vidsVideo","vidsVoice","vidsMedia","pomelliApp","stitchApp","opalApp","julesApp","voiceNotes","workspaceStudioAI","flowApp","flowMusicApp","projectGenieApp","staxApp","learnYourWayApp","vantageApp","pillowfortApp","tabletopApp","discoApp","playgroundApp","puttyApp","labsScienceApp","stitchLoopApp","colabAI","ccApp"]) assert.ok(script.includes(`"${feature}"`), `Missing ${feature} toggle`);
-  assert.equal(manifest.options_page, undefined);
-  assert.equal(manifest.options_ui, undefined);
+  assert.equal(manifest.options_ui.page, "options.html");
+  assert.equal(manifest.options_ui.open_in_tab, true);
+  assert.match(popup, /id="open-options"/);
+  assert.ok(script.includes("chrome.runtime.openOptionsPage"));
+
+  const options = readFileSync(join(__dirname, "..", "options.html"), "utf8");
+  assert.match(options, /id="master"/);
+  assert.match(options, /id="services"/);
+  assert.match(options, /id="features"/);
+  assert.ok(options.includes('src="src/storage.js"'));
 });
 test("popup includes the expanded feature settings for Google Workspace and Labs", () => {
   const script = readFileSync(join(__dirname, "..", "popup.js"), "utf8");

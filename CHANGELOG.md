@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased - Broad Google AI controls and feature settings
+## 1.4.0 - Expanded Google AI controls and settings
 
+- Added a dedicated full-size options page that shares the same 48 service and 87 feature switches as the toolbar popup.
+- Aligned the development manifest and package metadata to version `1.4.0`; this is not a public store release.
+- Added original 16, 32, 48 and 128 pixel extension icons, a Chrome Web Store listing draft and a reproducible package script.
+- Added a GitHub-hosted headless Chromium smoke test for popup, options page and live preference changes.
 - Added a browser storage adapter that uses sync storage when supported and falls back to local extension storage when sync is unavailable.
 - Removed Arc from the intended desktop Chromium browser targets; browser compatibility remains subject to manual testing.
 

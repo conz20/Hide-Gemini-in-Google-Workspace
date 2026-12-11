@@ -1,0 +1,106 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+
+test("loads the extension in Chromium and verifies live feature and service switches", {
+  skip: process.env.RUN_BROWSER_E2E !== "1"
+}, async () => {
+  const { chromium } = require("playwright");
+  const extensionPath = path.resolve(__dirname, "..");
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "hide-gemini-chromium-"));
+  let context;
+
+  try {
+    context = await chromium.launchPersistentContext(userDataDir, {
+      channel: "chromium",
+      headless: true,
+      args: [
+        "--disable-extensions-except=" + extensionPath,
+        "--load-extension=" + extensionPath
+      ]
+    });
+
+    const preferencesPath = path.join(userDataDir, "Default", "Preferences");
+    let extensionId = null;
+    for (let attempt = 0; attempt < 80 && !extensionId; attempt += 1) {
+      if (fs.existsSync(preferencesPath)) {
+        const preferences = JSON.parse(fs.readFileSync(preferencesPath, "utf8"));
+        const settings = preferences.extensions && preferences.extensions.settings || {};
+        const entries = Object.entries(settings);
+        const match = entries.find((entry) => {
+          const item = entry[1];
+          return item && item.manifest && item.manifest.name === "Hide Gemini in Google Workspace";
+        });
+        if (match) extensionId = match[0];
+      }
+      if (!extensionId) await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    assert.ok(extensionId, "Chromium did not register the unpacked extension");
+
+    const popup = await context.newPage();
+    await popup.goto("chrome-extension://" + extensionId + "/popup.html");
+    await popup.locator("#master").waitFor();
+    assert.equal(await popup.locator("#services input[type=checkbox]").count(), 48);
+    assert.equal(await popup.locator("#features input[type=checkbox]").count(), 87);
+
+    await context.route("https://mail.google.com/**", (route) => route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: "<!doctype html><html lang=\"en\"><head><title>Local Gmail fixture</title></head><body>" +
+        "<button id=\"help-me-write\" aria-label=\"Help me write\">Help me write</button>" +
+        "<button id=\"normal-reply\">Reply</button></body></html>"
+    }));
+    const gmail = await context.newPage();
+    await gmail.goto("https://mail.google.com/");
+    const aiControl = gmail.locator("#help-me-write");
+    const normalControl = gmail.locator("#normal-reply");
+
+    await gmail.waitForFunction(() => {
+      const control = document.querySelector("#help-me-write");
+      return control && control.getAttribute("data-hide-gemini-google-workspace") === "true";
+    });
+    assert.equal(await aiControl.isVisible(), false);
+    assert.equal(await normalControl.isVisible(), true);
+
+    await popup.locator("#feature-compose").uncheck();
+    await gmail.waitForFunction(() => {
+      const control = document.querySelector("#help-me-write");
+      return control && !control.hasAttribute("data-hide-gemini-google-workspace");
+    });
+    assert.equal(await aiControl.isVisible(), true);
+
+    await popup.locator("#feature-compose").check();
+    await gmail.waitForFunction(() => {
+      const control = document.querySelector("#help-me-write");
+      return control && control.getAttribute("data-hide-gemini-google-workspace") === "true";
+    });
+    await popup.locator("#service-gmail").uncheck();
+    await gmail.waitForFunction(() => {
+      const control = document.querySelector("#help-me-write");
+      return control && !control.hasAttribute("data-hide-gemini-google-workspace");
+    });
+    assert.equal(await aiControl.isVisible(), true);
+
+    await popup.locator("#service-gmail").check();
+    await gmail.waitForFunction(() => {
+      const control = document.querySelector("#help-me-write");
+      return control && control.getAttribute("data-hide-gemini-google-workspace") === "true";
+    });
+
+    const optionsPagePromise = context.waitForEvent("page");
+    await popup.locator("#open-options").click();
+    const optionsPage = await optionsPagePromise;
+    await optionsPage.waitForLoadState("domcontentloaded");
+    assert.ok(optionsPage.url().endsWith("/options.html"));
+    assert.equal(await optionsPage.locator("#services input[type=checkbox]").count(), 48);
+    assert.equal(await optionsPage.locator("#features input[type=checkbox]").count(), 87);
+    assert.equal(await optionsPage.locator("#feature-compose").isChecked(), true);
+  } finally {
+    if (context) await context.close();
+    fs.rmSync(userDataDir, { recursive: true, force: true });
+  }
+});

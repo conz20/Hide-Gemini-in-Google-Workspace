@@ -13,7 +13,7 @@ jobs:
   validate:
     name: Validate source and tests
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Check out this repository
         uses: actions/checkout@v7
@@ -33,6 +33,41 @@ jobs:
           node --check tests/storage.test.js
           node --check tests/gemini-matcher.test.js
           node --check tests/manifest.test.js
+          node --check tests/browser-extension.test.js
+          bash -n scripts/package.sh
 
       - name: Run tests
         run: npm test
+
+      - name: Build Chrome Web Store package
+        run: npm run package
+
+      - name: Upload extension package
+        uses: actions/upload-artifact@v4
+        with:
+          name: hide-gemini-chrome-web-store-package
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  browser-smoke:
+    name: Chromium extension smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Install pinned Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.66.0
+          npx playwright install --with-deps chromium
+
+      - name: Test the extension in headless Chromium
+        run: RUN_BROWSER_E2E=1 node --test tests/browser-extension.test.js

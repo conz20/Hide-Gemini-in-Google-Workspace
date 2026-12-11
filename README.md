@@ -2,20 +2,20 @@
 
 A free Manifest V3 browser extension that hides Google’s visible AI controls and AI-generated interface panels. It is built for Google Chrome, with one shared Chromium-based codebase intended for Microsoft Edge, Brave, Vivaldi, Opera and Opera GX where supported.
 
-The only planned store listing is the **Google Chrome Web Store**. No separate extension-store listings are planned.
+The only planned store listing is the **Google Chrome Web Store**. No separate extension-store listings are planned. See [STORE_LISTING.md](STORE_LISTING.md) for the prepared listing draft.
 
 This repository is completely independent. Its source code, issues, version history, settings, releases and maintenance stay in this repository alone.
 
 ## Current status
 
-- Repository version: 0.1.0 in both manifest.json and package.json. This is an unreleased development version, not a store release.
-- The expanded implementation is under review in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5), on branch feature/in-popup-ai-toggles. It has not been merged into main.
-- The draft branch contains the one-page popup, 48 service/app switches and 87 individual AI feature switches described below.
-- The last completed implementation validation before this README update was [GitHub Actions run #140](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48792544491), on 11 December 2026. It passed the JavaScript syntax checks and all 61 automated tests (61 passed, 0 failed) on implementation commit [7d44b7e](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/commit/7d44b7e32dc7ee01cd98ec0b849e5011a84b8968).
-- Manual testing in current Chrome, Edge, Brave, Vivaldi, Opera and Opera GX has not yet been completed. The extension has not been submitted to, or published in, the Chrome Web Store.
-## One popup, 48 service switches and 87 individual AI feature switches
+- Development version: `1.4.0` in the development branch's manifest and package metadata. This is not a public release.
+- The expanded implementation remains in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on `feature/in-popup-ai-toggles`; `main` has not been changed.
+- The development branch now combines the original full settings-page requirement with the expanded 48 Google service switches and 87 individual AI feature switches.
+- GitHub-hosted tests, packaging and headless Chromium smoke checks are being run against the exact branch commit. Manual checks in the intended browsers and Chrome Web Store submission have not been completed.
 
-The toolbar popup is one scrollable page. There is no separate settings page.
+## Toolbar popup, full settings page, 48 service switches and 87 feature switches
+
+The toolbar popup is the quick-control page. It includes the master switch, all 48 Google service switches and all 87 individual feature switches. Select **Open full settings** to open the dedicated, full-size options page. Both pages use the same browser storage and update supported pages that are already open.
 
 - **Hide all AI** turns every service and feature switch on or off.
 - The **Google services** section has a separate switch for each supported Google product. Turning a service off makes all AI controls on that service visible, without changing its individual feature settings.
@@ -143,13 +143,13 @@ These controls are separate from the extension. The extension does not change Ch
 4. Select **Load unpacked**.
 5. Choose the repository folder containing `manifest.json`.
 
-The published product is planned as one free Google Chrome Web Store listing. Other Chromium browsers may use the same extension package, but their installation prompts and compatibility must be checked separately.
+The published product is planned as one free Google Chrome Web Store listing. Microsoft Edge, Brave and Vivaldi support installing Chrome Web Store extensions; Opera requires its **Install Chrome extensions** add-on first. Opera GX remains an intended Chromium target but must be checked separately. See [STORE_LISTING.md](STORE_LISTING.md) for the official installation references.
 
 ## Privacy and permissions
 
 The extension requests only the browser's `storage` permission for the popup preferences. The manifest does not declare a separate `host_permissions` list or request broad all-sites access; page access is defined by the explicit, service-specific content-script match patterns in `manifest.json`. It does not operate a project account, subscription, telemetry, advertising, analytics, crash reporting or remote AI service. It does not send page text, emails, documents, messages or files to an extension server.
 
-The browser manages `chrome.storage.sync`. When browser extension sync is enabled, the browser may sync the small settings object between the user's browser profiles. The extension itself does not make network requests or run remotely hosted code.
+The extension uses the browser's sync storage when that API is available and falls back to local extension storage when it is not. Preferences saved through local storage stay within that browser profile and are not synchronised between browsers or devices. The extension does not run its own sync server, make network requests or load remotely hosted code.
 
 See [PRIVACY.md](PRIVACY.md) for details.
 
@@ -163,7 +163,7 @@ Run the automated checks:
 npm test
 ```
 
-The GitHub Actions workflow checks JavaScript syntax and runs the tests. Manual checks for the popup, all feature groups, dedicated AI pages and browser compatibility are documented in [TESTING.md](TESTING.md).
+The GitHub Actions workflow checks JavaScript syntax, runs the unit tests, packages the extension, and launches it in headless Chromium to check the popup, options page and live feature/service switches against a local Google-page fixture. This automation does not replace testing the live Google interfaces in each intended browser. See [TESTING.md](TESTING.md).
 
 ## Important limitations
 
@@ -183,7 +183,8 @@ Before the one Chrome Web Store listing is submitted, the project needs:
 3. Manual testing in Chrome and the other intended Chromium browsers recorded.
 4. Store icons, screenshots, listing text and support information prepared.
 5. The privacy declaration checked against the final code and permission list.
-6. A clean, reproducible extension package.
+6. A clean, reproducible extension package created by `npm run package` and verified by GitHub Actions.
+7. A final Chrome Web Store privacy and permission review, plus screenshots captured from a real supported browser session.
 
 A store listing or approval is not claimed until Google has reviewed and approved it.
 
