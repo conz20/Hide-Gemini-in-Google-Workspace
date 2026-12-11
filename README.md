@@ -168,18 +168,18 @@ The planned release is one Chromium Manifest V3 extension package, with one Goog
 
 | Browser | Chrome Web Store / extension installation | macOS | Windows | Linux |
 |---|---|:---:|:---:|:---:|
-| [Google Chrome](https://www.google.com/chrome/) | Native Chrome Web Store | Yes | Yes | Yes |
-| [Microsoft Edge](https://www.microsoft.com/edge/download) | Chrome Web Store; allow extensions from other stores if prompted | Yes | Yes | Yes |
-| [Brave](https://brave.com/download/) | Chrome Web Store; **Add to Brave** | Yes | Yes | Yes |
-| [Vivaldi](https://vivaldi.com/download/) | Chrome Web Store; enable Web Store access in settings if needed | Yes | Yes | Yes |
-| [Opera One](https://www.opera.com/download) | Chromium extension target; Opera documents the **Install Chrome Extensions** add-on | Yes | Yes | Yes |
-| [Opera GX](https://www.opera.com/gx) | Chromium extension target; verify the current GX Chrome Web Store installation flow separately | Yes | Yes | Yes |
+| [Google Chrome](https://www.google.com/chrome/) | Native Chrome Web Store ([Google install help](https://support.google.com/chrome_webstore/answer/2664769)) | Yes | Yes | Yes |
+| [Microsoft Edge](https://www.microsoft.com/edge/download) | Chrome Web Store; allow extensions from other stores when prompted ([Microsoft install steps](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)) | Yes | Yes | Yes |
+| [Brave](https://brave.com/download/) | Chrome Web Store; the store offers **Add to Brave** ([Brave guidance](https://brave.com/learn/using-chrome-extensions-in-brave/)) | Yes | Yes | Yes |
+| [Vivaldi](https://vivaldi.com/download/) | Chrome Web Store; Web Store access may need to be enabled in Vivaldi settings ([Vivaldi guidance](https://help.vivaldi.com/desktop/appearance-customization/extensions/)) | Yes | Yes | Yes |
+| [Opera One](https://www.opera.com/download) | Chrome Web Store; follow the current **Add to Opera** installation flow ([Opera guidance](https://help.opera.com/en/latest/customization/)) | Yes | Yes | Yes |
+| [Opera GX](https://www.opera.com/gx/linux) | Chrome Web Store; follow the current **Add to Opera** installation flow ([Opera guidance](https://help.opera.com/en/latest/customization/)) | Yes | Yes | Yes |
 
 Yes means the browser vendor provides a desktop version for that operating system. It does **not** mean Hide Gemini has passed a manual test there. Manual testing in all six browsers remains outstanding.
 
 **Compatibility notes:** Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX are the six named targets for the planned 1.4.0 Chromium release. Arc and standalone Chromium builds are not targets. Firefox is a separate browser family; the older 0.1.0 build on `main` has temporary Firefox installation instructions, but this does not establish Firefox as a target for 1.4.0. A browser's ability to install Chrome Web Store extensions does not prove that this extension itself works correctly there.
 
-The Chrome Web Store is the only planned extension-store listing. Microsoft documents Chrome Web Store installation in Edge; Brave and Vivaldi document Chrome Web Store support. Opera's help page describes its **Install Chrome Extensions** add-on. Check the current Opera One and Opera GX installation flow because browser behaviour can change between versions. See the official guidance for [Edge](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge), [Brave](https://brave.com/learn/using-chrome-extensions-in-brave/), [Vivaldi](https://help.vivaldi.com/desktop/appearance-customization/extensions/) and [Opera](https://help.opera.com/en/latest/customization/).
+The Chrome Web Store is the only planned extension-store listing. Edge, Brave and Vivaldi each document Chrome Web Store installation. Opera's help page still describes the **Install Chrome Extensions** add-on, while Opera forum moderators have also explained that newer builds can install Chrome Web Store extensions directly. Follow the current **Add to Opera** prompt and install a helper add-on only when the current browser's own instructions require it ([Opera help](https://help.opera.com/en/latest/customization/), [Opera forum guidance](https://forums.opera.com/topic/72036/duplicated-install-chrome-extensions-is-no-longer-available-in-opera-extensions-store/2?lang=en-GB)). Opera GX is officially available on Linux as well as macOS and Windows ([Opera GX for Linux](https://www.opera.com/gx/linux), [Opera's Linux announcement](https://press.opera.com/2026/03/19/opera-gx-gaming-browser-lands-on-linux/)).
 
 Arc and standalone Chromium builds are not targets. Firefox is a separate browser family and is not included in this planned Chromium / Chrome Web Store release.
 
