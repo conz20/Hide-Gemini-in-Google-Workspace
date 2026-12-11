@@ -462,3 +462,19 @@ test("Google Shopping service switch controls its AI try-on feature", () => {
   assert.equal(matcher.shouldHideElement(control, on("shopping.google.com"), { features: { shoppingTryOn: true }, services: { shopping: false } }), false);
   assert.equal(matcher.shouldHideElement(control, on("www.google.com", "/shopping/tryon"), { features: { shoppingTryOn: true }, services: { shopping: true } }), true);
 });
+
+test("the Gemini agent and Workspace minis switch controls the new cross-app agent", () => {
+  const contexts = [
+    on("mail.google.com"), on("chat.google.com"), on("drive.google.com"),
+    on("docs.google.com", "/document/d/x/edit"),
+    on("docs.google.com", "/spreadsheets/d/x/edit"),
+    on("docs.google.com", "/presentation/d/x/edit")
+  ];
+  for (const context of contexts) {
+    for (const label of ["Gemini agent", "Gemini agents", "Minis", "Specialized coworker agents"]) {
+      const control = makeElement({ tagName: "BUTTON", textContent: label });
+      assert.equal(matcher.shouldHideElement(control, context, { features: { workspaceAgent: true } }), true, label + " on " + context.hostname);
+      assert.equal(matcher.shouldHideElement(control, context, { features: { workspaceAgent: false, otherAI: true } }), false, label + " off " + context.hostname);
+    }
+  }
+});
