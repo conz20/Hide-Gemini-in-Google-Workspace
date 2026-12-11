@@ -499,9 +499,16 @@ test("detects panels through ARIA references and plain heading-led answer cards"
 
   const plainSection = makeElement({
     tagName: "SECTION",
-    textContent: "AI Overview\nAn AI-generated answer to the search."
+    textContent: "AI Overview\nAn AI-generated answer to the search.",
+    heading: { textContent: "AI Overview" }
   });
   assert.equal(matcher.shouldHideElement(plainSection, search), true);
+
+  const unstructuredSection = makeElement({
+    tagName: "SECTION",
+    textContent: "AI Overview is mentioned in this ordinary user-written content."
+  });
+  assert.equal(matcher.shouldHideElement(unstructuredSection, search), false);
 
   const nestedHeadingPanel = makeElement({
     tagName: "ARTICLE",
