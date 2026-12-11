@@ -196,3 +196,95 @@ test("the 12 named feature switches independently control their matching control
     assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: false } }), false, feature + " disabled");
   }
 });
+
+
+test("hides Google Sheets AI functions, AI columns, Gemini fill and Canvas", () => {
+  const sheets = on("docs.google.com", "/spreadsheets/d/x/edit");
+  for (const label of ["AI function", "Insert AI column", "AI column", "Fill with Gemini", "Enhanced Smart Fill", "Canvas"]) {
+    assert.equal(button(label, sheets), true, label);
+  }
+});
+
+test("hides Google Meet speech translation and translated captions", () => {
+  const meet = on("meet.google.com");
+  for (const label of ["Speech translation", "Translate speech", "Translated captions", "Take notes for me"]) {
+    assert.equal(button(label, meet), true, label);
+  }
+});
+
+test("hides Gemini AI features in Chat, Keep and Forms", () => {
+  assert.equal(button("Summarize this conversation", on("chat.google.com")), true);
+  assert.equal(button("Create action items", on("chat.google.com")), true);
+  assert.equal(button("Talk to Keep", on("keep.google.com")), true);
+  assert.equal(button("Help me create a form", on("forms.google.com")), true);
+});
+
+test("hides Ask Maps, Gemini navigation, Ask Photos and AI photo creation", () => {
+  assert.equal(button("Ask Maps", on("maps.google.com")), true);
+  assert.equal(button("Navigate with Gemini", on("maps.google.com")), true);
+  assert.equal(button("Ask Photos", on("photos.google.com")), true);
+  assert.equal(button("Photo remix", on("photos.google.com")), true);
+  assert.equal(button("Photo to video", on("photos.google.com")), true);
+});
+
+test("hides newer Gmail and Drive AI features", () => {
+  assert.equal(button("Gmail Live", on("mail.google.com")), true);
+  assert.equal(button("Talk to your inbox", on("mail.google.com")), true);
+  assert.equal(button("AI Inbox", on("mail.google.com")), true);
+  assert.equal(button("Audio overview", on("drive.google.com")), true);
+  assert.equal(button("Summarize this file", on("drive.google.com")), true);
+});
+
+test("hides YouTube AI dubbing and Google Vids generation tools", () => {
+  assert.equal(button("AI dubbing", on("www.youtube.com")), true);
+  assert.equal(button("Auto-dubbing", on("studio.youtube.com")), true);
+  assert.equal(button("Create AI videos", on("vids.google.com")), true);
+  assert.equal(button("AI voiceover", on("vids.google.com")), true);
+  assert.equal(button("AI avatars", on("vids.google.com")), true);
+});
+
+test("hides dedicated Google AI websites by default and can reveal them with their switches", () => {
+  for (const [host, feature] of [
+    ["gemini.google.com", "geminiApp"],
+    ["notebooklm.google.com", "notebooklmApp"],
+    ["aistudio.google.com", "aiStudioApp"],
+    ["labs.google", "labsApp"]
+  ]) {
+    assert.equal(matcher.shouldHidePage(on(host), { features: {} }), true, host);
+    assert.equal(matcher.shouldHidePage(on(host), { features: { [feature]: false } }), false, host);
+  }
+});
+
+test("each added Google feature has an independent hide switch", () => {
+  const cases = [
+    ["gmailInbox", "AI Inbox", on("mail.google.com")],
+    ["gmailVoice", "Gmail Live", on("mail.google.com")],
+    ["driveAudio", "Audio overview", on("drive.google.com")],
+    ["sheetsFunction", "AI function", on("docs.google.com", "/spreadsheets/d/x/edit")],
+    ["sheetsFill", "Fill with Gemini", on("docs.google.com", "/spreadsheets/d/x/edit")],
+    ["sheetsCanvas", "Canvas", on("docs.google.com", "/spreadsheets/d/x/edit")],
+    ["meetTranslation", "Speech translation", on("meet.google.com")],
+    ["chatGemini", "Summarize this conversation", on("chat.google.com")],
+    ["keepVoice", "Talk to Keep", on("keep.google.com")],
+    ["formsGemini", "Help me create a form", on("forms.google.com")],
+    ["youtubeAsk", "Ask YouTube", on("www.youtube.com")],
+    ["youtubeDubbing", "AI dubbing", on("www.youtube.com")],
+    ["studioAssistant", "Ask Studio", on("studio.youtube.com")],
+    ["mapsAsk", "Ask Maps", on("maps.google.com")],
+    ["photosAsk", "Ask Photos", on("photos.google.com")],
+    ["calendarGemini", "Ask Gemini", on("calendar.google.com")],
+    ["adsCreate", "AI asset generation", on("ads.google.com")],
+    ["cloudAssist", "Cloud Assist", on("console.cloud.google.com")],
+    ["developerAI", "AI code help", on("developers.google.com")],
+    ["analyticsAI", "Ask Advisor", on("analytics.google.com")],
+    ["otherAI", "AI-powered helper", on("docs.google.com", "/document/d/x/edit")],
+    ["vidsVideo", "Create AI videos", on("vids.google.com")],
+    ["vidsVoice", "AI voiceover", on("vids.google.com")],
+    ["vidsMedia", "AI image generation", on("vids.google.com")]
+  ];
+  for (const [feature, label, context] of cases) {
+    const element = makeElement({ tagName: "BUTTON", textContent: label });
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: true } }), true, feature + " on");
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: false } }), false, feature + " off");
+  }
+});
