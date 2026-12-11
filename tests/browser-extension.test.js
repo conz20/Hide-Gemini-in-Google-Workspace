@@ -194,6 +194,28 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(await ordinaryTooltip.isVisible(), true);
     assert.equal(await ordinaryGeminiNews.isVisible(), true);
 
+    await context.route("https://flowmusic.app/**", (route) => route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: "<!doctype html><html lang=\"en\"><head><title>Google Flow Music fixture</title></head><body>" +
+        "<main id=\"flow-app\"><h1>Google Flow Music</h1><button id=\"music-generation\">Music generation</button>" +
+        "<button id=\"normal-play\">Play</button></main></body></html>"
+    }));
+    const flowMusic = await context.newPage();
+    await flowMusic.goto("https://flowmusic.app/");
+    await flowMusic.waitForFunction(() =>
+      document.documentElement.getAttribute("data-hide-google-ai-page") === "true"
+    );
+    assert.equal(await flowMusic.locator("#flow-app").evaluate((element) => getComputedStyle(element).visibility), "hidden");
+
+    await popup.locator("#service-flowMusicApp").uncheck();
+    await flowMusic.waitForFunction(() => !document.documentElement.hasAttribute("data-hide-google-ai-page"));
+    assert.equal(await flowMusic.locator("#flow-app").evaluate((element) => getComputedStyle(element).visibility), "visible");
+    await popup.locator("#service-flowMusicApp").check();
+    await flowMusic.waitForFunction(() =>
+      document.documentElement.getAttribute("data-hide-google-ai-page") === "true"
+    );
+
     await dynamicControl.evaluate((element) => element.setAttribute("aria-label", "Ask Gemini"));
     await gmail.waitForFunction(() => {
       const element = document.querySelector("#dynamic-control");
