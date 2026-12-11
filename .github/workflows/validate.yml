@@ -100,11 +100,6 @@ jobs:
       - name: Install pinned Playwright
         run: npm install --no-save --no-package-lock playwright@1.66.0
 
-      - name: Install browser runtime dependencies
-        run: |
-          npx playwright install-deps chromium
-          sudo apt-get install -y xvfb gsettings-desktop-schemas dbus-daemon dbus-x11
-
       - name: Install the official browser package
         env:
           BROWSER_ID: ${{ matrix.browser.id }}
