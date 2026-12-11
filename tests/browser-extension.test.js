@@ -8,6 +8,35 @@ const { spawn } = require("node:child_process");
 const os = require("node:os");
 const path = require("node:path");
 
+async function createBrowserTestPage(context, opener = null) {
+  if (process.env.BROWSER_ID !== "vivaldi") return context.newPage();
+
+  if (!opener) {
+    const existingPage = context.pages()[0];
+    assert.ok(existingPage, "Vivaldi did not provide its initial browser tab.");
+    return existingPage;
+  }
+
+  const linkId = "__hide-gemini-browser-test-new-tab";
+  await opener.evaluate((id) => {
+    document.getElementById(id)?.remove();
+    const link = document.createElement("a");
+    link.id = id;
+    link.href = "about:blank";
+    link.target = "_blank";
+    link.textContent = "Open test tab";
+    link.style.cssText = "position:fixed;left:1px;top:1px;width:12px;height:12px;opacity:0.01;z-index:2147483647;";
+    document.body.appendChild(link);
+  }, linkId);
+
+  const popupPromise = opener.waitForEvent("popup", { timeout: 12000 });
+  await opener.locator("#" + linkId).click();
+  const page = await popupPromise;
+  await page.waitForLoadState("domcontentloaded", { timeout: 12000 }).catch(() => {});
+  await opener.locator("#" + linkId).evaluate((element) => element.remove()).catch(() => {});
+  return page;
+}
+
 function extensionIdFromUnpackedPath(extensionPath) {
   const hash = crypto.createHash("sha256").update(extensionPath).digest("hex").slice(0, 32);
   return hash.replace(/[0-9a-f]/g, (digit) =>
@@ -108,7 +137,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     const extensionId = extensionIdFromUnpackedPath(extensionPath);
     console.log("[browser-test] extension-id=" + extensionId + " path=" + extensionPath);
 
-    const popup = await context.newPage();
+    const popup = await createBrowserTestPage(context);
     console.log("[browser-test] opening-popup");
     await popup.goto("chrome-extension://" + extensionId + "/popup.html", { waitUntil: "domcontentloaded", timeout: 15000 });
     console.log("[browser-test] popup-loaded url=" + popup.url());
