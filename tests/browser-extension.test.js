@@ -4,6 +4,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
+const { spawn } = require("node:child_process");
 const os = require("node:os");
 const path = require("node:path");
 
@@ -26,6 +27,40 @@ async function installThroughExtensionsPage(context, extensionPath, extensionsPa
   await chooser.element().then((input) => input.setInputFiles(extensionPath));
   await extensionsPage.getByText("Hide Gemini in Google Workspace", { exact: true }).waitFor({ timeout: 15000 });
   await extensionsPage.close();
+}
+
+async function launchVivaldiWithCdp(chromium, executablePath, userDataDir, extensionPath) {
+  fs.mkdirSync(userDataDir, { recursive: true });
+  const browserProcess = spawn(executablePath, [
+    "--user-data-dir=" + userDataDir,
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--remote-debugging-port=0",
+    "--disable-extensions-except=" + extensionPath,
+    "--load-extension=" + extensionPath,
+    "about:blank"
+  ], { stdio: ["ignore", "ignore", "pipe"], env: process.env });
+
+  let stderr = "";
+  browserProcess.stderr.on("data", (chunk) => {
+    if (stderr.length < 5000) stderr += chunk.toString();
+  });
+
+  const portFile = path.join(userDataDir, "DevToolsActivePort");
+  for (let attempt = 0; attempt < 80 && !fs.existsSync(portFile); attempt += 1) {
+    if (browserProcess.exitCode !== null) break;
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  assert.ok(fs.existsSync(portFile), "Vivaldi did not expose a DevTools port. " + stderr);
+  const port = fs.readFileSync(portFile, "utf8").split("\\n")[0].trim();
+  assert.match(port, /^\\d+$/, "Vivaldi DevTools port must be numeric");
+
+  const browser = await chromium.connectOverCDP("http://127.0.0.1:" + port, { timeout: 30000 });
+  const context = browser.contexts()[0];
+  assert.ok(context, "Vivaldi must expose its default browser context.");
+  return { browser, context, browserProcess };
 }
 
 test("derives unpacked extension IDs using Chromium's Linux path-hash algorithm", () => {
@@ -61,8 +96,9 @@ test("loads the extension in the selected Chromium-based browser and verifies li
           "--load-extension=" + extensionPath
         ])
       ]
-    });
-    const browser = context.browser();
+      });
+      browser = context.browser();
+    }
     console.log("[browser-test] " + browserLabel + " " + (browser ? browser.version() : "version unavailable"));
 
     if (process.env.BROWSER_ID === "chrome") {
