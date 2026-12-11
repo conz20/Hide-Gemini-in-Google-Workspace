@@ -47,7 +47,7 @@
     /\bWhat(?:'|’)s\s+this\s+email\s+about\??/i, /\bHelp\s+me\s+write\b/i,
     /\bProofread\b/i, /\bRefine\b/i, /\bAI[-\s]+(?:editing|writing)\b/i,
     /\bSuggested\s+repl(?:y|ies)\b/i, /\bSuggest\s+a\s+reply\b/i,
-    /\bAutomate\b/i, /\bWorkspace\s+Studio\b/i, /^\\s*Studio\\s*$/i,
+    /^\s*Studio\s*$/i,
     /\bGmail\s+Live\b/i, /\bTalk\s+to\s+(?:Gmail|your\s+inbox)\b/i,
     /\bVoice\s+in\s+Gmail\b/i, ...PROMOTION_PATTERNS
   ]);
@@ -303,6 +303,7 @@
     if (service === "cloud") return "cloudAssist";
     if (service === "developers") return "developerAI";
     if (service === "analytics") return "analyticsAI";
+    if (/Gemini.*side\\s+panel|side\\s+panel.*Gemini|Side\\s+Panel\\s+Chat/i.test(text)) return "panel";
     if (/Ask\s+Gemini/i.test(text)) return "askbutton";
     if (/Gemini|Side\s+Panel\s+Chat|AI\s+Inbox|AI\s+assistant|AI\s+panel/i.test(text) && isPanelLike(element)) return "panel";
     if (/menuitem/.test(role) && /Gemini|AI/i.test(text)) return "menus";
