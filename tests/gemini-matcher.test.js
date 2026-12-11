@@ -110,10 +110,11 @@ test("hides Cloud Console code help and Google Developers AI summaries/code help
 
 test("does not hide generic AI, Ask, Search, Write or Reply controls", () => {
   const generic = on("docs.google.com", "/document/d/abc/edit");
-  for (const label of ["AI", "AI tools", "Ask", "Search", "Write", "Reply", "Create", "Upgrade"]) {
-    assert.equal(button(label, generic), label === "AI tools" ? false : false, label);
+  for (const label of ["AI", "AI tools", "Ask", "Search", "Write", "Reply", "Create", "Create table", "Upgrade"]) {
+    assert.equal(button(label, generic), false, label);
   }
   assert.equal(button("AI tools", on("mail.google.com")), false);
+  assert.equal(button("AI tools", on("www.google.com")), true);
 });
 
 test("keeps Calendar invitations and their normal RSVP controls visible", () => {
