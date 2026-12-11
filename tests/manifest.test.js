@@ -25,10 +25,18 @@ test("runs only on the explicitly listed Google service sites", () => {
     "https://keep.google.com/*",
     "https://sites.google.com/*",
     "https://forms.google.com/*",
-    "https://www.google.com/*",
-    "https://google.com/*",
-    "https://www.google.com.au/*",
-    "https://google.com.au/*",
+    "https://www.google.com/",
+    "https://www.google.com/search*",
+    "https://www.google.com/ai*",
+    "https://google.com/",
+    "https://google.com/search*",
+    "https://google.com/ai*",
+    "https://www.google.com.au/",
+    "https://www.google.com.au/search*",
+    "https://www.google.com.au/ai*",
+    "https://google.com.au/",
+    "https://google.com.au/search*",
+    "https://google.com.au/ai*",
     "https://www.youtube.com/*",
     "https://youtube.com/*",
     "https://m.youtube.com/*",
@@ -39,6 +47,10 @@ test("runs only on the explicitly listed Google service sites", () => {
     "https://developers.google.com/*"
   ]);
   assert.equal(contentScript.matches.some((pattern) => pattern.includes("*://*")), false);
+  assert.equal(contentScript.matches.includes("https://www.google.com/*"), false);
+  assert.equal(contentScript.matches.includes("https://google.com/*"), false);
+  assert.equal(contentScript.matches.includes("https://www.google.com.au/*"), false);
+  assert.equal(contentScript.matches.includes("https://google.com.au/*"), false);
   assert.equal(contentScript.matches.some((pattern) => pattern.startsWith("http://")), false);
   assert.equal(contentScript.matches.every((pattern) => pattern.startsWith("https://")), true);
   assert.equal(contentScript.matches.some((pattern) => pattern.includes("://*.")), false);
