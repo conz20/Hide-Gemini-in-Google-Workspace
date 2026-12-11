@@ -1,6 +1,6 @@
 # Chrome Web Store listing draft
 
-**Status:** listing copy prepared; not submitted. The 1.4.0 package is still under development review. Store approval has not been obtained.
+**Status:** listing copy prepared; not submitted. The 1.4.0 package is still under development review. Store approval has not been obtained. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the current release gates.
 
 ## Listing information
 
