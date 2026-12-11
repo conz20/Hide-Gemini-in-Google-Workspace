@@ -67,6 +67,8 @@
     /\bFloating\s+AI\s+prompts?\b/i, /\bAI\s+summar(?:y|ies)\b/i,
     /\bListen\s+to\s+this\s+tab\b/i, /\bListen\s+to\s+document\s+summary\b/i,
     /\bGenerate\s+audio\b/i, /\bAudio\s+generation\b/i, /\bGoogle\s+Pics\b/i,
+    /\bCreate\s+personalized\s+documents?\b/i, /\bSummari[sz]e\s+(?:a|this)\s+document\b/i,
+    /\bWrite\s+and\s+edit\b/i,
     /\bGenerate\s+(?:an?\s+)?(?:AI\s+)?images?\b/i, /\bAI\s+image\s+generation\b/i,
     /\bCreate\s+(?:an?\s+)?(?:AI\s+)?images?\b/i,
     /\bGenerate\s+(?:an?\s+)?(?:AI\s+)?tables?\s+(?:with|using)\s+(?:AI|Gemini)\b/i,
@@ -84,6 +86,7 @@
     ...DOCS_PATTERNS, /\b(?:Generate|Create)\s+(?:new\s+)?slides?\b/i,
     /\b(?:Generate|Create)\s+(?:a\s+)?presentation\b/i,
     /\bHelp\s+me\s+create\s+a\s+slide\b/i, /\bHelp\s+me\s+visuali[sz]e\b/i,
+    /\bGenerate\s+and\s+edit\s+slides?\b/i,
     /\bSummari[sz]e\s+(?:this\s+)?presentation\b/i,
     /\bTurn\s+into\s+video\b/i, /\bGenerate\s+video\b/i,
     /\bRemove\s+image\s+backgrounds?\b/i, /\bGoogle\s+Pics\b/i
@@ -242,7 +245,6 @@
     if (host === "opal.google") return "opalApp";
     if (host === "labs.google.com") {
       if (path.startsWith("/cc")) return "ccApp";
-      if (path.startsWith("/mixboard")) return "mixboardApp";
       return "pomelliApp";
     }
     if (/^google\.[a-z.]+$/.test(host)) return "search";
@@ -296,7 +298,7 @@
     }
     if (service === "gmail") {
       if (/Help\s+me\s+schedule/i.test(text)) return "gmailSchedule";
-      if (/AI\s+Inbox|email\s+summary|conversation\s+summary|search\s+summary|suggested\s+repl|suggest\s+a\s+reply/i.test(text)) return "gmailInbox";
+      if (/AI\s+Inbox|AI\s+Overview|email\s+summary|conversation\s+summary|search\s+summary|suggested\s+repl|suggest\s+a\s+reply/i.test(text)) return "gmailInbox";
       if (/Gmail\s+Live|Talk\s+to\s+(?:Gmail|your\s+inbox)|Voice\s+in\s+Gmail/i.test(text)) return "gmailVoice";
       if (/Help\s+me\s+write|Proofread|Suggested\s+repl|Suggest\s+a\s+reply/i.test(text)) return "compose";
     }
@@ -310,7 +312,8 @@
     }
     if (service === "docs") {
       if (/Listen\s+to|Generate\s+audio|Audio\s+generation/i.test(text)) return "listen";
-      if (/AI\s+summary|Summari[sz]e\s+(?:this\s+)?document/i.test(text)) return "docsCreate";
+      if (/AI\s+summary|Summari[sz]e\s+(?:a|this\s+)?document|Create\s+personalized\s+documents?/i.test(text)) return "docsCreate";
+      if (/Write\s+and\s+edit/i.test(text)) return "bottombar";
       if (/Refine/i.test(text)) return "refine";
       if (/menuitem/.test(role) && /Gemini|AI|Proofread/i.test(text)) return "menus";
       if (/Generate|Create|Google\s+Pics|image/i.test(text) && /AI|Gemini|image|Google\s+Pics/i.test(text)) return "docsCreate";
@@ -320,7 +323,7 @@
       if (/Canvas/i.test(text)) return "sheetsCanvas";
       if (/AI\s+function|Insert\s+AI\s+column|AI\s+column/i.test(text)) return "sheetsFunction";
       if (/Fill.*Gemini|Enhanced\s+Smart\s+Fill/i.test(text)) return "sheetsFill";
-      if (/Analy[sz]e|AI\s+analysis|Analysis\s+suggestions/i.test(text)) return "sheetsAnalyze";
+      if (/Analy[sz]e|AI\s+analysis|Analysis\s+suggestions|Generate\s+insights/i.test(text)) return "sheetsAnalyze";
       if (/Help\s+me\s+write|Listen\s+to|Generate\s+audio/i.test(text)) return "bottombar";
     }
     if (service === "slides") {
@@ -451,7 +454,6 @@
       playgroundApp: "playgroundApp",
       puttyApp: "puttyApp",
       labsScienceApp: "labsScienceApp",
-      mixboardApp: "mixboardApp",
       stitchLoopApp: "stitchLoopApp",
       ccApp: "ccApp"
     }[service];
