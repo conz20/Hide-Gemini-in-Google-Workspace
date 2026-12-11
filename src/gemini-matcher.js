@@ -184,14 +184,25 @@
     if (host === "chat.google.com") return "chat";
     if (host === "keep.google.com") return "keep";
     if (host === "forms.google.com") return "forms";
+    if (host === "voice.google.com") return "voice";
+    if (host === "studio.workspace.google.com") return "workspaceStudio";
     if (host === "sites.google.com") return "sites";
     if (host === "maps.google.com") return "maps";
     if (host === "photos.google.com") return "photos";
     if (host === "gemini.google.com") return "geminiApp";
     if (host === "notebooklm.google.com") return "notebooklmApp";
     if (host === "aistudio.google.com") return "aiStudioApp";
-    if (host === "labs.google") return "labsApp";
+    if (host === "labs.google") {
+      if (path.startsWith("/projectgenie")) return "projectGenieApp";
+      if (path.startsWith("/fx/tools/flow")) return "flowApp";
+      return "labsApp";
+    }
     if (host === "vids.google.com") return "vids";
+    if (host === "flow.google") return "flowApp";
+    if (host === "flowmusic.app") return "flowMusicApp";
+    if (host === "stax.withgoogle.com") return "staxApp";
+    if (host === "learnyourway.withgoogle.com") return "learnYourWayApp";
+    if (host === "research.google.com" && path.startsWith("/p/vantage")) return "vantageApp";
     if (host === "jules.google") return "julesApp";
     if (host === "stitch.withgoogle.com") return "stitchApp";
     if (host === "opal.google") return "opalApp";
