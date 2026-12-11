@@ -251,9 +251,10 @@ test("preserves the other explicitly supported Google services", () => {
   ]) assert.ok(contentScript.matches.includes(pattern), `Missing ${pattern}`);
 });
 
-test("does not request extra API permissions or unrestricted host access", () => {
-  assert.equal(manifest.permissions, undefined);
+test("requests only local storage and wires the single popup", () => {
+  assert.deepEqual(manifest.permissions, ["storage"]);
   assert.equal(manifest.optional_permissions, undefined);
+  assert.equal(manifest.action.default_popup, "popup.html");
   assert.equal(manifest.host_permissions, undefined);
 });
 
@@ -267,4 +268,17 @@ test("uses only local content files with no background worker", () => {
 
 test("declares no Firefox data collection", () => {
   assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions.required, ["none"]);
+});
+
+test("popup is a single scrollable local settings page", () => {
+  const popup = readFileSync(join(__dirname, "..", "popup.html"), "utf8");
+  const script = readFileSync(join(__dirname, "..", "popup.js"), "utf8");
+  assert.match(popup, /id="master"/);
+  assert.match(popup, /id="services"/);
+  assert.match(popup, /overflow-y:auto/);
+  assert.ok(script.includes("chrome.storage.local"));
+  assert.ok(script.includes("Google Search"));
+  assert.ok(script.includes("Google Cloud Console"));
+  assert.equal(manifest.options_page, undefined);
+  assert.equal(manifest.options_ui, undefined);
 });
