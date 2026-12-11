@@ -1,0 +1,48 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const { join } = require("node:path");
+
+const manifest = JSON.parse(readFileSync(join(__dirname, "..", "manifest.json"), "utf8"));
+
+test("uses Manifest V3 and the expected extension identity", () => {
+  assert.equal(manifest.manifest_version, 3);
+  assert.equal(manifest.name, "Hide Gemini in Google Workspace");
+  assert.equal(manifest.version, "0.1.0");
+});
+
+test("runs only on the explicitly listed Google Workspace sites", () => {
+  const [contentScript] = manifest.content_scripts;
+  assert.deepEqual(contentScript.matches, [
+    "https://mail.google.com/*",
+    "https://drive.google.com/*",
+    "https://docs.google.com/*",
+    "https://calendar.google.com/*",
+    "https://meet.google.com/*",
+    "https://chat.google.com/*",
+    "https://keep.google.com/*",
+    "https://sites.google.com/*",
+    "https://forms.google.com/*"
+  ]);
+  assert.equal(contentScript.matches.some((pattern) => pattern.includes("*://*")), false);
+});
+
+test("requests no browser permissions or broad host access", () => {
+  assert.equal(manifest.permissions, undefined);
+  assert.equal(manifest.optional_permissions, undefined);
+  assert.equal(manifest.host_permissions, undefined);
+});
+
+test("uses only local content files with no background worker", () => {
+  const [contentScript] = manifest.content_scripts;
+  assert.deepEqual(contentScript.js, ["src/gemini-matcher.js", "src/content.js"]);
+  assert.deepEqual(contentScript.css, ["src/hide-gemini.css"]);
+  assert.equal(contentScript.run_at, "document_idle");
+  assert.equal(manifest.background, undefined);
+});
+
+test("declares no Firefox data collection", () => {
+  assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions.required, ["none"]);
+});

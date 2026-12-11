@@ -1,0 +1,12 @@
+{
+  "name": "hide-gemini-in-google-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A privacy-focused browser extension that hides Gemini controls in Google Workspace.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

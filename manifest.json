@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Hide Gemini in Google Workspace",
+  "short_name": "Hide Gemini",
+  "version": "0.1.0",
+  "description": "Hide Gemini AI controls across selected Google Workspace apps in Chrome and Firefox.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "hide-gemini-google-workspace@conz20.github.io",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://drive.google.com/*",
+        "https://docs.google.com/*",
+        "https://calendar.google.com/*",
+        "https://meet.google.com/*",
+        "https://chat.google.com/*",
+        "https://keep.google.com/*",
+        "https://sites.google.com/*",
+        "https://forms.google.com/*"
+      ],
+      "js": [
+        "src/gemini-matcher.js",
+        "src/content.js"
+      ],
+      "css": ["src/hide-gemini.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

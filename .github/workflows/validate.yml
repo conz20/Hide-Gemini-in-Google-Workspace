@@ -1,0 +1,35 @@
+name: Validate extension
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate source and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check src/gemini-matcher.js
+          node --check src/content.js
+          node --check tests/gemini-matcher.test.js
+          node --check tests/manifest.test.js
+
+      - name: Run tests
+        run: npm test
