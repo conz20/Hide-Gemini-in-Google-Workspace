@@ -5,6 +5,7 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const { spawn } = require("node:child_process");
+const http = require("node:http");
 const os = require("node:os");
 const path = require("node:path");
 
@@ -26,10 +27,7 @@ async function launchVivaldiWithCdp(chromium, executablePath, userDataDir, exten
     "--remote-debugging-port=0",
     "--remote-allow-origins=*",
     "--disable-extensions-except=" + extensionPath,
-    "--load-extension=" + extensionPath,
-    "chrome-extension://" + extensionIdFromUnpackedPath(extensionPath) + "/popup.html",
-    "about:blank",
-    "about:blank"
+    "--load-extension=" + extensionPath
   ], { stdio: ["ignore", "ignore", "pipe"], env: process.env });
 
   let stderr = "";
@@ -46,8 +44,8 @@ async function launchVivaldiWithCdp(chromium, executablePath, userDataDir, exten
     if (browserProcess.exitCode === null) browserProcess.kill("SIGTERM");
     throw new Error("Vivaldi did not expose a DevTools port. " + stderr);
   }
-  const port = fs.readFileSync(portFile, "utf8").split("\n")[0].trim();
-  if (!/^\d+$/.test(port)) {
+  const port = Number(fs.readFileSync(portFile, "utf8").split("\n")[0].trim());
+  if (!Number.isInteger(port) || port <= 0) {
     if (browserProcess.exitCode === null) browserProcess.kill("SIGTERM");
     throw new Error("Vivaldi DevTools port was invalid: " + port);
   }
@@ -56,11 +54,49 @@ async function launchVivaldiWithCdp(chromium, executablePath, userDataDir, exten
     const browser = await chromium.connectOverCDP("http://127.0.0.1:" + port, { timeout: 30000 });
     const context = browser.contexts()[0];
     assert.ok(context, "Vivaldi must expose its default browser context.");
-    return { browser, context, browserProcess };
+    return { browser, context, browserProcess, port };
   } catch (error) {
     if (browserProcess.exitCode === null) browserProcess.kill("SIGTERM");
     throw error;
   }
+}
+
+async function createVivaldiPage(context, port, url) {
+  const pagePromise = context.waitForEvent("page", { timeout: 15000 });
+  await new Promise((resolve, reject) => {
+    const request = http.request({
+      hostname: "127.0.0.1",
+      port,
+      path: "/json/new?" + encodeURIComponent(url),
+      method: "PUT"
+    }, (response) => {
+      let body = "";
+      response.setEncoding("utf8");
+      response.on("data", (chunk) => { body += chunk; });
+      response.on("end", () => {
+        if (response.statusCode < 200 || response.statusCode >= 300) {
+          reject(new Error("Vivaldi DevTools could not open " + url + " (HTTP " + response.statusCode + "): " + body));
+          return;
+        }
+        try {
+          const target = JSON.parse(body);
+          if (!target.id || !target.webSocketDebuggerUrl) {
+            reject(new Error("Vivaldi DevTools returned an invalid target for " + url + ": " + body));
+            return;
+          }
+          resolve(target);
+        } catch (error) {
+          reject(new Error("Vivaldi DevTools returned invalid JSON for " + url + ": " + body, { cause: error }));
+        }
+      });
+    });
+    request.setTimeout(10000, () => request.destroy(new Error("Timed out opening a Vivaldi tab for " + url)));
+    request.on("error", reject);
+    request.end();
+  });
+  const page = await pagePromise;
+  await page.waitForLoadState("domcontentloaded", { timeout: 15000 }).catch(() => {});
+  return page;
 }
 
 test("derives unpacked extension IDs using Chromium's Linux path-hash algorithm", () => {
@@ -82,6 +118,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
   let context;
   let browser;
   let browserProcess;
+  let vivaldiPort;
 
   try {
     if (process.env.BROWSER_ID === "vivaldi") {
@@ -89,6 +126,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       context = launched.context;
       browser = launched.browser;
       browserProcess = launched.browserProcess;
+      vivaldiPort = launched.port;
     } else {
       context = await chromium.launchPersistentContext(userDataDir, {
         ...(executablePath ? { executablePath } : { channel: "chromium" }),
@@ -112,7 +150,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     console.log("[browser-test] startup-tabs=" + JSON.stringify(context.pages().map((page) => page.url())));
 
     const popup = process.env.BROWSER_ID === "vivaldi"
-      ? context.pages().find((page) => page.url().endsWith("/popup.html")) || context.pages()[0]
+      ? await createVivaldiPage(context, vivaldiPort, "chrome-extension://" + extensionId + "/popup.html")
       : await context.newPage();
     assert.ok(popup, "The browser did not provide an extension test tab.");
     console.log("[browser-test] opening-popup url=" + popup.url());
@@ -155,7 +193,9 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         "<button id=\"dynamic-control\">Save</button>" +
         "<button id=\"normal-reply\">Reply</button></body></html>"
     }));
-    const gmail = await context.newPage();
+    const gmail = process.env.BROWSER_ID === "vivaldi"
+      ? await createVivaldiPage(context, vivaldiPort, "about:blank")
+      : await context.newPage();
     console.log("[browser-test] opening-gmail-fixture");
     await gmail.goto("https://mail.google.com/", { waitUntil: "domcontentloaded", timeout: 15000 });
     const aiControl = gmail.locator("#help-me-write");
@@ -219,7 +259,9 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         "<main id=\"flow-app\"><h1>Google Flow Music</h1><button id=\"music-generation\">Music generation</button>" +
         "<button id=\"normal-play\">Play</button></main></body></html>"
     }));
-    const flowMusic = await context.newPage();
+    const flowMusic = process.env.BROWSER_ID === "vivaldi"
+      ? await createVivaldiPage(context, vivaldiPort, "about:blank")
+      : await context.newPage();
     console.log("[browser-test] opening-flowmusic-fixture");
     await flowMusic.goto("https://flowmusic.app/", { waitUntil: "domcontentloaded", timeout: 15000 });
     await flowMusic.waitForFunction(() =>
