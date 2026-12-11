@@ -58,6 +58,7 @@ test("hides Docs AI writing, editing, summaries, image and table tools, prompts 
   for (const label of ["Help me write", "Proofread", "AI editing", "AI summary", "Create image", "Generate images", "AI image generation", "Create table with Gemini", "AI tables", "Floating AI prompts", "AI search suggestions", "Listen to this tab", "Get more with Google Workspace", "Google Workspace upgrade offer"]) {
     assert.equal(button(label, docs), true, label);
   }
+  assert.equal(matcher.shouldHideElement(makeElement({ role: "region", textContent: "Get more with Google Workspace\nExplore available plans." }), docs), true);
 });
 
 test("hides Sheets AI tables, analysis, Canvas, writing, summaries and suggestions", () => {
