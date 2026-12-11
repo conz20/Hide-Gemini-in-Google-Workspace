@@ -102,6 +102,7 @@ test("loads the extension in Chromium and verifies live feature and service swit
         "<button id=\"aria-labelled-ai\" aria-labelledby=\"ai-feature-name\"></button>" +
         "<section id=\"ai-overview\"><h2>AI Overview</h2><p>Generated search answer.</p></section>" +
         "<div id=\"generic-ai-overview\"><div><h2>AI Overview</h2></div><p>Generated answer in a generic container.</p></div>" +
+        "<div id=\"short-ai-overview\"><h2>AI Overview</h2><p>Yes.</p></div>" +
         "<div id=\"ai-inbox-suggestions\"><h2>Suggested to-dos</h2><p>Tasks suggested from recent messages.</p></div>" +
         "<section id=\"gemini-news\"><h2>Gemini news</h2><p>Ordinary article content.</p></section>" +
         "<button id=\"dynamic-control\">Save</button>" +
@@ -123,11 +124,12 @@ test("loads the extension in Chromium and verifies live feature and service swit
     const ariaLabelledAi = gmail.locator("#aria-labelled-ai");
     const aiOverview = gmail.locator("#ai-overview");
     const genericAiOverview = gmail.locator("#generic-ai-overview");
+    const shortAiOverview = gmail.locator("#short-ai-overview");
     const aiInboxSuggestions = gmail.locator("#ai-inbox-suggestions");
     const ordinaryTooltip = gmail.locator("#ordinary-tooltip");
     const ordinaryGeminiNews = gmail.locator("#gemini-news");
     const dynamicControl = gmail.locator("#dynamic-control");
-    for (const control of [iconAi, ariaLabelledAi, aiOverview, genericAiOverview, aiInboxSuggestions]) {
+    for (const control of [iconAi, ariaLabelledAi, aiOverview, genericAiOverview, shortAiOverview, aiInboxSuggestions]) {
       const selector = await control.evaluate((element) => "#" + element.id);
       try {
         await gmail.waitForFunction((id) => {
