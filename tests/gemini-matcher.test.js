@@ -455,3 +455,10 @@ test("hides Google Shopping AI virtual try-on on Search and Shopping hosts", () 
     assert.equal(matcher.shouldHideElement(control, context, { features: { shoppingTryOn: false } }), false);
   }
 });
+
+test("Google Shopping service switch controls its AI try-on feature", () => {
+  const control = makeElement({ tagName: "BUTTON", textContent: "Try it on" });
+  assert.equal(matcher.shouldHideElement(control, on("shopping.google.com"), { features: { shoppingTryOn: true }, services: { shopping: true } }), true);
+  assert.equal(matcher.shouldHideElement(control, on("shopping.google.com"), { features: { shoppingTryOn: true }, services: { shopping: false } }), false);
+  assert.equal(matcher.shouldHideElement(control, on("www.google.com", "/shopping/tryon"), { features: { shoppingTryOn: true }, services: { shopping: true } }), true);
+});
