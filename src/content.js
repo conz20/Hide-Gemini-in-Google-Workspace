@@ -97,6 +97,8 @@
       if (area !== 'sync' || !changes.hideGeminiSettings) return;
       settings = Object.assign({ globalGemini: true, services: {} }, changes.hideGeminiSettings.newValue || {});
       settings.services = Object.assign({}, settings.services || {});
+      settings.features = Object.assign({}, settings.features || {});
+      updatePageVisibility();
       scan(document.documentElement);
     });
   }
