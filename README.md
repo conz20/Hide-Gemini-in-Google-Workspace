@@ -13,7 +13,7 @@ This repository is completely independent. Its source code, issues, version hist
 - The development branch now combines the original full settings-page requirement with the expanded 48 Google service switches and 88 individual AI feature switches.
 - The expanded implementation is being developed on `feature/in-popup-ai-toggles` and remains in draft [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5). It has not been merged into `main`.
 - The latest fully completed validation run is recorded in the pull request. GitHub Actions runs JavaScript syntax checks, unit tests, package verification and a synthetic headless Chromium smoke test. Live Google-page and per-browser manual testing are still required.
-- The Chromium fixture is synthetic and local; it does not prove that every live Google interface is covered. Manual testing in Chrome, Edge, Brave, Vivaldi, Opera and Opera GX, and Chrome Web Store submission, are still outstanding.
+- The Chromium fixture is synthetic and local; it does not prove that every live Google interface is covered. Manual testing in Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX, and Chrome Web Store submission, are still outstanding.
 
 ## Toolbar popup, full settings page, 48 service switches and 88 feature switches
 
@@ -166,9 +166,9 @@ The planned release is one Chromium Manifest V3 extension package, with one Goog
 
 Yes means the browser vendor provides a desktop version for that operating system. It does **not** mean Hide Gemini has passed a manual test there. Manual testing in all six browsers remains outstanding.
 
-**Compatibility notes:** Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX are the six named targets for the planned 1.4.0 Chromium release. Arc and standalone Chromium builds are not targets. Firefox is a separate browser family; the older 0.1.0 build on `main` has temporary Firefox installation instructions, but this does not establish Firefox as a target for 1.4.0. A browser's ability to install Chrome Web Store extensions does not prove that this extension itself works correctly there.
+**Compatibility notes:** Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX are the six named targets for the planned 1.4.0 Chromium release. Arc and standalone Chromium builds are not targets. Firefox, Safari and other non-Chromium families are reserved for separate future extension projects, not this 1.4.0 release. A browser's ability to install Chrome Web Store extensions does not prove that this extension itself works correctly there.
 
-The Chrome Web Store is the only planned extension-store listing. Edge, Brave and Vivaldi each document Chrome Web Store installation. Opera's help page still describes the **Install Chrome Extensions** add-on, while Opera forum moderators have also explained that newer builds can install Chrome Web Store extensions directly. Follow the current **Add to Opera** prompt and install a helper add-on only when the current browser's own instructions require it ([Opera help](https://help.opera.com/en/latest/customization/), [Opera forum guidance](https://forums.opera.com/topic/72036/duplicated-install-chrome-extensions-is-no-longer-available-in-opera-extensions-store/2?lang=en-GB)). Opera GX is officially available on Linux as well as macOS and Windows ([Opera GX for Linux](https://www.opera.com/gx/linux), [Opera's Linux announcement](https://press.opera.com/2026/03/19/opera-gx-gaming-browser-lands-on-linux/)).
+The Chrome Web Store is the only planned extension-store listing. Edge, Brave and Vivaldi each document Chrome Web Store installation. Opera's official help currently says to install the **Install Chrome extensions** add-on from Opera's add-ons store before choosing **Add to Opera** in the Chrome Web Store. Follow the instructions shown by the exact Opera version being tested ([Opera help](https://help.opera.com/en/latest/customization/)). Opera GX is officially available on Linux as well as macOS and Windows ([Opera GX for Linux](https://www.opera.com/gx/linux), [Opera's Linux announcement](https://press.opera.com/2026/03/19/opera-gx-gaming-browser-lands-on-linux/)).
 
 Arc and standalone Chromium builds are not targets. Firefox, Safari and other non-Chromium browser families are not part of this release. They are reserved for separate future extension projects, with their own packages, testing and distribution.
 
@@ -214,7 +214,7 @@ The GitHub Actions workflow checks JavaScript syntax, runs the unit tests, packa
 - Unlabelled features, AI that works invisibly in the background, or a new Google interface that does not expose recognisable labels may not be detected.
 - Google may change or rename features. The catch-all switch is a safety net, not a guarantee that every possible AI feature will always be found.
 - The extension is intended for desktop browsers. It does not modify Google's native mobile apps or on-device AI apps. Google's Ask Photos and Translate AI conversation practice are currently mobile-app features; Dreambeans, AI Edge Foresight and AI Edge Eloquent are native mobile/on-device experiences. Google's Antigravity is a local desktop IDE, not a website. These cannot be controlled from a desktop browser extension.
-- Browser compatibility must be verified separately in Chrome, Edge, Brave, Vivaldi, Opera and Opera GX. Arc is not a target.
+- Browser compatibility must be verified separately in Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. Arc is not a target.
 
 ## Chrome Web Store release checklist
 
