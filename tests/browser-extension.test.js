@@ -254,6 +254,13 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         path: path.join(screenshotDir, "settings-features-1280x800.png"),
         fullPage: false
       });
+      for (const filename of ["settings-services-1280x800.png", "settings-features-1280x800.png"]) {
+        const png = fs.readFileSync(path.join(screenshotDir, filename));
+        assert.equal(png.toString("hex", 0, 8), "89504e470d0a1a0a", filename + " must be a PNG");
+        assert.equal(png.readUInt32BE(16), 1280, filename + " width");
+        assert.equal(png.readUInt32BE(20), 800, filename + " height");
+        assert.ok(png.length > 10_000, filename + " must contain the rendered settings UI");
+      }
     }
   } finally {
     if (context) await context.close();
