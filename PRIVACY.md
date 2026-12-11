@@ -30,7 +30,7 @@ The extension does not request tabs, history, bookmarks or all-sites permissions
 - It does not use analytics, telemetry, advertising, crash reporting, remote AI or third-party tracking.
 - It does not use cookies, browser history, bookmarks or web-page localStorage.
 - It does not run its own account system, cloud sync service or user database.
-- It does not disable Google's underlying AI models, stop server-side AI processing, change Google account settings or delete information stored by Google.
+- It does not disable Google's underlying AI models, stop server-side AI processing, change Google account settings, bypass AI safety guardrails or service restrictions, or delete information stored by Google. It only changes the visibility of matching controls and panels in the user's browser.
 
 ## Scope and limitations
 
