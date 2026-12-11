@@ -12,8 +12,8 @@ This repository is completely independent. Its source code, issues, version hist
 - The expanded implementation remains in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on `feature/in-popup-ai-toggles`; `main` has not been changed.
 - The development branch now combines the original full settings-page requirement with the expanded 48 Google service switches and 88 individual AI feature switches.
 - The expanded implementation is being developed on `feature/in-popup-ai-toggles` and remains in draft [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5). It has not been merged into `main`.
-- The latest fully completed validation run is recorded in the pull request. GitHub Actions runs JavaScript syntax checks, unit tests, package verification and a synthetic headless Chromium smoke test. Live Google-page and per-browser manual testing are still required.
-- The Chromium fixture is synthetic and local; it does not prove that every live Google interface is covered. Manual testing in Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX, and Chrome Web Store submission, are still outstanding.
+- GitHub Actions runs JavaScript syntax checks, unit tests, package verification and a six-browser matrix using the current vendor packages for Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The matrix tests the unpacked extension separately in each browser and records its version.
+- The browser matrix uses synthetic local Google-page fixtures. It does not prove that every live Google interface is covered or that a published Chrome Web Store listing installs correctly in each browser. Live-page checks and post-publication store-install checks remain outstanding.
 
 ## Toolbar popup, full settings page, 48 service switches and 88 feature switches
 
@@ -205,7 +205,7 @@ Run the automated checks:
 npm test
 ```
 
-The GitHub Actions workflow checks JavaScript syntax, runs the unit tests, packages the extension, and launches it in headless Chromium to check the popup, options page and live feature/service switches against a local Google-page fixture. The fixture is synthetic: it does not sign in to Google or test live Google pages, and it must not be treated as proof of live-site detection. Manual testing in the intended browsers is still required. See [TESTING.md](TESTING.md).
+The GitHub Actions workflow checks JavaScript syntax, runs the unit tests, packages the extension, and launches the unpacked extension separately in current vendor builds of Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. Each browser test checks the popup, options page and live feature/service switches against local synthetic Google-page fixtures. The matrix records each browser version and creates genuine extension-settings screenshots in Chrome. These tests do not sign in to Google, inspect live Google pages or verify installation from the published Chrome Web Store listing. See [TESTING.md](TESTING.md).
 
 ## Important limitations
 
@@ -220,8 +220,8 @@ The GitHub Actions workflow checks JavaScript syntax, runs the unit tests, packa
 
 Before the one Chrome Web Store listing is submitted, all of the following must be complete:
 
-1. Automated tests pass on the exact release commit and the reproducible package is built and verified by GitHub Actions.
-2. Manual testing is recorded separately for Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. Browser availability or the ability to install from the Chrome Web Store is not proof that this extension works correctly.
+1. Automated tests pass on the exact release commit, the reproducible package is built and verified, and the six-browser vendor-package matrix passes in GitHub Actions.
+2. Live Google-page checks are recorded separately for Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. After publication, installation from the actual Chrome Web Store listing is also checked separately in each browser. Browser availability or the ability to install another Chrome Web Store item is not proof that this extension works correctly.
 3. The listing prominently explains that the extension locally processes the current supported page address and visible interface text to identify AI controls, and explains what is and is not transmitted.
 4. The Chrome Web Store Privacy practices declarations match the actual manifest, source code and PRIVACY.md, including the limited local use of website content and page-address information.
 5. The privacy policy is published at the linked public URL and the link is tested.
