@@ -6,11 +6,40 @@
     "data-tooltip-content", "data-tooltip-label", "data-title", "data-label", "aria-description"
   ]);
   const REFERENCE_LABEL_ATTRIBUTES = Object.freeze(["aria-labelledby", "aria-describedby"]);
+  const WORKSPACE_AGENT_PATTERNS = Object.freeze([
+    /\bGemini\s+agents?\b/i,
+    /\bMinis\b/i,
+    /\b(?:personal|team|coworker|speciali[sz]ed)\s+minis?\b/i,
+    /\bmini\s+agents?\b/i,
+    /\b(?:create|add|manage|invite|mention)\s+(?:(?:a|the)\s+)?(?:(?:personal|team|coworker|speciali[sz]ed)\s+)?minis?\b/i,
+    /\b(?:create|manage|invite)\s+(?:a\s+)?Gemini\s+agents?\b/i,
+    /\bAsk\s+(?:the\s+)?Gemini\s+agent\b/i,
+    /\b(?:delegate|hand\s+off)\s+(?:work|tasks?|requests?)\s+to\s+Gemini\b/i,
+    /\b(?:delegate|hand\s+off)\s+to\s+Gemini\b/i,
+    /\bSend\s+to\s+Gemini\b/i,
+    /\bSpecialized\s+coworker\s+agents?\b/i
+  ]);
+  const GMAIL_INBOX_PATTERNS = Object.freeze([
+    /\bAI\s+Inbox\b/i,
+    /\bSuggested\s+to[- ]?dos?\b/i,
+    /\bTopics?\s+to\s+catch\s+up\s+on\b/i,
+    /\bBundled\s+for\s+you\b/i,
+    /\bPriority\s+tasks?\b/i
+  ]);
+  const CHAT_RECAP_PATTERNS = Object.freeze([
+    /\bAutomated\s+meeting\s+recaps?\b/i,
+    /\bMeeting\s+recaps?\b/i,
+    /\bRecaps?\s+from\s+(?:Google\s+)?Meet\b/i
+  ]);
   const PANEL_HEADING_PATTERNS = Object.freeze([
     /^AI\s+Overview\b/i, /^AI[-\s]+generated\s+(?:answer|response|summary)\b/i,
     /^AI\s+(?:answer|response|summary|inbox)\b/i,
     /^Gemini\s*$/i, /^Gemini\s+(?:assistant|response|summary|side\s+panel)\b/i,
-    /^Ask\s+(?:Maps|Photos|YouTube|Studio)\b/i
+    /^Ask\s+(?:Maps|Photos|YouTube|Studio)\b/i,
+    /^Suggested\s+to[- ]?dos?$/i, /^Topics?\s+to\s+catch\s+up\s+on$/i,
+    /^Bundled\s+for\s+you$/i, /^Priority\s+tasks?$/i,
+    /^Automated\s+meeting\s+recaps?$/i, /^Meeting\s+recaps?$/i,
+    /^Recaps?\s+from\s+(?:Google\s+)?Meet$/i
   ]);
   const INTERACTIVE_ROLES = new Set([
     "button", "link", "menuitem", "menuitemcheckbox", "menuitemradio",
@@ -23,9 +52,7 @@
   const GLOBAL_AI_PATTERNS = Object.freeze([
     /^\s*Gemini\s*$/i, /\b(?:Open|Launch|Start|Use)\s+(?:Google\s+)?Gemini\b/i,
     /\bAsk\s+AI\b/i, /\bGemini\s+side\s+panel\b/i,
-    /\bGemini\s+agents?\b/i,
-    /\bMinis\b/i,
-    /\bSpecialized\s+coworker\s+agents?\b/i,
+    ...WORKSPACE_AGENT_PATTERNS,
     /\bartificial intelligence\b/i,
     /^\s*AI\s*$/i,
     /\bAI[-\s]*(?:powered|generated|assisted|driven|enabled|based|enhanced)\b/i,
@@ -54,7 +81,7 @@
     /\bVirtual\s+try[- ]?on\b/i, ...PROMOTION_PATTERNS
   ]);
   const GMAIL_PATTERNS = Object.freeze([
-    /\bAI\s+Inbox\b/i, /\b(?:email|conversation|thread|search)\s+summar(?:y|ies)\b/i,
+    ...GMAIL_INBOX_PATTERNS, /\b(?:email|conversation|thread|search)\s+summar(?:y|ies)\b/i,
     /\bAI\s+Overview\b/i,
     /\bSummari[sz]e\s+(?:this\s+)?(?:email|thread|conversation|message)\b/i,
     /\bWhat(?:'|’)s\s+this\s+email\s+about\??/i, /\bHelp\s+me\s+write\b/i,
@@ -127,7 +154,7 @@
     /\bSpeech\s+translation\b/i, /\bTranslate\s+speech\b/i, /\bTranslated\s+captions\b/i
   ]);
   const CHAT_PATTERNS = Object.freeze([
-    /\bAsk\s+Gemini\b/i, /\bGemini\s+in\s+Chat\b/i,
+    ...CHAT_RECAP_PATTERNS, /\bAsk\s+Gemini\b/i, /\bGemini\s+in\s+Chat\b/i,
     /\bSummari[sz]e\s+(?:this\s+)?(?:space|conversation|chat)s?\b/i,
     /\b(?:Create|List)\s+action\s+items\b/i, /\bAsk\s+about\s+this\s+conversation\b/i,
     /\bAnswer\s+questions\b/i, /\bAI\s+Overview\b/i, /\bSummarize\s+unread\b/i, /\bSummarize\s+(?:this\s+)?file\b/i,
@@ -361,7 +388,7 @@
     const role = String(readAttribute(element, "role") || "").toLowerCase();
     const text = elementText(element);
 
-    if (/Gemini\s+agents?|\bminis\b|coworker\s+agents?/i.test(text)) return "workspaceAgent";
+    if (matchesAny(text, WORKSPACE_AGENT_PATTERNS)) return "workspaceAgent";
     if (service === "search" || service === "shopping") {
       if (/Try\s+it\s+on|Virtual\s+try[- ]?on/i.test(text)) return "shoppingTryOn";
       if (/AI\s+Mode/i.test(text)) return "aimode";
@@ -370,7 +397,7 @@
     }
     if (service === "gmail") {
       if (/Help\s+me\s+schedule/i.test(text)) return "gmailSchedule";
-      if (/AI\s+Inbox|AI\s+Overview|email\s+summary|conversation\s+summary|search\s+summary|suggested\s+repl|suggest\s+a\s+reply/i.test(text)) return "gmailInbox";
+      if (matchesAny(text, GMAIL_INBOX_PATTERNS) || /AI\s+Overview|email\s+summary|conversation\s+summary|search\s+summary|suggested\s+repl|suggest\s+a\s+reply/i.test(text)) return "gmailInbox";
       if (/Gmail\s+Live|Talk\s+to\s+(?:Gmail|your\s+inbox)|Voice\s+in\s+Gmail/i.test(text)) return "gmailVoice";
       if (/Help\s+me\s+write|Proofread|Suggested\s+repl|Suggest\s+a\s+reply/i.test(text)) return "compose";
     }
@@ -413,7 +440,7 @@
     }
     if (service === "chat") {
       if (/Ask\s+Gemini|Gemini\s+in\s+Chat/i.test(text)) return "chatAsk";
-      if (/Summari[sz]e.*(?:conversation|space|chat|unread)|AI\s+Overview|action\s+items|answer\s+questions/i.test(text)) return "chatSummaries";
+      if (matchesAny(text, CHAT_RECAP_PATTERNS) || /Summari[sz]e.*(?:conversation|space|chat|unread)|AI\s+Overview|action\s+items|answer\s+questions/i.test(text)) return "chatSummaries";
       if (/Summari[sz]e.*file/i.test(text)) return "chatFiles";
       if (/Automatic\s+translation|Translate\s+(?:messages|conversation)/i.test(text)) return "chatTranslation";
       return "chatGemini";
