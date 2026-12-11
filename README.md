@@ -125,13 +125,15 @@ Google Search access is restricted to the homepage, `/search` and `/ai` routes o
 
 ## Chrome's built-in AI controls
 
-A normal extension cannot remove Chrome's own address-bar buttons, toolbar controls, Settings pages or on-device AI models. To remove these built-in controls too, use Chrome's own settings:
+A browser extension cannot remove Chrome's own address-bar buttons, toolbar controls, browser Settings, on-device models or Gemini account permissions. These are separate Chrome or Gemini settings and must be changed directly. Their availability and labels can vary by Chrome version, operating system and staged rollout.
 
-1. **Hide AI Mode in the address bar:** right-click the address bar and unselect **Always show AI Mode**. This hides AI Mode and the related **Add tabs and more** entry point. See [Use AI Mode in Chrome](https://support.google.com/chrome/answer/16704170).
-2. **Hide the Gemini toolbar button:** open Chrome **Settings → AI innovations → Gemini in Chrome**. Under **Preferences**, turn off **Show Gemini at the top of the browser**. Turn off the Mac menu-bar or Windows system-tray option too, if it appears. See [Manage Gemini in Chrome](https://support.google.com/gemini/answer/16283624).
-3. **Turn off Chrome's on-device generative AI models:** open **Settings → AI innovations** and switch **On-device AI** off. Google says this removes downloaded on-device models and prevents them being downloaded again while the setting is off. Some cloud-based AI features may still work. See [Manage on-device Generative AI models in Chrome](https://support.google.com/chrome/answer/16961953).
+1. **Hide AI Mode in the address bar:** right-click the address bar and turn off **Always show AI Mode**. This hides AI Mode and the related **Add tabs and more** entry point. See [Use AI Mode in Chrome](https://support.google.com/chrome/answer/16704170).
+2. **Hide the Gemini toolbar button:** open Chrome **Settings → AI innovations → Gemini in Chrome**. Under **Preferences**, turn off **Show Gemini at the top of the browser**. You can also turn off the Mac menu-bar or Windows system-tray option if it appears. See [Manage Gemini in Chrome](https://support.google.com/chrome/answer/16283624).
+3. **Turn off Chrome's on-device generative AI models:** open **Settings → AI innovations** and switch **On-device AI** off. Google says this removes downloaded on-device models and prevents them being downloaded again while the setting is off. This does not turn off every AI feature: features that use cloud services may still work. See [Manage on-device Generative AI models in Chrome](https://support.google.com/chrome/answer/16961953).
+4. **Turn off Gemini media understanding:** open Chrome's Gemini settings at chrome://settings/ai/gemini and turn off **Media understanding**, where that setting is available. This is a Chrome feature setting, not a switch in this extension. See [Use Gemini in Chrome](https://support.google.com/chrome/answer/16283624).
+5. **Disconnect Gemini Connected Apps:** in Gemini in Chrome, open **More → Settings & help → Personal Intelligence → Connected Apps**, then turn off the apps you do not want connected. Google notes that disconnecting an app here applies across Gemini Apps, including Gemini in Chrome; it is not limited to this extension. See [Customize your Gemini in Chrome experience](https://support.google.com/chrome/answer/16988996).
 
-These are Chrome settings, not extension switches. The extension cannot change them automatically.
+These controls are separate from the extension. The extension does not change Chrome settings, disconnect Google apps, disable Google's AI models or change your Google account.
 
 ## Install for local testing in Chrome
 
