@@ -67,11 +67,23 @@ Use several domains from Google's published [supported Search domain list](https
 
 ## Other Chromium browsers
 
-The only planned store listing is the Google Chrome Web Store. Validate the shared extension package separately in Chrome, Microsoft Edge, Brave, Vivaldi, Opera and Opera GX. Check popup display, preference persistence, settings change propagation, page matching, and browser errors. In Opera, confirm that the local-storage fallback works and that preferences remain after restarting the browser. Do not claim compatibility for a browser until it has been tested. Arc is not a target.
+The only planned store listing is the Google Chrome Web Store. Validate the shared extension package separately in Chrome, Microsoft Edge, Brave, Vivaldi, Opera and Opera GX. Check popup display, preference persistence, settings change propagation, page matching, and browser errors. For Opera One and Opera GX, follow the current **Add to Opera** prompt. Opera's help page and forum guidance describe different setup flows across versions, so install a helper add-on only if the current browser's own instructions require it. Confirm that the local-storage fallback works and that preferences remain after restarting the browser. Do not claim compatibility for a browser until it has been tested. Arc is not a target.
 
 ## Other browser manual checks
 
-Test the packaged extension separately in Chrome, Edge, Brave, Vivaldi, Opera and Opera GX. Check the popup, options page, preference persistence, changes between views, content-script injection, dynamic updates and browser console errors. In Opera, confirm the local-storage fallback and that settings remain after a restart. Do not claim a browser is supported until its manual checks are recorded. Arc is not a target.
+Test the packaged extension separately in Chrome, Edge, Brave, Vivaldi, Opera and Opera GX. Check the popup, options page, preference persistence, changes between views, content-script injection, dynamic updates and browser console errors. In Opera One and Opera GX, follow the current **Add to Opera** prompt and install a helper only if the browser's own instructions require it. Confirm the local-storage fallback and that settings remain after a restart. Do not claim a browser is supported until its manual checks are recorded. Arc is not a target. Do not mark a browser verified based only on its Chromium engine or its ability to install Chrome Web Store items. Record the browser name, exact version, operating system, installation method, date and pass/fail result.
+
+
+## Manual Firefox check (current 0.1.0 main-branch build only)
+
+Firefox is not part of the planned 1.4.0 Chromium / Chrome Web Store release. These steps apply only to the older 0.1.0 implementation on `main`:
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Choose **Load Temporary Add-on**.
+3. Select this repository's `manifest.json` file.
+4. Repeat the checks for the current main-branch implementation and inspect the Firefox console for extension errors.
+
+A temporary Firefox add-on is removed when Firefox restarts. Public Firefox distribution requires a signed add-on. Keep these results separate from 1.4.0 Chromium browser results.
 
 ## Chrome's native AI controls
 
