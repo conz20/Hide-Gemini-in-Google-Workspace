@@ -67,6 +67,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     console.log("[browser-test] popup-ready");
     assert.equal(await popup.evaluate(() => chrome.runtime.id), extensionId);
     assert.equal(await popup.locator("#services input[type=checkbox]").count(), 48);
+    assert.equal(await popup.locator("#services img.group-icon").count(), 48, "Every Google service should have its own local icon.");
     const popupFeatureIds = await popup.locator("#features input[type=checkbox]").evaluateAll((elements) =>
       elements.map((element) => element.id)
     );
