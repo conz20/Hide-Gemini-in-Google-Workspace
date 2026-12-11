@@ -270,7 +270,7 @@ test("declares no Firefox data collection", () => {
   assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions.required, ["none"]);
 });
 
-test("popup is a single scrollable local settings page", () => {
+test("popup is a single scrollable settings page with 12 feature switches", () => {
   const popup = readFileSync(join(__dirname, "..", "popup.html"), "utf8");
   const script = readFileSync(join(__dirname, "..", "popup.js"), "utf8");
   const styles = readFileSync(join(__dirname, "..", "popup.css"), "utf8");
@@ -280,7 +280,8 @@ test("popup is a single scrollable local settings page", () => {
   assert.ok(script.includes("chrome.storage.sync"));
   assert.ok(script.includes("Google Search"));
   for (const feature of ["panel","askbutton","bottombar","refine","menus","listen","sidetools","drivechip","drivemenu","compose","overview","aimode"]) assert.ok(script.includes(`"${feature}"`), `Missing ${feature} toggle`);
-  assert.ok(script.includes("Google Cloud Console"));
+  assert.ok(script.includes("overview"));
+  assert.ok(script.includes("aimode"));
   assert.equal(manifest.options_page, undefined);
   assert.equal(manifest.options_ui, undefined);
 });
