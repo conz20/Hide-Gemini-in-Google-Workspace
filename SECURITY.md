@@ -1,10 +1,10 @@
 # Security policy
 
-## Supported code
+## Supported code and release status
 
-Security fixes are made against the latest code on the `main` branch. The current repository version is `0.1.0`, an unreleased development version. Draft pull-request branches are not published releases.
+The latest code on `main` remains the repository's current default-branch build. The `1.4.0` implementation in pull request #5 is still development work and is not a public or store-approved release.
 
-The popup implementation in pull request #5 is still a draft. Do not treat it as a published or store-approved release until it is merged, versioned and released.
+Security fixes should be made against the affected current code and reviewed before release. Older copies, unofficial modified builds and unreleased draft builds may not receive security fixes.
 
 ## Reporting a vulnerability
 
@@ -16,17 +16,17 @@ Include the affected commit or version, browser and version, affected host or pa
 
 Please allow the maintainer an opportunity to assess and address a report before publicly disclosing technical details. This policy does not promise a response or remediation deadline.
 
-## Current security design on the popup branch
+## Security design of the 1.4.0 development branch
 
 - The extension uses Manifest V3.
-- The manifest requests only the browser `storage` permission for popup preferences. It does not declare a separate `host_permissions` list or request `<all_urls>`.
+- The manifest requests only the browser `storage` permission for the settings popup and options page. It does not declare a separate `host_permissions` list or request `<all_urls>`.
 - Content-script access is limited to the explicit service-specific Google host and route patterns in `manifest.json`.
 - There is no background service worker, remote code, analytics, telemetry, advertising, crash reporting or remote AI service.
-- The content script checks interface labels, titles, tooltips, interactive-control text and selected labelled AI panels in the current page. It does not send page content to an extension server.
-- The popup stores only service and feature on/off preferences. It uses browser-managed sync storage when available and falls back to local extension storage when sync is unavailable. The extension does not operate its own account or sync server.
-- Browser-managed sync may synchronise preference settings according to the browser's own sync configuration. In the local-storage fallback, preferences stay in that browser profile.
-- The extension source does not make external network requests or load remotely hosted code.
-- The GitHub Actions validation workflow declares `contents: read` and runs syntax checks and automated tests on GitHub-hosted runners.
+- The content script checks interface labels, titles, tooltips, interactive-control text and selected labelled AI panels in the current page. Page text is used locally for matching and is not sent to an extension server.
+- The popup and full settings page store only service and feature on/off preferences under the extension's settings key.
+- The existing storage adapter uses browser-managed sync storage when it is available and falls back to local extension storage when sync is unavailable. Browser-managed sync may synchronise preferences according to the browser's own sync settings; local fallback preferences stay in that browser profile.
+- The extension does not operate its own account or sync server and does not make external network requests or load remotely hosted code.
+- The GitHub Actions workflow declares `contents: read` and validates the project on GitHub-hosted runners. It runs syntax checks, automated tests, package creation and a headless Chromium smoke test.
 
 ## Scope and limitations
 
