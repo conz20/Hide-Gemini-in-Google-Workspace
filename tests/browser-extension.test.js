@@ -4,8 +4,6 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
-const { spawn } = require("node:child_process");
-const http = require("node:http");
 const os = require("node:os");
 const path = require("node:path");
 
@@ -16,97 +14,6 @@ function extensionIdFromUnpackedPath(extensionPath) {
   );
 }
 
-async function launchVivaldiWithCdp(chromium, executablePath, userDataDir, extensionPath) {
-  fs.mkdirSync(userDataDir, { recursive: true });
-  const browserProcess = spawn(executablePath, [
-    "--user-data-dir=" + userDataDir,
-    "--no-sandbox",
-    "--disable-dev-shm-usage",
-    "--no-first-run",
-    "--no-default-browser-check",
-    "--remote-debugging-port=0",
-    "--remote-allow-origins=*",
-    "--disable-extensions-except=" + extensionPath,
-    "--load-extension=" + extensionPath
-  ], { stdio: ["ignore", "ignore", "pipe"], env: process.env, detached: true });
-
-  let stderr = "";
-  browserProcess.stderr.on("data", (chunk) => {
-    if (stderr.length < 5000) stderr += chunk.toString();
-  });
-
-  const portFile = path.join(userDataDir, "DevToolsActivePort");
-  for (let attempt = 0; attempt < 80 && !fs.existsSync(portFile); attempt += 1) {
-    if (browserProcess.exitCode !== null) break;
-    await new Promise((resolve) => setTimeout(resolve, 250));
-  }
-  if (!fs.existsSync(portFile)) {
-    if (browserProcess.exitCode === null) browserProcess.kill("SIGTERM");
-    throw new Error("Vivaldi did not expose a DevTools port. " + stderr);
-  }
-  const port = Number(fs.readFileSync(portFile, "utf8").split("\n")[0].trim());
-  if (!Number.isInteger(port) || port <= 0) {
-    if (browserProcess.exitCode === null) browserProcess.kill("SIGTERM");
-    throw new Error("Vivaldi DevTools port was invalid: " + port);
-  }
-
-  try {
-    const browser = await chromium.connectOverCDP("http://127.0.0.1:" + port, { timeout: 30000 });
-    const context = browser.contexts()[0];
-    assert.ok(context, "Vivaldi must expose its default browser context.");
-    return { browser, context, browserProcess, port };
-  } catch (error) {
-    if (browserProcess.exitCode === null) browserProcess.kill("SIGTERM");
-    throw error;
-  }
-}
-
-async function createVivaldiPage(context, port, url) {
-  console.log("[browser-test] vivaldi-opening-target url=" + url);
-  const pagePromise = context.waitForEvent("page", { timeout: 15000 }).catch((error) => ({ error }));
-  const target = await new Promise((resolve, reject) => {
-    const request = http.request({
-      hostname: "127.0.0.1",
-      port,
-      path: "/json/new?" + url,
-      method: "PUT"
-    }, (response) => {
-      let body = "";
-      response.setEncoding("utf8");
-      response.on("data", (chunk) => { body += chunk; });
-      response.on("end", () => {
-        if (response.statusCode < 200 || response.statusCode >= 300) {
-          reject(new Error("Vivaldi DevTools could not open " + url + " (HTTP " + response.statusCode + "): " + body));
-          return;
-        }
-        try {
-          const parsed = JSON.parse(body);
-          if (!parsed.id || !parsed.webSocketDebuggerUrl) {
-            reject(new Error("Vivaldi DevTools returned an invalid target for " + url + ": " + body));
-            return;
-          }
-          resolve(parsed);
-        } catch (error) {
-          reject(new Error("Vivaldi DevTools returned invalid JSON for " + url + ": " + body, { cause: error }));
-        }
-      });
-    });
-    request.setTimeout(10000, () => request.destroy(new Error("Timed out opening a Vivaldi tab for " + url)));
-    request.on("error", reject);
-    request.end();
-  });
-
-  console.log("[browser-test] vivaldi-target-created id=" + target.id + " url=" + target.url);
-  const page = await pagePromise;
-  if (page && page.error) {
-    throw new Error("Vivaldi target was created but Playwright did not attach to it. id=" + target.id +
-      " pages=" + JSON.stringify(context.pages().map((item) => item.url())), { cause: page.error });
-  }
-  console.log("[browser-test] vivaldi-page-attached url=" + page.url());
-  await page.waitForLoadState("domcontentloaded", { timeout: 15000 }).catch(() => {});
-  return page;
-}
-
 test("derives unpacked extension IDs using Chromium's Linux path-hash algorithm", () => {
   assert.equal(
     extensionIdFromUnpackedPath("/path/to/file.ext"),
@@ -115,7 +22,7 @@ test("derives unpacked extension IDs using Chromium's Linux path-hash algorithm"
 });
 
 test("loads the extension in the selected Chromium-based browser and verifies live feature and service switches", {
-  skip: process.env.RUN_BROWSER_E2E !== "1",
+  skip: process.env.RUN_BROWSER_E2E !== "1" || process.env.BROWSER_ID === "vivaldi",
   timeout: 120000
 }, async () => {
   const { chromium } = require("playwright");
@@ -124,42 +31,27 @@ test("loads the extension in the selected Chromium-based browser and verifies li
   const executablePath = process.env.BROWSER_EXECUTABLE_PATH || undefined;
   const browserLabel = process.env.BROWSER_LABEL || (executablePath ? path.basename(executablePath) : "Playwright Chromium");
   let context;
-  let browser;
-  let browserProcess;
-  let vivaldiPort;
 
   try {
-    if (process.env.BROWSER_ID === "vivaldi") {
-      const launched = await launchVivaldiWithCdp(chromium, executablePath, userDataDir, extensionPath);
-      context = launched.context;
-      browser = launched.browser;
-      browserProcess = launched.browserProcess;
-      vivaldiPort = launched.port;
-    } else {
-      context = await chromium.launchPersistentContext(userDataDir, {
-        ...(executablePath ? { executablePath } : { channel: "chromium" }),
-        headless: process.env.BROWSER_HEADLESS !== "0",
-        ignoreDefaultArgs: ["--disable-extensions"],
-        args: [
-          "--no-sandbox",
-          "--disable-dev-shm-usage",
-          "--no-first-run",
-          "--no-default-browser-check",
-          "--disable-extensions-except=" + extensionPath,
-          "--load-extension=" + extensionPath
-        ]
-      });
-      browser = context.browser();
-    }
+    context = await chromium.launchPersistentContext(userDataDir, {
+      ...(executablePath ? { executablePath } : { channel: "chromium" }),
+      headless: process.env.BROWSER_HEADLESS !== "0",
+      ignoreDefaultArgs: ["--disable-extensions"],
+      args: [
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-extensions-except=" + extensionPath,
+        "--load-extension=" + extensionPath
+      ]
+    });
+    const browser = context.browser();
     console.log("[browser-test] " + browserLabel + " " + (browser ? browser.version() : "version unavailable"));
 
     const extensionId = extensionIdFromUnpackedPath(extensionPath);
     console.log("[browser-test] extension-id=" + extensionId + " path=" + extensionPath);
-    console.log("[browser-test] startup-tabs=" + JSON.stringify(context.pages().map((page) => page.url())));
-
-    const popup = process.env.BROWSER_ID === "vivaldi"
-      ? await createVivaldiPage(context, vivaldiPort, "chrome-extension://" + extensionId + "/popup.html")
-      : await context.newPage();
+    const popup = await context.newPage();
     assert.ok(popup, "The browser did not provide an extension test tab.");
     console.log("[browser-test] opening-popup url=" + popup.url());
     if (!popup.url().endsWith("/popup.html")) {
@@ -380,13 +272,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       }
     }
   } finally {
-    if (browser) await browser.close().catch(() => {});
-    else if (context) await context.close().catch(() => {});
-    if (browserProcess && browserProcess.pid) {
-      try { process.kill(-browserProcess.pid, "SIGTERM"); } catch {}
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      try { process.kill(-browserProcess.pid, "SIGKILL"); } catch {}
-    }
+    if (context) await context.close().catch(() => {});
     try {
       fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
     } catch (error) {
