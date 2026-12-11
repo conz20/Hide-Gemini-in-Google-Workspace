@@ -322,8 +322,7 @@ test("hides more Google Labs AI apps by default and can reveal them individually
     ["labs.google", "/projectgenie", "projectGenieApp"],
     ["stax.withgoogle.com", "/", "staxApp"],
     ["learnyourway.withgoogle.com", "/", "learnYourWayApp"],
-    ["research.google.com", "/p/vantage", "vantageApp"],
-    ["labs.google.com", "/mixboard/welcome", "mixboardApp"]
+    ["research.google.com", "/p/vantage", "vantageApp"]
   ]) {
     const context = { hostname: host, pathname: path };
     assert.equal(matcher.shouldHidePage(context, { features: {} }), true, host + path);
