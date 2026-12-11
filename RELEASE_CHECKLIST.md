@@ -43,6 +43,17 @@ The automated matrix uses GitHub-hosted Ubuntu runners. It tests the packaged ex
 
 **Current CI blocker (12 December 2026):** The latest run for PR head `13d8b1c41b61c23ff565a38b19a2c2df76b62c85` is [run #416](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48899664865). All seven jobs failed before executing any steps. GitHub's job records show `runner_id: 0`, an empty runner name and `steps: []` for every job. GitHub did not assign a runner, so none of the extension tests or package steps ran. This is not a test failure and it is not a passing test result. Earlier attempts show the same runner-allocation symptom. Do not keep rerunning while this persists. The owner must restore GitHub-hosted Actions runner availability for this private repository and then rerun the workflow. Do not replace this requirement with an unapproved self-hosted runner or report the tests as passed.
 
+### Runner recovery checks (no paid or self-hosted runner)
+
+Before another workflow run, check the account and repository settings rather than repeatedly retrying:
+
+1. Open [run #416](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48899664865) and inspect the failed-job summary for GitHub's exact rejection annotation. The job API confirms no runner and no steps, but does not expose the reason.
+2. In the personal account's **Settings → Billing and licensing → Usage**, check included GitHub Actions minutes and whether the current budget or spending limit is blocking use. GitHub's current billing guide lists 2,000 standard-runner minutes per month for GitHub Free; for private repositories, usage beyond the included amount can be blocked when there is no valid payment method, and budgets can also limit spending. Do not raise a spending limit or enable paid overages just to make this release run.
+3. In this repository, check **Settings → Actions → General** and confirm Actions is enabled and the policy permits the GitHub-authored actions used by the workflow.
+4. Check [GitHub Status](https://www.githubstatus.com/) for an Actions incident. If billing, repository settings and service status do not explain the rejection, contact [GitHub Support](https://support.github.com/contact) and provide run 48899664865, the seven job IDs recorded in the run, and the runner_id: 0 / empty steps evidence.
+
+Official guidance: [GitHub Actions billing and usage](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [managing repository Actions settings](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository).
+
 ## Store images and listing
 
 - [x] The packaged extension contains the required 128×128 PNG icon.
