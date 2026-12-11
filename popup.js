@@ -146,6 +146,7 @@ const GROUPS = [
 const KEY = "hideGeminiSettings";
 const SERVICE_LIST = [
   ["search", "Google Search", "Control all AI hiding on Search."],
+  ["shopping", "Google Shopping", "Control AI virtual try-on and other Google Shopping AI features."],
   ["gmail", "Gmail", "Control all AI hiding in Gmail."],
   ["drive", "Google Drive", "Control all AI hiding in Drive."],
   ["docs", "Google Docs", "Control all AI hiding in Docs."],
