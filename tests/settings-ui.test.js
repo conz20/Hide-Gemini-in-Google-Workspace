@@ -1,0 +1,58 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.join(__dirname, "..");
+const script = fs.readFileSync(path.join(root, "popup.js"), "utf8");
+const popup = fs.readFileSync(path.join(root, "popup.html"), "utf8");
+const options = fs.readFileSync(path.join(root, "options.html"), "utf8");
+const popupStyles = fs.readFileSync(path.join(root, "popup.css"), "utf8");
+const optionsStyles = fs.readFileSync(path.join(root, "options.css"), "utf8");
+
+test("Google service rows show a self-contained icon beside the service name", () => {
+  assert.match(script, /function makeGroupIcon\(label\)/);
+  assert.match(script, /document\.createElementNS\(namespace, "svg"\)/);
+  assert.match(script, /icon\.classList\.add\("group-icon"\)/);
+  assert.match(script, /copy\.append\(makeGroupIcon\(label\), textCopy\)/);
+  assert.match(popupStyles, /\.group-icon/);
+  assert.doesNotMatch(script, /https?:\/\//, "Settings icons must not request remote image assets.");
+});
+
+test("individual feature groups are accessible collapsible dropdowns with icons and labels", () => {
+  assert.match(script, /heading\.type = "button"/);
+  assert.match(script, /heading\.className = "feature-group-toggle"/);
+  assert.match(script, /heading\.setAttribute\("aria-expanded"/);
+  assert.match(script, /heading\.setAttribute\("aria-controls"/);
+  assert.match(script, /heading\.append\(makeGroupIcon\(groupName\)\)/);
+  assert.match(script, /content\.hidden = collapsedGroups\.has\(groupId\)/);
+  assert.match(script, /heading\.addEventListener\("click"/);
+  assert.match(script, /content\.hidden = willCollapse/);
+  assert.match(script, /content\.append\(row\)/);
+  assert.match(script, /collapsedGroups\.add\(groupId\)/);
+  assert.match(script, /collapsedGroups\.delete\(groupId\)/);
+  assert.match(popupStyles, /\.feature-group-toggle\[aria-expanded="true"\]/);
+  assert.match(popupStyles, /\.feature-group-content\[hidden\]/);
+});
+
+test("popup and full settings page share the same group renderer and stylesheet", () => {
+  assert.match(popup, /href="popup\.css"/);
+  assert.match(popup, /src="popup\.js"/);
+  assert.match(options, /href="popup\.css"/);
+  assert.match(options, /href="options\.css"/);
+  assert.match(options, /src="popup\.js"/);
+  assert.match(optionsStyles, /#features>\.feature-group\{grid-column:1\/-1\}/);
+  assert.match(optionsStyles, /#features \.feature-group-content/);
+});
+
+test("feature dropdowns contain their own switches instead of inserting rows at the outer list level", () => {
+  const groupStart = script.indexOf("for (const [groupName, items] of GROUPS)");
+  const groupEnd = script.indexOf("\n}\nfunction save()", groupStart);
+  assert.ok(groupStart >= 0 && groupEnd > groupStart, "Feature group renderer must exist.");
+  const renderer = script.slice(groupStart, groupEnd);
+  assert.match(renderer, /list\.append\(group\)/);
+  assert.match(renderer, /content\.append\(row\)/);
+  assert.doesNotMatch(renderer, /list\.append\(row\)/);
+});
