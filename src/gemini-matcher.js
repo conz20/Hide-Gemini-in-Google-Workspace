@@ -2,7 +2,13 @@
   "use strict";
 
   const LABEL_ATTRIBUTES = Object.freeze([
-    "aria-label", "title", "data-tooltip", "data-original-title", "data-tooltip-text"
+    "aria-label", "title", "data-tooltip", "data-original-title", "data-tooltip-text", "data-tooltip-content", "data-tooltip-label", "data-title", "data-label"
+  const REFERENCE_LABEL_ATTRIBUTES = Object.freeze(["aria-labelledby", "aria-describedby"]);
+  const PANEL_HEADING_PATTERNS = Object.freeze([
+    /^AI\s+Overview\b/i, /^AI[-\s]+generated\s+(?:answer|response|summary)\b/i,
+    /^AI\s+(?:answer|response|summary|inbox)\b/i, /^Gemini(?:\s+(?:assistant|response|summary|side\s+panel))?\b/i,
+    /^Ask\s+(?:Maps|Photos|YouTube|Studio)\b/i
+  ]);
   ]);
   const INTERACTIVE_ROLES = new Set([
     "button", "link", "menuitem", "menuitemcheckbox", "menuitemradio",
@@ -13,12 +19,12 @@
   // These terms are intentionally broad, but are only examined on labelled
   // controls, interactive elements and semantic panels - not ordinary prose.
   const GLOBAL_AI_PATTERNS = Object.freeze([
-    /\bgemini\b/i,
+    /^\s*Gemini\s*$/i, /\b(?:Open|Launch|Start|Use)\s+(?:Google\s+)?Gemini\b/i,
     /\bGemini\s+agents?\b/i,
     /\bMinis\b/i,
     /\bSpecialized\s+coworker\s+agents?\b/i,
     /\bartificial intelligence\b/i,
-    /\bAI\b/i,
+    /^\s*AI\s*$/i,
     /\bAI[-\s]*(?:powered|generated|assisted|driven|enabled|based|enhanced)\b/i,
     /\b(?:Ask|Chat|Talk|Work|Create|Generate|Write|Summari[sz]e)\s+(?:with\s+)?(?:Google\s+)?Gemini\b/i,
     /\b(?:Gemini|AI)\s+(?:assistant|agent|panel|overview|summary|summar(?:y|ies)|mode|tools?|function|inbox|canvas|insights?|suggestions?|generation|creation|editing|dubbing|translation)\b/i,
@@ -187,7 +193,7 @@
   ]);
 
   const COLAB_PATTERNS = Object.freeze([
-    /\bGemini\b/i,
+    /^\s*Gemini\s*$/i,
     /\bGemini\s+agents?\b/i,
     /\bMinis\b/i,
     /\bSpecialized\s+coworker\s+agents?\b/i, /\bColab\s+AI\b/i, /\bAI\s+autocomplete\b/i,
@@ -283,17 +289,54 @@
     const role = String(readAttribute(element, "role") || "").toLowerCase();
     return tag === "button" || tag === "a" || INTERACTIVE_ROLES.has(role);
   }
+  function referencedText(element, attributeName) {
+    const ids = String(readAttribute(element, attributeName) || "").trim().split(/\s+/).filter(Boolean);
+    const document = element && element.ownerDocument;
+    if (!document || typeof document.getElementById !== "function") return "";
+    return normalizeText(ids.map((id) => {
+      const referenced = document.getElementById(id);
+      return referenced ? (referenced.textContent || "") : "";
+    }).join(" "));
+  }
+  function hasRecognisedPanelHeading(element) {
+    const labelledHeading = referencedText(element, "aria-labelledby");
+    if (matchesAny(labelledHeading, PANEL_HEADING_PATTERNS)) return true;
+    const heading = element && typeof element.querySelector === "function"
+      ? element.querySelector("h1, h2, h3, h4, [role='heading']")
+      : null;
+    if (matchesAny(heading && heading.textContent, PANEL_HEADING_PATTERNS)) return true;
+    // Plain answer cards often use a section with no ARIA role. Only inspect
+    // their opening heading-like text, never arbitrary prose farther down.
+    return matchesAny(normalizeText(element && element.textContent).slice(0, 180), PANEL_HEADING_PATTERNS);
+  }
   function isPanelLike(element) {
     const tag = String(element && element.tagName || "").toLowerCase();
     const role = String(readAttribute(element, "role") || "").toLowerCase();
-    return PANEL_ROLES.has(role) || tag === "aside" || (tag === "section" && Boolean(role));
+    return PANEL_ROLES.has(role) || tag === "aside" || Boolean(readAttribute(element, "aria-labelledby")) ||
+      ((tag === "section" || tag === "article") && hasRecognisedPanelHeading(element));
   }
   function elementText(element) {
-    const labels = LABEL_ATTRIBUTES.map((name) => readAttribute(element, name) || "");
-    if (isInteractive(element) || isPanelLike(element)) labels.push(element.textContent || "");
-    return normalizeText(labels.join(" "));
+    const labelledBy = referencedText(element, "aria-labelledby");
+    if (labelledBy) {
+      return isPanelLike(element) ? normalizeText(labelledBy + " " + (element.textContent || "")) : labelledBy;
+    }
+    const ariaLabel = normalizeText(readAttribute(element, "aria-label"));
+    if (ariaLabel) return ariaLabel;
+    if (isInteractive(element) || isPanelLike(element)) {
+      const visibleText = normalizeText(element.textContent);
+      if (visibleText) return visibleText;
+    }
+    const describedBy = referencedText(element, "aria-describedby");
+    if (describedBy) return describedBy;
+    // Tooltip/title values are fallback names for icon-only controls. They do
+    // not override a real accessible name or ordinary visible control text.
+    for (const name of LABEL_ATTRIBUTES) {
+      if (name === "aria-label") continue;
+      const value = normalizeText(readAttribute(element, name));
+      if (value) return value;
+    }
+    return "";
   }
-
   function featureFor(element, context) {
     const host = hostnameOf(context);
     const service = serviceFor(context);
@@ -434,7 +477,8 @@
       ? patternsForService(service)
       : GLOBAL_AI_PATTERNS.concat(patternsForService(service), PROMOTION_PATTERNS);
     const eligible = isInteractive(element) || isPanelLike(element) ||
-      LABEL_ATTRIBUTES.some((name) => Boolean(readAttribute(element, name)));
+      LABEL_ATTRIBUTES.some((name) => Boolean(readAttribute(element, name))) ||
+      REFERENCE_LABEL_ATTRIBUTES.some((name) => Boolean(readAttribute(element, name)));
     if (!eligible || !matchesAny(text, patterns)) return false;
     if (!featureEnabled(element, context, settings)) return false;
     if (service === "calendar" && !isInteractive(element) && !isPanelLike(element)) return false;
