@@ -112,7 +112,7 @@ jobs:
           readarray -t chrome_info < <(
             curl --http1.1 -fsSL --retry 5 --retry-all-errors --retry-delay 2 \
               https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json |
-            node -e 'let input=""; process.stdin.on("data", chunk => input += chunk); process.stdin.on("end", () => { const stable = JSON.parse(input).channels.Stable; const download = stable.downloads.chrome.find(item => item.platform === "linux64"); if (!download) process.exit(1); process.stdout.write(stable.version + "\\n" + download.url); });'
+            node -e 'let input=""; process.stdin.on("data", chunk => input += chunk); process.stdin.on("end", () => { const stable = JSON.parse(input).channels.Stable; const download = stable.downloads.chrome.find(item => item.platform === "linux64"); if (!download) process.exit(1); process.stdout.write(stable.version + "\n" + download.url); });'
           )
           chrome_version="${chrome_info[0]}"
           chrome_url="${chrome_info[1]}"
