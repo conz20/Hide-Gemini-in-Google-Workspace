@@ -12,6 +12,8 @@
 
 **Language:** English
 
+**Support URL:** https://github.com/conz20/Hide-Gemini-in-Google-Workspace/issues
+
 **Detailed description:**
 
 Hide Gemini in Google Workspace helps you hide visible AI buttons, side panels, prompts and clearly labelled AI sections across supported Google services.
@@ -69,7 +71,7 @@ Firefox, Safari, Arc, Zen, LibreWolf, Waterfox and Floorp are not 1.4.0 release 
 ## Required store images
 
 - **128×128 PNG extension icon:** included in the extension package. Confirm the image meets Google's current icon artwork and padding guidance before upload.
-- **At least one screenshot:** still to be captured from a real, tested browser session. Google accepts 1280×800 or 640×400 screenshots and allows up to five. Use the real popup, full settings page and genuine supported Google pages. Do not use synthetic Google pages, mock-ups, fabricated testimonials or generated images presented as real product screenshots.
+- **Settings screenshots:** the GitHub Actions Chrome job captures the real extension's full settings page at 1280×800 and uploads the images as the `chrome-web-store-settings-screenshots` artifact. The owner must review the screenshots and upload at least one accepted image to the store dashboard. Google accepts 1280×800 or 640×400 screenshots and allows up to five. Any screenshot showing a Google product page must come from a genuine, current browser session; do not present synthetic Google pages, mock-ups, fabricated testimonials or generated images as real product screenshots.
 - Promotional images are optional and are not currently prepared.
 
 Suggested real screenshots:
@@ -80,8 +82,8 @@ Suggested real screenshots:
 
 ## Remaining owner actions before submission
 
-1. Complete and record manual testing in all six target browsers.
-2. Capture at least one genuine screenshot in an accepted dimension; preferably capture the three examples above.
+1. Pass the automated six-browser vendor-package matrix and complete live Google-page checks in all six target browsers.
+2. Review the genuine settings screenshots from the GitHub Actions artifact and upload at least one accepted image; capture additional genuine Google-page screenshots only from real tested sessions.
 3. Publish and verify the privacy policy URL, and complete the Chrome Web Store Privacy practices declarations using the final source and package.
 4. Finish the developer dashboard listing, contact/support details and distribution choices.
 5. Upload the exact reviewed package and submit it to Google's review process.
