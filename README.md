@@ -81,6 +81,7 @@ The operating-system columns show where each browser vendor provides a desktop v
 | [Vivaldi](https://vivaldi.com/download/) | Chrome Web Store; Web Store access may need to be enabled in Vivaldi settings ([Vivaldi guidance](https://help.vivaldi.com/desktop/appearance-customization/extensions/)) | Yes | Yes | Yes |
 | [Opera One](https://www.opera.com/download) | Chrome Web Store; follow the current **Add to Opera** installation flow ([Opera guidance](https://help.opera.com/en/latest/customization/)) | Yes | Yes | Yes |
 | [Opera GX](https://www.opera.com/gx/linux) | Chrome Web Store; follow the current **Add to Opera** installation flow ([Opera guidance](https://help.opera.com/en/latest/customization/)) | Yes | Yes | Yes |
+| [Mozilla Firefox](https://www.mozilla.org/firefox/) | **Not Chrome Web Store-compatible.** A separate Firefox package must be distributed through [Mozilla Add-ons](https://addons.mozilla.org/) or another Mozilla-signed channel. | Yes | Yes | Yes |
 
 **Important compatibility notes**
 
@@ -88,14 +89,14 @@ The operating-system columns show where each browser vendor provides a desktop v
 - Opera's help page still describes the **Install Chrome Extensions** add-on, while Opera forum moderators have also explained that newer Opera builds can install Chrome Web Store extensions directly. The exact route can vary by version, so follow the current **Add to Opera** prompt and only install a helper if the current browser's own instructions require it ([Opera help](https://help.opera.com/en/latest/customization/), [Opera forum guidance](https://forums.opera.com/topic/72036/duplicated-install-chrome-extensions-is-no-longer-available-in-opera-extensions-store/2?lang=en-GB)).
 - Opera GX is now officially available on Linux as well as macOS and Windows ([Opera GX for Linux](https://www.opera.com/gx/linux), [Opera's Linux announcement](https://press.opera.com/2026/03/19/opera-gx-gaming-browser-lands-on-linux/)).
 - [Arc](https://arc.net/) and standalone Chromium builds are **not** targets for the planned release.
-- Firefox is a separate browser family and is not part of the planned single Chrome Web Store release. The older 0.1.0 code on the current main branch has separate temporary Firefox installation instructions; that does not establish Firefox support for the forthcoming 1.4.0 build.
+- **Firefox is not a Chrome Web Store-compatible browser.** Firefox uses Mozilla's own add-on distribution and signing system; Chrome Web Store packages cannot be installed directly in Firefox. The 1.4.0 manifest includes Firefox-specific Gecko metadata, so Firefox is recorded as a separate compatibility candidate, not as one of the six Chrome Web Store targets. A Firefox-specific package, API-compatibility review, manual testing and Mozilla signing/distribution must be completed before Firefox can be called an approved or released target. See [Mozilla's WebExtensions guidance](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions) and [add-on signing requirements](https://support.mozilla.org/en-US/kb/add-on-signing-in-firefox).
 - A browser's ability to install Chrome Web Store extensions does not, by itself, prove that this particular extension works correctly in it.
 
 ### Browser testing status
 
 GitHub Actions runs a synthetic, headless Chromium smoke test. It does not test the extension in six separate desktop browser products or against live Google accounts and pages.
 
-Manual testing in current Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX has **not yet been completed**. Record each browser's exact version, operating system, installation method and result before describing that browser as verified.
+Manual testing in current Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX has **not yet been completed**. Firefox 1.4.0 is a separate candidate and has not been approved or tested. Record each browser's exact version, operating system, installation method and result before describing that browser as verified.
 
 For official installation guidance, see [Microsoft Edge](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge), [Brave](https://brave.com/learn/using-chrome-extensions-in-brave/), [Vivaldi](https://help.vivaldi.com/desktop/appearance-customization/extensions/) and [Opera](https://help.opera.com/en/latest/customization/).
 
