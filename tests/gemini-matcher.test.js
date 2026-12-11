@@ -524,6 +524,13 @@ test("detects panels through ARIA references and plain heading-led answer cards"
   });
   assert.equal(matcher.shouldHideElement(genericDivPanel, search), true);
 
+  const shortAnswerPanel = makeElement({
+    tagName: "DIV",
+    textContent: "AI OverviewYes.",
+    heading: { textContent: "AI Overview" }
+  });
+  assert.equal(matcher.shouldHideElement(shortAnswerPanel, search), true);
+
   const ordinaryDiv = makeElement({
     tagName: "DIV",
     textContent: "An ordinary article about Gemini and its history.",
