@@ -63,7 +63,7 @@ GitHub Actions installs the current stable vendor package separately for each of
 | Opera One | `opera-stable` | Unpacked extension smoke test |
 | Opera GX | `opera-gx-stable` | Unpacked extension smoke test |
 
-The workflow records the exact browser version in each job log. It runs the same extension checks separately in each installed browser: loading the unpacked Manifest V3 extension, opening the popup and full settings page, checking all 48 service and 88 feature switches, and verifying that AI-labelled fixture controls are hidden while ordinary controls remain available. It also checks dynamic labels, settings changes and the privacy notice.
+The workflow builds the release ZIP once per browser job, unpacks that exact package into a clean test profile, and records the exact browser version in each job log. It runs the same extension checks separately in each installed browser: loading the packaged Manifest V3 extension, opening the popup and full settings page, checking all 48 service and 88 feature switches, and verifying that AI-labelled fixture controls are hidden while ordinary controls remain available. It also checks dynamic labels, settings changes and the privacy notice.
 
 The test pages are local synthetic fixtures. They are not live Google pages, do not sign in to Google and do not prove that every current Google interface is covered. A successful unpacked test is not the same as installing the published item from the Chrome Web Store.
 
