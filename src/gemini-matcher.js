@@ -65,6 +65,7 @@
     /\bListen\s+to\s+this\s+tab\b/i, /\bListen\s+to\s+document\s+summary\b/i,
     /\bGenerate\s+audio\b/i, /\bAudio\s+generation\b/i, /\bGoogle\s+Pics\b/i,
     /\bGenerate\s+(?:an?\s+)?(?:AI\s+)?images?\b/i, /\bAI\s+image\s+generation\b/i,
+    /\bCreate\s+(?:an?\s+)?(?:AI\s+)?images?\b/i,
     /\bGenerate\s+(?:an?\s+)?(?:AI\s+)?tables?\s+(?:with|using)\s+(?:AI|Gemini)\b/i,
     /\bAI\s+tables?\b/i, /\bGenerate\s+(?:AI\s+)?columns?\s+(?:with|using)\s+(?:AI|Gemini)\b/i,
     ...PROMOTION_PATTERNS
@@ -303,7 +304,7 @@
     if (service === "cloud") return "cloudAssist";
     if (service === "developers") return "developerAI";
     if (service === "analytics") return "analyticsAI";
-    if (/Gemini.*side\\s+panel|side\\s+panel.*Gemini|Side\\s+Panel\\s+Chat/i.test(text)) return "panel";
+    if (/Gemini.*side\s+panel|side\s+panel.*Gemini|Side\s+Panel\s+Chat/i.test(text)) return "panel";
     if (/Ask\s+Gemini/i.test(text)) return "askbutton";
     if (/Gemini|Side\s+Panel\s+Chat|AI\s+Inbox|AI\s+assistant|AI\s+panel/i.test(text) && isPanelLike(element)) return "panel";
     if (/menuitem/.test(role) && /Gemini|AI/i.test(text)) return "menus";
