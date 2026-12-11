@@ -110,7 +110,6 @@ jobs:
         if: matrix.browser.id == 'chrome'
         run: |
           npx playwright install chrome
-          npx playwright install-deps chromium
           executable_path="$(find "$HOME/.cache/ms-playwright" -type f -path '*/chrome-linux64/chrome' -print -quit)"
           test -x "$executable_path"
           echo "BROWSER_EXECUTABLE_PATH=$executable_path" >> "$GITHUB_ENV"
