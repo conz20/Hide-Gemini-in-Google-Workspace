@@ -10,6 +10,8 @@ npm test
 
 The suite covers the 88 popup feature switches, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
 
+The matcher regression tests also cover `aria-labelledby` and `aria-describedby` references, tooltip fallback for icon-only controls, heading-led answer cards without explicit ARIA roles, and ordinary buttons whose tooltip or visible text merely mentions Gemini. A real accessible name or ordinary visible label takes priority over unrelated tooltip text.
+
 ## Popup and preference checks
 
 1. Open the extension popup from the browser toolbar.
@@ -77,4 +79,4 @@ A normal extension cannot change Chrome's address-bar or toolbar controls, Setti
 
 ## Verification limits
 
-Automated tests cannot prove that every current Google interface variant has been recognised. Google may rename or move controls, and unlabelled or invisible AI features may remain. Manual browser testing is required before the release is described as fully verified.
+Automated tests exercise representative HTML and accessibility patterns, but they cannot prove that every current Google interface variant has been recognised. Google may rename, move or rebuild controls; a control or panel with no useful accessible name, tooltip, heading or associated label may still remain visible. Manual checks on current live Google pages in Chrome and the other intended Chromium browsers are required before the release is described as fully verified.
