@@ -1175,7 +1175,8 @@
         "https://www.flowmusic.app/*",
         "https://stax.withgoogle.com/*",
         "https://learnyourway.withgoogle.com/*",
-        "https://research.google.com/p/vantage*"
+        "https://research.google.com/p/vantage*",
+        "https://stitch.google/*"
       ],
       "js": [
         "src/gemini-matcher.js",
