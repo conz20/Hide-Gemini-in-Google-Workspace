@@ -15,7 +15,7 @@ The tests cover Gemini label matching, named AI controls for Search, YouTube, Yo
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode**.
 3. Choose **Load unpacked** and select this repository folder.
-4. Open Google Search, Gmail, YouTube, Drive, Docs, Sheets, Slides, Meet and Chat.
+4. Open Google Search using several regional addresses from Google's published supported-domain list, including both apex and `www` forms where available. Confirm the homepage, `/search` results and `/ai` routes are covered. Then open Gmail, YouTube, Drive, Docs, Sheets, Slides, Meet and Chat.
 5. Also open YouTube Studio, Analytics, Google Ads, Cloud Console and Google Developers.
 6. Confirm Gemini-labelled controls and the specifically named AI controls are hidden. Confirm ordinary page content, normal navigation, and unrelated controls remain visible.
 7. Repeat on Calendar, Keep, Sites and Forms to ensure the existing coverage still works.
