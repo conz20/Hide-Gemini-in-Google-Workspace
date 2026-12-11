@@ -7,14 +7,14 @@ This repository is separate from every other project. Its source code, version n
 ## Current version and release status
 
 - **Repository version: `0.1.0`** — this is the version currently declared by both `manifest.json` and `package.json`.
-- **Planned specification: `1.4.0`** — the separate 1.4.0 handoff describes a more extensive implementation with individual feature switches, an options page, Google Search support, and additional targeted hiding rules. Those features are not yet present in the current repository implementation.
+- **Planned specification: `1.4.0`** — the separate 1.4.0 handoff describes 12 individually configurable feature switches, an options page, and further per-site controls. This coverage expansion adds several named AI controls, but those settings and the full 1.4.0 specification are not yet implemented.
 - The README deliberately reports the version that the checked-in application actually uses. Do not describe this repository as version 1.4.0 until the implementation, manifest, package metadata, tests, and release files have all been brought into agreement.
 
 The current code is an early development build. It is **not yet verified as ready for public Chrome Web Store or Firefox Add-ons publication**. Automated tests are available, but current browser-interface coverage still needs manual verification.
 
 ## What the current implementation does
 
-The content script checks page-control accessible labels, titles, tooltips, and interactive text. It hides controls that identify Gemini directly and a small set of documented Gemini-powered controls that use different names: Google Search **AI Mode** and **AI Overviews**, YouTube **Ask YouTube**, and Google for Developers **Side Panel Chat**, **Code Explain**, and **Search Summaries**. Generic controls such as “AI”, “Ask”, or “Search” are not hidden by themselves. Matching controls are hidden with a dedicated CSS attribute.
+The content script checks page-control accessible labels, titles, tooltips, and interactive text. It hides controls that identify Gemini directly and a small set of documented Gemini-powered controls that use different names: Google Search **AI Mode** and **AI Overviews**; YouTube **Ask YouTube**; YouTube Studio **Ask Studio**; Analytics and Google Ads **Ask Advisor/Ask Adviser**; and Google Developers **Side Panel Chat**, **Code Explain**, and **Search Summaries**. Generic controls such as “AI”, “Ask”, or “Search” are not hidden by themselves. Matching controls are hidden with a dedicated CSS attribute.
 
 The content script also watches page changes so matching controls added or updated after the initial scan can be detected.
 
