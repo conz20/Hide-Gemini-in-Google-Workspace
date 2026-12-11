@@ -55,6 +55,12 @@ test("hides the Gemini-powered Ask YouTube control", () => {
   assert.equal(matcher.shouldHideElement(makeElement({ attributes: { "aria-label": "Ask YouTube about this video" } })), true);
 });
 
+test("hides Ask Studio and the Google Ads and Analytics Ask Advisor controls", () => {
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Ask Studio" })), true);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Ask Advisor" })), true);
+  assert.equal(matcher.shouldHideElement(makeElement({ attributes: { "aria-label": "Ask Adviser Beta" } })), true);
+});
+
 test("hides documented Google for Developers AI controls", () => {
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Side Panel Chat" })), true);
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Code Explain" })), true);
