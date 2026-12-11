@@ -9,9 +9,12 @@
 <body>
 <main>
 <header><h1>Hide Google AI</h1><p>Choose which Google AI features stay hidden.</p></header>
-<section class="master"><div><strong>Hide all AI</strong><small>Switch every supported Google AI feature on or off.</small></div><label class="switch"><input id="master" type="checkbox"><span aria-hidden="true"></span><span class="sr-only">Hide all</span></label></section>
+<section class="master"><div><strong>Hide all AI</strong><small>Switch every supported Google service and AI feature on or off.</small></div><label class="switch"><input id="master" type="checkbox"><span aria-hidden="true"></span><span class="sr-only">Hide all</span></label></section>
 <p id="status" role="status" aria-live="polite">Loading settings…</p>
-<section id="services" aria-label="Google AI features"></section>
+<h2 class="section-heading">Google services</h2>
+<section id="services" aria-label="Google services"></section>
+<h2 class="section-heading">Individual AI features</h2>
+<section id="features" aria-label="Individual AI features"></section>
 <footer>Your choices use your browser's extension sync storage.</footer>
 </main>
 <script src="popup.js"></script>
