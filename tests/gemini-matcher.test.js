@@ -37,25 +37,28 @@ test("hides Google Search AI answer panels, tools, model picker, Labs link and p
 
 test("hides Gmail summaries, writing tools, replies, AI Inbox, Studio, Automate and clear upgrade offers", () => {
   const gmail = on("mail.google.com");
-  for (const label of ["Summarize this email", "Email summary", "Search summary", "Help me write", "Proofread", "Suggested replies", "Suggest a reply", "AI Inbox", "Automate", "Studio", "Upgrade"]) {
+  for (const label of ["Summarize this email", "Email summary", "Search summary", "Help me write", "Proofread", "Suggested replies", "Suggest a reply", "AI Inbox", "Automate", "Studio", "Upgrade", "Get more with Google Workspace", "Google Workspace upgrade offer"]) {
     assert.equal(button(label, gmail), true, label);
   }
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "SECTION", role: "region", textContent: "AI Inbox\nPriority messages and topics to catch up on." }), gmail), true);
+  assert.equal(matcher.shouldHideElement(makeElement({ role: "region", textContent: "Get more with Google Workspace\nExplore additional plans." }), gmail), true);
 });
 
 test("hides Drive AI summaries, catch-up, audio overviews, AI search and upgrade offers", () => {
   const drive = on("drive.google.com");
-  for (const label of ["Summarize this file", "File summary", "Catch up", "Catch-up suggestions", "Audio overview", "Create audio overview", "AI search", "Search with AI", "Upgrade"]) {
+  for (const label of ["Summarize this file", "File summary", "Catch up", "Catch-up suggestions", "Audio overview", "Create audio overview", "AI search", "Search with AI", "Upgrade", "Get more with Google Workspace", "Google Workspace promotion"]) {
     assert.equal(button(label, drive), true, label);
   }
   assert.equal(matcher.shouldHideElement(makeElement({ role: "region", textContent: "Audio Overview\nGenerated from this file." }), drive), true);
+  assert.equal(matcher.shouldHideElement(makeElement({ role: "region", textContent: "Google Workspace promotion\nExplore available plans." }), drive), true);
 });
 
 test("hides Docs AI writing, editing, summaries, image and table tools, prompts and listen control", () => {
   const docs = on("docs.google.com", "/document/d/abc/edit");
-  for (const label of ["Help me write", "Proofread", "AI editing", "AI summary", "Create image", "Generate images", "AI image generation", "Create table with Gemini", "AI tables", "Floating AI prompts", "AI search suggestions", "Listen to this tab"]) {
+  for (const label of ["Help me write", "Proofread", "AI editing", "AI summary", "Create image", "Generate images", "AI image generation", "Create table with Gemini", "AI tables", "Floating AI prompts", "AI search suggestions", "Listen to this tab", "Get more with Google Workspace", "Google Workspace upgrade offer"]) {
     assert.equal(button(label, docs), true, label);
   }
+  assert.equal(matcher.shouldHideElement(makeElement({ role: "region", textContent: "Get more with Google Workspace\nExplore available plans." }), docs), true);
 });
 
 test("hides Sheets AI tables, analysis, Canvas, writing, summaries and suggestions", () => {
