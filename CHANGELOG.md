@@ -5,9 +5,11 @@
 - Added a dedicated full-size options page that shares the same 48 service and 88 feature switches as the toolbar popup.
 - Aligned the development manifest and package metadata to version `1.4.0`; this is not a public store release.
 - Added original 16, 32, 48 and 128 pixel extension icons, a Chrome Web Store listing draft and a reproducible package script.
-- Added a GitHub-hosted headless Chromium smoke test for popup, options page and live preference changes.
+- Added a GitHub-hosted six-browser compatibility matrix for Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX, using each vendor's current Linux package.
+- Added genuine 1280×800 settings-page screenshots captured from the real extension UI in Chrome Actions and uploaded as a reviewable artifact.
+- Expanded the privacy policy and Chrome Web Store listing to disclose local processing of page addresses, accessible descriptions and the text of clearly labelled AI panels, and to explain the single-purpose consent and Limited Use boundaries.
 - Added a browser storage adapter that uses sync storage when supported and falls back to local extension storage when sync is unavailable.
-- Removed Arc from the intended desktop Chromium browser targets; browser compatibility remains subject to manual testing.
+- Removed Arc from the intended desktop Chromium browser targets; automated vendor-browser checks are separate from live Google-page and post-publication store-install verification.
 
 - Expanded the popup from the original 12 controls to 88 individually configurable feature switches grouped by Google product.
 - Added 48 independent Google service switches, a master **Hide all AI** switch, and an **Other clearly labelled AI controls** catch-all switch.
