@@ -317,7 +317,7 @@
     const tag = String(element && element.tagName || "").toLowerCase();
     const role = String(readAttribute(element, "role") || "").toLowerCase();
     return PANEL_ROLES.has(role) || tag === "aside" || Boolean(readAttribute(element, "aria-labelledby")) ||
-      ((tag === "section" || tag === "article") && hasRecognisedPanelHeading(element));
+      ((tag === "section" || tag === "article" || tag === "div") && hasRecognisedPanelHeading(element));
   }
   function elementText(element) {
     const labelledBy = referencedText(element, "aria-labelledby");
