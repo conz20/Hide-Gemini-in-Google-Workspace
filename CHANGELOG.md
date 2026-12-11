@@ -5,7 +5,7 @@
 - Added Google Search on the canonical Google Search domains, including the Australian `.com.au` hosts.
 - Added YouTube, YouTube Studio, Google Analytics, Google Ads, Google Cloud Console, and Google Developers.
 - Preserved the existing Gmail, Drive, Docs, Sheets, Slides, Calendar, Meet, Chat, Keep, Sites, and Forms coverage.
-- Added narrow control-name matching for Google Search AI Mode and AI Overviews, YouTube Ask YouTube, and Google Developers Side Panel Chat, Code Explain, and Search Summaries.
+- Added narrow control-name matching for Google Search AI Mode and AI Overviews; YouTube Ask YouTube; YouTube Studio Ask Studio; Google Analytics and Google Ads Ask Advisor/Ask Adviser; and Google Developers Side Panel Chat, Code Explain, and Search Summaries.
 - Added automated tests for the new hosts and named AI controls, including checks that generic AI, Ask, and Search controls are not hidden.
 - Updated manual test steps and privacy/coverage documentation.
 
