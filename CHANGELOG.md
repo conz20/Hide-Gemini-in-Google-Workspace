@@ -30,11 +30,16 @@
 - Made title and tooltip values fallback labels for icon-only controls, so unrelated tooltip text no longer overrides an ordinary accessible name or visible action label.
 - Narrowed brand matching so an incidental sentence or button label that merely mentions Gemini or AI is not hidden unless it names a recognised AI action or is an exact AI/Gemini control label.
 - Added regression tests for accessible-name references, plain heading-led panels, tooltip priority and ordinary Gemini/AI mentions.
+- Extended the shared Workspace agent switch to cover the Gemini agent, personal/team/coworker minis, mini agents, invitation/mention controls and explicit delegation/handoff labels announced in December 2026.
+- Added Gmail AI Inbox sub-section detection for Suggested to-dos, Topics to catch up on, Bundled for you and Priority tasks.
+- Added Google Chat detection for automated Google Meet recap cards and meeting recap headings, while protecting ordinary user-written recap text.
+- Expanded unit and headless Chromium fixtures to cover the new Workspace agent, AI Inbox and Chat recap surfaces.
+- Made the package script copy and individually verify each required icon before creating the extension ZIP.
 - Added exact host permissions for the additional Google AI products rather than broad all-site access.
 - Documented the limitation that an extension cannot alter Chrome's native toolbar or internal Settings UI.
 - Expanded automated tests for new product features, independent switches, dedicated AI pages and ordinary actions.
 
-This is development work, not a public release. The manifest and package versions remain at `0.1.0` until a release is prepared and verified.
+This is development work, not a public release. The development manifest and package metadata are version `1.4.0`; `main` remains on the separate public `0.1.0` code until the draft pull request is reviewed and merged.
 
 ## 0.1.0 - Initial independent implementation
 
