@@ -371,3 +371,19 @@ test("prominently explains local page-data processing in the popup and full sett
     assert.ok(html.includes('href="' + policyUrl + '"'), filename + " must link to the privacy policy");
   }
 });
+
+test("discloses the official Google Flow Music host outside google domains", () => {
+  const root = join(__dirname, "..");
+  const privacy = readFileSync(join(root, "PRIVACY.md"), "utf8");
+  const listing = readFileSync(join(root, "STORE_LISTING.md"), "utf8");
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  for (const host of ["flowmusic.app", "www.flowmusic.app"]) {
+    assert.ok(privacy.includes(host), "Privacy policy must disclose " + host);
+    assert.ok(listing.includes(host), "Store listing must disclose " + host);
+    assert.ok(readme.includes(host), "README must disclose " + host);
+  }
+  for (const filename of ["popup.html", "options.html"]) {
+    const html = readFileSync(join(root, filename), "utf8");
+    assert.ok(html.includes("Google Flow Music"), filename + " must name Google Flow Music in the privacy notice");
+  }
+});
