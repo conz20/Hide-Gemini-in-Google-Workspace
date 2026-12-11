@@ -116,6 +116,14 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     await withTimeout(popup.waitForFunction(() => document.querySelectorAll("#features input[type=checkbox]").length === 88, { timeout: 15000 }), "Vivaldi feature switches render", 20000);
     assert.equal(await popup.$eval("#services input[type=checkbox]", (items) => items.length), 48);
     assert.equal(await popup.$eval("#features input[type=checkbox]", (items) => items.length), 88);
+    const groupToggles = await popup.$(".feature-group-toggle");
+    assert.ok(groupToggles.length >= 20, "Every feature category should have a dropdown group.");
+    assert.equal(await popup.$eval("#services svg.group-icon", (items) => items.length), 48);
+    assert.equal(await popup.$eval(".feature-group-toggle svg.group-icon", (items) => items.length), groupToggles.length);
+    await groupToggles[0].click();
+    assert.equal(await groupToggles[0].evaluate((element) => element.getAttribute("aria-expanded")), "false");
+    await groupToggles[0].click();
+    assert.equal(await groupToggles[0].evaluate((element) => element.getAttribute("aria-expanded")), "true");
     console.log("[vivaldi-test] popup ready with 48 services and 88 features");
     assert.equal(await popup.$eval(".privacy-notice", (element) => element.textContent.includes("page address")), true);
 
@@ -160,7 +168,9 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     await options.waitForFunction(() => document.querySelectorAll("#services input[type=checkbox]").length === 48, { timeout: 15000 });
     await options.waitForFunction(() => document.querySelectorAll("#features input[type=checkbox]").length === 88, { timeout: 15000 });
     assert.equal(await options.$eval("#services input[type=checkbox]", (items) => items.length), 48);
-    assert.equal(await options.$$eval("#features input[type=checkbox]", (items) => items.length), 88);
+    assert.equal(await options.$eval("#features input[type=checkbox]", (items) => items.length), 88);
+    assert.ok(await options.$eval(".feature-group-toggle", (items) => items.length) >= 20);
+    assert.equal(await options.$eval("#services svg.group-icon", (items) => items.length), 48);
     console.log("[vivaldi-test] popup, Gmail, Flow Music and options page checks passed.");
   } finally {
     if (browser) await browser.disconnect().catch(() => {});
