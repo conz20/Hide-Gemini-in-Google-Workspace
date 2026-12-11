@@ -28,7 +28,7 @@ async function launchVivaldiWithCdp(chromium, executablePath, userDataDir, exten
     "--remote-allow-origins=*",
     "--disable-extensions-except=" + extensionPath,
     "--load-extension=" + extensionPath
-  ], { stdio: ["ignore", "ignore", "pipe"], env: process.env });
+  ], { stdio: ["ignore", "ignore", "pipe"], env: process.env, detached: true });
 
   let stderr = "";
   browserProcess.stderr.on("data", (chunk) => {
@@ -62,12 +62,13 @@ async function launchVivaldiWithCdp(chromium, executablePath, userDataDir, exten
 }
 
 async function createVivaldiPage(context, port, url) {
-  const pagePromise = context.waitForEvent("page", { timeout: 15000 });
-  await new Promise((resolve, reject) => {
+  console.log("[browser-test] vivaldi-opening-target url=" + url);
+  const pagePromise = context.waitForEvent("page", { timeout: 15000 }).catch((error) => ({ error }));
+  const target = await new Promise((resolve, reject) => {
     const request = http.request({
       hostname: "127.0.0.1",
       port,
-      path: "/json/new?" + encodeURIComponent(url),
+      path: "/json/new?" + url,
       method: "PUT"
     }, (response) => {
       let body = "";
@@ -79,12 +80,12 @@ async function createVivaldiPage(context, port, url) {
           return;
         }
         try {
-          const target = JSON.parse(body);
-          if (!target.id || !target.webSocketDebuggerUrl) {
+          const parsed = JSON.parse(body);
+          if (!parsed.id || !parsed.webSocketDebuggerUrl) {
             reject(new Error("Vivaldi DevTools returned an invalid target for " + url + ": " + body));
             return;
           }
-          resolve(target);
+          resolve(parsed);
         } catch (error) {
           reject(new Error("Vivaldi DevTools returned invalid JSON for " + url + ": " + body, { cause: error }));
         }
@@ -94,7 +95,14 @@ async function createVivaldiPage(context, port, url) {
     request.on("error", reject);
     request.end();
   });
+
+  console.log("[browser-test] vivaldi-target-created id=" + target.id + " url=" + target.url);
   const page = await pagePromise;
+  if (page && page.error) {
+    throw new Error("Vivaldi target was created but Playwright did not attach to it. id=" + target.id +
+      " pages=" + JSON.stringify(context.pages().map((item) => item.url())), { cause: page.error });
+  }
+  console.log("[browser-test] vivaldi-page-attached url=" + page.url());
   await page.waitForLoadState("domcontentloaded", { timeout: 15000 }).catch(() => {});
   return page;
 }
@@ -374,7 +382,15 @@ test("loads the extension in the selected Chromium-based browser and verifies li
   } finally {
     if (browser) await browser.close().catch(() => {});
     else if (context) await context.close().catch(() => {});
-    if (browserProcess && browserProcess.exitCode === null) browserProcess.kill("SIGTERM");
-    fs.rmSync(userDataDir, { recursive: true, force: true });
+    if (browserProcess && browserProcess.pid) {
+      try { process.kill(-browserProcess.pid, "SIGTERM"); } catch {}
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      try { process.kill(-browserProcess.pid, "SIGKILL"); } catch {}
+    }
+    try {
+      fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    } catch (error) {
+      console.warn("Could not completely remove the temporary browser profile:", error.message);
+    }
   }
 });
