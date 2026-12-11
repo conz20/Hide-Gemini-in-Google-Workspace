@@ -4,17 +4,6 @@
   "short_name": "Hide Gemini",
   "version": "1.4.0",
   "description": "Hide Gemini and clearly labelled Google AI features across Google products.",
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "hide-gemini-google-workspace@conz20.github.io",
-      "strict_min_version": "128.0",
-      "data_collection_permissions": {
-        "required": [
-          "none"
-        ]
-      }
-    }
-  },
   "content_scripts": [
     {
       "matches": [
