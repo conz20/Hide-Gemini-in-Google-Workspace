@@ -24,7 +24,7 @@ The current `manifest.json` grants page access to these Google hosts:
 
 | Google service | Host coverage |
 |---|---|
-| Google Search | `www.google.com`, `google.com`, and the corresponding Australian `.com.au` hosts |
+| Google Search | Search homepage, `/search` results and `/ai` AI Mode routes on `google.com` and `google.com.au` (www and apex hosts) |
 | Gmail | `mail.google.com` |
 | Google Drive | `drive.google.com` |
 | Google Docs, Sheets and Slides | `docs.google.com` |
