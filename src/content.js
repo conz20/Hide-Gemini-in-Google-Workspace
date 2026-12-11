@@ -69,8 +69,8 @@
   }
 
   function loadSettings() {
-    if (!globalThis.chrome || !chrome.storage || !chrome.storage.local) { scan(document.documentElement); return; }
-    chrome.storage.local.get('hideGeminiSettings', (stored) => {
+    if (!globalThis.chrome || !chrome.storage || !chrome.storage.sync) { scan(document.documentElement); return; }
+    chrome.storage.sync.get('hideGeminiSettings', (stored) => {
       if (chrome.runtime && chrome.runtime.lastError) return;
       settings = Object.assign({ globalGemini: true, services: {} }, stored.hideGeminiSettings || {});
       settings.services = Object.assign({}, settings.services || {});
