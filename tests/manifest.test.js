@@ -13,7 +13,7 @@ test("uses Manifest V3 and the expected extension identity", () => {
   assert.equal(manifest.version, "0.1.0");
 });
 
-test("runs only on the explicitly listed Google Workspace sites", () => {
+test("runs only on the explicitly listed Google service sites", () => {
   const [contentScript] = manifest.content_scripts;
   assert.deepEqual(contentScript.matches, [
     "https://mail.google.com/*",
@@ -39,6 +39,9 @@ test("runs only on the explicitly listed Google Workspace sites", () => {
     "https://developers.google.com/*"
   ]);
   assert.equal(contentScript.matches.some((pattern) => pattern.includes("*://*")), false);
+  assert.equal(contentScript.matches.some((pattern) => pattern.startsWith("http://")), false);
+  assert.equal(contentScript.matches.every((pattern) => pattern.startsWith("https://")), true);
+  assert.equal(contentScript.matches.some((pattern) => pattern.includes("://*.")), false);
 });
 
 test("does not request extra API permissions or unrestricted host access", () => {
