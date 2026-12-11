@@ -22,15 +22,19 @@ The tests cover service-specific AI controls for Search, Gmail, Drive, Docs, She
 8. Refresh each page and confirm controls added after page load are also detected.
 9. Check the browser extension page for manifest or content-script errors.
 
-## Manual Firefox check (current 0.1.0 main-branch build)
+## Manual Firefox check (1.4.0 compatibility candidate)
 
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Choose **Load Temporary Add-on**.
-3. Select this repository's `manifest.json`.
-4. Repeat the expanded Google service checks above.
-5. Check the browser console for extension errors.
+Firefox cannot install the Chrome Web Store package directly. It uses Mozilla Add-ons and Mozilla's add-on signing process. The 1.4.0 manifest contains Gecko-specific metadata, but that alone does not prove full Firefox compatibility or approve a Firefox release.
 
-Firefox is not part of the planned 1.4.0 Chromium / Chrome Web Store release. Keep Firefox results separate from the six Chromium browser targets below.
+1. Use a separate Firefox test profile and the 1.4.0 development branch/package.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Choose **Load Temporary Add-on** and select the Firefox test package's `manifest.json`.
+4. Check for unsupported manifest keys or APIs, permission differences, popup/options-page errors and storage behaviour.
+5. Repeat the expanded Google service checks above, including dynamic page changes and ordinary controls that must remain visible.
+6. Check the browser console and extension manager for errors.
+7. Record the Firefox version, operating system, package revision, test date and pass/fail result.
+
+Do not list Firefox as a Chrome Web Store browser. Before public Firefox distribution, prepare and validate a Firefox-compatible package and submit it through Mozilla's signing/review process for Mozilla Add-ons (or another supported Mozilla-signed distribution channel). Keep Firefox results separate from the six Chrome Web Store targets.
 
 ## Manual checks for the planned 1.4.0 Chromium release
 
@@ -45,6 +49,18 @@ For each target browser:
 5. Repeat the Google service checks above, including dynamic page changes and normal controls that must remain visible.
 6. Check the browser's extension manager and developer console for manifest, permission, storage or content-script errors.
 7. Record pass/fail, screenshots or relevant error details. Do not mark a browser verified based only on its Chromium engine or its ability to install Chrome Web Store items.
+
+## Future browser compatibility checks (separate stores)
+
+These are future evaluation targets, not approved release browsers. They are not part of the six-browser Chrome Web Store release check.
+
+### Firefox and Firefox-family browsers
+
+Evaluate Firefox, Zen Browser, LibreWolf, Waterfox and Floorp separately. Where supported, start with the same Firefox-compatible WebExtension source, but check each browser's manifest handling, permissions, content-script injection, storage, popup/options pages and site access rules. Install through Mozilla Add-ons or a browser-supported local XPI/unpacked method as appropriate. Record the exact browser version, OS, package revision and result. Passing in Firefox does not automatically verify its forks or derivatives.
+
+### Apple Safari
+
+Safari requires a Safari Web Extension build packaged inside a macOS app. Use Apple's Web Extension conversion/packaging tools, then test in Safari on macOS. Check content scripts, permissions, toolbar popup, settings page and dynamic page changes. Public distribution requires an appropriately signed and notarized app and Apple's App Store or Developer ID distribution process. Do not treat the Chrome Web Store ZIP as a Safari installation package.
 
 ## Limits of current verification
 
