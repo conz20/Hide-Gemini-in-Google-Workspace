@@ -337,9 +337,11 @@
           ? element.querySelector("h1, h2, h3, h4, [role='heading']")
           : null;
         const headingText = normalizeText(heading && heading.textContent);
-        return headingText && !visibleText.startsWith(headingText)
-          ? normalizeText(headingText + " " + visibleText)
+        if (!headingText) return visibleText;
+        const contentAfterHeading = visibleText.startsWith(headingText)
+          ? visibleText.slice(headingText.length)
           : visibleText;
+        return normalizeText(headingText + " " + contentAfterHeading);
       }
     }
     const describedBy = referencedText(element, "aria-describedby");
