@@ -2,12 +2,13 @@ name: Validate extension
 
 on:
   push:
-    branches: [main, feature/in-popup-ai-toggles]
+    branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
-  group: validate-${{ github.workflow }}-${{ github.sha }}
+  group: validate-${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 permissions:
