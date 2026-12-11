@@ -13,7 +13,7 @@ This repository is completely independent. Its source code, issues, version hist
 - The extension is not yet a published Chrome Web Store product.
 - Automated tests are being expanded alongside the feature coverage. Current Google pages still require manual testing in each supported browser.
 
-## One popup, 50 individual switches
+## One popup, 54 individual switches
 
 The toolbar popup is one scrollable page. There is no separate settings page.
 
@@ -25,7 +25,7 @@ The toolbar popup is one scrollable page. There is no separate settings page.
 - Choices are stored with the browser's extension sync storage. The extension does not operate its own account or sync server.
 - Changes are applied to open supported Google pages without requiring a page refresh.
 
-The 50 switches cover:
+The 54 switches cover:
 
 | Google product | Individual controls |
 |---|---|
@@ -50,8 +50,9 @@ The 50 switches cover:
 | Google Developers and Analytics | AI coding help, AI summaries and Ask Advisor |
 | Google Vids | AI video creation, voiceovers, avatars, images, music and background removal |
 | Standalone Google AI apps | Gemini, NotebookLM, Google AI Studio and Google Labs |
+| Google Labs apps | Pomelli, Stitch, Opal and Jules (legacy; winding down in December 2026) |
 
-The standalone AI destinations are hidden behind a notice by default. Turn their individual switches off to open them normally.
+The standalone AI destinations are hidden behind a notice by default. Turn their individual switches off to open them normally. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service.
 
 ## How detection works
 
@@ -90,6 +91,10 @@ The current manifest grants access only to the listed Google hosts and Search ro
 | Google AI Studio | `aistudio.google.com` |
 | Google Labs | `labs.google` |
 | Google Vids | `vids.google.com` |
+| Pomelli | `labs.google.com` |
+| Stitch | `stitch.withgoogle.com` |
+| Opal | `opal.google` |
+| Jules (legacy) | `jules.google` |
 
 Google Search access is restricted to the homepage, `/search` and `/ai` routes on each listed domain. The extension does not receive broad access to all Google pages or unrelated sites. Google's [published Search domain list](https://www.google.com/supported_domains) may change.
 
