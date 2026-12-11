@@ -101,6 +101,7 @@ test("loads the extension in Chromium and verifies live feature and service swit
         "<span id=\"ai-feature-name\">AI-powered helper</span>" +
         "<button id=\"aria-labelled-ai\" aria-labelledby=\"ai-feature-name\"></button>" +
         "<section id=\"ai-overview\"><h2>AI Overview</h2><p>Generated search answer.</p></section>" +
+        "<div id=\"generic-ai-overview\"><div><h2>AI Overview</h2></div><p>Generated answer in a generic container.</p></div>" +
         "<section id=\"gemini-news\"><h2>Gemini news</h2><p>Ordinary article content.</p></section>" +
         "<button id=\"dynamic-control\">Save</button>" +
         "<button id=\"normal-reply\">Reply</button></body></html>"
@@ -120,10 +121,11 @@ test("loads the extension in Chromium and verifies live feature and service swit
     const iconAi = gmail.locator("#icon-ai");
     const ariaLabelledAi = gmail.locator("#aria-labelled-ai");
     const aiOverview = gmail.locator("#ai-overview");
+    const genericAiOverview = gmail.locator("#generic-ai-overview");
     const ordinaryTooltip = gmail.locator("#ordinary-tooltip");
     const ordinaryGeminiNews = gmail.locator("#gemini-news");
     const dynamicControl = gmail.locator("#dynamic-control");
-    for (const control of [iconAi, ariaLabelledAi, aiOverview]) {
+    for (const control of [iconAi, ariaLabelledAi, aiOverview, genericAiOverview]) {
       await gmail.waitForFunction((id) => {
         const element = document.querySelector(id);
         return element && element.getAttribute("data-hide-gemini-google-workspace") === "true";
