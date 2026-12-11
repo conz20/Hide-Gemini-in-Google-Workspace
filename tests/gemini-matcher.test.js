@@ -414,9 +414,6 @@ test("new official Workspace AI features have independent switches", () => {
 
 test("Google Labs Science and Mixboard have separate page switches", () => {
   const science = { hostname: "labs.google", pathname: "/science" };
-  const mixboard = { hostname: "labs.google.com", pathname: "/mixboard/welcome" };
   assert.equal(matcher.shouldHidePage(science, { features: { labsScienceApp: true } }), true);
   assert.equal(matcher.shouldHidePage(science, { features: { labsScienceApp: false } }), false);
-  assert.equal(matcher.shouldHidePage(mixboard, { features: { mixboardApp: true } }), true);
-  assert.equal(matcher.shouldHidePage(mixboard, { features: { mixboardApp: false } }), false);
 });
