@@ -10,12 +10,13 @@ Thank you for helping improve Hide Gemini in Google Workspace.
 
 ## Browser and interface scope
 
-- The intended desktop browser codebase is Chromium Manifest V3, with Chrome as the primary target and Microsoft Edge, Brave, Vivaldi, Opera and Opera GX as intended compatibility targets.
-- Arc is not a target. Do not claim compatibility for any browser until it has been manually tested.
-- The extension has one scrollable toolbar popup. Do not add a separate options page unless the project scope is deliberately changed and documented.
-- Keep the master **Hide all AI** switch, service-level switches and individual feature switches consistent. On means hide; off means show. A service switch must take precedence without erasing the user's individual feature choices.
-- Keep feature IDs unique and keep all 87 feature switches and 48 service/app switches aligned across `popup.js`, `src/gemini-matcher.js` and the automated tests.
+- The planned desktop codebase is Chromium Manifest V3, with Chrome as the primary target and Microsoft Edge, Brave, Vivaldi, Opera and Opera GX as intended compatibility targets.
+- The planned public listing is the Google Chrome Web Store. Arc is not a target. Do not claim browser compatibility until it has been tested in that browser.
+- The toolbar popup is the quick-control page. The full-size `options.html` page is the dedicated settings page. Both must use the same settings and remain consistent when either page changes a preference.
+- Keep the master **Hide all AI** switch, service-level switches and individual feature switches consistent. On means hide; off means show. A service switch takes precedence without erasing the user's individual feature choices.
+- Keep all 48 service/app switch IDs and all 87 individual feature switch IDs unique and aligned across `popup.js`, `src/gemini-matcher.js` and the automated tests.
 - Preserve ordinary Calendar meeting titles, invitations and RSVP actions.
+- The manifest retains Gecko metadata, but do not claim Firefox support or plan a Firefox store release without a deliberate scope decision and browser validation.
 
 ## Before making a change
 
@@ -28,13 +29,19 @@ Thank you for helping improve Hide Gemini in Google Workspace.
 
 ## Preferences and privacy
 
-The popup stores the on/off service and feature settings under one extension settings key. Use the existing storage adapter: browser sync storage when it is available, with a local extension-storage fallback. Do not add any other stored data without a documented requirement and privacy review. In browsers using local storage, preferences remain in that browser profile and are not synchronised between browsers or devices.
+The popup and options page store only the user's service and feature on/off preferences under the extension settings key. Use the existing storage adapter: browser sync storage when it is available, with a local extension-storage fallback. Do not add any other stored data without a documented requirement and privacy review. In browsers using local storage, preferences remain in that browser profile and are not synchronised between browsers or devices.
 
 Do not add code that sends page content, emails, documents, chat messages, calendar events, files, photos or account details to an extension server.
 
-## Development and tests
+## Versioning and releases
 
-Use Node.js 20 or newer. No third-party npm packages are required.
+The development branch currently declares version `1.4.0` in `manifest.json` and `package.json`. This is a development version, not a public store release.
+
+Do not change the version or describe the extension as published unless the source, manifest, package metadata, changelog, README, store listing and release package have been reviewed and updated together. Store approval must not be claimed before it is granted.
+
+## Development and checks
+
+Use Node.js 20 or newer. No third-party npm packages are required for the extension itself.
 
 Run the automated suite:
 
@@ -42,7 +49,13 @@ Run the automated suite:
 npm test
 ```
 
-Run JavaScript syntax checks:
+Build and verify the Chrome Web Store package:
+
+```sh
+npm run package
+```
+
+Run JavaScript and packaging-script syntax checks:
 
 ```sh
 node --check src/storage.js
@@ -52,14 +65,16 @@ node --check popup.js
 node --check tests/storage.test.js
 node --check tests/gemini-matcher.test.js
 node --check tests/manifest.test.js
+node --check tests/browser-extension.test.js
+bash -n scripts/package.sh
 ```
 
-GitHub Actions runs these checks on GitHub-hosted Ubuntu runners using Node.js 26. The package declares Node.js 20 or newer for local development.
+GitHub Actions runs syntax checks, tests, packaging and a headless Chromium smoke test on GitHub-hosted runners using Node.js 26. A passing automated run does not replace manual testing of live Google pages.
 
-Automated tests do not replace manual checks. Test the popup, preference persistence, live updates on open pages, the affected Google services and each intended browser that can be accessed. Record browser versions and results; mark untested browsers clearly.
+Before describing compatibility as verified, manually test the popup, full settings page, preference persistence, live updates on open pages, supported Google services and each intended browser. Record browser versions and results; mark untested browsers clearly.
 
 ## Pull requests
 
-Include the affected service and page route, expected and actual behaviour, why the change is needed, permission and privacy impacts, automated test results, and manual browser versions tested. Provide a minimal reproduction for bugs without including private account content.
+Include the affected service and page route, expected and actual behaviour, why the change is needed, permission and privacy impacts, automated test results, package result, and manual browser versions tested. Provide a minimal reproduction for bugs without including private account content.
 
-Do not change the extension version or describe a public release unless the implementation, manifest, package metadata, documentation and release files are updated consistently and the relevant release checks are complete.
+Keep pull requests focused. State clearly when a check or browser has not been tested. Do not describe a public release or store approval unless it has actually happened.
