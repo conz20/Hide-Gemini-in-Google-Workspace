@@ -254,6 +254,17 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(await optionsPage.locator("#features input[type=checkbox]").count(), 88);
     assert.equal(await optionsPage.locator("#feature-compose").isChecked(), true);
     assert.equal(await optionsPage.locator(".privacy-notice").count(), 1);
+    const optionsGroupToggles = optionsPage.locator(".feature-group-toggle");
+    assert.ok(await optionsGroupToggles.count() >= 20);
+    assert.equal(await optionsPage.locator("#services svg.group-icon").count(), 48);
+    const firstOptionsGroup = optionsGroupToggles.first();
+    const firstOptionsContentId = await firstOptionsGroup.getAttribute("aria-controls");
+    await firstOptionsGroup.click();
+    assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "false");
+    assert.equal(await optionsPage.locator("#" + firstOptionsContentId).isVisible(), false);
+    await firstOptionsGroup.click();
+    assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "true");
+    assert.equal(await optionsPage.locator("#" + firstOptionsContentId).isVisible(), true);
 
     if (process.env.CAPTURE_STORE_SCREENSHOTS === "1") {
       const screenshotDir = process.env.STORE_SCREENSHOT_DIR || path.join(extensionPath, "dist", "store-screenshots");
