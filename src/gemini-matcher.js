@@ -184,7 +184,10 @@
   ]);
 
   const COLAB_PATTERNS = Object.freeze([
-    /\bGemini\b/i, /\bColab\s+AI\b/i, /\bAI\s+autocomplete\b/i,
+    /\bGemini\b/i,
+    /\bGemini\s+agents?\b/i,
+    /\bMinis\b/i,
+    /\bSpecialized\s+coworker\s+agents?\b/i, /\bColab\s+AI\b/i, /\bAI\s+autocomplete\b/i,
     /\bAI[-\s]+enabled\s+autocompletions?\b/i, /\bHelp\s+me\s+code\b/i,
     /\bExplain\s+code\b/i, /\bGenerate\s+code\b/i, /\bFix\s+errors?\b/i,
     /\bData\s+Science\s+Agent\b/i, /\bAI[-\s]+first\s+Colab\b/i
