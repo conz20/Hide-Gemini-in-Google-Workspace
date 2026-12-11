@@ -4,10 +4,18 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const matcher = require("../src/gemini-matcher.js");
 
-function makeElement({ tagName = "DIV", role = null, attributes = {}, textContent = "" } = {}) {
+function makeElement({ tagName = "DIV", role = null, attributes = {}, textContent = "", references = {}, heading = null } = {}) {
   return {
     tagName,
     textContent,
+    ownerDocument: {
+      getElementById(id) {
+        return Object.prototype.hasOwnProperty.call(references, id) ? references[id] : null;
+      }
+    },
+    querySelector() {
+      return heading;
+    },
     getAttribute(name) {
       if (name === "role" && role !== null) return role;
       return Object.prototype.hasOwnProperty.call(attributes, name) ? attributes[name] : null;
@@ -478,3 +486,79 @@ test("the Gemini agent and Workspace minis switch controls the new cross-app age
     }
   }
 });
+
+test("detects panels through ARIA references and plain heading-led answer cards", () => {
+  const search = on("www.google.com", "/search");
+  const linkedPanel = makeElement({
+    tagName: "DIV",
+    attributes: { "aria-labelledby": "overview-title" },
+    references: { "overview-title": { textContent: "AI Overview" } },
+    textContent: "AI Overview An AI-generated answer to the search."
+  });
+  assert.equal(matcher.shouldHideElement(linkedPanel, search), true);
+
+  const plainSection = makeElement({
+    tagName: "SECTION",
+    textContent: "AI Overview\nAn AI-generated answer to the search."
+  });
+  assert.equal(matcher.shouldHideElement(plainSection, search), true);
+
+  const nestedHeadingPanel = makeElement({
+    tagName: "ARTICLE",
+    textContent: "A generated response with supporting links.",
+    heading: { textContent: "AI-generated answer" }
+  });
+  assert.equal(matcher.shouldHideElement(nestedHeadingPanel, search), true);
+
+  const ordinaryArticle = makeElement({
+    tagName: "ARTICLE",
+    textContent: "This article mentions Gemini in a discussion of Google products."
+  });
+  assert.equal(matcher.shouldHideElement(ordinaryArticle, search), false);
+});
+
+test("uses accessible names first and only falls back to tooltips for icon-only controls", () => {
+  const docs = on("docs.google.com", "/document/d/abc/edit");
+  const iconOnly = makeElement({
+    tagName: "BUTTON",
+    attributes: { title: "Ask Gemini" }
+  });
+  assert.equal(matcher.shouldHideElement(iconOnly, docs), true);
+
+  const ordinaryButtonWithTooltip = makeElement({
+    tagName: "BUTTON",
+    textContent: "Save",
+    attributes: { title: "Gemini" }
+  });
+  assert.equal(matcher.shouldHideElement(ordinaryButtonWithTooltip, docs), false);
+
+  const labelledOrdinaryButton = makeElement({
+    tagName: "BUTTON",
+    textContent: "Save",
+    attributes: { "aria-label": "Save", "data-tooltip": "Ask Gemini" }
+  });
+  assert.equal(matcher.shouldHideElement(labelledOrdinaryButton, docs), false);
+
+  const describedIcon = makeElement({
+    tagName: "BUTTON",
+    attributes: { "aria-describedby": "ai-help" },
+    references: { "ai-help": { textContent: "AI-powered writing assistant" } }
+  });
+  assert.equal(matcher.shouldHideElement(describedIcon, docs), true);
+});
+
+test("does not hide controls merely because ordinary text mentions Gemini or AI", () => {
+  const docs = on("docs.google.com", "/document/d/abc/edit");
+  for (const label of [
+    "Read about Gemini",
+    "Gemini news",
+    "Open the article about AI",
+    "Save this Gemini reference"
+  ]) {
+    assert.equal(button(label, docs), false, label);
+  }
+  assert.equal(button("Gemini", docs), true);
+  assert.equal(button("Ask Gemini", docs), true);
+  assert.equal(button("AI", docs), true);
+});
+
