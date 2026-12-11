@@ -5,6 +5,7 @@
   if (!matcher || !document.documentElement) return;
 
   const HIDDEN_ATTRIBUTE = "data-hide-gemini-google-workspace";
+  const HIDDEN_PAGE_ATTRIBUTE = "data-hide-google-ai-page";
   const PAGE_CONTEXT = Object.freeze({
     hostname: globalThis.location ? globalThis.location.hostname : "",
     pathname: globalThis.location ? globalThis.location.pathname : "/"
@@ -44,6 +45,13 @@
 
   let settings = { globalGemini: true, services: {} };
 
+  function updatePageVisibility() {
+    const shouldHidePage = typeof matcher.shouldHidePage === "function" &&
+      matcher.shouldHidePage(PAGE_CONTEXT, settings);
+    if (shouldHidePage) document.documentElement.setAttribute(HIDDEN_PAGE_ATTRIBUTE, "true");
+    else document.documentElement.removeAttribute(HIDDEN_PAGE_ATTRIBUTE);
+  }
+
   function updateElement(element) {
     if (!element || element.nodeType !== Node.ELEMENT_NODE) return;
 
@@ -69,18 +77,24 @@
   }
 
   function loadSettings() {
-    if (!globalThis.chrome || !chrome.storage || !chrome.storage.sync) { scan(document.documentElement); return; }
+    if (!globalThis.chrome || !chrome.storage || !chrome.storage.sync) {
+      updatePageVisibility();
+      scan(document.documentElement);
+      return;
+    }
     chrome.storage.sync.get('hideGeminiSettings', (stored) => {
       if (chrome.runtime && chrome.runtime.lastError) return;
       settings = Object.assign({ globalGemini: true, services: {} }, stored.hideGeminiSettings || {});
       settings.services = Object.assign({}, settings.services || {});
+      settings.features = Object.assign({}, settings.features || {});
+      updatePageVisibility();
       scan(document.documentElement);
     });
   }
   loadSettings();
   if (globalThis.chrome && chrome.storage && chrome.storage.onChanged) {
     chrome.storage.onChanged.addListener((changes, area) => {
-      if (area !== 'local' || !changes.hideGeminiSettings) return;
+      if (area !== 'sync' || !changes.hideGeminiSettings) return;
       settings = Object.assign({ globalGemini: true, services: {} }, changes.hideGeminiSettings.newValue || {});
       settings.services = Object.assign({}, settings.services || {});
       scan(document.documentElement);
