@@ -2,11 +2,13 @@
   "use strict";
 
   const matcher = globalThis.HideGeminiMatcher;
-  if (!matcher || !document.documentElement) {
-    return;
-  }
+  if (!matcher || !document.documentElement) return;
 
   const HIDDEN_ATTRIBUTE = "data-hide-gemini-google-workspace";
+  const PAGE_CONTEXT = Object.freeze({
+    hostname: globalThis.location ? globalThis.location.hostname : "",
+    pathname: globalThis.location ? globalThis.location.pathname : "/"
+  });
   const OBSERVED_ATTRIBUTES = [
     "aria-label",
     "title",
@@ -22,7 +24,17 @@
     '[role="link"]',
     '[role="menuitem"]',
     '[role="menuitemcheckbox"]',
+    '[role="menuitemradio"]',
     '[role="tab"]',
+    '[role="combobox"]',
+    '[role="option"]',
+    '[role="switch"]',
+    '[role="region"]',
+    '[role="dialog"]',
+    '[role="alertdialog"]',
+    '[role="complementary"]',
+    "section",
+    "aside",
     "[aria-label]",
     "[title]",
     "[data-tooltip]",
@@ -31,35 +43,26 @@
   ].join(",");
 
   function updateElement(element) {
-    if (!element || element.nodeType !== Node.ELEMENT_NODE) {
-      return;
-    }
+    if (!element || element.nodeType !== Node.ELEMENT_NODE) return;
 
-    if (matcher.shouldHideElement(element)) {
+    if (matcher.shouldHideElement(element, PAGE_CONTEXT)) {
       if (element.getAttribute(HIDDEN_ATTRIBUTE) !== "true") {
         element.setAttribute(HIDDEN_ATTRIBUTE, "true");
       }
       return;
     }
 
-    if (element.hasAttribute(HIDDEN_ATTRIBUTE)) {
-      element.removeAttribute(HIDDEN_ATTRIBUTE);
-    }
+    if (element.hasAttribute(HIDDEN_ATTRIBUTE)) element.removeAttribute(HIDDEN_ATTRIBUTE);
   }
 
   function scan(root) {
-    if (!root || root.nodeType !== Node.ELEMENT_NODE) {
-      return;
-    }
-
+    if (!root || root.nodeType !== Node.ELEMENT_NODE) return;
     updateElement(root);
     root.querySelectorAll(CANDIDATE_SELECTOR).forEach(updateElement);
   }
 
   function nearestCandidate(element) {
-    if (!element || element.nodeType !== Node.ELEMENT_NODE) {
-      return null;
-    }
+    if (!element || element.nodeType !== Node.ELEMENT_NODE) return null;
     return element.closest(CANDIDATE_SELECTOR) || element;
   }
 
@@ -71,9 +74,7 @@
     for (const record of records) {
       if (record.type === "childList") {
         for (const addedNode of record.addedNodes) {
-          if (addedNode.nodeType === Node.ELEMENT_NODE) {
-            rootsToScan.add(addedNode);
-          }
+          if (addedNode.nodeType === Node.ELEMENT_NODE) rootsToScan.add(addedNode);
         }
         const parent = nearestCandidate(record.target.nodeType === Node.ELEMENT_NODE
           ? record.target
