@@ -1,7 +1,15 @@
 (function initialiseGeminiMatcher(root) {
   "use strict";
 
-  const GEMINI_WORD = /\bgemini\b/i;
+  const HIDDEN_FEATURE_PATTERNS = Object.freeze([
+    /\bgemini\b/i,
+    /\bAI\s+Mode\b/i,
+    /\bAI\s+Overviews?\b/i,
+    /\bAsk\s+YouTube\b/i,
+    /\bSide\s+Panel\s+Chat\b/i,
+    /\bCode\s+Explain\b/i,
+    /\bSearch\s+Summaries?\b/i
+  ]);
   const LABEL_ATTRIBUTES = Object.freeze([
     "aria-label",
     "title",
@@ -24,8 +32,9 @@
     return element.getAttribute(name);
   }
 
-  function containsGeminiWord(value) {
-    return GEMINI_WORD.test(String(value == null ? "" : value).replace(/\s+/g, " ").trim());
+  function containsHiddenFeature(value) {
+    const text = String(value == null ? "" : value).replace(/\s+/g, " ").trim();
+    return HIDDEN_FEATURE_PATTERNS.some((pattern) => pattern.test(text));
   }
 
   function isInteractive(element) {
@@ -40,12 +49,12 @@
     }
 
     for (const attribute of LABEL_ATTRIBUTES) {
-      if (containsGeminiWord(readAttribute(element, attribute))) {
+      if (containsHiddenFeature(readAttribute(element, attribute))) {
         return true;
       }
     }
 
-    return isInteractive(element) && containsGeminiWord(element.textContent);
+    return isInteractive(element) && containsHiddenFeature(element.textContent);
   }
 
   const api = Object.freeze({
