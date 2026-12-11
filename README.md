@@ -7,14 +7,14 @@ This repository is separate from every other project. Its source code, version n
 ## Current version and release status
 
 - **Repository version: `0.1.0`** — this is the version currently declared by both `manifest.json` and `package.json`.
-- **Planned specification: `1.4.0`** — the separate 1.4.0 handoff describes a more extensive implementation with individual feature switches, an options page, Google Search support, and additional targeted hiding rules. Those features are not yet present in the current repository implementation.
+- **Planned specification: `1.4.0`** — the separate 1.4.0 handoff describes 12 individually configurable feature switches, an options page, and further per-site controls. This coverage expansion adds several named AI controls, but those settings and the full 1.4.0 specification are not yet implemented.
 - The README deliberately reports the version that the checked-in application actually uses. Do not describe this repository as version 1.4.0 until the implementation, manifest, package metadata, tests, and release files have all been brought into agreement.
 
 The current code is an early development build. It is **not yet verified as ready for public Chrome Web Store or Firefox Add-ons publication**. Automated tests are available, but current browser-interface coverage still needs manual verification.
 
 ## What the current implementation does
 
-The content script checks interactive page controls for the word “Gemini” in their accessible labels, titles, tooltips, or visible text. Matching controls are hidden with a dedicated CSS attribute.
+The content script checks page-control accessible labels, titles, tooltips, and interactive text. It hides controls that identify Gemini directly and a small set of documented Gemini-powered controls that use different names: Google Search **AI Mode** and **AI Overviews**; YouTube **Ask YouTube**; YouTube Studio **Ask Studio**; Analytics and Google Ads **Ask Advisor/Ask Adviser**; and Google Developers **Side Panel Chat**, **Code Explain**, and **Search Summaries**. Generic controls such as “AI”, “Ask”, or “Search” are not hidden by themselves. Matching controls are hidden with a dedicated CSS attribute.
 
 The content script also watches page changes so matching controls added or updated after the initial scan can be detected.
 
@@ -22,8 +22,9 @@ The content script also watches page changes so matching controls added or updat
 
 The current `manifest.json` grants page access to these Google hosts:
 
-| Google service | Host |
+| Google service | Host coverage |
 |---|---|
+| Google Search | Search homepage, `/search` results and `/ai` AI Mode routes on `google.com` and `google.com.au` (www and apex hosts) |
 | Gmail | `mail.google.com` |
 | Google Drive | `drive.google.com` |
 | Google Docs, Sheets and Slides | `docs.google.com` |
@@ -33,22 +34,16 @@ The current `manifest.json` grants page access to these Google hosts:
 | Google Keep | `keep.google.com` |
 | Google Sites | `sites.google.com` |
 | Google Forms | `forms.google.com` |
+| YouTube | `www.youtube.com`, `youtube.com`, `m.youtube.com` |
+| YouTube Studio | `studio.youtube.com` |
+| Google Analytics | `analytics.google.com` |
+| Google Ads | `ads.google.com` |
+| Google Cloud Console | `console.cloud.google.com` |
+| Google Developers | `developers.google.com` |
 
-The current implementation uses broad Gemini-label matching on these hosts. It does not yet provide the 12 individually configurable switches or the dedicated CSS selectors described in the 1.4.0 handoff.
+This branch expands the manifest from 9 existing Google service host groups to 16 service groups, covering all 14 services in the requested list while preserving Calendar, Keep, Sites, and Forms. Google Search is limited to Google's named Search domains rather than all websites; Google account sign-in pages and unrelated third-party sites are not added.
 
-### Planned coverage — not yet implemented
-
-The 1.4.0 handoff also identifies Google Search and the following additional Google product areas for consideration:
-
-- Google Search
-- YouTube
-- YouTube Studio
-- Google Analytics
-- Google Ads
-- Google Cloud Console
-- Google Developers
-
-These are not claimed as supported by the current manifest. Each site must be assessed and deliberately added with appropriately limited host permissions and tested selectors before it is advertised as supported.
+The 1.4.0 handoff's 12 individually configurable switches and options page are still separate work and are not claimed as implemented here.
 
 ## Install for local testing
 
@@ -92,9 +87,9 @@ Additional manual browser checks are documented in [TESTING.md](TESTING.md). Con
 ## Known limitations
 
 - Google can change its interface, labels, tooltips, and page structure at any time.
-- A Gemini control that does not expose a matching label or text may not be detected.
+- A control whose accessible label, tooltip, title, or interactive text does not include one of the recognised feature names may not be detected. Some AI response panels are page content rather than controls and are not removed by this matcher.
 - Broad text matching can hide a control whose label contains “Gemini” even if that particular control is not an AI action; selectors and behaviour need ongoing review.
-- The current implementation does not provide per-feature settings, an options page, instant user-controlled toggles, or the dedicated Google Search hiding rules described in the 1.4.0 handoff.
+- The current implementation does not provide per-feature settings, an options page, or instant user-controlled toggles. Those remain separate from this host-coverage expansion.
 - Automated tests cannot prove that every current Google interface variant is correctly handled. Chrome and Firefox manual testing is required.
 - Hiding a page control does not disable Gemini in a Google account, change Google's services, or alter data stored by Google.
 
