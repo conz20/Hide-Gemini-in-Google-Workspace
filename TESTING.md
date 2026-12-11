@@ -50,6 +50,18 @@ For each target browser:
 6. Check the browser's extension manager and developer console for manifest, permission, storage or content-script errors.
 7. Record pass/fail, screenshots or relevant error details. Do not mark a browser verified based only on its Chromium engine or its ability to install Chrome Web Store items.
 
+## Future browser compatibility checks (separate stores)
+
+These are future evaluation targets, not approved release browsers. They are not part of the six-browser Chrome Web Store release check.
+
+### Firefox and Firefox-family browsers
+
+Evaluate Firefox, Zen Browser, LibreWolf, Waterfox and Floorp separately. Where supported, start with the same Firefox-compatible WebExtension source, but check each browser's manifest handling, permissions, content-script injection, storage, popup/options pages and site access rules. Install through Mozilla Add-ons or a browser-supported local XPI/unpacked method as appropriate. Record the exact browser version, OS, package revision and result. Passing in Firefox does not automatically verify its forks or derivatives.
+
+### Apple Safari
+
+Safari requires a Safari Web Extension build packaged inside a macOS app. Use Apple's Web Extension conversion/packaging tools, then test in Safari on macOS. Check content scripts, permissions, toolbar popup, settings page and dynamic page changes. Public distribution requires an appropriately signed and notarized app and Apple's App Store or Developer ID distribution process. Do not treat the Chrome Web Store ZIP as a Safari installation package.
+
 ## Limits of current verification
 
 Automated tests and the headless Chromium smoke test do not prove that every current Google interface variant has been recognised, or that the extension works in every Chromium browser. Some AI response panels do not expose a stable heading or accessible label and may remain visible. Google changes its interface over time. Manual checks in each intended desktop browser are required before calling the release fully verified.
