@@ -8,7 +8,7 @@ This repository is completely independent. Its source code, issues, version hist
 
 ## Current status
 
-- Repository version: \`0.1.0\`.
+- Repository version: `0.1.0`.
 - The expanded AI catalogue and popup controls are being developed in the open pull request linked below.
 - The extension is not yet a published Chrome Web Store product.
 - Automated tests are being expanded alongside the feature coverage. Current Google pages still require manual testing in each supported browser.
@@ -67,31 +67,31 @@ The current manifest grants access only to the listed Google hosts and Search ro
 
 | Google product | Website coverage |
 |---|---|
-| Google Search | Search homepage, \`/search\` and \`/ai\` routes on the 187 domains in Google's published supported-domain list, apex and \`www\` hosts |
-| Gmail | \`mail.google.com\` |
-| Drive | \`drive.google.com\` |
-| Docs, Sheets and Slides | \`docs.google.com\` |
-| Calendar | \`calendar.google.com\` |
-| Meet | \`meet.google.com\` |
-| Chat | \`chat.google.com\` |
-| Keep | \`keep.google.com\` |
-| Sites | \`sites.google.com\` |
-| Forms | \`forms.google.com\` |
-| YouTube | \`youtube.com\`, \`www.youtube.com\`, \`m.youtube.com\` |
-| YouTube Studio | \`studio.youtube.com\` |
-| Google Analytics | \`analytics.google.com\` |
-| Google Ads | \`ads.google.com\` |
-| Google Cloud Console | \`console.cloud.google.com\` |
-| Google Developers | \`developers.google.com\` |
-| Google Maps | \`maps.google.com\` |
-| Google Photos | \`photos.google.com\` |
-| Gemini | \`gemini.google.com\` |
-| NotebookLM | \`notebooklm.google.com\` |
-| Google AI Studio | \`aistudio.google.com\` |
-| Google Labs | \`labs.google\` |
-| Google Vids | \`vids.google.com\` |
+| Google Search | Search homepage, `/search` and `/ai` routes on the 187 domains in Google's published supported-domain list, apex and `www` hosts |
+| Gmail | `mail.google.com` |
+| Drive | `drive.google.com` |
+| Docs, Sheets and Slides | `docs.google.com` |
+| Calendar | `calendar.google.com` |
+| Meet | `meet.google.com` |
+| Chat | `chat.google.com` |
+| Keep | `keep.google.com` |
+| Sites | `sites.google.com` |
+| Forms | `forms.google.com` |
+| YouTube | `youtube.com`, `www.youtube.com`, `m.youtube.com` |
+| YouTube Studio | `studio.youtube.com` |
+| Google Analytics | `analytics.google.com` |
+| Google Ads | `ads.google.com` |
+| Google Cloud Console | `console.cloud.google.com` |
+| Google Developers | `developers.google.com` |
+| Google Maps | `maps.google.com` |
+| Google Photos | `photos.google.com` |
+| Gemini | `gemini.google.com` |
+| NotebookLM | `notebooklm.google.com` |
+| Google AI Studio | `aistudio.google.com` |
+| Google Labs | `labs.google` |
+| Google Vids | `vids.google.com` |
 
-Google Search access is restricted to the homepage, \`/search\` and \`/ai\` routes on each listed domain. The extension does not receive broad access to all Google pages or unrelated sites. Google's [published Search domain list](https://www.google.com/supported_domains) may change.
+Google Search access is restricted to the homepage, `/search` and `/ai` routes on each listed domain. The extension does not receive broad access to all Google pages or unrelated sites. Google's [published Search domain list](https://www.google.com/supported_domains) may change.
 
 ## Chrome's built-in Gemini controls
 
@@ -109,18 +109,18 @@ Google's instructions are in [Manage Gemini in Chrome](https://support.google.co
 ## Install for local testing in Chrome
 
 1. Download or clone this repository.
-2. Open \`chrome://extensions\`.
+2. Open `chrome://extensions`.
 3. Turn on **Developer mode**.
 4. Select **Load unpacked**.
-5. Choose the repository folder containing \`manifest.json\`.
+5. Choose the repository folder containing `manifest.json`.
 
 The published product is planned as one free Google Chrome Web Store listing. Other Chromium browsers may use the same extension package, but their installation prompts and compatibility must be checked separately.
 
 ## Privacy and permissions
 
-The extension requests only the browser's \`storage\` permission for the popup preferences. It does not operate a project account, subscription, telemetry, advertising, analytics, crash reporting or remote AI service. It does not send page text, emails, documents, messages or files to an extension server.
+The extension requests only the browser's `storage` permission for the popup preferences. It does not operate a project account, subscription, telemetry, advertising, analytics, crash reporting or remote AI service. It does not send page text, emails, documents, messages or files to an extension server.
 
-The browser manages \`chrome.storage.sync\`. When browser extension sync is enabled, the browser may sync the small settings object between the user's browser profiles. The extension itself does not make network requests or run remotely hosted code.
+The browser manages `chrome.storage.sync`. When browser extension sync is enabled, the browser may sync the small settings object between the user's browser profiles. The extension itself does not make network requests or run remotely hosted code.
 
 See [PRIVACY.md](PRIVACY.md) for details.
 
@@ -130,9 +130,9 @@ No third-party npm packages are required. Use Node.js 20 or newer.
 
 Run the automated checks:
 
-\`\`\`sh
+```sh
 npm test
-\`\`\`
+```
 
 The GitHub Actions workflow checks JavaScript syntax and runs the tests. Manual checks for the popup, all feature groups, dedicated AI pages and browser compatibility are documented in [TESTING.md](TESTING.md).
 
