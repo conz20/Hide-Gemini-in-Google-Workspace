@@ -164,7 +164,7 @@ Run the automated checks:
 npm test
 ```
 
-The GitHub Actions workflow checks JavaScript syntax, runs the unit tests, packages the extension, and launches it in headless Chromium to check the popup, options page and live feature/service switches against a local Google-page fixture. This automation does not replace testing the live Google interfaces in each intended browser. See [TESTING.md](TESTING.md).
+The GitHub Actions workflow checks JavaScript syntax, runs the unit tests, packages the extension, and launches it in headless Chromium to check the popup, options page and live feature/service switches against a local Google-page fixture. The fixture is synthetic: it does not sign in to Google or test live Google pages, and it must not be treated as proof of live-site detection. Manual testing in the intended browsers is still required. See [TESTING.md](TESTING.md).
 
 ## Important limitations
 
