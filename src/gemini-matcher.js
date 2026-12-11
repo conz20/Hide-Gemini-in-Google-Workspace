@@ -14,6 +14,9 @@
   // controls, interactive elements and semantic panels - not ordinary prose.
   const GLOBAL_AI_PATTERNS = Object.freeze([
     /\bgemini\b/i,
+    /\bGemini\s+agents?\b/i,
+    /\bMinis\b/i,
+    /\bSpecialized\s+coworker\s+agents?\b/i,
     /\bartificial intelligence\b/i,
     /\bAI\b/i,
     /\bAI[-\s]*(?:powered|generated|assisted|driven|enabled|based|enhanced)\b/i,
