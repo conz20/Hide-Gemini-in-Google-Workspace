@@ -1167,7 +1167,15 @@
         "https://labs.google.com/*",
         "https://jules.google/*",
         "https://stitch.withgoogle.com/*",
-        "https://opal.google/*"
+        "https://opal.google/*",
+        "https://voice.google.com/*",
+        "https://studio.workspace.google.com/*",
+        "https://flow.google/*",
+        "https://flowmusic.app/*",
+        "https://www.flowmusic.app/*",
+        "https://stax.withgoogle.com/*",
+        "https://learnyourway.withgoogle.com/*",
+        "https://research.google.com/p/vantage*"
       ],
       "js": [
         "src/gemini-matcher.js",
