@@ -6,10 +6,14 @@
 
   const HIDDEN_ATTRIBUTE = "data-hide-gemini-google-workspace";
   const HIDDEN_PAGE_ATTRIBUTE = "data-hide-google-ai-page";
-  const PAGE_CONTEXT = Object.freeze({
-    hostname: globalThis.location ? globalThis.location.hostname : "",
-    pathname: globalThis.location ? globalThis.location.pathname : "/"
-  });
+  function getPageContext() {
+    return {
+      hostname: globalThis.location ? globalThis.location.hostname : "",
+      pathname: globalThis.location ? globalThis.location.pathname : "/"
+    };
+  }
+
+  let lastPageKey = "";
   const OBSERVED_ATTRIBUTES = [
     "aria-label",
     "title",
@@ -47,7 +51,7 @@
 
   function updatePageVisibility() {
     const shouldHidePage = typeof matcher.shouldHidePage === "function" &&
-      matcher.shouldHidePage(PAGE_CONTEXT, settings);
+      matcher.shouldHidePage(getPageContext(), settings);
     if (shouldHidePage) document.documentElement.setAttribute(HIDDEN_PAGE_ATTRIBUTE, "true");
     else document.documentElement.removeAttribute(HIDDEN_PAGE_ATTRIBUTE);
   }
@@ -55,7 +59,7 @@
   function updateElement(element) {
     if (!element || element.nodeType !== Node.ELEMENT_NODE) return;
 
-    if (matcher.shouldHideElement(element, PAGE_CONTEXT, settings)) {
+    if (matcher.shouldHideElement(element, getPageContext(), settings)) {
       if (element.getAttribute(HIDDEN_ATTRIBUTE) !== "true") {
         element.setAttribute(HIDDEN_ATTRIBUTE, "true");
       }
@@ -103,7 +107,22 @@
     });
   }
 
+  function refreshForRouteChange() {
+    const context = getPageContext();
+    const pageKey = context.hostname + context.pathname;
+    if (pageKey === lastPageKey) return;
+    lastPageKey = pageKey;
+    updatePageVisibility();
+    scan(document.documentElement);
+  }
+
+  lastPageKey = getPageContext().hostname + getPageContext().pathname;
+  globalThis.addEventListener("popstate", refreshForRouteChange);
+  globalThis.addEventListener("hashchange", refreshForRouteChange);
+  globalThis.addEventListener("pageshow", refreshForRouteChange);
+
   const observer = new MutationObserver((records) => {
+    refreshForRouteChange();
     const rootsToScan = new Set();
 
     for (const record of records) {
