@@ -50,16 +50,34 @@ On each product, confirm the listed AI features are hidden when their switches a
 
 Also confirm that ordinary page content, normal navigation, ordinary Search/Write/Reply/Create actions, normal Colab notebook actions, email content and Calendar invitations/RSVP actions remain available. Ask Photos and Translate AI conversation practice are mobile-only and cannot be browser-tested here. Mixboard is shut down and is no longer in the active feature catalogue.
 
-## Automated Chromium browser smoke test
+## Automated six-browser compatibility matrix
 
-GitHub Actions installs a pinned Playwright version and a Playwright-managed Chromium build on an Ubuntu runner. The smoke test loads the extension unpacked, verifies the popup and options page, checks all 48 service and 88 feature switches, and exercises local Gmail and Chat fixtures containing labelled AI controls, icon-only tooltip controls, an `aria-labelledby` AI control, heading-led AI Overview cards in semantic and generic containers (including a short-answer card), an AI Inbox Suggested to-dos panel, an automated meeting recap card, a Personal mini control, an ordinary Save button with a Gemini tooltip, ordinary Gemini-related content, and a control whose accessible label changes after page load. It checks that AI controls are hidden, ordinary controls stay visible, dynamic labels are rechecked, and feature/service switches reveal the relevant controls. The fixture is synthetic; it does not sign in to Google or prove that current live Google interfaces are fully covered.
+GitHub Actions installs the current stable vendor package separately for each of these desktop browsers on a GitHub-hosted Ubuntu runner:
 
-To run it on a supported Linux or Windows development machine with Playwright installed:
+| Browser | Vendor package | Test |
+|---|---|---|
+| Google Chrome | `google-chrome-stable` | Unpacked extension smoke test |
+| Microsoft Edge | `microsoft-edge-stable` | Unpacked extension smoke test |
+| Brave | `brave-browser` | Unpacked extension smoke test |
+| Vivaldi | `vivaldi-stable` | Unpacked extension smoke test |
+| Opera One | `opera-stable` | Unpacked extension smoke test |
+| Opera GX | `opera-gx-stable` | Unpacked extension smoke test |
+
+The workflow records the exact browser version in each job log. It runs the same extension checks separately in each installed browser: loading the unpacked Manifest V3 extension, opening the popup and full settings page, checking all 48 service and 88 feature switches, and verifying that AI-labelled fixture controls are hidden while ordinary controls remain available. It also checks dynamic labels, settings changes and the privacy notice.
+
+The test pages are local synthetic fixtures. They are not live Google pages, do not sign in to Google and do not prove that every current Google interface is covered. A successful unpacked test is not the same as installing the published item from the Chrome Web Store.
+
+The Chrome job also captures genuine screenshots of the extension's own settings page at **1280×800**. The screenshots are uploaded as the `chrome-web-store-settings-screenshots` GitHub Actions artifact for owner review and possible use in the store listing. They show the actual extension UI, not a fabricated Google page.
+
+To run the browser test locally with a Playwright-managed Chromium build:
 
 ```sh
 npx playwright install chromium
 RUN_BROWSER_E2E=1 node --test tests/browser-extension.test.js
 ```
+
+For a locally installed Chromium-based browser, set `BROWSER_EXECUTABLE_PATH` to its executable and `BROWSER_LABEL` to its product name before running the same test.
+
 
 ## Search host checks
 
@@ -67,7 +85,7 @@ Use several domains from Google's published [supported Search domain list](https
 
 ## Manual checks for the six Chrome Web Store target browsers
 
-**Current result:** individual manual testing has not yet been completed for any of the six 1.4.0 targets. Do not describe Opera GX or any other browser as individually verified until its own result is recorded.
+**Manual live-page result:** individual manual testing has not yet been completed for any of the six 1.4.0 targets. The automated vendor-browser matrix is a separate check and does not count as manual live-page verification. Do not describe Opera GX or any other browser as manually verified until its own result is recorded.
 
 | Browser | Exact version and operating system | Installation method | Result |
 |---|---|---|---|
