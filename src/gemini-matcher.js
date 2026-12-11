@@ -147,6 +147,13 @@
     /\bAI\s+summar(?:y|ies)\b/i, /\bAI\s+code\s+help\b/i,
     /\bCode\s+Assist\b/i, /\bAI\s+Overview\b/i, /\bGemini\b/i
   ]);
+  const VIDS_PATTERNS = Object.freeze([
+    /\bCreate AI videos?\b/i, /\bGenerate video\b/i, /\bAI video clips?\b/i,
+    /\bHelp me create\b/i, /\bAI avatars?\b/i, /\bAI voice[-\s]?overs?\b/i,
+    /\bGenerate (?:AI )?images?\b/i, /\bImage generation\b/i,
+    /\bBackground removal\b/i, /\bMusic generation\b/i,
+    /\bSlides to Vids\b/i, /\bEdit videos?\b/i
+  ]);
   const ANALYTICS_PATTERNS = Object.freeze([
     /\bAsk\s+Advis[eo]r\b/i, /\bGemini\b/i, /\bAI\s+insights?\b/i,
     /\bAI\s+analytics?\b/i
@@ -181,6 +188,8 @@
     if (host === "gemini.google.com") return "geminiApp";
     if (host === "notebooklm.google.com") return "notebooklmApp";
     if (host === "aistudio.google.com") return "aiStudioApp";
+    if (host === "labs.google") return "labsApp";
+    if (host === "vids.google.com") return "vids";
     if (/^google\.[a-z.]+$/.test(host)) return "search";
     if (host === "youtube.com" || host.endsWith(".youtube.com")) return host === "studio.youtube.com" ? "youtubeStudio" : "youtube";
     if (host === "ads.google.com") return "ads";
@@ -196,7 +205,7 @@
       meet: MEET_PATTERNS, chat: CHAT_PATTERNS, keep: KEEP_PATTERNS,
       forms: FORMS_PATTERNS, maps: MAPS_PATTERNS, photos: PHOTOS_PATTERNS,
       calendar: CALENDAR_PATTERNS, youtube: YOUTUBE_PATTERNS,
-      youtubeStudio: YOUTUBE_STUDIO_PATTERNS, ads: ADS_PATTERNS,
+      youtubeStudio: YOUTUBE_STUDIO_PATTERNS, vids: VIDS_PATTERNS, ads: ADS_PATTERNS,
       cloud: CLOUD_PATTERNS, developers: DEVELOPERS_PATTERNS, analytics: ANALYTICS_PATTERNS
     };
     return map[service] || [];
@@ -285,6 +294,11 @@
       if (/Photo\s+to\s+video|Photo\s+remix|Video\s+remix|Magic\s+Editor|Reimagine|AI\s+(?:create|edit|enhance)/i.test(text)) return "photosCreate";
     }
     if (service === "calendar") return "calendarGemini";
+    if (service === "vids") {
+      if (/AI avatars?|AI voice[-\s]?overs?|Slides to Vids/i.test(text)) return "vidsVoice";
+      if (/images?|background|music/i.test(text)) return "vidsMedia";
+      return "vidsVideo";
+    }
     if (service === "ads") return "adsCreate";
     if (service === "cloud") return "cloudAssist";
     if (service === "developers") return "developerAI";
@@ -324,7 +338,8 @@
     const wholePageFeature = {
       geminiApp: "geminiApp",
       notebooklmApp: "notebooklmApp",
-      aiStudioApp: "aiStudioApp"
+      aiStudioApp: "aiStudioApp",
+      labsApp: "labsApp"
     }[service];
     return Boolean(wholePageFeature && (!settings.features || settings.features[wholePageFeature] !== false));
   }
