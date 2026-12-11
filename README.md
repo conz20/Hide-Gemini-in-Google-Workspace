@@ -76,7 +76,7 @@ Google changes page layouts and names frequently. These improvements cover more 
 
 ## Supported Google websites
 
-The current manifest grants access only to the listed Google hosts and Search routes. It does not grant general access to every website.
+The current manifest grants access only to the listed Google-owned service hosts and Search routes, plus the official Google Flow Music hosts `flowmusic.app` and `www.flowmusic.app`. It does not grant general access to every website.
 
 | Google product | Website coverage |
 |---|---|
