@@ -38,8 +38,8 @@ On each product, confirm the listed AI features are hidden when their switches a
 - Calendar, Ads, Cloud, Developers and Analytics: AI scheduling, generated ad assets, Cloud Assist, Code Assist, AI summaries and Ask Advisor.
 - Vids: AI video, voiceover, avatar, image, music and background tools.
 - Google Voice and Workspace Studio: AI call notes, Gemini-built flows and AI-powered steps.
-- Google Labs tools: Google Flow, Flow Music, Project Genie, Stax, Learn Your Way and Vantage.
-- Standalone AI websites: Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal, Jules, Google Flow, Flow Music, Project Genie, Stax, Learn Your Way and Vantage should display the extension's hidden-page notice until their individual switch is turned off.
+- Google Labs tools: Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop.
+- Standalone AI websites: Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal, Jules, Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop should display the extension's hidden-page notice until their individual switch is turned off.
 
 Also confirm that ordinary page content, normal navigation, ordinary Search/Write/Reply/Create actions, email content and Calendar invitations/RSVP actions remain available.
 
