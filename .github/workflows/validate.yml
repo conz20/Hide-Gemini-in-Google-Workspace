@@ -28,6 +28,7 @@ jobs:
         run: |
           node --check src/gemini-matcher.js
           node --check src/content.js
+          node --check popup.js
           node --check tests/gemini-matcher.test.js
           node --check tests/manifest.test.js
 
