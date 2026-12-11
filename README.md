@@ -21,7 +21,9 @@ The toolbar popup is the quick-control page. It includes the master switch, all 
 
 - **Hide all AI** turns every service and feature switch on or off.
 - The **Google services** section has a separate switch for each supported Google product. Turning a service off makes all AI controls on that service visible, without changing its individual feature settings.
+- Every Google service row has a small matching local pictogram on the left, with the service name beside it and the switch on the right.
 - The **Individual AI features** section lets people choose each AI control separately. A feature switch can only hide something while its service switch is on.
+- Individual feature controls are organised under icon-led, expandable group headings. Select a heading to open or close the switches belonging to that group. The same layout appears in the toolbar popup and full settings page.
 - Each individual switch controls a named AI feature or group of closely related controls.
 - **On means hide it. Off means show it.**
 - New installations default to hiding all listed features.
