@@ -53,7 +53,7 @@ test("hides Drive AI summaries, catch-up, audio overviews, AI search and upgrade
 
 test("hides Docs AI writing, editing, summaries, image and table tools, prompts and listen control", () => {
   const docs = on("docs.google.com", "/document/d/abc/edit");
-  for (const label of ["Help me write", "Proofread", "AI editing", "AI summary", "Create image", "Generate images", "AI image generation", "Create table", "AI tables", "Floating AI prompts", "AI search suggestions", "Listen to this tab"]) {
+  for (const label of ["Help me write", "Proofread", "AI editing", "AI summary", "Create image", "Generate images", "AI image generation", "Create table with Gemini", "AI tables", "Floating AI prompts", "AI search suggestions", "Listen to this tab"]) {
     assert.equal(button(label, docs), true, label);
   }
 });
@@ -123,6 +123,8 @@ test("keeps Calendar invitations and their normal RSVP controls visible", () => 
     assert.equal(button(label, calendar), false, label);
   }
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "ARTICLE", textContent: "Gemini is mentioned in an ordinary meeting invitation." }), calendar), false);
+  assert.equal(button("Gemini project invitation", calendar), false);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", attributes: { "aria-label": "Ask Gemini" } }), calendar), false);
 });
 
 test("does not apply Gmail, Drive, or Docs feature rules to Calendar or unrelated sites", () => {
