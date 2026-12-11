@@ -273,9 +273,10 @@ test("declares no Firefox data collection", () => {
 test("popup is a single scrollable local settings page", () => {
   const popup = readFileSync(join(__dirname, "..", "popup.html"), "utf8");
   const script = readFileSync(join(__dirname, "..", "popup.js"), "utf8");
+  const styles = readFileSync(join(__dirname, "..", "popup.css"), "utf8");
   assert.match(popup, /id="master"/);
   assert.match(popup, /id="services"/);
-  assert.match(popup, /overflow-y:auto/);
+  assert.ok(styles.includes("overflow-y:auto"));
   assert.ok(script.includes("chrome.storage.local"));
   assert.ok(script.includes("Google Search"));
   assert.ok(script.includes("Google Cloud Console"));
