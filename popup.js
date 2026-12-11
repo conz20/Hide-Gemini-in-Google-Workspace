@@ -5,7 +5,7 @@ const GROUPS = [
     ["panel", "Gemini side panels", "Hide Gemini side panels across supported Google apps."],
     ["askbutton", "Ask Gemini buttons", "Hide shared Ask Gemini entry points."],
     ["otherAI", "Other clearly labelled AI controls", "Catch new or renamed controls that clearly mention AI, Gemini or artificial intelligence."],
-    ["workspaceAgent", "Gemini agent and minis", "Hide the Gemini agent, personal/team minis, invitation/mention controls and explicit hand-off actions across Gmail, Chat, Docs, Sheets, Slides and Drive."]
+    ["workspaceAgent", "Gemini agent and minis", "Hide the Gemini agent, coworker agents, personal/team minis, create/select/assign/invitation/mention controls and explicit hand-off actions across Gmail, Chat, Docs, Sheets, Slides and Drive."]
   ]],
   ["Google Search", [
     ["overview", "AI Overviews and AI answers", "Hide AI-generated answer panels in Search."],
