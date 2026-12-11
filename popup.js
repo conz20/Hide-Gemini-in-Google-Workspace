@@ -9,7 +9,8 @@ const GROUPS = [
   ["Google Search", [
     ["overview", "AI Overviews and AI answers", "Hide AI-generated answer panels in Search."],
     ["aimode", "AI Mode", "Hide AI Mode tabs, buttons and entry points."],
-    ["searchPersonal", "Personal Intelligence", "Hide Search features that connect personal apps to AI Mode."]
+    ["searchPersonal", "Personal Intelligence", "Hide Search features that connect personal apps to AI Mode."],
+    ["shoppingTryOn", "AI virtual try-on", "Hide AI-generated clothing try-on on Google Search and Shopping."]
   ]],
   ["Gmail", [
     ["compose", "Help me write and AI replies", "Hide writing, proofreading, suggested replies and AI editing."],
@@ -100,6 +101,7 @@ const GROUPS = [
     ["geminiApp", "Hide the Gemini app", "Replace gemini.google.com with a simple hidden-page notice."],
     ["notebooklmApp", "Hide NotebookLM", "Replace notebooklm.google.com with a simple hidden-page notice."],
     ["aiStudioApp", "Hide Google AI Studio", "Replace aistudio.google.com with a simple hidden-page notice."],
+    ["firebaseStudioApp", "Hide Firebase Studio (legacy)", "Hide the browser-based AI development environment, which is scheduled to shut down in March 2027."],
     ["labsApp", "Hide Google Labs experiments", "Hide the Google Labs experiments page."]
   ]],
   ["Google Vids", [
@@ -172,6 +174,7 @@ const SERVICE_LIST = [
   ["stitchApp", "Stitch", "Hide or show Stitch."],
   ["opalApp", "Opal", "Hide or show Opal."],
   ["julesApp", "Jules (legacy)", "Hide or show Jules while the legacy service winds down."],
+  ["firebaseStudioApp", "Firebase Studio (legacy)", "Hide or show Firebase Studio until its scheduled March 2027 shutdown."],
   ["voice", "Google Voice", "Control AI call features in Google Voice."],
   ["workspaceStudio", "Workspace Studio", "Control Gemini-powered workflow automation."],
   ["flowApp", "Google Flow", "Hide or show Google Flow."],
