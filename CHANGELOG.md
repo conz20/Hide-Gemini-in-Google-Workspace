@@ -2,6 +2,9 @@
 
 ## Unreleased - Broad Google AI controls and feature settings
 
+- Added a browser storage adapter that uses sync storage when supported and falls back to local extension storage when sync is unavailable.
+- Removed Arc from the intended desktop Chromium browser targets; browser compatibility remains subject to manual testing.
+
 - Expanded the popup from the original 12 controls to 87 individually configurable feature switches grouped by Google product.
 - Added 48 independent Google service switches, a master **Hide all AI** switch, and an **Other clearly labelled AI controls** catch-all switch.
 - Added Google Shopping's AI virtual try-on on Search and Shopping pages, plus Firebase Studio as a legacy browser-based AI development environment.
