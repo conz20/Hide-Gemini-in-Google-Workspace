@@ -1,51 +1,164 @@
 "use strict";
-const GROUPS=[
- ["Docs, Sheets and Slides",[
-  ["panel","Gemini side panel","Shared across Docs, Sheets, Slides, Drive, Gmail and Search."],
-  ["askbutton","Ask Gemini button","Shared across Docs, Sheets, Slides, Drive, Gmail and Search."],
-  ["bottombar","Docs bottom bar","Hide the Gemini bar at the bottom of Docs."],
-  ["refine","Refine selection tool","Hide Refine in the text-selection popup."],
-  ["menus","Gemini menu entries","Hide Gemini entries in menus."],
-  ["listen","Listen to this tab","Hide the AI listening control."],
-  ["sidetools","Slides side-rail AI tools","Hide AI buttons in the Slides side rail."]
- ]],
- ["Google Drive",[
-  ["drivechip","Ask Gemini chip","Hide the Gemini chip in Drive."],
-  ["drivemenu","Drive right-click menu","Hide Gemini entries in Drive context menus."]
- ]],
- ["Gmail",[
-  ["compose","Help me write","Hide the Gemini writing control in Gmail compose."]
- ]],
- ["Google Search",[
-  ["overview","AI Overview","Hide AI Overview panels in Search."],
-  ["aimode","AI Mode button and tab","Hide the AI Mode entry points in Search."]
- ]]
+
+const GROUPS = [
+  ["Shared Google AI controls", [
+    ["panel", "Gemini side panels", "Hide Gemini side panels across supported Google apps."],
+    ["askbutton", "Ask Gemini buttons", "Hide shared Ask Gemini entry points."],
+    ["otherAI", "Other clearly labelled AI controls", "Catch new or renamed controls that clearly mention AI, Gemini or artificial intelligence."]
+  ]],
+  ["Google Search", [
+    ["overview", "AI Overviews and AI answers", "Hide AI-generated answer panels in Search."],
+    ["aimode", "AI Mode", "Hide AI Mode tabs, buttons and entry points."],
+    ["searchPersonal", "Personal Intelligence", "Hide Search features that connect personal apps to AI Mode."]
+  ]],
+  ["Gmail", [
+    ["compose", "Help me write and AI replies", "Hide writing, proofreading, suggested replies and AI editing."],
+    ["gmailInbox", "AI Inbox and summaries", "Hide AI Inbox, email summaries and AI-generated inbox suggestions."],
+    ["gmailVoice", "Gmail Live and voice AI", "Hide voice conversations with Gmail and AI voice controls."]
+  ]],
+  ["Google Drive", [
+    ["drivechip", "Ask Gemini in Drive", "Hide the Ask Gemini chip and entry point."],
+    ["drivemenu", "Gemini in Drive menus", "Hide Gemini actions in Drive context menus."],
+    ["driveOverview", "Drive AI Overviews and summaries", "Hide AI summaries of files, folders and search results."],
+    ["driveAudio", "Drive audio overviews", "Hide generated audio summaries for files and PDFs."]
+  ]],
+  ["Google Docs", [
+    ["bottombar", "Writing, proofreading and editing", "Hide Help me write, Proofread and AI editing controls."],
+    ["refine", "Refine selection", "Hide the AI Refine action in text-selection menus."],
+    ["menus", "Gemini and AI menu entries", "Hide AI actions in menus and toolbars."],
+    ["listen", "Listen and audio generation", "Hide generated document audio and Listen to this tab."]
+    ,["docsCreate", "Generate content and images", "Hide Gemini document creation, image, table and Google Pics controls."]
+  ]],
+  ["Google Sheets", [
+    ["sheetsFunction", "AI function and AI columns", "Hide the AI function, AI columns and insert actions."],
+    ["sheetsFill", "Fill with Gemini and Smart Fill", "Hide Gemini-assisted filling and enhanced Smart Fill."],
+    ["sheetsCanvas", "Sheets Canvas", "Hide the AI Canvas feature."],
+    ["sheetsAnalyze", "AI analysis and insights", "Hide AI analysis and generated spreadsheet insights."]
+  ]],
+  ["Google Slides", [
+    ["sidetools", "Slides AI side tools", "Hide AI tools in the Slides side rail."],
+    ["slidesImages", "Generate images and visuals", "Hide AI image generation, image editing and background removal."],
+    ["slidesVideo", "Generate video", "Hide AI video generation and Turn into video."]
+  ]],
+  ["Google Meet", [
+    ["meetNotes", "AI meeting notes and summaries", "Hide Take notes for me, AI notes and meeting summaries."],
+    ["meetTranslation", "Speech translation and translated captions", "Hide AI speech translation and translated captions."]
+  ]],
+  ["Google Chat", [
+    ["chatGemini", "Gemini in Chat", "Hide conversation summaries, action items and Ask Gemini in Chat."]
+  ]],
+  ["Google Keep", [
+    ["keepVoice", "Keep voice and writing AI", "Hide voice-based AI note creation and Gemini writing tools."]
+  ]],
+  ["Google Forms", [
+    ["formsGemini", "Create forms with Gemini", "Hide Help me create a form and Gemini form generation."]
+  ]],
+  ["YouTube", [
+    ["youtubeAsk", "Ask YouTube and Ask AI", "Hide conversational AI while watching videos."],
+    ["youtubeSummary", "AI video summaries", "Hide AI video summaries and discovery tools."],
+    ["youtubeDubbing", "AI dubbing", "Hide AI dubbing controls and related options."]
+  ]],
+  ["YouTube Studio", [
+    ["studioAssistant", "Ask Studio and creator assistant", "Hide Ask Studio, brainstorm, inspiration and channel assistant tools."],
+    ["studioAssets", "AI titles and thumbnails", "Hide AI title, thumbnail and creative asset generation."]
+  ]],
+  ["Google Maps", [
+    ["mapsAsk", "Ask Maps", "Hide the conversational AI search and trip-planning feature."],
+    ["mapsNavigation", "Gemini in navigation", "Hide Gemini navigation and in-route assistant controls."]
+  ]],
+  ["Google Photos", [
+    ["photosAsk", "Ask Photos", "Hide the Ask Photos and Gemini photo-search assistant."],
+    ["photosCreate", "AI photo and video creation", "Hide Photo to video, Photo remix, Video remix and AI editing."]
+  ]],
+  ["Google Calendar", [
+    ["calendarGemini", "Gemini and AI in Calendar", "Hide AI scheduling, summaries and Gemini entry points."]
+  ]],
+  ["Google Ads", [
+    ["adsCreate", "AI ad creation and assets", "Hide AI-generated ad assets and campaign creation assistants."]
+  ]],
+  ["Google Cloud", [
+    ["cloudAssist", "Gemini and Cloud Assist", "Hide Code Assist, Cloud Assist and Gemini controls."]
+  ]],
+  ["Google Developers and Analytics", [
+    ["developerAI", "AI developer tools and summaries", "Hide Gemini coding help, AI summaries and code assistance."],
+    ["analyticsAI", "Analytics AI Advisor", "Hide Ask Advisor and AI analytics controls."]
+  ]],
+  ["Standalone Google AI apps", [
+    ["geminiApp", "Hide the Gemini app", "Replace gemini.google.com with a simple hidden-page notice."],
+    ["notebooklmApp", "Hide NotebookLM", "Replace notebooklm.google.com with a simple hidden-page notice."],
+    ["aiStudioApp", "Hide Google AI Studio", "Replace aistudio.google.com with a simple hidden-page notice."]
+  ]]
 ];
-const KEY="hideGeminiSettings";
-const ids=GROUPS.flatMap(([,items])=>items.map(([id])=>id));
-const defaults=()=>({features:Object.fromEntries(ids.map(id=>[id,true]))});
-const master=document.getElementById("master"),list=document.getElementById("services"),status=document.getElementById("status");
-let settings=defaults();
-function allOn(){return ids.every(id=>settings.features[id]!==false)}
-function render(){
- master.checked=allOn();master.indeterminate=!allOn()&&ids.some(id=>settings.features[id]!==false);
- list.replaceChildren();
- for(const [group,items] of GROUPS){
-  const heading=document.createElement("h2");heading.textContent=group;list.append(heading);
-  for(const [id,label,description] of items){
-   const row=document.createElement("div");row.className="service";
-   const copy=document.createElement("div");copy.className="feature-copy";
-   const name=document.createElement("label");name.htmlFor="feature-"+id;name.textContent=label;
-   const detail=document.createElement("small");detail.textContent=description;copy.append(name,detail);
-   const wrap=document.createElement("label");wrap.className="switch";
-   const input=document.createElement("input");input.type="checkbox";input.id="feature-"+id;input.checked=settings.features[id]!==false;
-   const track=document.createElement("span");track.setAttribute("aria-hidden","true");
-   const accessible=document.createElement("span");accessible.className="sr-only";accessible.textContent="Hide "+label;
-   input.addEventListener("change",()=>{settings.features[id]=input.checked;save()});
-   wrap.append(input,track,accessible);row.append(copy,wrap);list.append(row);
-  }
- }
+
+const KEY = "hideGeminiSettings";
+const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
+const defaults = () => ({ features: Object.fromEntries(featureIds.map((id) => [id, true])) });
+const master = document.getElementById("master");
+const list = document.getElementById("services");
+const status = document.getElementById("status");
+let settings = defaults();
+
+function allHidden() {
+  return featureIds.every((id) => settings.features[id] !== false);
 }
-function save(){chrome.storage.sync.set({[KEY]:settings},()=>{status.textContent=chrome.runtime.lastError?"Could not save settings.":"Settings saved.";render()})}
-master.addEventListener("change",()=>{for(const id of ids)settings.features[id]=master.checked;save()});
-chrome.storage.sync.get(KEY,(stored)=>{if(chrome.runtime.lastError){status.textContent="Could not load settings.";return}settings=Object.assign(defaults(),stored[KEY]||{});settings.features=Object.assign(defaults().features,settings.features||{});status.textContent="";render()});
+function render() {
+  master.checked = allHidden();
+  master.indeterminate = !allHidden() && featureIds.some((id) => settings.features[id] !== false);
+  list.replaceChildren();
+  for (const [groupName, items] of GROUPS) {
+    const heading = document.createElement("h2");
+    heading.textContent = groupName;
+    list.append(heading);
+    for (const [id, label, description] of items) {
+      const row = document.createElement("div");
+      row.className = "service";
+      const copy = document.createElement("div");
+      copy.className = "feature-copy";
+      const name = document.createElement("label");
+      name.htmlFor = "feature-" + id;
+      name.textContent = label;
+      const detail = document.createElement("small");
+      detail.textContent = description;
+      copy.append(name, detail);
+      const wrap = document.createElement("label");
+      wrap.className = "switch";
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.id = "feature-" + id;
+      input.checked = settings.features[id] !== false;
+      const track = document.createElement("span");
+      track.setAttribute("aria-hidden", "true");
+      const accessible = document.createElement("span");
+      accessible.className = "sr-only";
+      accessible.textContent = "Hide " + label;
+      input.addEventListener("change", () => {
+        settings.features[id] = input.checked;
+        save();
+      });
+      wrap.append(input, track, accessible);
+      row.append(copy, wrap);
+      list.append(row);
+    }
+  }
+}
+function save() {
+  chrome.storage.sync.set({ [KEY]: settings }, () => {
+    status.textContent = chrome.runtime.lastError ? "Could not save settings." : "Settings saved.";
+    render();
+  });
+}
+master.addEventListener("change", () => {
+  for (const id of featureIds) settings.features[id] = master.checked;
+  save();
+});
+chrome.storage.sync.get(KEY, (stored) => {
+  if (chrome.runtime.lastError) {
+    status.textContent = "Could not load settings.";
+    return;
+  }
+  const saved = stored[KEY] || {};
+  settings = Object.assign(defaults(), saved);
+  settings.features = Object.assign(defaults().features, saved.features || {});
+  status.textContent = "";
+  render();
+});
