@@ -283,7 +283,7 @@
     if (host === "vids.google.com") return "vids";
     if (host === "flow.google") return "flowApp";
     if (host === "stitch.google") return "stitchLoopApp";
-    if (host === "flowmusic.app") return "flowMusicApp";
+    if (host === "flowmusic.app" || host === "www.flowmusic.app") return "flowMusicApp";
     if (host === "stax.withgoogle.com") return "staxApp";
     if (host === "learnyourway.withgoogle.com") return "learnYourWayApp";
     if (host === "research.google.com" && path.startsWith("/p/vantage")) return "vantageApp";
