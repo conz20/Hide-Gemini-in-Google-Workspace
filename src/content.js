@@ -22,6 +22,7 @@
     "aria-labelledby",
     "aria-describedby",
     "aria-description",
+    "id",
     "title",
     "data-tooltip",
     "data-original-title",
@@ -54,6 +55,7 @@
     "[aria-label]",
     "[aria-labelledby]",
     "[aria-describedby]",
+    "[aria-description]",
     "[title]",
     "[data-tooltip]",
     "[data-original-title]",
@@ -95,6 +97,22 @@
   function nearestCandidate(element) {
     if (!element || element.nodeType !== Node.ELEMENT_NODE) return null;
     return element.closest(CANDIDATE_SELECTOR) || element;
+  }
+
+  function addLabelledCandidates(node, roots) {
+    let current = node && node.nodeType === Node.ELEMENT_NODE ? node : node && node.parentElement;
+    while (current) {
+      if (current.id) {
+        document.querySelectorAll("[aria-labelledby], [aria-describedby]").forEach((candidate) => {
+          const references = (
+            (candidate.getAttribute("aria-labelledby") || "") + " " +
+            (candidate.getAttribute("aria-describedby") || "")
+          ).split(/\\s+/);
+          if (references.includes(current.id)) roots.add(candidate);
+        });
+      }
+      current = current.parentElement;
+    }
   }
 
   function loadSettings() {
@@ -145,7 +163,10 @@
     for (const record of records) {
       if (record.type === "childList") {
         for (const addedNode of record.addedNodes) {
-          if (addedNode.nodeType === Node.ELEMENT_NODE) rootsToScan.add(addedNode);
+          if (addedNode.nodeType === Node.ELEMENT_NODE) {
+            rootsToScan.add(addedNode);
+            addLabelledCandidates(addedNode, rootsToScan);
+          }
         }
         const parent = nearestCandidate(record.target.nodeType === Node.ELEMENT_NODE
           ? record.target
@@ -156,6 +177,7 @@
       } else if (record.type === "characterData") {
         const parent = nearestCandidate(record.target.parentElement);
         if (parent) rootsToScan.add(parent);
+        addLabelledCandidates(record.target, rootsToScan);
       }
     }
 
