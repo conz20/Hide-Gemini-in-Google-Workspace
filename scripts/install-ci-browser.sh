@@ -19,8 +19,7 @@ install_key() {
 
 case "$BROWSER" in
   chrome)
-    curl --http1.1 -fsSL --retry 5 --retry-all-errors --retry-delay 2 https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -o /tmp/google-chrome-stable.deb
-    sudo apt-get install -y /tmp/google-chrome-stable.deb
+    echo "Google Chrome for Testing is installed by the Playwright browser setup step."
     ;;
   edge)
     install_key https://packages.microsoft.com/keys/microsoft.asc /usr/share/keyrings/microsoft-edge.gpg
