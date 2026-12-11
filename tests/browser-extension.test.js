@@ -75,6 +75,15 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       88,
       "Unexpected popup feature controls: " + JSON.stringify(popupFeatureIds)
     );
+    const groupToggles = popup.locator(".feature-group-toggle");
+    assert.ok(await groupToggles.count() >= 20, "Every feature category should have a labelled dropdown group.");
+    assert.equal(await groupToggles.first().locator("img.group-icon").count(), 1);
+    assert.ok(await groupToggles.first().getAttribute("aria-controls"));
+    await groupToggles.first().click();
+    assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "false");
+    await groupToggles.first().click();
+    assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "true");
+    assert.equal(await popup.locator("#features input[type=checkbox]").count(), 88);
 
     await context.route("https://mail.google.com/**", (route) => route.fulfill({
       status: 200,
