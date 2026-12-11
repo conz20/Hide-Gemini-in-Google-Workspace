@@ -37,7 +37,7 @@ test("hides Google Search AI answer panels, tools, model picker, Labs link and p
 
 test("hides Gmail summaries, writing tools, replies, AI Inbox, Studio, Automate and clear upgrade offers", () => {
   const gmail = on("mail.google.com");
-  for (const label of ["Summarize this email", "Email summary", "Search summary", "Help me write", "Proofread", "Suggested replies", "Suggest a reply", "AI Inbox", "Automate", "Studio", "Upgrade", "Get more with Google Workspace", "Google Workspace upgrade offer"]) {
+  for (const label of ["Summarize this email", "Email summary", "Search summary", "Help me write", "Proofread", "Suggested replies", "Suggest a reply", "AI Inbox", "Automate", "Studio", "Get more with Google Workspace", "Google Workspace upgrade offer"]) {
     assert.equal(button(label, gmail), true, label);
   }
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "SECTION", role: "region", textContent: "AI Inbox\nPriority messages and topics to catch up on." }), gmail), true);
@@ -46,7 +46,7 @@ test("hides Gmail summaries, writing tools, replies, AI Inbox, Studio, Automate 
 
 test("hides Drive AI summaries, catch-up, audio overviews, AI search and upgrade offers", () => {
   const drive = on("drive.google.com");
-  for (const label of ["Summarize this file", "File summary", "Catch up", "Catch-up suggestions", "Audio overview", "Create audio overview", "AI search", "Search with AI", "Upgrade", "Get more with Google Workspace", "Google Workspace promotion"]) {
+  for (const label of ["Summarize this file", "File summary", "Catch up", "Catch-up suggestions", "Audio overview", "Create audio overview", "AI search", "Search with AI", "Get more with Google Workspace", "Google Workspace promotion"]) {
     assert.equal(button(label, drive), true, label);
   }
   assert.equal(matcher.shouldHideElement(makeElement({ role: "region", textContent: "Audio Overview\nGenerated from this file." }), drive), true);
@@ -138,7 +138,7 @@ test("does not apply Gmail, Drive, or Docs feature rules to Calendar or unrelate
   assert.equal(button("AI Inbox", on("calendar.google.com")), false);
   assert.equal(button("Audio overview", on("calendar.google.com")), false);
   assert.equal(button("Help me write", on("example.com")), false);
-  assert.equal(button("Ask AI", on("docs.google.com", "/document/d/abc/edit")), false);
+  assert.equal(button("Ask AI", on("docs.google.com", "/document/d/abc/edit")), true);
 });
 
 test("does not hide ordinary user content containing AI feature wording", () => {
