@@ -111,14 +111,16 @@ test("hides Cloud Console code help and Google Developers AI summaries/code help
   }
 });
 
-test("does not hide generic AI, Ask, Search, Write or Reply controls", () => {
-  const generic = on("docs.google.com", "/document/d/abc/edit");
-  for (const label of ["AI", "AI tools", "Ask", "Search", "Write", "Reply", "Create", "Create table"]) {
-    assert.equal(button(label, generic), false, label);
+test("hides clearly labelled AI controls but preserves generic non-AI actions", () => {
+  const docs = on("docs.google.com", "/document/d/abc/edit");
+  for (const label of ["AI", "AI tools", "AI summary", "AI assisted writing", "Ask Gemini"]) {
+    assert.equal(button(label, docs), true, label);
+  }
+  for (const label of ["Ask", "Search", "Write", "Reply", "Create", "Create table", "Upgrade"]) {
+    assert.equal(button(label, docs), false, label);
   }
   assert.equal(button("Upgrade", on("example.com")), false);
-  assert.equal(button("Upgrade", generic), true);
-  assert.equal(button("AI tools", on("mail.google.com")), false);
+  assert.equal(button("AI tools", on("mail.google.com")), true);
   assert.equal(button("AI tools", on("www.google.com")), true);
 });
 
@@ -129,7 +131,7 @@ test("keeps Calendar invitations and their normal RSVP controls visible", () => 
   }
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "ARTICLE", textContent: "Gemini is mentioned in an ordinary meeting invitation." }), calendar), false);
   assert.equal(button("Gemini project invitation", calendar), false);
-  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", attributes: { "aria-label": "Ask Gemini" } }), calendar), false);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", attributes: { "aria-label": "Ask Gemini" } }), calendar), true);
 });
 
 test("does not apply Gmail, Drive, or Docs feature rules to Calendar or unrelated sites", () => {
@@ -164,9 +166,9 @@ test("service switches independently control each supported Google service", () 
   assert.equal(matcher.shouldHideElement(docs, on("docs.google.com", "/document/d/x/edit"), { services: { docs: true } }), true);
 });
 
-test("turning off the global Gemini switch leaves service-specific feature matching available", () => {
-  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Ask Gemini" }), on("mail.google.com"), { globalGemini: false }), false);
-  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Help me write" }), on("mail.google.com"), { globalGemini: false }), true);
+test("turning off the catch-all AI switch leaves named feature switches available", () => {
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "AI-powered helper" }), on("mail.google.com"), { features: { otherAI: false } }), false);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Help me write" }), on("mail.google.com"), { features: { otherAI: false, compose: true } }), true);
 });
 
 test("turning off a service also leaves its Gemini-labelled controls visible", () => {
