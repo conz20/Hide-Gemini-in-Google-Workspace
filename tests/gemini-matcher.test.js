@@ -292,3 +292,17 @@ test("each added Google feature has an independent hide switch", () => {
     assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: false } }), false, feature + " off");
   }
 });
+
+
+test("service-level switches override feature switches without erasing individual choices", () => {
+  const gmail = makeElement({ tagName: "BUTTON", textContent: "Help me write" });
+  const context = on("mail.google.com");
+  assert.equal(matcher.shouldHideElement(gmail, context, { services: { gmail: false }, features: { compose: true } }), false);
+  assert.equal(matcher.shouldHideElement(gmail, context, { services: { gmail: true }, features: { compose: true } }), true);
+  assert.equal(matcher.shouldHideElement(gmail, context, { services: { gmail: true }, features: { compose: false } }), false);
+});
+
+test("service switches can reveal dedicated Google AI apps even when their feature switch stays on", () => {
+  assert.equal(matcher.shouldHidePage(on("gemini.google.com"), { services: { geminiApp: false }, features: { geminiApp: true } }), false);
+  assert.equal(matcher.shouldHidePage(on("gemini.google.com"), { services: { geminiApp: true }, features: { geminiApp: true } }), true);
+});
