@@ -86,7 +86,13 @@ const GROUPS = [
   ["Standalone Google AI apps", [
     ["geminiApp", "Hide the Gemini app", "Replace gemini.google.com with a simple hidden-page notice."],
     ["notebooklmApp", "Hide NotebookLM", "Replace notebooklm.google.com with a simple hidden-page notice."],
-    ["aiStudioApp", "Hide Google AI Studio", "Replace aistudio.google.com with a simple hidden-page notice."]
+    ["aiStudioApp", "Hide Google AI Studio", "Replace aistudio.google.com with a simple hidden-page notice."],
+    ["labsApp", "Hide Google Labs experiments", "Hide the Google Labs experiments page."]
+  ]],
+  ["Google Vids", [
+    ["vidsVideo", "AI video creation and editing", "Hide Create AI videos, Generate video and AI video editing."],
+    ["vidsVoice", "AI voiceovers and avatars", "Hide AI voiceovers, AI avatars and AI-powered Slides to Vids."],
+    ["vidsMedia", "AI images, music and backgrounds", "Hide AI image and music generation and background removal."]
   ]]
 ];
 
