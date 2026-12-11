@@ -77,7 +77,7 @@
   ]);
   const SHEETS_PATTERNS = Object.freeze([
     ...DOCS_PATTERNS, /\bCanvas\b/i, /\bAI\s+tables?\b/i, /\bAI\s+columns?\b/i,
-    /\bAI\s+analysis\b/i, /\bAnalysis\s+suggestions?\b/i,
+    /\bAI\s+analysis\b/i, /\bGenerate\s+insights\b/i, /\bAnalyze\s+data\b/i, /\bAnalysis\s+suggestions?\b/i,
     /\bAnaly[sz]e\s+(?:this\s+)?(?:spreadsheet|sheet|data)\s+with\s+AI\b/i,
     /\bHelp\s+me\s+analy[sz]e\b/i, /\bAI\s+function\b/i, /\bInsert\s+AI\s+column\b/i,
     /\bAI\s+column\b/i, /\bFill\s+(?:with\s+)?Gemini\b/i, /\bEnhanced\s+Smart\s+Fill\b/i
