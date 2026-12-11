@@ -25,6 +25,11 @@
 - Documented that Ask Photos is currently unavailable on the web, so its native mobile feature cannot be hidden by this desktop extension.
 - Added Jules as a legacy AI app target. Google has announced its wind-down for December 31, 2026.
 - Preserved ordinary Calendar invitation titles and RSVP actions while targeting explicitly labelled Calendar AI controls.
+- Expanded accessible-name detection to follow `aria-labelledby` and `aria-describedby` references and to recognise additional Google tooltip attributes and dynamic attribute changes.
+- Added best-effort detection for common heading-led AI answer cards even when Google omits a standard ARIA role or labelled region.
+- Made title and tooltip values fallback labels for icon-only controls, so unrelated tooltip text no longer overrides an ordinary accessible name or visible action label.
+- Narrowed brand matching so an incidental sentence or button label that merely mentions Gemini or AI is not hidden unless it names a recognised AI action or is an exact AI/Gemini control label.
+- Added regression tests for accessible-name references, plain heading-led panels, tooltip priority and ordinary Gemini/AI mentions.
 - Added exact host permissions for the additional Google AI products rather than broad all-site access.
 - Documented the limitation that an extension cannot alter Chrome's native toolbar or internal Settings UI.
 - Expanded automated tests for new product features, independent switches, dedicated AI pages and ordinary actions.
