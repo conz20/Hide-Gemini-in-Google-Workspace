@@ -42,10 +42,12 @@
     "[data-tooltip-text]"
   ].join(",");
 
+  let settings = { globalGemini: true, services: {} };
+
   function updateElement(element) {
     if (!element || element.nodeType !== Node.ELEMENT_NODE) return;
 
-    if (matcher.shouldHideElement(element, PAGE_CONTEXT)) {
+    if (matcher.shouldHideElement(element, PAGE_CONTEXT, settings)) {
       if (element.getAttribute(HIDDEN_ATTRIBUTE) !== "true") {
         element.setAttribute(HIDDEN_ATTRIBUTE, "true");
       }
@@ -66,7 +68,24 @@
     return element.closest(CANDIDATE_SELECTOR) || element;
   }
 
-  scan(document.documentElement);
+  function loadSettings() {
+    if (!globalThis.chrome || !chrome.storage || !chrome.storage.local) { scan(document.documentElement); return; }
+    chrome.storage.local.get('hideGeminiSettings', (stored) => {
+      if (chrome.runtime && chrome.runtime.lastError) return;
+      settings = Object.assign({ globalGemini: true, services: {} }, stored.hideGeminiSettings || {});
+      settings.services = Object.assign({}, settings.services || {});
+      scan(document.documentElement);
+    });
+  }
+  loadSettings();
+  if (globalThis.chrome && chrome.storage && chrome.storage.onChanged) {
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area !== 'local' || !changes.hideGeminiSettings) return;
+      settings = Object.assign({ globalGemini: true, services: {} }, changes.hideGeminiSettings.newValue || {});
+      settings.services = Object.assign({}, settings.services || {});
+      scan(document.documentElement);
+    });
+  }
 
   const observer = new MutationObserver((records) => {
     const rootsToScan = new Set();
