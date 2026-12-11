@@ -5,7 +5,7 @@ const GROUPS = [
     ["panel", "Gemini side panels", "Hide Gemini side panels across supported Google apps."],
     ["askbutton", "Ask Gemini buttons", "Hide shared Ask Gemini entry points."],
     ["otherAI", "Other clearly labelled AI controls", "Catch new or renamed controls that clearly mention AI, Gemini or artificial intelligence."],
-    ["workspaceAgent", "Gemini agent and minis", "Hide the new agentic Workspace experience and its specialised coworker agents across Gmail, Chat, Docs, Sheets, Slides and Drive."]
+    ["workspaceAgent", "Gemini agent and minis", "Hide the Gemini agent, personal/team minis, invitation/mention controls and explicit hand-off actions across Gmail, Chat, Docs, Sheets, Slides and Drive."]
   ]],
   ["Google Search", [
     ["overview", "AI Overviews and AI answers", "Hide AI-generated answer panels in Search."],
@@ -15,7 +15,7 @@ const GROUPS = [
   ]],
   ["Gmail", [
     ["compose", "Help me write and AI replies", "Hide writing, proofreading, suggested replies and AI editing."],
-    ["gmailInbox", "AI Inbox and summaries", "Hide AI Inbox, email summaries and AI-generated inbox suggestions."],
+    ["gmailInbox", "AI Inbox and summaries", "Hide AI Inbox, Suggested to-dos, Topics to catch up on, Bundled for you, priority tasks and email summaries."],
     ["gmailVoice", "Gmail Live and voice AI", "Hide voice conversations with Gmail and AI voice controls."],
     ["gmailSchedule", "Help me schedule in Gmail", "Hide AI meeting-time suggestions inside Gmail."]
   ]],
@@ -55,7 +55,7 @@ const GROUPS = [
   ]],
   ["Google Chat", [
     ["chatAsk", "Ask Gemini in Chat", "Hide the Gemini chat assistant."],
-    ["chatSummaries", "Chat summaries and answers", "Hide AI Overviews, conversation summaries and generated action items."],
+    ["chatSummaries", "Chat summaries and answers", "Hide AI Overviews, conversation summaries, automated meeting recap cards and generated action items."],
     ["chatFiles", "Summarize files in Chat", "Hide Gemini file-summary actions inside conversations."],
     ["chatTranslation", "Automatic Chat translation", "Hide AI-powered translation of chat messages."],
     ["chatGemini", "Other Gemini features in Chat", "Hide other Gemini-labelled Chat controls."]
