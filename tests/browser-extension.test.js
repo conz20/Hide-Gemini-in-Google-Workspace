@@ -20,6 +20,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     context = await chromium.launchPersistentContext(userDataDir, {
       ...(executablePath ? { executablePath } : { channel: "chromium" }),
       headless: process.env.BROWSER_HEADLESS !== "0",
+      ignoreDefaultArgs: ["--disable-extensions"],
       args: [
         "--no-sandbox",
         "--disable-dev-shm-usage",
