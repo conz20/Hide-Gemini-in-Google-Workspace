@@ -157,7 +157,6 @@ jobs:
         if: matrix.browser.id == 'vivaldi'
         env:
           RUN_VIVALDI_E2E: "1"
-          BROWSER_EXECUTABLE_PATH: ${{ env.BROWSER_EXECUTABLE_PATH }}
           EXTENSION_PATH: dist/unpacked
         run: dbus-run-session -- xvfb-run -a node --test tests/vivaldi-extension.test.js
 
