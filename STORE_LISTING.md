@@ -47,9 +47,9 @@ The dashboard declarations must match the extension's actual local processing an
 |---|---|---|---|
 | **Web browsing activity** | Current page hostname and pathname on the supported HTTPS Google pages. Query strings and URL fragments are not read. | Decide whether the current page and route have hiding rules. | Not saved as browsing history or logs; not sent to the developer or an extension server; not shared with third parties. |
 | **Website content** | Visible interface text and labels used by the matcher: accessible names and descriptions, visible control text, titles, tooltips and text content within clearly labelled AI panels. | Identify the AI controls and panels the user chose to hide. | Processed locally in the active tab; not saved, transmitted or shared by the extension. |
-| **Extension settings** | Service and individual-feature on/off preferences. | Remember the user's choices. | Stored under one extension settings key in browser sync storage when available, otherwise browser local extension storage. Browser-managed sync may synchronise these preferences according to the user's browser settings. |
+| **Settings / preferences** | Service and individual-feature on/off preferences chosen by the user. | Remember the user's choices. | Stored under one extension settings key in browser sync storage when available, otherwise browser local extension storage. Browser-managed sync may synchronise these preferences according to the user's browser settings. |
 
-For the dashboard, answer that the extension **does handle user data** and select the data categories that match the final source: **Web browsing activity** and **Website content**. Describe their purpose as the extension's single purpose, and declare that the extension does not sell or share those page data with third parties. Do not declare that the extension handles no data merely because it does not transmit page content to a developer-operated server. Do not claim that browser-managed preference sync is a project-operated server.
+For the dashboard, answer that the extension **does handle user data** and select **Web browsing activity** and **Website content** for the page information above. Also disclose the service and feature preferences if the dashboard asks about stored settings or provides an **Other** / preferences category; do not misclassify those preferences as website content or browsing activity. Describe the page-data purpose as the extension's single purpose, and declare that page data are not sold or shared with third parties. Do not declare that the extension handles no data merely because it does not transmit page content to a developer-operated server. Do not claim that browser-managed preference sync is a project-operated server.
 
 The dashboard must also describe the storage permission and the limited Google website access consistently with the manifest. The privacy policy URL must be entered in the dedicated Privacy practices field, not only in the description. Re-check the exact dashboard wording at submission time and do not certify any statement that does not match the final uploaded ZIP.
 
@@ -93,7 +93,7 @@ Suggested real screenshots:
 1. Pass the automated six-browser vendor-package matrix and complete live Google-page checks in all six target browsers.
 2. Review the genuine settings screenshots from the GitHub Actions artifact and upload at least one accepted image; capture additional genuine Google-page screenshots only from real tested sessions.
 3. Publish and verify the privacy policy URL, and complete the Chrome Web Store Privacy practices declarations using the final source and package.
-4. Finish the developer dashboard listing, contact/support details and distribution choices.
+4. Confirm the developer account's required 2-Step Verification, current contact details, support URL and distribution choices.
 5. Upload the exact reviewed package and submit it to Google's review process.
 
 Do not say the extension is available in the Chrome Web Store or approved until Google has approved and published it.
