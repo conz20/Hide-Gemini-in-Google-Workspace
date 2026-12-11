@@ -93,6 +93,12 @@ const GROUPS = [
     ["vidsVideo", "AI video creation and editing", "Hide Create AI videos, Generate video and AI video editing."],
     ["vidsVoice", "AI voiceovers and avatars", "Hide AI voiceovers, AI avatars and AI-powered Slides to Vids."],
     ["vidsMedia", "AI images, music and backgrounds", "Hide AI image and music generation and background removal."]
+  ]],
+  ["More Google AI apps", [
+    ["pomelliApp", "Hide Pomelli", "Hide Google's AI marketing and promotional content creator."],
+    ["stitchApp", "Hide Stitch", "Hide Google's AI interface and prototype design tool."],
+    ["opalApp", "Hide Opal", "Hide Google's AI mini-app and agent workflow builder."],
+    ["julesApp", "Hide Jules (legacy app)", "Hide Google's AI coding agent site. Google has announced it will wind down on December 31, 2026."]
   ]]
 ];
 
