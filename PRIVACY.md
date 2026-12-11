@@ -29,13 +29,13 @@ The only additional browser API permission is `storage`. Page access is restrict
 
 ## What it hides
 
-The extension hides visible AI-labelled controls and selected AI panels. On the dedicated Google AI destinations Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal, Jules, CC, Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop, it replaces the page contents with a notice when that destination's hide switch is on. The user can turn that switch off in the popup to show the page again.
+The extension hides visible AI-labelled controls and selected AI panels, including Google Shopping's AI virtual try-on entry points and Firebase Studio's legacy web AI workspace. On the dedicated Google AI destinations Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal, Jules, CC, Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop, it replaces the page contents with a notice when that destination's hide switch is on. The user can turn that switch off in the popup to show the page again.
 
 Jules is included as a legacy destination only. Google has announced that it will wind down on December 31, 2026.
 
 Google Voice, Google Colab and Workspace Studio AI controls are also targeted on their exact web hosts.
 
-Google Photos Help currently says Ask Photos is not available on the web. This extension cannot remove Ask Photos from the native Photos mobile app. Native mobile and on-device AI apps such as Dreambeans, Google AI Edge Foresight and Google AI Edge Eloquent are outside the scope of a desktop browser extension. The retired Mixboard experiment is not included because Google took it offline on September 28, 2026.
+Google Photos Help currently says Ask Photos is not available on the web. This extension cannot remove Ask Photos from the native Photos mobile app. Google Photos Help currently says Ask Photos is not available on the web. Google Translate's AI conversation-practice feature is also in the mobile Translate app. This extension cannot remove those mobile-app features. Google's Antigravity is a local desktop IDE. Native mobile and on-device AI apps such as Dreambeans, Google AI Edge Foresight and Google AI Edge Eloquent are outside the scope of a desktop browser extension. Firebase Studio is included as a legacy web AI workspace until its scheduled shutdown on March 22, 2027; Google disabled new workspace creation and signup on June 22, 2026. The retired Mixboard experiment is not included because Google took it offline on September 28, 2026.
 
 ## Limitations
 
