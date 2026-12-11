@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -93,7 +97,7 @@ jobs:
       - name: Install browser runtime dependencies
         run: |
           npx playwright install-deps chromium
-          sudo apt-get install -y xvfb
+          sudo apt-get install -y xvfb gsettings-desktop-schemas dbus-daemon dbus-x11
 
       - name: Install the official browser package
         env:
@@ -117,7 +121,7 @@ jobs:
           BROWSER_HEADLESS: "0"
           CAPTURE_STORE_SCREENSHOTS: ${{ matrix.browser.id == 'chrome' && '1' || '0' }}
           STORE_SCREENSHOT_DIR: dist/store-screenshots
-        run: xvfb-run -a node --test tests/browser-extension.test.js
+        run: dbus-run-session -- xvfb-run -a node --test tests/browser-extension.test.js
 
       - name: Upload genuine Chrome Web Store settings screenshots
         if: matrix.browser.id == 'chrome'
