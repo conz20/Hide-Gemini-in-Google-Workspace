@@ -510,6 +510,20 @@ test("detects panels through ARIA references and plain heading-led answer cards"
   });
   assert.equal(matcher.shouldHideElement(nestedHeadingPanel, search), true);
 
+  const genericDivPanel = makeElement({
+    tagName: "DIV",
+    textContent: "Generated answer content with supporting links and details.",
+    heading: { textContent: "AI Overview" }
+  });
+  assert.equal(matcher.shouldHideElement(genericDivPanel, search), true);
+
+  const ordinaryDiv = makeElement({
+    tagName: "DIV",
+    textContent: "An ordinary article about Gemini and its history.",
+    heading: { textContent: "Gemini news" }
+  });
+  assert.equal(matcher.shouldHideElement(ordinaryDiv, search), false);
+
   const ordinaryArticle = makeElement({
     tagName: "ARTICLE",
     textContent: "This article mentions Gemini in a discussion of Google products."
