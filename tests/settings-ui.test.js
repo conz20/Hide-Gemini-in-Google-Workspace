@@ -23,10 +23,13 @@ test("Google service rows show a self-contained icon beside the service name", (
 });
 
 test("individual feature groups are accessible collapsible dropdowns with icons and labels", () => {
+  assert.match(script, /headingElement = document\.createElement\("h3"\)/);
   assert.match(script, /heading\.type = "button"/);
   assert.match(script, /heading\.className = "feature-group-toggle"/);
   assert.match(script, /heading\.setAttribute\("aria-expanded"/);
   assert.match(script, /heading\.setAttribute\("aria-controls"/);
+  assert.match(script, /content\.setAttribute\("role", "group"\)/);
+  assert.match(script, /content\.setAttribute\("aria-labelledby", heading\.id\)/);
   assert.match(script, /heading\.append\(makeGroupIcon\(groupName\)\)/);
   assert.match(script, /content\.hidden = collapsedGroups\.has\(groupId\)/);
   assert.match(script, /heading\.addEventListener\("click"/);
