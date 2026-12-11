@@ -1,6 +1,6 @@
 # Hide Gemini in Google Workspace
 
-Hide Gemini in Google Workspace is an independent, free desktop browser-extension project for Chromium-based browsers that support Chrome extensions and Mozilla Firefox. It hides Gemini-labelled controls on supported Google Workspace pages so the surrounding Google interface is less distracting.
+Hide Gemini in Google Workspace is an independent, free desktop browser-extension project. The current 0.1.0 main-branch build includes Chromium and Firefox installation instructions; the planned 1.4.0 development branch targets Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX. It hides Gemini-labelled controls on supported Google Workspace pages so the surrounding Google interface is less distracting.
 
 This repository is separate from every other project. Its source code, version numbers, releases, documentation, testing, and maintenance belong to this repository alone.
 
@@ -8,8 +8,8 @@ This repository is separate from every other project. Its source code, version n
 
 - **Repository version: `0.1.0`** in both `manifest.json` and `package.json`. This is an unreleased development version, not a published store release.
 - The `main` branch contains the current service-specific content-script implementation. It does not yet include the toolbar popup or individually configurable switches.
-- **Draft work is separate:** [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) now proposes development version `1.4.0`, combining the toolbar popup with a full-size settings page, 48 service/app switches and 87 individual AI feature switches. It remains a draft and has not been merged into `main`; none of those new settings are part of the current `main` build.
-- The original `1.4.0` handoff called for a dedicated settings page and 12 configurable features. The draft branch now includes the full settings page and expands the feature catalogue to 87 controls. This work is still under review; no `1.4.0` public release has been made.
+- **Draft work is separate:** [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) now proposes development version `1.4.0`, combining the toolbar popup with a full-size settings page, 48 service/app switches and 88 individual AI feature switches. It remains a draft and has not been merged into `main`; none of those new settings are part of the current `main` build.
+- The original `1.4.0` handoff called for a dedicated settings page and 12 configurable features. The draft branch now includes the full settings page and expands the feature catalogue to 88 controls. This work is still under review; no `1.4.0` public release has been made.
 - The latest recorded GitHub Actions validation for the current `main` documentation and code was [run #48795349799](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48795349799) on 11 December 2026. JavaScript syntax checks passed and all 25 automated tests passed (0 failures). The underlying implementation was last changed in commit [`7dc44f5`](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/commit/7dc44f5e466e6fd0c409b783d72ae34b25970228); the later commits updated documentation only.
 - Manual testing in current Chrome and Firefox has not yet been completed. The project is not being described as approved or published by either browser's extension store.
 
@@ -120,7 +120,9 @@ For Opera and Opera GX, Chrome Web Store installation may require the official *
 4. Select **Load unpacked**.
 5. Choose the repository folder containing `manifest.json`.
 
-### Mozilla Firefox
+### Mozilla Firefox (current 0.1.0 main-branch build only)
+
+These temporary-install instructions apply to the current 0.1.0 build on main. Firefox is not part of the planned 1.4.0 Chromium / Chrome Web Store release.
 
 1. Download or clone this repository.
 2. Open `about:debugging#/runtime/this-firefox`.
