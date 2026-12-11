@@ -19,7 +19,7 @@ install_key() {
 
 case "$BROWSER" in
   chrome)
-    curl -fsSL https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -o /tmp/google-chrome-stable.deb
+    curl --http1.1 -fsSL --retry 5 --retry-all-errors --retry-delay 2 https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -o /tmp/google-chrome-stable.deb
     sudo apt-get install -y /tmp/google-chrome-stable.deb
     ;;
   edge)
