@@ -4,9 +4,9 @@
 
 Run:
 
-\`\`\`sh
+```sh
 npm test
-\`\`\`
+```
 
 The suite covers the 50 popup feature switches, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
 
@@ -42,7 +42,7 @@ Also confirm that ordinary page content, normal navigation, ordinary Search/Writ
 
 ## Search host checks
 
-Use several domains from Google's published [supported Search domain list](https://www.google.com/supported_domains). Confirm that access is limited to the homepage, \`/search\` and \`/ai\` routes on apex and \`www\` hosts.
+Use several domains from Google's published [supported Search domain list](https://www.google.com/supported_domains). Confirm that access is limited to the homepage, `/search` and `/ai` routes on apex and `www` hosts.
 
 ## Other Chromium browsers
 
