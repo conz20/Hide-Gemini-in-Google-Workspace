@@ -33,6 +33,7 @@
 - Extended the shared Workspace agent switch to cover the Gemini agent, personal/team/coworker minis, mini agents, invitation/mention controls and explicit delegation/handoff labels announced in December 2026.
 - Added Gmail AI Inbox sub-section detection for Suggested to-dos, Topics to catch up on, Bundled for you and Priority tasks.
 - Added Google Chat detection for automated Google Meet recap cards and meeting recap headings, while protecting ordinary user-written recap text.
+- Updated the settings and documentation label to Google's current **Gemini Notebook** name while retaining the `notebooklm.google.com` host and switch.
 - Expanded unit and headless Chromium fixtures to cover the new Workspace agent, AI Inbox and Chat recap surfaces.
 - Made the package script copy and individually verify each required icon before creating the extension ZIP.
 - Added exact host permissions for the additional Google AI products rather than broad all-site access.
