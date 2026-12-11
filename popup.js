@@ -122,7 +122,6 @@ const GROUPS = [
   ]],
   ["Google Labs creative and research tools", [
     ["flowApp", "Google Flow", "Hide Google's AI image and video creative studio."],
-    ["mixboardApp", "Mixboard", "Hide Google's AI-powered concepting board."],
     ["flowMusicApp", "Google Flow Music", "Hide Google's AI music creation studio."],
     ["projectGenieApp", "Project Genie", "Hide Google's AI-generated interactive world creator."],
     ["staxApp", "Stax", "Hide Google's AI model and prompt evaluation toolkit."],
@@ -187,7 +186,6 @@ const SERVICE_LIST = [
   ["playgroundApp", "Playground", "Hide or show Playground."],
   ["puttyApp", "Play with Putty", "Hide or show Play with Putty."],
   ["labsScienceApp", "Google Labs Science tools", "Hide or show Literature Insights, Hypothesis Generation and Computational Discovery."],
-  ["mixboardApp", "Mixboard", "Hide or show Mixboard."],
   ["stitchLoopApp", "Stitch Loop", "Hide or show Stitch Loop."],
   ["colab", "Google Colab", "Control AI hiding in Google Colab notebooks."],
   ["ccApp", "CC family AI agent", "Hide or show the CC household agent."]
