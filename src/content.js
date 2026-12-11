@@ -88,10 +88,35 @@
     if (element.hasAttribute(HIDDEN_ATTRIBUTE)) element.removeAttribute(HIDDEN_ATTRIBUTE);
   }
 
+  function updateHeadingPanelContainers(root) {
+    if (!root || root.nodeType !== Node.ELEMENT_NODE) return;
+    const headingSelector = "h1, h2, h3, h4, [role='heading']";
+    const headings = [];
+    if (typeof root.matches === "function" && root.matches(headingSelector)) headings.push(root);
+    root.querySelectorAll(headingSelector).forEach((heading) => headings.push(heading));
+
+    for (const heading of headings) {
+      const headingText = (heading.textContent || "").replace(/\\s+/g, " ").trim();
+      if (!headingText) continue;
+      let current = heading.parentElement;
+      for (let depth = 0; current && depth < 4; depth += 1, current = current.parentElement) {
+        if (String(current.tagName || "").toLowerCase() !== "div") continue;
+        const panelText = (current.textContent || "").replace(/\\s+/g, " ").trim();
+        // Skip a wrapper that contains only the heading. Prefer the nearest
+        // small container that also holds the answer, and never walk up to the
+        // page-wide main/body container.
+        if (panelText.length < headingText.length + 20 || panelText.length > 15000) continue;
+        updateElement(current);
+        break;
+      }
+    }
+  }
+
   function scan(root) {
     if (!root || root.nodeType !== Node.ELEMENT_NODE) return;
     updateElement(root);
     root.querySelectorAll(CANDIDATE_SELECTOR).forEach(updateElement);
+    updateHeadingPanelContainers(root);
   }
 
   function nearestCandidate(element) {
