@@ -8,7 +8,7 @@ if [[ -z "$BROWSER" ]]; then
 fi
 
 sudo apt-get update -qq
-sudo apt-get install -y --no-install-recommends ca-certificates curl gnupg wget
+sudo apt-get install -y --no-install-recommends ca-certificates curl gnupg wget zip unzip
 
 install_key() {
   local url="$1"
