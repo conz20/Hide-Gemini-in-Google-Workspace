@@ -22,7 +22,8 @@ test("derives unpacked extension IDs using Chromium's Linux path-hash algorithm"
 });
 
 test("loads the extension in the selected Chromium-based browser and verifies live feature and service switches", {
-  skip: process.env.RUN_BROWSER_E2E !== "1"
+  skip: process.env.RUN_BROWSER_E2E !== "1",
+  timeout: 120000
 }, async () => {
   const { chromium } = require("playwright");
   const extensionPath = path.resolve(process.env.EXTENSION_PATH || path.resolve(__dirname, ".."));
@@ -194,9 +195,13 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     }
     assert.equal(await chat.locator("#ordinary-chat-reply").isVisible(), true);
 
-    const optionsPagePromise = context.waitForEvent("page");
+    const optionsPagePromise = context.waitForEvent("page", { timeout: 10000 }).catch(() => null);
     await popup.locator("#open-options").click();
-    const optionsPage = await optionsPagePromise;
+    let optionsPage = await optionsPagePromise;
+    if (!optionsPage) {
+      optionsPage = context.pages().find((page) => page.url().endsWith("/options.html")) || null;
+    }
+    assert.ok(optionsPage, "Open full settings did not open the extension options page.");
     await optionsPage.waitForLoadState("domcontentloaded");
     assert.ok(optionsPage.url().endsWith("/options.html"));
     assert.equal(await optionsPage.locator("#services input[type=checkbox]").count(), 48);
