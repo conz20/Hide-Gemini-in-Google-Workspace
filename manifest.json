@@ -18,6 +18,23 @@
   "content_scripts": [
     {
       "matches": [
+        "https://mail.google.com/*",
+        "https://drive.google.com/*",
+        "https://docs.google.com/*",
+        "https://calendar.google.com/*",
+        "https://meet.google.com/*",
+        "https://chat.google.com/*",
+        "https://keep.google.com/*",
+        "https://sites.google.com/*",
+        "https://forms.google.com/*",
+        "https://www.youtube.com/*",
+        "https://youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://studio.youtube.com/*",
+        "https://analytics.google.com/*",
+        "https://ads.google.com/*",
+        "https://console.cloud.google.com/*",
+        "https://developers.google.com/*",
         "https://google.com/",
         "https://google.com/search*",
         "https://google.com/ai*",
