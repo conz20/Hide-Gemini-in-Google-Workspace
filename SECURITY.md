@@ -8,7 +8,7 @@ Please use GitHub's private vulnerability reporting for this repository when it 
 
 ## Security design
 - Manifest V3.
-- No browser API permissions are requested.
+- No extra Browser API permissions such as tabs or storage are requested.
+- Page access is limited to the Google Workspace site patterns in `manifest.json`.
 - No background worker, remote code, analytics or network requests.
-- Content scripts are restricted to the Google Workspace host patterns in `manifest.json`.
 - Automated checks use read-only repository permissions.

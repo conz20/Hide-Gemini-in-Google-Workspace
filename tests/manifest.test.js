@@ -29,7 +29,7 @@ test("runs only on the explicitly listed Google Workspace sites", () => {
   assert.equal(contentScript.matches.some((pattern) => pattern.includes("*://*")), false);
 });
 
-test("requests no browser permissions or broad host access", () => {
+test("does not request extra API permissions or unrestricted host access", () => {
   assert.equal(manifest.permissions, undefined);
   assert.equal(manifest.optional_permissions, undefined);
   assert.equal(manifest.host_permissions, undefined);
