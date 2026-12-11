@@ -119,7 +119,17 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     const groupToggles = await popup.$(".feature-group-toggle");
     assert.ok(groupToggles.length >= 20, "Every feature category should have a dropdown group.");
     assert.equal(await popup.$$eval("#services svg.group-icon", (items) => items.length), 48);
-    assert.equal(await popup.$$eval(".feature-group-toggle svg.group-icon", (items) => items.length), groupToggles.length);
+    assert.equal(await popup.$eval(".feature-group-toggle svg.group-icon", (items) => items.length), groupToggles.length);
+    const firstPopupGroup = groupToggles[0];
+    const firstPopupGroupId = await firstPopupGroup.evaluate((element) => element.id);
+    const firstPopupContentId = await firstPopupGroup.evaluate((element) => element.getAttribute("aria-controls"));
+    assert.ok(firstPopupGroupId);
+    assert.equal(await popup.$eval("#" + firstPopupContentId, (element) => element.getAttribute("role")), "group");
+    assert.equal(await popup.$eval("#" + firstPopupContentId, (element) => element.getAttribute("aria-labelledby")), firstPopupGroupId);
+    await firstPopupGroup.press("Enter");
+    assert.equal(await firstPopupGroup.evaluate((element) => element.getAttribute("aria-expanded")), "false");
+    await firstPopupGroup.press("Space");
+    assert.equal(await firstPopupGroup.evaluate((element) => element.getAttribute("aria-expanded")), "true");
     await groupToggles[0].click();
     assert.equal(await groupToggles[0].evaluate((element) => element.getAttribute("aria-expanded")), "false");
     await groupToggles[0].click();
