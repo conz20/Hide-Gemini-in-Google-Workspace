@@ -24,7 +24,19 @@ test("runs only on the explicitly listed Google Workspace sites", () => {
     "https://chat.google.com/*",
     "https://keep.google.com/*",
     "https://sites.google.com/*",
-    "https://forms.google.com/*"
+    "https://forms.google.com/*",
+    "https://www.google.com/*",
+    "https://google.com/*",
+    "https://www.google.com.au/*",
+    "https://google.com.au/*",
+    "https://www.youtube.com/*",
+    "https://youtube.com/*",
+    "https://m.youtube.com/*",
+    "https://studio.youtube.com/*",
+    "https://analytics.google.com/*",
+    "https://ads.google.com/*",
+    "https://console.cloud.google.com/*",
+    "https://developers.google.com/*"
   ]);
   assert.equal(contentScript.matches.some((pattern) => pattern.includes("*://*")), false);
 });
