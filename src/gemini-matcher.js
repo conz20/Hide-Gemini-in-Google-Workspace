@@ -302,22 +302,26 @@
       return referenced ? (referenced.textContent || "") : "";
     }).join(" "));
   }
-  function hasRecognisedPanelHeading(element) {
+  function hasRecognisedPanelHeading(element, allowBareGemini = true) {
+    const patterns = allowBareGemini
+      ? PANEL_HEADING_PATTERNS
+      : PANEL_HEADING_PATTERNS.filter((pattern) => pattern.source !== "^Gemini\\s*$");
     const labelledHeading = referencedText(element, "aria-labelledby");
-    if (matchesAny(labelledHeading, PANEL_HEADING_PATTERNS)) return true;
+    if (matchesAny(labelledHeading, patterns)) return true;
     const heading = element && typeof element.querySelector === "function"
       ? element.querySelector("h1, h2, h3, h4, [role='heading']")
       : null;
-    if (matchesAny(heading && heading.textContent, PANEL_HEADING_PATTERNS)) return true;
+    if (matchesAny(heading && heading.textContent, patterns)) return true;
     // Plain answer cards often use a section with no ARIA role. Only inspect
     // their opening heading-like text, never arbitrary prose farther down.
-    return matchesAny(normalizeText(element && element.textContent).slice(0, 180), PANEL_HEADING_PATTERNS);
+    return matchesAny(normalizeText(element && element.textContent).slice(0, 180), patterns);
   }
   function isPanelLike(element) {
     const tag = String(element && element.tagName || "").toLowerCase();
     const role = String(readAttribute(element, "role") || "").toLowerCase();
     return PANEL_ROLES.has(role) || tag === "aside" || Boolean(readAttribute(element, "aria-labelledby")) ||
-      ((tag === "section" || tag === "article" || tag === "div") && hasRecognisedPanelHeading(element));
+      ((tag === "section" || tag === "article") && hasRecognisedPanelHeading(element)) ||
+      (tag === "div" && hasRecognisedPanelHeading(element, false));
   }
   function elementText(element) {
     const labelledBy = referencedText(element, "aria-labelledby");
