@@ -266,7 +266,8 @@ test("preserves the other explicitly supported Google services", () => {
     "https://www.flowmusic.app/*",
     "https://stax.withgoogle.com/*",
     "https://learnyourway.withgoogle.com/*",
-    "https://research.google.com/p/vantage*"
+    "https://research.google.com/p/vantage*",
+    "https://stitch.google/*"
   ]) assert.ok(contentScript.matches.includes(pattern), `Missing ${pattern}`);
 });
 
@@ -300,8 +301,8 @@ test("popup is one scrollable page with service-level and feature-level switches
   assert.ok(script.includes("chrome.storage.sync"));
   assert.ok(script.includes("Google Search"));
   assert.ok(script.includes("const SERVICE_LIST"));
-  for (const service of ["search","gmail","drive","docs","sheets","slides","calendar","meet","chat","keep","sites","forms","youtube","youtubeStudio","maps","photos","ads","cloud","developers","analytics","vids","geminiApp","notebooklmApp","aiStudioApp","labsApp","pomelliApp","stitchApp","opalApp","julesApp","voice","workspaceStudio","flowApp","flowMusicApp","projectGenieApp","staxApp","learnYourWayApp","vantageApp"]) assert.ok(script.includes(`["${service}"`), `Missing ${service} service switch`);
-  for (const feature of ["panel","askbutton","otherAI","bottombar","refine","menus","listen","sidetools","drivechip","drivemenu","compose","overview","aimode","searchPersonal","gmailInbox","gmailVoice","driveOverview","driveAudio","docsCreate","sheetsFunction","sheetsFill","sheetsCanvas","sheetsAnalyze","slidesVideo","slidesImages","meetNotes","meetTranslation","chatGemini","keepVoice","formsGemini","youtubeAsk","youtubeSummary","youtubeDubbing","studioAssistant","studioAssets","mapsAsk","mapsNavigation","photosAsk","photosCreate","calendarGemini","adsCreate","cloudAssist","developerAI","analyticsAI","geminiApp","notebooklmApp","aiStudioApp","labsApp","vidsVideo","vidsVoice","vidsMedia","pomelliApp","stitchApp","opalApp","julesApp","voiceNotes","workspaceStudioAI","flowApp","flowMusicApp","projectGenieApp","staxApp","learnYourWayApp","vantageApp"]) assert.ok(script.includes(`"${feature}"`), `Missing ${feature} toggle`);
+  for (const service of ["search","gmail","drive","docs","sheets","slides","calendar","meet","chat","keep","sites","forms","youtube","youtubeStudio","maps","photos","ads","cloud","developers","analytics","vids","geminiApp","notebooklmApp","aiStudioApp","labsApp","pomelliApp","stitchApp","opalApp","julesApp","voice","workspaceStudio","flowApp","flowMusicApp","projectGenieApp","staxApp","learnYourWayApp","vantageApp","pillowfortApp","tabletopApp","discoApp","playgroundApp","puttyApp","coScientistApp","stitchLoopApp"]) assert.ok(script.includes(`["${service}"`), `Missing ${service} service switch`);
+  for (const feature of ["panel","askbutton","otherAI","bottombar","refine","menus","listen","sidetools","drivechip","drivemenu","compose","overview","aimode","searchPersonal","gmailInbox","gmailVoice","driveOverview","driveAudio","docsCreate","sheetsFunction","sheetsFill","sheetsCanvas","sheetsAnalyze","slidesVideo","slidesImages","meetNotes","meetTranslation","chatGemini","keepVoice","formsGemini","youtubeAsk","youtubeSummary","youtubeDubbing","studioAssistant","studioAssets","mapsAsk","mapsNavigation","photosAsk","photosCreate","calendarGemini","adsCreate","cloudAssist","developerAI","analyticsAI","geminiApp","notebooklmApp","aiStudioApp","labsApp","vidsVideo","vidsVoice","vidsMedia","pomelliApp","stitchApp","opalApp","julesApp","voiceNotes","workspaceStudioAI","flowApp","flowMusicApp","projectGenieApp","staxApp","learnYourWayApp","vantageApp","pillowfortApp","tabletopApp","discoApp","playgroundApp","puttyApp","coScientistApp","stitchLoopApp"]) assert.ok(script.includes(`"${feature}"`), `Missing ${feature} toggle`);
   assert.equal(manifest.options_page, undefined);
   assert.equal(manifest.options_ui, undefined);
 });
