@@ -306,3 +306,33 @@ test("service switches can reveal dedicated Google AI apps even when their featu
   assert.equal(matcher.shouldHidePage(on("gemini.google.com"), { services: { geminiApp: false }, features: { geminiApp: true } }), false);
   assert.equal(matcher.shouldHidePage(on("gemini.google.com"), { services: { geminiApp: true }, features: { geminiApp: true } }), true);
 });
+
+
+test("hides Google Voice AI call notes and Workspace Studio AI flows", () => {
+  assert.equal(button("Take notes for me", on("voice.google.com")), true);
+  assert.equal(button("Describe a task for Gemini", on("studio.workspace.google.com")), true);
+  assert.equal(button("AI-powered steps", on("studio.workspace.google.com")), true);
+});
+
+test("hides more Google Labs AI apps by default and can reveal them individually", () => {
+  for (const [host, path, feature] of [
+    ["flow.google", "/", "flowApp"],
+    ["labs.google", "/fx/tools/flow", "flowApp"],
+    ["flowmusic.app", "/", "flowMusicApp"],
+    ["labs.google", "/projectgenie", "projectGenieApp"],
+    ["stax.withgoogle.com", "/", "staxApp"],
+    ["learnyourway.withgoogle.com", "/", "learnYourWayApp"],
+    ["research.google.com", "/p/vantage", "vantageApp"]
+  ]) {
+    const context = { hostname: host, pathname: path };
+    assert.equal(matcher.shouldHidePage(context, { features: {} }), true, host + path);
+    assert.equal(matcher.shouldHidePage(context, { features: { [feature]: false } }), false, host + path);
+  }
+});
+
+test("Google Voice and Workspace Studio features each have their own switches", () => {
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Take notes for me" }), on("voice.google.com"), { features: { voiceNotes: true } }), true);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Take notes for me" }), on("voice.google.com"), { features: { voiceNotes: false } }), false);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Describe a task for Gemini" }), on("studio.workspace.google.com"), { features: { workspaceStudioAI: true } }), true);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Describe a task for Gemini" }), on("studio.workspace.google.com"), { features: { workspaceStudioAI: false } }), false);
+});
