@@ -312,9 +312,9 @@
       ? element.querySelector("h1, h2, h3, h4, [role='heading']")
       : null;
     if (matchesAny(heading && heading.textContent, patterns)) return true;
-    // Plain answer cards often use a section with no ARIA role. Only inspect
-    // their opening heading-like text, never arbitrary prose farther down.
-    return matchesAny(normalizeText(element && element.textContent).slice(0, 180), patterns);
+    // A generic container must expose a real heading or ARIA reference.
+    // Guessing from its first sentence can hide ordinary user-written content.
+    return false;
   }
   function isPanelLike(element) {
     const tag = String(element && element.tagName || "").toLowerCase();
