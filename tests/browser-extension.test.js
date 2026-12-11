@@ -2,9 +2,24 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const crypto = require("node:crypto");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
+
+function extensionIdFromUnpackedPath(extensionPath) {
+  const hash = crypto.createHash("sha256").update(extensionPath).digest("hex").slice(0, 32);
+  return hash.replace(/[0-9a-f]/g, (digit) =>
+    String.fromCharCode("a".charCodeAt(0) + Number.parseInt(digit, 16))
+  );
+}
+
+test("derives unpacked extension IDs using Chromium's Linux path-hash algorithm", () => {
+  assert.equal(
+    extensionIdFromUnpackedPath("/path/to/file.ext"),
+    "lnkgfdknojmdambfcanadbhmfjfljobb"
+  );
+});
 
 test("loads the extension in the selected Chromium-based browser and verifies live feature and service switches", {
   skip: process.env.RUN_BROWSER_E2E !== "1"
@@ -33,63 +48,12 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     const browser = context.browser();
     console.log("[browser-test] " + browserLabel + " " + (browser ? browser.version() : "version unavailable"));
 
-    const preferencesPaths = [
-      path.join(userDataDir, "Default", "Preferences"),
-      path.join(userDataDir, "Preferences")
-    ];
-    let extensionId = null;
-    let preferenceDiagnostics = "No Chromium Preferences file was found.";
-    for (let attempt = 0; attempt < 80 && !extensionId; attempt += 1) {
-      const preferencesPath = preferencesPaths.find((candidate) => fs.existsSync(candidate));
-      if (preferencesPath) {
-        const preferences = JSON.parse(fs.readFileSync(preferencesPath, "utf8"));
-        const settings = preferences.extensions && preferences.extensions.settings || {};
-        const entries = Object.entries(settings);
-        const match = entries.find((entry) => {
-          const item = entry[1];
-          return item && (
-            item.path === extensionPath ||
-            (item.manifest && item.manifest.name === "Hide Gemini in Google Workspace")
-          );
-        });
-        if (match) extensionId = match[0];
-        preferenceDiagnostics = JSON.stringify(entries.map((entry) => ({
-          id: entry[0],
-          path: entry[1] && entry[1].path,
-          name: entry[1] && entry[1].manifest && entry[1].manifest.name
-        })));
-      }
-      if (!extensionId) await new Promise((resolve) => setTimeout(resolve, 100));
-    }
-
-    if (!extensionId) {
-      const extensionsPage = await context.newPage();
-      await extensionsPage.goto("chrome://extensions/");
-      extensionId = await extensionsPage.evaluate(() => new Promise((resolve) => {
-        const api = globalThis.chrome && chrome.developerPrivate;
-        if (!api || typeof api.getExtensionsInfo !== "function") {
-          resolve(null);
-          return;
-        }
-        api.getExtensionsInfo((items) => {
-          const match = (items || []).find((item) =>
-            item.name === "Hide Gemini in Google Workspace"
-          );
-          resolve(match ? match.id : null);
-        });
-      }));
-      await extensionsPage.close();
-    }
-
-    assert.ok(
-      extensionId,
-      "Chromium did not expose the unpacked extension ID. Profile files: " +
-        fs.readdirSync(userDataDir).join(", ") + ". Extensions: " + preferenceDiagnostics
-    );
+    const extensionId = extensionIdFromUnpackedPath(extensionPath);
 
     const popup = await context.newPage();
     await popup.goto("chrome-extension://" + extensionId + "/popup.html");
     await popup.locator("#master").waitFor();
+    assert.equal(await popup.evaluate(() => chrome.runtime.id), extensionId);
     assert.equal(await popup.locator("#services input[type=checkbox]").count(), 48);
     const popupFeatureIds = await popup.locator("#features input[type=checkbox]").evaluateAll((elements) =>
       elements.map((element) => element.id)
