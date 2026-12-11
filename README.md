@@ -1,6 +1,6 @@
 # Hide Gemini in Google Workspace
 
-A free Manifest V3 browser extension that hides Google’s visible AI controls and AI-generated interface panels. It is built for Google Chrome, with one shared Chromium-based codebase intended for Microsoft Edge, Brave, Vivaldi, Opera, Opera GX and Arc where supported.
+A free Manifest V3 browser extension that hides Google’s visible AI controls and AI-generated interface panels. It is built for Google Chrome, with one shared Chromium-based codebase intended for Microsoft Edge, Brave, Vivaldi, Opera and Opera GX where supported.
 
 The only planned store listing is the **Google Chrome Web Store**. No separate extension-store listings are planned.
 
@@ -24,7 +24,7 @@ The toolbar popup is one scrollable page. There is no separate settings page.
 - **On means hide it. Off means show it.**
 - New installations default to hiding all listed features.
 - A final catch-all switch hides other visible controls that are clearly labelled AI, Gemini or artificial intelligence.
-- Choices are stored with the browser's extension sync storage. The extension does not operate its own account or sync server.
+- The extension uses browser sync storage when available and falls back to local extension storage when sync is unavailable. In browsers using local storage, preferences stay within that browser profile and are not synchronised across browsers or devices. The extension does not operate its own account or sync server.
 - Changes are applied to open supported Google pages without requiring a page refresh.
 
 The 87 individual feature switches cover:
@@ -166,7 +166,7 @@ The GitHub Actions workflow checks JavaScript syntax and runs the tests. Manual 
 - Unlabelled features, AI that works invisibly in the background, or a new Google interface that does not expose recognisable labels may not be detected.
 - Google may change or rename features. The catch-all switch is a safety net, not a guarantee that every possible AI feature will always be found.
 - The extension is intended for desktop browsers. It does not modify Google's native mobile apps or on-device AI apps. Google's Ask Photos and Translate AI conversation practice are currently mobile-app features; Dreambeans, AI Edge Foresight and AI Edge Eloquent are native mobile/on-device experiences. Google's Antigravity is a local desktop IDE, not a website. These cannot be controlled from a desktop browser extension.
-- Browser compatibility must be verified separately in Chrome, Edge, Brave, Vivaldi, Opera, Opera GX and Arc where available.
+- Browser compatibility must be verified separately in Chrome, Edge, Brave, Vivaldi, Opera and Opera GX. Arc is not a target.
 
 ## Chrome Web Store release checklist
 

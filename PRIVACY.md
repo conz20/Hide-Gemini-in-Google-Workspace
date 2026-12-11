@@ -14,7 +14,7 @@ It does not scan ordinary paragraphs or document content as a general data-colle
 
 ## What the extension stores
 
-The extension stores the user's on/off service switches and individual feature switches under one settings key in `chrome.storage.sync`. This is the browser's built-in extension sync storage. When browser extension sync is enabled, the browser may synchronise these preferences between the user's browser profiles. The extension does not run its own account system or sync server.
+The extension stores the user's on/off service switches and individual feature switches under one settings key. It uses the browser's extension sync storage when that API is available. When sync storage is not available, it falls back to the browser's local extension storage. Preferences kept in local storage stay within that browser profile and are not synchronised between browsers or devices. The extension does not run its own account system or sync server.
 
 ## What it does not do
 

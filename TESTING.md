@@ -53,7 +53,7 @@ Use several domains from Google's published [supported Search domain list](https
 
 ## Other Chromium browsers
 
-The only planned store listing is the Google Chrome Web Store. Validate the shared extension package separately in Chrome, Microsoft Edge, Brave, Vivaldi, Opera, Opera GX and Arc where supported. Check popup display, sync storage, settings change propagation, page matching, and browser errors. Do not claim compatibility for a browser until it has been tested.
+The only planned store listing is the Google Chrome Web Store. Validate the shared extension package separately in Chrome, Microsoft Edge, Brave, Vivaldi, Opera and Opera GX. Check popup display, preference persistence, settings change propagation, page matching, and browser errors. In Opera, confirm that the local-storage fallback works and that preferences remain after restarting the browser. Do not claim compatibility for a browser until it has been tested. Arc is not a target.
 
 ## Chrome's native AI controls
 

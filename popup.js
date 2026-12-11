@@ -204,6 +204,9 @@ const master = document.getElementById("master");
 const serviceList = document.getElementById("services");
 const list = document.getElementById("features");
 const status = document.getElementById("status");
+const storageSelection = globalThis.HideGeminiStorage
+  ? globalThis.HideGeminiStorage.getStorageArea(globalThis.chrome)
+  : null;
 let settings = defaults();
 
 function allHidden() {
@@ -281,8 +284,14 @@ function render() {
   }
 }
 function save() {
-  chrome.storage.sync.set({ [KEY]: settings }, () => {
-    status.textContent = chrome.runtime.lastError ? "Could not save settings." : "Settings saved.";
+  if (!storageSelection) {
+    status.textContent = "Settings storage is unavailable.";
+    return;
+  }
+  storageSelection.area.set({ [KEY]: settings }, () => {
+    status.textContent = chrome.runtime && chrome.runtime.lastError
+      ? "Could not save settings."
+      : "Settings saved.";
     render();
   });
 }
@@ -291,15 +300,20 @@ master.addEventListener("change", () => {
   for (const id of serviceIds) settings.services[id] = master.checked;
   save();
 });
-chrome.storage.sync.get(KEY, (stored) => {
-  if (chrome.runtime.lastError) {
-    status.textContent = "Could not load settings.";
-    return;
-  }
-  const saved = stored[KEY] || {};
-  settings = Object.assign(defaults(), saved);
-  settings.features = Object.assign(defaults().features, saved.features || {});
-  settings.services = Object.assign(defaults().services, saved.services || {});
-  status.textContent = "";
+if (!storageSelection) {
+  status.textContent = "Settings storage is unavailable.";
   render();
-});
+} else {
+  storageSelection.area.get(KEY, (stored) => {
+    if (chrome.runtime && chrome.runtime.lastError) {
+      status.textContent = "Could not load settings.";
+      return;
+    }
+    const saved = stored[KEY] || {};
+    settings = Object.assign(defaults(), saved);
+    settings.features = Object.assign(defaults().features, saved.features || {});
+    settings.services = Object.assign(defaults().services, saved.services || {});
+    status.textContent = "";
+    render();
+  });
+}

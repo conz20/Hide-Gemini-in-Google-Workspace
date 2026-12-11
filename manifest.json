@@ -1556,6 +1556,7 @@
         "https://www.google.cat/shopping*"
       ],
       "js": [
+        "src/storage.js",
         "src/gemini-matcher.js",
         "src/content.js"
       ],

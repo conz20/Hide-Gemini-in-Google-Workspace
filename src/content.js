@@ -4,6 +4,9 @@
   const matcher = globalThis.HideGeminiMatcher;
   if (!matcher || !document.documentElement) return;
 
+  const storageSelection = globalThis.HideGeminiStorage
+    ? globalThis.HideGeminiStorage.getStorageArea(globalThis.chrome)
+    : null;
   const HIDDEN_ATTRIBUTE = "data-hide-gemini-google-workspace";
   const HIDDEN_PAGE_ATTRIBUTE = "data-hide-google-ai-page";
   function getPageContext() {
@@ -81,12 +84,12 @@
   }
 
   function loadSettings() {
-    if (!globalThis.chrome || !chrome.storage || !chrome.storage.sync) {
+    if (!storageSelection) {
       updatePageVisibility();
       scan(document.documentElement);
       return;
     }
-    chrome.storage.sync.get('hideGeminiSettings', (stored) => {
+    storageSelection.area.get('hideGeminiSettings', (stored) => {
       if (chrome.runtime && chrome.runtime.lastError) return;
       settings = Object.assign({ globalGemini: true, services: {} }, stored.hideGeminiSettings || {});
       settings.services = Object.assign({}, settings.services || {});
@@ -96,9 +99,9 @@
     });
   }
   loadSettings();
-  if (globalThis.chrome && chrome.storage && chrome.storage.onChanged) {
+  if (storageSelection && globalThis.chrome && chrome.storage && chrome.storage.onChanged) {
     chrome.storage.onChanged.addListener((changes, area) => {
-      if (area !== 'sync' || !changes.hideGeminiSettings) return;
+      if (area !== storageSelection.name || !changes.hideGeminiSettings) return;
       settings = Object.assign({ globalGemini: true, services: {} }, changes.hideGeminiSettings.newValue || {});
       settings.services = Object.assign({}, settings.services || {});
       settings.features = Object.assign({}, settings.features || {});

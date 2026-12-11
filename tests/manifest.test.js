@@ -284,9 +284,10 @@ test("requests only local storage and wires the single popup", () => {
 
 test("uses only local content files with no background worker", () => {
   const [contentScript] = manifest.content_scripts;
-  assert.deepEqual(contentScript.js, ["src/gemini-matcher.js", "src/content.js"]);
+  assert.deepEqual(contentScript.js, ["src/storage.js", "src/gemini-matcher.js", "src/content.js"]);
   assert.deepEqual(contentScript.css, ["src/hide-gemini.css"]);
   assert.equal(contentScript.run_at, "document_idle");
+  assert.match(popup, /<script src="src\/storage\.js"><\/script>/);
   assert.equal(manifest.background, undefined);
 });
 
@@ -302,7 +303,7 @@ test("popup is one scrollable page with service-level and feature-level switches
   assert.match(popup, /id="services"/);
   assert.match(popup, /id="features"/);
   assert.ok(styles.includes("overflow-y:auto"));
-  assert.ok(script.includes("chrome.storage.sync"));
+  assert.ok(script.includes("HideGeminiStorage.getStorageArea"));
   assert.ok(script.includes("Google Search"));
   assert.ok(script.includes("const SERVICE_LIST"));
   for (const service of ["search","shopping","gmail","drive","sheets","slides","calendar","meet","chat","keep","sites","forms","youtube","youtubeStudio","maps","photos","ads","cloud","developers","analytics","vids","firebaseStudioApp","geminiApp","notebooklmApp","aiStudioApp","labsApp","pomelliApp","stitchApp","opalApp","julesApp","voice","workspaceStudio","flowApp","flowMusicApp","projectGenieApp","staxApp","learnYourWayApp","vantageApp","pillowfortApp","tabletopApp","discoApp","playgroundApp","puttyApp","labsScienceApp","stitchLoopApp","colab","ccApp"]) assert.ok(script.includes(`["${service}"`), `Missing ${service} service switch`);
