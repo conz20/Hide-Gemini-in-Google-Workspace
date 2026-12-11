@@ -19,10 +19,17 @@
   let lastPageKey = "";
   const OBSERVED_ATTRIBUTES = [
     "aria-label",
+    "aria-labelledby",
+    "aria-describedby",
+    "aria-description",
     "title",
     "data-tooltip",
     "data-original-title",
     "data-tooltip-text",
+    "data-tooltip-content",
+    "data-tooltip-label",
+    "data-title",
+    "data-label",
     "role"
   ];
   const CANDIDATE_SELECTOR = [
@@ -42,12 +49,19 @@
     '[role="alertdialog"]',
     '[role="complementary"]',
     "section",
+    "article",
     "aside",
     "[aria-label]",
+    "[aria-labelledby]",
+    "[aria-describedby]",
     "[title]",
     "[data-tooltip]",
     "[data-original-title]",
-    "[data-tooltip-text]"
+    "[data-tooltip-text]",
+    "[data-tooltip-content]",
+    "[data-tooltip-label]",
+    "[data-title]",
+    "[data-label]"
   ].join(",");
 
   let settings = { globalGemini: true, services: {} };
