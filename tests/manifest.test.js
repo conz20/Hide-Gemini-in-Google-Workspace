@@ -282,7 +282,8 @@ test("requests only local storage and wires the single popup", () => {
   assert.equal(manifest.host_permissions, undefined);
 });
 
-test("uses only local content files with no background worker", () => {
+test("loads the storage adapter before the matcher and content script without a background worker", () => {
+  const popup = readFileSync(join(__dirname, "..", "popup.html"), "utf8");
   const [contentScript] = manifest.content_scripts;
   assert.deepEqual(contentScript.js, ["src/storage.js", "src/gemini-matcher.js", "src/content.js"]);
   assert.deepEqual(contentScript.css, ["src/hide-gemini.css"]);
