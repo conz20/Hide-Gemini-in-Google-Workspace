@@ -3,7 +3,7 @@
 ## Unreleased - Broad Google AI controls and feature settings
 
 - Expanded the popup from the original 12 controls to 54 individually configurable switches grouped by Google product.
-- Added a master **Hide all AI** switch and an **Other clearly labelled AI controls** catch-all switch.
+- Added 29 independent Google service switches, a master **Hide all AI** switch, and an **Other clearly labelled AI controls** catch-all switch.
 - Added coverage for AI Inbox, Gmail Live and voice features, Drive AI Overviews and audio overviews, Docs audio and Google Pics, Sheets AI function/columns/Fill/Canvas/analysis, Slides image and video generation, Meet speech translation, Chat, Keep and Forms.
 - Added Google Maps Ask Maps and Gemini navigation, Google Photos Ask Photos and AI creation/editing, YouTube AI dubbing, Google Vids AI video/voice/image features, and Google Labs.
 - Added dedicated page hiding for Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal and Jules with individual switches to reveal each site again.
