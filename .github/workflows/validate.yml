@@ -109,11 +109,20 @@ jobs:
       - name: Install Chrome for Testing
         if: matrix.browser.id == 'chrome'
         run: |
-          npx playwright install chrome
-          executable_path="$(find "$HOME/.cache/ms-playwright" -type f -path '*/chrome-linux64/chrome' -print -quit)"
+          readarray -t chrome_info < <(
+            curl --http1.1 -fsSL --retry 5 --retry-all-errors --retry-delay 2 \
+              https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json |
+            node -e 'let input=""; process.stdin.on("data", chunk => input += chunk); process.stdin.on("end", () => { const stable = JSON.parse(input).channels.Stable; const download = stable.downloads.chrome.find(item => item.platform === "linux64"); if (!download) process.exit(1); process.stdout.write(stable.version + "\\n" + download.url); });'
+          )
+          chrome_version="${chrome_info[0]}"
+          chrome_url="${chrome_info[1]}"
+          curl --http1.1 -fsSL --retry 5 --retry-all-errors --retry-delay 2 "$chrome_url" -o /tmp/chrome-for-testing.zip
+          mkdir -p /opt/chrome-for-testing
+          unzip -q /tmp/chrome-for-testing.zip -d /opt/chrome-for-testing
+          executable_path="/opt/chrome-for-testing/chrome-linux64/chrome"
           test -x "$executable_path"
           echo "BROWSER_EXECUTABLE_PATH=$executable_path" >> "$GITHUB_ENV"
-          echo "BROWSER_LABEL=Google Chrome for Testing" >> "$GITHUB_ENV"
+          echo "BROWSER_LABEL=Google Chrome for Testing $chrome_version" >> "$GITHUB_ENV"
           "$executable_path" --version
 
       - name: Record browser executable and version
