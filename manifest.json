@@ -1177,7 +1177,8 @@
         "https://learnyourway.withgoogle.com/*",
         "https://research.google.com/p/vantage*",
         "https://stitch.google/*",
-        "https://colab.research.google.com/*"
+        "https://colab.research.google.com/*",
+        "https://studio.firebase.google.com/*"
       ],
       "js": [
         "src/gemini-matcher.js",
