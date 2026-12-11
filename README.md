@@ -57,7 +57,7 @@ The 88 individual feature switches cover:
 | Google Colab | Gemini chat, AI autocompletion, code generation and explanation, error fixing, Data Science Agent |
 | Workspace Studio | Gemini-built automation flows and AI-powered workflow steps |
 | Google Vids | AI video creation, voiceovers, avatars, images, music and background removal |
-| Standalone Google AI apps | Gemini, NotebookLM, Google AI Studio, Google Labs and Firebase Studio (legacy) |
+| Standalone Google AI apps | Gemini, Gemini Notebook (formerly NotebookLM), Google AI Studio, Google Labs and Firebase Studio (legacy) |
 | Google Labs apps | Pomelli, Stitch, Opal, Jules (legacy), CC, Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop |
 
 The standalone AI destinations and experiments are hidden behind a notice by default. Turn their individual feature switches off to open them normally, or turn off the corresponding service switch. The service switch takes precedence and leaves the entire destination visible.
@@ -100,7 +100,7 @@ The current manifest grants access only to the listed Google hosts and Search ro
 | Google Photos | `photos.google.com` |
 | Google Shopping | `shopping.google.com`, plus `/shopping` routes on Google's Search domains |
 | Gemini | `gemini.google.com` |
-| NotebookLM | `notebooklm.google.com` |
+| Gemini Notebook (formerly NotebookLM) | `notebooklm.google.com` |
 | Google AI Studio | `aistudio.google.com` |
 | Google Labs | `labs.google` (including its named experiment paths, including `/science`) |
 | Google Vids | `vids.google.com` |
