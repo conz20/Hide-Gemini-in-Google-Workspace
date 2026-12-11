@@ -8,15 +8,15 @@ Run the built-in Node.js test suite:
 npm test
 ```
 
-The tests cover saved service settings and popup wiring as well as service-specific AI controls for Search, Gmail, Drive, Docs, Sheets, Slides, Meet, YouTube, YouTube Studio, Google Ads, Cloud Console and Google Developers; semantic AI panel headings; host isolation; normal page content; Calendar invitations and RSVP actions; minimal permissions; and Firefox's no-data-collection declaration.
+The tests cover all 12 feature settings and popup wiring as well as service-specific AI controls for Search, Gmail, Drive, Docs, Sheets, Slides, Meet, YouTube, YouTube Studio, Google Ads, Cloud Console and Google Developers; semantic AI panel headings; host isolation; normal page content; Calendar invitations and RSVP actions; minimal permissions; and Firefox's no-data-collection declaration.
 
 ## Popup settings check
 
 1. Open the extension popup from the Chrome toolbar.
-2. Confirm it is one scrollable page with a master **Hide all** switch and a switch for each supported service.
-3. Turn one service off and confirm matching controls on that service remain visible while other enabled services still hide their matching controls.
+2. Confirm it is one scrollable page with a master **Hide all** switch and the 12 named feature switches grouped under Docs/Sheets/Slides, Drive, Gmail and Search.
+3. Turn each feature switch off and confirm only its matching controls remain visible. Confirm shared Panel and Ask Gemini switches affect their documented services.
 4. Close and reopen the popup; confirm the choice is retained.
-5. Turn **Hide all** off and confirm all supported hiding is disabled. Turn it back on and confirm defaults are restored.
+5. Turn **Hide all** off and confirm all 12 switches are off. Turn it back on and confirm all 12 switches are on.
 
 ## Manual Chrome check
 
