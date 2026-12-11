@@ -2,9 +2,10 @@
 
 ## Unreleased - Broad Google AI controls and feature settings
 
-- Expanded the popup from the original 12 controls to 86 individually configurable feature switches grouped by Google product.
+- Expanded the popup from the original 12 controls to 87 individually configurable feature switches grouped by Google product.
 - Added 48 independent Google service switches, a master **Hide all AI** switch, and an **Other clearly labelled AI controls** catch-all switch.
 - Added Google Shopping's AI virtual try-on on Search and Shopping pages, plus Firebase Studio as a legacy browser-based AI development environment.
+- Added a separate shared switch for the new Gemini agent and specialised minis across Gmail, Chat, Drive, Docs, Sheets and Slides.
 - Added coverage for Gmail Help me schedule, Drive Catch me up and Organize my files, Docs personalized documents and summaries, Sheets generated insights, Slides generated and edited slides, Meet backgrounds/Studio effects/adaptive audio, Chat answers/summaries/files/translation and Forms question generation/response summaries.
 - Added Google Maps Ask Maps and Gemini navigation, Google Photos Ask Photos and AI creation/editing, YouTube AI dubbing, Google Vids AI video/voice/image features, and Google Labs.
 - Added Google Voice AI call notes and Gemini-built automation flows in Workspace Studio.
