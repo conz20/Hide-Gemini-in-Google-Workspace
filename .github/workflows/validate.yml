@@ -91,6 +91,12 @@ jobs:
           node-version: 26
           package-manager-cache: false
 
+      - name: Build and unpack the exact Chrome Web Store package
+        run: |
+          npm run package
+          mkdir -p dist/unpacked
+          unzip -q dist/*.zip -d dist/unpacked
+
       - name: Install pinned Playwright
         run: npm install --no-save --no-package-lock playwright@1.66.0
 
@@ -118,6 +124,7 @@ jobs:
       - name: Test the extension in the installed browser
         env:
           RUN_BROWSER_E2E: "1"
+          EXTENSION_PATH: dist/unpacked
           BROWSER_HEADLESS: "0"
           CAPTURE_STORE_SCREENSHOTS: ${{ matrix.browser.id == 'chrome' && '1' || '0' }}
           STORE_SCREENSHOT_DIR: dist/store-screenshots
