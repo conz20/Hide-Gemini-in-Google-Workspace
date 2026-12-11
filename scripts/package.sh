@@ -6,6 +6,7 @@ VERSION="$(node -p "require(\"$ROOT_DIR/manifest.json\").version")"
 OUTPUT_DIR="$ROOT_DIR/dist"
 STAGE_DIR="$OUTPUT_DIR/extension"
 ARCHIVE="$OUTPUT_DIR/hide-gemini-in-google-workspace-$VERSION.zip"
+ARCHIVE_CONTENTS_FILE="$OUTPUT_DIR/archive-contents.txt"
 
 command -v zip >/dev/null 2>&1 || { echo "The zip command is required." >&2; exit 1; }
 command -v unzip >/dev/null 2>&1 || { echo "The unzip command is required." >&2; exit 1; }
@@ -22,9 +23,10 @@ done
 
 (cd "$STAGE_DIR" && zip -q -r "$ARCHIVE" .)
 unzip -tq "$ARCHIVE"
+unzip -Z1 "$ARCHIVE" > "$ARCHIVE_CONTENTS_FILE"
 
 for required in manifest.json popup.html popup.js options.html options.css src/storage.js src/gemini-matcher.js src/content.js src/hide-gemini.css icons/icon-16.png icons/icon-32.png icons/icon-48.png icons/icon-128.png; do
-  unzip -Z1 "$ARCHIVE" | grep -Fxq "$required" || { echo "Package is missing $required" >&2; exit 1; }
+  grep -Fx "$required" "$ARCHIVE_CONTENTS_FILE" >/dev/null || { echo "Package is missing $required" >&2; exit 1; }
 done
 
 if unzip -Z1 "$ARCHIVE" | grep -Eq "(^|/)(tests|scripts|node_modules|\.github)/|^README\.md$"; then
