@@ -10,11 +10,11 @@ This repository is completely independent. Its source code, issues, version hist
 
 - Development version: `1.4.0` in the development branch's manifest and package metadata. This is not a public release.
 - The expanded implementation remains in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on `feature/in-popup-ai-toggles`; `main` has not been changed.
-- The development branch now combines the original full settings-page requirement with the expanded 48 Google service switches and 87 individual AI feature switches.
+- The development branch now combines the original full settings-page requirement with the expanded 48 Google service switches and 88 individual AI feature switches.
 - The last recorded GitHub Actions run before these documentation-only updates was [run #48794871825](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48794871825). JavaScript syntax checks passed; 62 automated tests passed, 0 failed and 1 was skipped; the Chrome Web Store ZIP package was created and verified.
 - That run's headless Chromium smoke test **failed** because Chromium did not register the unpacked extension. This is still an open validation issue and must be fixed before release. Manual checks in the intended browsers and Chrome Web Store submission have not been completed.
 
-## Toolbar popup, full settings page, 48 service switches and 87 feature switches
+## Toolbar popup, full settings page, 48 service switches and 88 feature switches
 
 The toolbar popup is the quick-control page. It includes the master switch, all 48 Google service switches and all 87 individual feature switches. Select **Open full settings** to open the dedicated, full-size options page. Both pages use the same browser storage and update supported pages that are already open.
 
@@ -28,7 +28,7 @@ The toolbar popup is the quick-control page. It includes the master switch, all 
 - The extension uses browser sync storage when available and falls back to local extension storage when sync is unavailable. In browsers using local storage, preferences stay within that browser profile and are not synchronised across browsers or devices. The extension does not operate its own account or sync server.
 - Changes are applied to open supported Google pages without requiring a page refresh.
 
-The 87 individual feature switches cover:
+The 88 individual feature switches cover:
 
 | Google product | Individual controls |
 |---|---|

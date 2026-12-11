@@ -31,8 +31,8 @@ const GROUPS = [
     ["bottombar", "Writing, proofreading and editing", "Hide Help me write, Proofread and AI editing controls."],
     ["refine", "Refine selection", "Hide the AI Refine action in text-selection menus."],
     ["menus", "Gemini and AI menu entries", "Hide AI actions in menus and toolbars."],
-    ["listen", "Listen and audio generation", "Hide generated document audio and Listen to this tab."]
-    ,["docsCreate", "Generate content and images", "Hide Gemini document creation, image, table and Google Pics controls."]
+    ["listen", "Listen and audio generation", "Hide generated document audio and Listen to this tab."],
+    ["docsCreate", "Generate content and images", "Hide Gemini document creation, image, table and Google Pics controls."]
   ]],
   ["Google Sheets", [
     ["sheetsFunction", "AI function and AI columns", "Hide the AI function, AI columns and insert actions."],

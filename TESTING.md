@@ -8,7 +8,7 @@ Run:
 npm test
 ```
 
-The suite covers the 87 popup feature switches, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
+The suite covers the 88 popup feature switches, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
 
 ## Popup and preference checks
 
@@ -50,7 +50,7 @@ Also confirm that ordinary page content, normal navigation, ordinary Search/Writ
 
 ## Automated Chromium browser smoke test
 
-GitHub Actions installs a pinned Playwright version and a Playwright-managed Chromium build on an Ubuntu runner. The smoke test loads the extension unpacked, verifies the popup and options page, checks the 48 service and 87 feature switches, and tests a labelled Gmail AI control being hidden and revealed by its feature and service switches. The Gmail page is a local test fixture; this does not claim that the live Google interface was manually verified.
+GitHub Actions installs a pinned Playwright version and a Playwright-managed Chromium build on an Ubuntu runner. The smoke test loads the extension unpacked, verifies the popup and options page, checks the 48 service and 88 feature switches, and tests a labelled Gmail AI control being hidden and revealed by its feature and service switches. The Gmail page is a local test fixture; this does not claim that the live Google interface was manually verified.
 
 To run it on a supported Linux or Windows development machine with Playwright installed:
 

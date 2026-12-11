@@ -14,7 +14,7 @@ Thank you for helping improve Hide Gemini in Google Workspace.
 - The planned public listing is the Google Chrome Web Store. Arc is not a target. Do not claim browser compatibility until it has been tested in that browser.
 - The toolbar popup is the quick-control page. The full-size `options.html` page is the dedicated settings page. Both must use the same settings and remain consistent when either page changes a preference.
 - Keep the master **Hide all AI** switch, service-level switches and individual feature switches consistent. On means hide; off means show. A service switch takes precedence without erasing the user's individual feature choices.
-- Keep all 48 service/app switch IDs and all 87 individual feature switch IDs unique and aligned across `popup.js`, `src/gemini-matcher.js` and the automated tests.
+- Keep all 48 service/app switch IDs and all 88 individual feature switch IDs unique and aligned across `popup.js`, `src/gemini-matcher.js` and the automated tests.
 - Preserve ordinary Calendar meeting titles, invitations and RSVP actions.
 - The manifest retains Gecko metadata, but do not claim Firefox support or plan a Firefox store release without a deliberate scope decision and browser validation.
 

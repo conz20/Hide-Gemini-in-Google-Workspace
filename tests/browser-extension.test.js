@@ -87,7 +87,7 @@ test("loads the extension in Chromium and verifies live feature and service swit
     );
     assert.equal(
       popupFeatureIds.length,
-      87,
+      88,
       "Unexpected popup feature controls: " + JSON.stringify(popupFeatureIds)
     );
 
@@ -141,7 +141,7 @@ test("loads the extension in Chromium and verifies live feature and service swit
     await optionsPage.waitForLoadState("domcontentloaded");
     assert.ok(optionsPage.url().endsWith("/options.html"));
     assert.equal(await optionsPage.locator("#services input[type=checkbox]").count(), 48);
-    assert.equal(await optionsPage.locator("#features input[type=checkbox]").count(), 87);
+    assert.equal(await optionsPage.locator("#features input[type=checkbox]").count(), 88);
     assert.equal(await optionsPage.locator("#feature-compose").isChecked(), true);
   } finally {
     if (context) await context.close();
