@@ -170,7 +170,7 @@
   ]);
   const DEVELOPERS_PATTERNS = Object.freeze([
     /\bAI\s+summar(?:y|ies)\b/i, /\bAI\s+code\s+help\b/i,
-    /\bCode\s+Assist\b/i, /\bAI\s+Overview\b/i, /\bGemini\b/i
+    /\bCode\s+Assist\b/i, /\bAI\s+Overview\b/i, /^\s*Gemini\s*$/i
   ]);
   const VIDS_PATTERNS = Object.freeze([
     /\bCreate AI videos?\b/i, /\bGenerate video\b/i, /\bAI video clips?\b/i,
@@ -180,7 +180,7 @@
     /\bSlides to Vids\b/i, /\bEdit videos?\b/i
   ]);
   const ANALYTICS_PATTERNS = Object.freeze([
-    /\bAsk\s+Advis[eo]r\b/i, /\bGemini\b/i, /\bAI\s+insights?\b/i,
+    /\bAsk\s+Advis[eo]r\b/i, /^\s*Gemini\s*$/i, /\bAI\s+insights?\b/i,
     /\bAI\s+analytics?\b/i
   ]);
   const VOICE_PATTERNS = Object.freeze([
