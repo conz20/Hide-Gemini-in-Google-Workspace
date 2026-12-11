@@ -39,6 +39,8 @@ jobs:
           node --check tests/gemini-matcher.test.js
           node --check tests/manifest.test.js
           node --check tests/browser-extension.test.js
+          node --check tests/settings-ui.test.js
+          node --check tests/vivaldi-extension.test.js
           bash -n scripts/package.sh
           bash -n scripts/install-ci-browser.sh
 
