@@ -1,44 +1,39 @@
 # Privacy
 
-Hide Gemini in Google Workspace is designed to detect visible Google AI controls inside the browser. It does not inspect or collect users' Google account content for transmission.
+Hide Gemini in Google Workspace has one purpose: hide recognisable AI controls and selected AI interface panels on the Google pages listed in the extension manifest.
 
-## What the extension reads
+## Information processed in the browser
 
-On the exact hosts listed in `manifest.json`, the content script checks:
-- Accessible names and labels on controls.
-- Titles and tooltip text.
-- Text inside interactive controls.
-- The headings and opening text of clearly labelled semantic AI panels.
+To provide that feature, the extension processes the following information locally in the active browser tab:
 
-It does not scan ordinary paragraphs or document content as a general data-collection activity. Page text is examined only in the current browser page to decide whether a visible control or labelled AI panel should be hidden. No page text is sent to an extension server.
+- **Current page address:** the page hostname and path (not the query string or URL fragment). This is used to check whether the current page is one of the supported Google sites and routes, and to apply the matching rules for that page.
+- **Website content displayed in the interface:** accessible names and labels, title and tooltip text, text inside interactive controls, and headings or opening text from clearly labelled AI panels. This is used to decide which visible controls or panels should be hidden.
 
-## What the extension stores
+This information is processed in the browser for the extension's single purpose. The extension does not save page addresses or page text as browsing history, logs or analytics. It does not send page addresses, page text, emails, documents, chats, files, photos or account content to the developer or to an extension-operated server. It does not share this information with advertisers or data brokers.
 
-The extension stores the user's on/off service switches and individual feature switches under one settings key. It uses the browser's extension sync storage when that API is available. When sync storage is not available, it falls back to the browser's local extension storage. Preferences kept in local storage stay within that browser profile and are not synchronised between browsers or devices. The extension does not run its own account system or sync server.
+The current hostname and path are web-browsing activity, and the interface labels and panel text are website content. They are used only to provide the user-facing hiding feature described in the Chrome Web Store listing. The extension does not use them for advertising, profiling, analytics or unrelated purposes.
 
-## What it does not do
+## Settings stored by the extension
 
-- It does not collect or transmit emails, documents, chats, calendar events, files, photos or account details.
-- It does not use analytics, telemetry, advertising, crash reporting or remote AI services.
-- Its own source code does not make network requests.
-- It does not use cookies, browser history, bookmarks or web-page `localStorage`.
-- It does not load remotely hosted scripts or code.
-- It does not request tabs, history, bookmarks or broad all-site host permissions.
+The extension stores only the user's service and individual feature on/off preferences under one extension settings key. It uses the browser's extension sync storage when available. In that case, the browser's own sync service may synchronise those preferences according to the user's browser sync settings. When sync storage is unavailable, the extension uses local extension storage in that browser profile. The project does not operate its own account system, preference-sync service or server, and does not receive the saved preferences.
 
-The only additional browser API permission is `storage`. Page access is restricted to the Google hosts and Search routes listed in `manifest.json`.
+## Permissions and access
 
-## What it hides
+- **storage:** saves the service and feature preferences described above.
+- **Website access:** the content script runs only on the exact HTTPS Google hosts and routes listed in manifest.json. The patterns cover supported Google services and the documented Search routes; they do not grant access to unrelated websites or every page on every Google domain.
 
-The extension hides visible AI-labelled controls and selected AI panels, including Google Shopping's AI virtual try-on entry points and Firebase Studio's legacy web AI workspace. On the dedicated Google AI destinations Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal, Jules, CC, Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop, it replaces the page contents with a notice when that destination's hide switch is on. The user can turn that switch off in the popup to show the page again.
+The extension does not request tabs, history, bookmarks or all-sites permissions. It has no background service worker, does not load remotely hosted code, and its own extension source does not make network requests.
 
-Jules is included as a legacy destination only. Google has announced that it will wind down on December 31, 2026.
+## What the extension does not do
 
-Google Voice, Google Colab and Workspace Studio AI controls are also targeted on their exact web hosts.
+- It does not collect or transmit email bodies, document contents, chat conversations, calendar details, files, photos, passwords or account credentials to the developer.
+- It does not use analytics, telemetry, advertising, crash reporting, remote AI or third-party tracking.
+- It does not use cookies, browser history, bookmarks or web-page localStorage.
+- It does not run its own account system, cloud sync service or user database.
+- It does not disable Google's underlying AI models, stop server-side AI processing, change Google account settings or delete information stored by Google.
 
-Google Photos Help currently says Ask Photos is not available on the web. This extension cannot remove Ask Photos from the native Photos mobile app. Google Translate's AI conversation-practice feature is also in the mobile Translate app. This extension cannot remove those mobile-app features. Google's Antigravity is a local desktop IDE. Native mobile and on-device AI apps such as Dreambeans, Google AI Edge Foresight and Google AI Edge Eloquent are outside the scope of a desktop browser extension. Firebase Studio is included as a legacy web AI workspace until its scheduled shutdown on March 22, 2027; Google disabled new workspace creation and signup on June 22, 2026. The retired Mixboard experiment is not included because Google took it offline on September 28, 2026.
+## Scope and limitations
 
-## Limitations
+The extension checks the visible names and text exposed by supported Google page interfaces. Google may change labels, accessible names, tooltips or page layouts. Unlabelled AI surfaces, hidden background processing and controls without recognisable names may remain visible. A browser's ability to install a Chrome Web Store extension does not by itself prove that this extension works correctly in that browser.
 
-Google may change labels, accessible names or page layouts. Unlabelled AI surfaces, invisible background AI processing and controls that do not expose recognisable names may remain. Hiding a control does not disable the underlying Google AI service, change the user's account settings or delete data held by Google.
-
-Chrome's own browser toolbar and internal Settings pages are outside the scope of normal web extensions. The extension cannot hide Chrome's native Gemini toolbar button; that must be changed in Chrome Settings.
+The extension's use of page-address information and visible website content is limited to the disclosed single purpose. It does not use this information for another purpose or disclose it to third parties. This policy must stay consistent with the Chrome Web Store Privacy practices declarations and the actual code in the submitted package.
