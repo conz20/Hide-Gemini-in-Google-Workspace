@@ -8,7 +8,7 @@ Run:
 npm test
 ```
 
-The suite covers the 88 popup feature switches, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
+The suite covers the 88 popup feature switches, 48 service switches, local service/group icons, accessible collapsible feature groups and expand/collapse behaviour, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
 
 The matcher regression tests also cover `aria-labelledby` and `aria-describedby` references, tooltip fallback for icon-only controls, heading-led answer cards without explicit ARIA roles, and ordinary buttons whose tooltip or visible text merely mentions Gemini. A real accessible name or ordinary visible label takes priority over unrelated tooltip text. Further regression tests cover the Gemini agent, personal/team/coworker minis and hand-off labels; Gmail AI Inbox sections (Suggested to-dos, Topics to catch up on, Bundled for you and Priority tasks); and automated meeting recap cards in Chat. They also protect normal to-do labels and ordinary meeting-recap text. A short-answer AI Overview fixture also verifies that generic cards with very little generated text are not missed. Manual browser checks should record the exact browser version, operating system and installation method; a browser's Chrome Web Store compatibility alone is not proof that this extension works there. Non-Chromium browser variants are separate future projects and are outside the 1.4.0 test scope.
 
@@ -17,7 +17,7 @@ The matcher regression tests also cover `aria-labelledby` and `aria-describedby`
 1. Open the extension popup from the browser toolbar.
 2. Confirm the popup is one scrollable quick-control page with **Hide all AI**, Google services and Individual AI features.
 3. Select **Open full settings** and confirm the dedicated options page opens in its own tab with the same switches.
-4. Confirm the Google services section has one switch for each supported Google product, and the individual feature switches are grouped by product.
+4. Confirm every Google service row has its own small local icon on the left, followed by the service name and its switch. Confirm every individual AI feature group starts with an icon and group name, and its heading opens/closes the switches beneath it. Check that the same layout works in the popup and full settings page.
 5. Turn one service off and confirm all AI features on that service become visible. Turn it back on; its individual feature choices should still be remembered.
 6. Turn one individual feature off and confirm only that AI feature becomes visible. Other switches should continue hiding their own features.
 7. Check the shared **Gemini agent and minis** switch on Gmail, Chat, Docs, Sheets, Slides and Drive. Turn it off and confirm Gemini agents, personal/team minis and explicit agent hand-off controls appear while other enabled AI features remain hidden.
