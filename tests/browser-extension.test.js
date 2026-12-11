@@ -54,13 +54,18 @@ async function launchVivaldiWithCdp(chromium, executablePath, userDataDir, exten
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
   assert.ok(fs.existsSync(portFile), "Vivaldi did not expose a DevTools port. " + stderr);
-  const port = fs.readFileSync(portFile, "utf8").split("\\n")[0].trim();
-  assert.match(port, /^\\d+$/, "Vivaldi DevTools port must be numeric");
+  const port = fs.readFileSync(portFile, "utf8").split("\n")[0].trim();
+  assert.match(port, /^\d+$/, "Vivaldi DevTools port must be numeric");
 
-  const browser = await chromium.connectOverCDP("http://127.0.0.1:" + port, { timeout: 30000 });
-  const context = browser.contexts()[0];
-  assert.ok(context, "Vivaldi must expose its default browser context.");
-  return { browser, context, browserProcess };
+  try {
+    const browser = await chromium.connectOverCDP("http://127.0.0.1:" + port, { timeout: 30000 });
+    const context = browser.contexts()[0];
+    assert.ok(context, "Vivaldi must expose its default browser context.");
+    return { browser, context, browserProcess };
+  } catch (error) {
+    if (browserProcess.exitCode === null) browserProcess.kill("SIGTERM");
+    throw error;
+  }
 }
 
 test("derives unpacked extension IDs using Chromium's Linux path-hash algorithm", () => {
@@ -80,22 +85,30 @@ test("loads the extension in the selected Chromium-based browser and verifies li
   const executablePath = process.env.BROWSER_EXECUTABLE_PATH || undefined;
   const browserLabel = process.env.BROWSER_LABEL || (executablePath ? path.basename(executablePath) : "Playwright Chromium");
   let context;
+  let browser;
+  let browserProcess;
 
   try {
-    context = await chromium.launchPersistentContext(userDataDir, {
-      ...(executablePath ? { executablePath } : { channel: "chromium" }),
-      headless: process.env.BROWSER_HEADLESS !== "0",
-      ignoreDefaultArgs: ["--disable-extensions"],
-      args: [
-        "--no-sandbox",
-        "--disable-dev-shm-usage",
-        "--no-first-run",
-        "--no-default-browser-check",
-        ...(["chrome", "edge"].includes(process.env.BROWSER_ID) ? [] : [
-          "--disable-extensions-except=" + extensionPath,
-          "--load-extension=" + extensionPath
-        ])
-      ]
+    if (process.env.BROWSER_ID === "vivaldi") {
+      const launched = await launchVivaldiWithCdp(chromium, executablePath, userDataDir, extensionPath);
+      context = launched.context;
+      browser = launched.browser;
+      browserProcess = launched.browserProcess;
+    } else {
+      context = await chromium.launchPersistentContext(userDataDir, {
+        ...(executablePath ? { executablePath } : { channel: "chromium" }),
+        headless: process.env.BROWSER_HEADLESS !== "0",
+        ignoreDefaultArgs: ["--disable-extensions"],
+        args: [
+          "--no-sandbox",
+          "--disable-dev-shm-usage",
+          "--no-first-run",
+          "--no-default-browser-check",
+          ...(["chrome", "edge"].includes(process.env.BROWSER_ID) ? [] : [
+            "--disable-extensions-except=" + extensionPath,
+            "--load-extension=" + extensionPath
+          ])
+        ]
       });
       browser = context.browser();
     }
@@ -290,7 +303,9 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       }
     }
   } finally {
-    if (context) await context.close();
+    if (browser) await browser.close().catch(() => {});
+    else if (context) await context.close().catch(() => {});
+    if (browserProcess && browserProcess.exitCode === null) browserProcess.kill("SIGTERM");
     fs.rmSync(userDataDir, { recursive: true, force: true });
   }
 });
