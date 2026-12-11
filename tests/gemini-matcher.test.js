@@ -353,3 +353,24 @@ test("hides current AI-powered Google Labs experiments individually", () => {
     assert.equal(matcher.shouldHidePage(context, { features: { [feature]: false } }), false, feature);
   }
 });
+
+
+test("hides Google Colab's AI coding partner and Data Science Agent", () => {
+  const colab = on("colab.research.google.com");
+  for (const label of ["Gemini", "Colab AI", "AI autocomplete", "AI-enabled autocomplete", "Help me code", "Explain code", "Generate code", "Fix errors", "Data Science Agent"]) {
+    assert.equal(button(label, colab), true, label);
+  }
+  assert.equal(button("Run cell", colab), false);
+});
+
+test("Colab AI and the CC family agent have separate controls", () => {
+  const colab = on("colab.research.google.com");
+  const label = makeElement({ tagName: "BUTTON", textContent: "Help me code" });
+  assert.equal(matcher.shouldHideElement(label, colab, { features: { colabAI: true } }), true);
+  assert.equal(matcher.shouldHideElement(label, colab, { features: { colabAI: false } }), false);
+
+  const cc = { hostname: "labs.google.com", pathname: "/cc/" };
+  assert.equal(matcher.shouldHidePage(cc, { features: { ccApp: true } }), true);
+  assert.equal(matcher.shouldHidePage(cc, { features: { ccApp: false } }), false);
+  assert.equal(matcher.shouldHidePage(cc, { services: { ccApp: false }, features: { ccApp: true } }), false);
+});
