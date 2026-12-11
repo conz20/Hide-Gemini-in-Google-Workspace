@@ -13,7 +13,7 @@ This repository is completely independent. Its source code, issues, version hist
 - The extension is not yet a published Chrome Web Store product.
 - Automated tests are being expanded alongside the feature coverage. Current Google pages still require manual testing in each supported browser.
 
-## One popup, 29 service switches and 55 individual AI feature switches
+## One popup, 37 service switches and 63 individual AI feature switches
 
 The toolbar popup is one scrollable page. There is no separate settings page.
 
@@ -27,7 +27,7 @@ The toolbar popup is one scrollable page. There is no separate settings page.
 - Choices are stored with the browser's extension sync storage. The extension does not operate its own account or sync server.
 - Changes are applied to open supported Google pages without requiring a page refresh.
 
-The 55 individual feature switches cover:
+The 63 individual feature switches cover:
 
 | Google product | Individual controls |
 |---|---|
@@ -50,11 +50,13 @@ The 55 individual feature switches cover:
 | Google Ads | AI ad creation and generated assets |
 | Google Cloud | Gemini, Cloud Assist and Code Assist |
 | Google Developers and Analytics | AI coding help, AI summaries and Ask Advisor |
+| Google Voice | AI call notes, call summaries and transcription |
+| Workspace Studio | Gemini-built automation flows and AI-powered workflow steps |
 | Google Vids | AI video creation, voiceovers, avatars, images, music and background removal |
 | Standalone Google AI apps | Gemini, NotebookLM, Google AI Studio and Google Labs |
-| Google Labs apps | Pomelli, Stitch, Opal and Jules (legacy; winding down in December 2026) |
+| Google Labs apps | Pomelli, Stitch, Opal, Jules (legacy), Google Flow, Flow Music, Project Genie, Stax, Learn Your Way and Vantage |
 
-The standalone AI destinations are hidden behind a notice by default. Turn their individual feature switches off to open them normally, or turn off the corresponding service switch. The service switch takes precedence and leaves the entire destination visible. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service.
+The standalone AI destinations and experiments are hidden behind a notice by default. Turn their individual feature switches off to open them normally, or turn off the corresponding service switch. The service switch takes precedence and leaves the entire destination visible. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service.
 
 ## How detection works
 
@@ -93,6 +95,14 @@ The current manifest grants access only to the listed Google hosts and Search ro
 | Google AI Studio | `aistudio.google.com` |
 | Google Labs | `labs.google` |
 | Google Vids | `vids.google.com` |
+| Google Voice | `voice.google.com` |
+| Workspace Studio | `studio.workspace.google.com` |
+| Google Flow | `flow.google`, plus its Labs route |
+| Google Flow Music | `flowmusic.app` |
+| Stax | `stax.withgoogle.com` |
+| Learn Your Way | `learnyourway.withgoogle.com` |
+| Vantage | `research.google.com/p/vantage` |
+| Project Genie | `labs.google/projectgenie` |
 | Pomelli | `labs.google.com` |
 | Stitch | `stitch.withgoogle.com` |
 | Opal | `opal.google` |
