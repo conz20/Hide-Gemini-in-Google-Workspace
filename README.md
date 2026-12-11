@@ -13,7 +13,7 @@ This repository is completely independent. Its source code, issues, version hist
 - The extension is not yet a published Chrome Web Store product.
 - Automated tests are being expanded alongside the feature coverage. Current Google pages still require manual testing in each supported browser.
 
-## One popup, 46 service switches and 84 individual AI feature switches
+## One popup, 48 service switches and 86 individual AI feature switches
 
 The toolbar popup is one scrollable page. There is no separate settings page.
 
@@ -27,7 +27,7 @@ The toolbar popup is one scrollable page. There is no separate settings page.
 - Choices are stored with the browser's extension sync storage. The extension does not operate its own account or sync server.
 - Changes are applied to open supported Google pages without requiring a page refresh.
 
-The 84 individual feature switches cover:
+The 86 individual feature switches cover:
 
 | Google product | Individual controls |
 |---|---|
@@ -45,7 +45,8 @@ The 84 individual feature switches cover:
 | YouTube | Ask YouTube, AI video summaries and AI dubbing |
 | YouTube Studio | Ask Studio, creator assistant, AI titles and thumbnails |
 | Google Maps | Ask Maps and Gemini navigation |
-| Google Photos | AI photo and video creation and editing on the web. Ask Photos is currently not available on the web; see the limitation below. |
+| Google Photos | AI photo and video creation and editing on the web. Ask Photos is currently not available on the web. |
+| Google Shopping | AI virtual try-on for clothing in Search and Shopping results |
 | Google Calendar | Gemini and AI scheduling or summaries |
 | Google Ads | AI ad creation and generated assets |
 | Google Cloud | Gemini, Cloud Assist and Code Assist |
@@ -54,10 +55,10 @@ The 84 individual feature switches cover:
 | Google Colab | Gemini chat, AI autocompletion, code generation and explanation, error fixing, Data Science Agent |
 | Workspace Studio | Gemini-built automation flows and AI-powered workflow steps |
 | Google Vids | AI video creation, voiceovers, avatars, images, music and background removal |
-| Standalone Google AI apps | Gemini, NotebookLM, Google AI Studio and Google Labs |
+| Standalone Google AI apps | Gemini, NotebookLM, Google AI Studio, Google Labs and Firebase Studio (legacy) |
 | Google Labs apps | Pomelli, Stitch, Opal, Jules (legacy), CC, Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop |
 
-The standalone AI destinations and experiments are hidden behind a notice by default. Turn their individual feature switches off to open them normally, or turn off the corresponding service switch. The retired Mixboard experiment is not included: Google says it was taken offline on September 28, 2026. The service switch takes precedence and leaves the entire destination visible. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service.
+The standalone AI destinations and experiments are hidden behind a notice by default. Turn their individual feature switches off to open them normally, or turn off the corresponding service switch. Firebase Studio is a legacy web AI development environment: existing workspaces remain usable until March 22, 2027, but Google disabled new workspace creation and sign-ups on June 22, 2026. Mixboard is not included because Google took it offline on September 28, 2026. The service switch takes precedence and leaves the entire destination visible. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service.
 
 ## How detection works
 
@@ -91,6 +92,7 @@ The current manifest grants access only to the listed Google hosts and Search ro
 | Google Developers | `developers.google.com` |
 | Google Maps | `maps.google.com` |
 | Google Photos | `photos.google.com` |
+| Google Shopping | `shopping.google.com`, plus `/shopping` routes on Google's Search domains |
 | Gemini | `gemini.google.com` |
 | NotebookLM | `notebooklm.google.com` |
 | Google AI Studio | `aistudio.google.com` |
@@ -100,6 +102,7 @@ The current manifest grants access only to the listed Google hosts and Search ro
 | Google Colab | `colab.research.google.com` |
 | CC family agent | `labs.google.com/cc` |
 | Google Labs Science tools | `labs.google/science` |
+| Firebase Studio (legacy) | `studio.firebase.google.com` |
 | Workspace Studio | `studio.workspace.google.com` |
 | Google Flow | `flow.google`, plus its Labs route |
 | Google Flow Music | `flowmusic.app` |
@@ -162,7 +165,7 @@ The GitHub Actions workflow checks JavaScript syntax and runs the tests. Manual 
 - Google Chrome's native browser toolbar and internal Settings UI cannot be changed by a normal extension. Use the Chrome setting above to hide its Gemini toolbar button.
 - Unlabelled features, AI that works invisibly in the background, or a new Google interface that does not expose recognisable labels may not be detected.
 - Google may change or rename features. The catch-all switch is a safety net, not a guarantee that every possible AI feature will always be found.
-- The extension is intended for desktop browsers. It does not modify Google's native mobile apps or on-device AI apps. Google's Dreambeans, AI Edge Foresight and AI Edge Eloquent are native mobile/on-device experiences and cannot be controlled from a desktop browser extension.
+- The extension is intended for desktop browsers. It does not modify Google's native mobile apps or on-device AI apps. Google's Ask Photos and Translate AI conversation practice are currently mobile-app features; Dreambeans, AI Edge Foresight and AI Edge Eloquent are native mobile/on-device experiences. Google's Antigravity is a local desktop IDE, not a website. These cannot be controlled from a desktop browser extension.
 - Browser compatibility must be verified separately in Chrome, Edge, Brave, Vivaldi, Opera, Opera GX and Arc where available.
 
 ## Chrome Web Store release checklist
