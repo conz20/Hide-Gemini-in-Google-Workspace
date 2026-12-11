@@ -32,15 +32,15 @@ The 88 individual feature switches cover:
 
 | Google product | Individual controls |
 |---|---|
-| Shared Google AI controls | Gemini side panels, Ask Gemini buttons, the new Gemini agent and Workspace minis, and other clearly labelled AI controls |
+| Shared Google AI controls | Gemini side panels, Ask Gemini buttons, the Gemini agent, personal/team minis and agent hand-off actions, and other clearly labelled AI controls |
 | Google Search | AI Overviews and answers, AI Mode, Personal Intelligence |
-| Gmail | Help me write, proofreading and AI replies, AI Inbox and summaries, Gmail Live and voice AI, Help me schedule, Gemini agent and minis |
+| Gmail | Help me write, proofreading and AI replies, AI Inbox, Suggested to-dos, Topics to catch up on, Bundled for you and summaries, Gmail Live and voice AI, Help me schedule, Gemini agent and personal/team minis |
 | Google Drive | Ask Gemini, Gemini context-menu actions, AI Overviews and file summaries, audio overviews, Catch me up, Organize my files, Gemini agent and minis |
 | Google Docs | AI writing and editing, Refine, AI menu entries, generated audio, personalized documents, summaries, AI content and images, Gemini agent and minis |
 | Google Sheets | AI function, AI columns, Fill with Gemini, enhanced Smart Fill, Canvas, AI analysis and generated insights, Gemini agent and minis |
 | Google Slides | AI side tools, generated and edited slides, generated images and visuals, video generation and background removal, Gemini agent and minis |
 | Google Meet | Ask Gemini, AI meeting notes and summaries, speech translation and translated captions, generated backgrounds, Studio effects and adaptive audio |
-| Google Chat | Ask Gemini, AI Overviews, answers, conversation and file summaries, action items, automatic translation, Gemini agent and minis |
+| Google Chat | Ask Gemini, AI Overviews, answers, conversation and file summaries, automated Meet recap cards, action items, automatic translation, Gemini agent and personal/team minis |
 | Google Keep | Voice-based AI note creation and Gemini writing |
 | Google Forms | Create forms with Gemini, generate questions and summarize responses |
 | YouTube | Ask YouTube, AI video summaries and AI dubbing |
