@@ -11,7 +11,8 @@ This repository is completely independent. Its source code, issues, version hist
 - Development version: `1.4.0` in the development branch's manifest and package metadata. This is not a public release.
 - The expanded implementation remains in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on `feature/in-popup-ai-toggles`; `main` has not been changed.
 - The development branch now combines the original full settings-page requirement with the expanded 48 Google service switches and 87 individual AI feature switches.
-- GitHub-hosted tests, packaging and headless Chromium smoke checks are being run against the exact branch commit. Manual checks in the intended browsers and Chrome Web Store submission have not been completed.
+- The last recorded GitHub Actions run before these documentation-only updates was [run #48794871825](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48794871825). JavaScript syntax checks passed; 62 automated tests passed, 0 failed and 1 was skipped; the Chrome Web Store ZIP package was created and verified.
+- That run's headless Chromium smoke test **failed** because Chromium did not register the unpacked extension. This is still an open validation issue and must be fixed before release. Manual checks in the intended browsers and Chrome Web Store submission have not been completed.
 
 ## Toolbar popup, full settings page, 48 service switches and 87 feature switches
 
