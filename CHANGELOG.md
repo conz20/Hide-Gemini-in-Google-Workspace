@@ -2,13 +2,13 @@
 
 ## Unreleased - Broad Google AI controls and feature settings
 
-- Expanded the popup from the original 12 controls to 63 individually configurable feature switches grouped by Google product.
-- Added 37 independent Google service switches, a master **Hide all AI** switch, and an **Other clearly labelled AI controls** catch-all switch.
+- Expanded the popup from the original 12 controls to 70 individually configurable feature switches grouped by Google product.
+- Added 44 independent Google service switches, a master **Hide all AI** switch, and an **Other clearly labelled AI controls** catch-all switch.
 - Added coverage for AI Inbox, Gmail Live and voice features, Drive AI Overviews and audio overviews, Docs audio and Google Pics, Sheets AI function/columns/Fill/Canvas/analysis, Slides image and video generation, Meet speech translation, Chat, Keep and Forms.
 - Added Google Maps Ask Maps and Gemini navigation, Google Photos Ask Photos and AI creation/editing, YouTube AI dubbing, Google Vids AI video/voice/image features, and Google Labs.
 - Added Google Voice AI call notes and Gemini-built automation flows in Workspace Studio.
-- Added individual hiding for Google Flow, Flow Music, Project Genie, Stax, Learn Your Way and Vantage.
-- Added dedicated page hiding for Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal, Jules, Flow, Flow Music, Project Genie, Stax, Learn Your Way and Vantage with individual switches to reveal each site again.
+- Added individual hiding for Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop.
+- Added dedicated page hiding for Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal, Jules, Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop with individual switches to reveal each site again.
 - Added Jules as a legacy AI app target. Google has announced its wind-down for December 31, 2026.
 - Preserved ordinary Calendar invitation titles and RSVP actions while targeting explicitly labelled Calendar AI controls.
 - Added exact host permissions for the additional Google AI products rather than broad all-site access.
