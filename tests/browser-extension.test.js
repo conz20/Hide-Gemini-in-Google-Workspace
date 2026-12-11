@@ -67,7 +67,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     console.log("[browser-test] popup-ready");
     assert.equal(await popup.evaluate(() => chrome.runtime.id), extensionId);
     assert.equal(await popup.locator("#services input[type=checkbox]").count(), 48);
-    assert.equal(await popup.locator("#services img.group-icon").count(), 48, "Every Google service should have its own local icon.");
+    assert.equal(await popup.locator("#services svg.group-icon").count(), 48, "Every Google service should have its own local icon.");
     const popupFeatureIds = await popup.locator("#features input[type=checkbox]").evaluateAll((elements) =>
       elements.map((element) => element.id)
     );
@@ -78,7 +78,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     );
     const groupToggles = popup.locator(".feature-group-toggle");
     assert.ok(await groupToggles.count() >= 20, "Every feature category should have a labelled dropdown group.");
-    assert.equal(await groupToggles.first().locator("img.group-icon").count(), 1);
+    assert.equal(await groupToggles.first().locator("svg.group-icon").count(), 1);
     assert.ok(await groupToggles.first().getAttribute("aria-controls"));
     await groupToggles.first().click();
     assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "false");
