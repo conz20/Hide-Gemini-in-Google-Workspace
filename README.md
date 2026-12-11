@@ -58,7 +58,11 @@ The 87 individual feature switches cover:
 | Standalone Google AI apps | Gemini, NotebookLM, Google AI Studio, Google Labs and Firebase Studio (legacy) |
 | Google Labs apps | Pomelli, Stitch, Opal, Jules (legacy), CC, Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop |
 
-The standalone AI destinations and experiments are hidden behind a notice by default. Turn their individual feature switches off to open them normally, or turn off the corresponding service switch. Firebase Studio is a legacy web AI development environment: existing workspaces remain usable until March 22, 2027, but Google disabled new workspace creation and sign-ups on June 22, 2026. Mixboard is not included because Google took it offline on September 28, 2026. The service switch takes precedence and leaves the entire destination visible. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service.
+The standalone AI destinations and experiments are hidden behind a notice by default. Turn their individual feature switches off to open them normally, or turn off the corresponding service switch. The service switch takes precedence and leaves the entire destination visible.
+
+Firebase Studio is a legacy web AI development environment. Google disabled new workspace creation and new sign-ups on June 22, 2026, disabled workspace sharing on December 2, 2026, and plans to shut the service down on March 22, 2027. The extension's switch is for existing workspaces only. See Google's [Firebase Studio release notes](https://firebase.google.com/support/release-notes/firebase-studio) and [sunset and migration guide](https://firebase.google.com/docs/studio/migrating-project).
+
+Mixboard is not included because Google took it offline on September 28, 2026. Google announced that Jules will wind down on December 31, 2026; Jules became read-only on November 11, 2026. Its switch is retained as a legacy destination, not as a claim that Jules is an active, fully available service. See the [Jules turndown announcement](https://jules.google/docs/changelog/2026-10-29).
 
 ## How detection works
 
