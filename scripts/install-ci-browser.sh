@@ -8,7 +8,7 @@ if [[ -z "$BROWSER" ]]; then
 fi
 
 sudo apt-get update -qq
-sudo apt-get install -y --no-install-recommends ca-certificates curl gnupg wget zip unzip
+sudo apt-get install -y --no-install-recommends ca-certificates curl gnupg wget zip unzip xvfb gsettings-desktop-schemas dbus-daemon dbus-x11 fonts-liberation fonts-noto-color-emoji
 
 install_key() {
   local url="$1"
