@@ -44,6 +44,29 @@ test("matches Gemini regardless of letter case and extra whitespace", () => {
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "  ASK   GEMINI  " })), true);
 });
 
+test("hides Google Search AI Mode and AI Overview controls", () => {
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "AI Mode" })), true);
+  assert.equal(matcher.shouldHideElement(makeElement({ role: "tab", attributes: { "aria-label": "AI Overview" } })), true);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "AI Overviews" })), true);
+});
+
+test("hides the Gemini-powered Ask YouTube control", () => {
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Ask YouTube" })), true);
+  assert.equal(matcher.shouldHideElement(makeElement({ attributes: { "aria-label": "Ask YouTube about this video" } })), true);
+});
+
+test("hides documented Google for Developers AI controls", () => {
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Side Panel Chat" })), true);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Code Explain" })), true);
+  assert.equal(matcher.shouldHideElement(makeElement({ role: "menuitem", attributes: { "aria-label": "Search Summaries" } })), true);
+});
+
+test("does not hide generic AI, Ask, or Search controls", () => {
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "AI tools" })), false);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Ask" })), false);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Search" })), false);
+});
+
 test("does not hide ordinary page text that mentions Gemini", () => {
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "P", textContent: "Our meeting notes mention Gemini." })), false);
 });
