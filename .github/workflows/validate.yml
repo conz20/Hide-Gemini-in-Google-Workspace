@@ -91,7 +91,9 @@ jobs:
         run: npm install --no-save --no-package-lock playwright@1.66.0
 
       - name: Install browser runtime dependencies
-        run: npx playwright install-deps chromium
+        run: |
+          npx playwright install-deps chromium
+          sudo apt-get install -y xvfb
 
       - name: Install the official browser package
         env:
@@ -112,9 +114,10 @@ jobs:
       - name: Test the extension in the installed browser
         env:
           RUN_BROWSER_E2E: "1"
+          BROWSER_HEADLESS: "0"
           CAPTURE_STORE_SCREENSHOTS: ${{ matrix.browser.id == 'chrome' && '1' || '0' }}
           STORE_SCREENSHOT_DIR: dist/store-screenshots
-        run: node --test tests/browser-extension.test.js
+        run: xvfb-run -a node --test tests/browser-extension.test.js
 
       - name: Upload genuine Chrome Web Store settings screenshots
         if: matrix.browser.id == 'chrome'
