@@ -34,6 +34,16 @@ const flowFixture = `<!doctype html><html lang="en"><head><title>Google Flow Mus
   <button id="normal-play">Play</button></main>
 </body></html>`;
 
+function withTimeout(promise, label, milliseconds) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((resolve, reject) => {
+      timer = setTimeout(() => reject(new Error(label + " timed out after " + milliseconds + "ms")), milliseconds);
+    })
+  ]).finally(() => clearTimeout(timer));
+}
+
 async function waitForHidden(page, selector) {
   await page.waitForFunction((value) => {
     const element = document.querySelector(value);
@@ -93,18 +103,24 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     const port = Number(fs.readFileSync(portFile, "utf8").split("\n")[0].trim());
     assert.ok(Number.isInteger(port) && port > 0, "Vivaldi DevTools port must be valid.");
 
-    browser = await puppeteer.connect({ browserURL: "http://127.0.0.1:" + port, defaultViewport: { width: 1280, height: 800 } });
-    console.log("[vivaldi-test] " + await browser.version());
+    console.log("[vivaldi-test] connecting to DevTools port " + port);
+    browser = await withTimeout(puppeteer.connect({ browserURL: "http://127.0.0.1:" + port, defaultViewport: { width: 1280, height: 800 } }), "Puppeteer connection", 20000);
+    console.log("[vivaldi-test] connected " + await withTimeout(browser.version(), "Vivaldi version", 10000));
     const extensionId = extensionIdFromUnpackedPath(extensionPath);
 
-    const popup = await browser.newPage();
-    await popup.goto("chrome-extension://" + extensionId + "/popup.html", { waitUntil: "domcontentloaded", timeout: 15000 });
-    await popup.waitForSelector("#master", { timeout: 15000 });
-    assert.equal(await popup.$$eval("#services input[type=checkbox]", (items) => items.length), 48);
-    assert.equal(await popup.$$eval("#features input[type=checkbox]", (items) => items.length), 88);
+    console.log("[vivaldi-test] opening extension popup");
+    const popup = await withTimeout(browser.newPage(), "Vivaldi new popup tab", 15000);
+    await withTimeout(popup.goto("chrome-extension://" + extensionId + "/popup.html", { waitUntil: "domcontentloaded", timeout: 15000 }), "Vivaldi popup navigation", 20000);
+    await withTimeout(popup.waitForSelector("#master", { timeout: 15000 }), "Vivaldi popup UI", 20000);
+    await withTimeout(popup.waitForFunction(() => document.querySelectorAll("#services input[type=checkbox]").length === 48, { timeout: 15000 }), "Vivaldi service switches render", 20000);
+    await withTimeout(popup.waitForFunction(() => document.querySelectorAll("#features input[type=checkbox]").length === 88, { timeout: 15000 }), "Vivaldi feature switches render", 20000);
+    assert.equal(await popup.$eval("#services input[type=checkbox]", (items) => items.length), 48);
+    assert.equal(await popup.$eval("#features input[type=checkbox]", (items) => items.length), 88);
+    console.log("[vivaldi-test] popup ready with 48 services and 88 features");
     assert.equal(await popup.$eval(".privacy-notice", (element) => element.textContent.includes("page address")), true);
 
-    const gmail = await browser.newPage();
+    console.log("[vivaldi-test] opening Gmail fixture");
+    const gmail = await withTimeout(browser.newPage(), "Vivaldi Gmail tab", 15000);
     await installFixture(gmail, "https://mail.google.com/", gmailFixture);
     for (const selector of ["#help-me-write", "#icon-ai", "#aria-labelled-ai", "#ai-overview", "#generic-ai-overview", "#short-ai-overview", "#ai-inbox-suggestions"]) {
       await waitForHidden(gmail, selector);
@@ -124,7 +140,8 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     await popup.click("#feature-compose");
     await waitForHidden(gmail, "#help-me-write");
 
-    const flowMusic = await browser.newPage();
+    console.log("[vivaldi-test] opening Flow Music fixture");
+    const flowMusic = await withTimeout(browser.newPage(), "Vivaldi Flow Music tab", 15000);
     await installFixture(flowMusic, "https://flowmusic.app/", flowFixture);
     await flowMusic.waitForFunction(() => document.documentElement.getAttribute("data-hide-google-ai-page") === "true");
     assert.equal(await flowMusic.$eval("#flow-app", (element) => getComputedStyle(element).visibility), "hidden");
@@ -134,12 +151,15 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     await popup.click("#service-flowMusicApp");
     await flowMusic.waitForFunction(() => document.documentElement.getAttribute("data-hide-google-ai-page") === "true");
 
+    console.log("[vivaldi-test] opening full settings page");
     const optionsTargetPromise = browser.waitForTarget((target) => target.url().endsWith("/options.html"), { timeout: 15000 });
     await popup.click("#open-options");
     const optionsTarget = await optionsTargetPromise;
     const options = await optionsTarget.page();
     await options.waitForSelector(".privacy-notice", { timeout: 15000 });
-    assert.equal(await options.$$eval("#services input[type=checkbox]", (items) => items.length), 48);
+    await options.waitForFunction(() => document.querySelectorAll("#services input[type=checkbox]").length === 48, { timeout: 15000 });
+    await options.waitForFunction(() => document.querySelectorAll("#features input[type=checkbox]").length === 88, { timeout: 15000 });
+    assert.equal(await options.$eval("#services input[type=checkbox]", (items) => items.length), 48);
     assert.equal(await options.$$eval("#features input[type=checkbox]", (items) => items.length), 88);
     console.log("[vivaldi-test] popup, Gmail, Flow Music and options page checks passed.");
   } finally {
