@@ -96,6 +96,13 @@ test("loads the extension in Chromium and verifies live feature and service swit
       contentType: "text/html",
       body: "<!doctype html><html lang=\"en\"><head><title>Local Gmail fixture</title></head><body>" +
         "<button id=\"help-me-write\" aria-label=\"Help me write\">Help me write</button>" +
+        "<button id=\"icon-ai\" title=\"Ask Gemini\"></button>" +
+        "<button id=\"ordinary-tooltip\" title=\"Gemini\">Save</button>" +
+        "<span id=\"ai-feature-name\">AI-powered helper</span>" +
+        "<button id=\"aria-labelled-ai\" aria-labelledby=\"ai-feature-name\"></button>" +
+        "<section id=\"ai-overview\"><h2>AI Overview</h2><p>Generated search answer.</p></section>" +
+        "<section id=\"gemini-news\"><h2>Gemini news</h2><p>Ordinary article content.</p></section>" +
+        "<button id=\"dynamic-control\">Save</button>" +
         "<button id=\"normal-reply\">Reply</button></body></html>"
     }));
     const gmail = await context.newPage();
@@ -109,6 +116,35 @@ test("loads the extension in Chromium and verifies live feature and service swit
     });
     assert.equal(await aiControl.isVisible(), false);
     assert.equal(await normalControl.isVisible(), true);
+
+    const iconAi = gmail.locator("#icon-ai");
+    const ariaLabelledAi = gmail.locator("#aria-labelled-ai");
+    const aiOverview = gmail.locator("#ai-overview");
+    const ordinaryTooltip = gmail.locator("#ordinary-tooltip");
+    const ordinaryGeminiNews = gmail.locator("#gemini-news");
+    const dynamicControl = gmail.locator("#dynamic-control");
+    for (const control of [iconAi, ariaLabelledAi, aiOverview]) {
+      await gmail.waitForFunction((id) => {
+        const element = document.querySelector(id);
+        return element && element.getAttribute("data-hide-gemini-google-workspace") === "true";
+      }, await control.evaluate((element) => "#" + element.id));
+      assert.equal(await control.isVisible(), false);
+    }
+    assert.equal(await ordinaryTooltip.isVisible(), true);
+    assert.equal(await ordinaryGeminiNews.isVisible(), true);
+
+    await dynamicControl.evaluate((element) => element.setAttribute("aria-label", "Ask Gemini"));
+    await gmail.waitForFunction(() => {
+      const element = document.querySelector("#dynamic-control");
+      return element && element.getAttribute("data-hide-gemini-google-workspace") === "true";
+    });
+    assert.equal(await dynamicControl.isVisible(), false);
+    await dynamicControl.evaluate((element) => element.setAttribute("aria-label", "Save"));
+    await gmail.waitForFunction(() => {
+      const element = document.querySelector("#dynamic-control");
+      return element && !element.hasAttribute("data-hide-gemini-google-workspace");
+    });
+    assert.equal(await dynamicControl.isVisible(), true);
 
     await popup.locator("#feature-compose").uncheck();
     await gmail.waitForFunction(() => {
