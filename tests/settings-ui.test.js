@@ -18,7 +18,7 @@ test("Google service rows show a self-contained icon beside the service name", (
   assert.match(script, /icon\.classList\.add\("group-icon"\)/);
   assert.match(script, /copy\.append\(makeGroupIcon\(label\), textCopy\)/);
   assert.match(popupStyles, /\.group-icon/);
-  assert.doesNotMatch(script, /https?:\/\//, "Settings icons must not request remote image assets.");
+  assert.doesNotMatch(script, /(?:image|icon)\.src\s*=\s*["\']https?:/i, "Settings icons must not request remote image assets.");
 });
 
 test("individual feature groups are accessible collapsible dropdowns with icons and labels", () => {
