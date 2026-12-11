@@ -1,6 +1,6 @@
 # Hide Gemini in Google Workspace
 
-Hide Gemini in Google Workspace is an independent, free desktop browser-extension project for Chromium-based browsers that support Chrome extensions and Mozilla Firefox. It hides Gemini-labelled controls on supported Google Workspace pages so the surrounding Google interface is less distracting.
+Hide Gemini in Google Workspace is an independent, free desktop browser-extension project. The current 0.1.0 main-branch build includes Chromium and Firefox installation instructions; the planned 1.4.0 development branch targets Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX. It hides Gemini-labelled controls on supported Google Workspace pages so the surrounding Google interface is less distracting.
 
 This repository is separate from every other project. Its source code, version numbers, releases, documentation, testing, and maintenance belong to this repository alone.
 
@@ -8,8 +8,8 @@ This repository is separate from every other project. Its source code, version n
 
 - **Repository version: `0.1.0`** in both `manifest.json` and `package.json`. This is an unreleased development version, not a published store release.
 - The `main` branch contains the current service-specific content-script implementation. It does not yet include the toolbar popup or individually configurable switches.
-- **Draft work is separate:** [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) now proposes development version `1.4.0`, combining the toolbar popup with a full-size settings page, 48 service/app switches and 87 individual AI feature switches. It remains a draft and has not been merged into `main`; none of those new settings are part of the current `main` build.
-- The original `1.4.0` handoff called for a dedicated settings page and 12 configurable features. The draft branch now includes the full settings page and expands the feature catalogue to 87 controls. This work is still under review; no `1.4.0` public release has been made.
+- **Draft work is separate:** [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) now proposes development version `1.4.0`, combining the toolbar popup with a full-size settings page, 48 service/app switches and 88 individual AI feature switches. It remains a draft and has not been merged into `main`; none of those new settings are part of the current `main` build.
+- The original `1.4.0` handoff called for a dedicated settings page and 12 configurable features. The draft branch now includes the full settings page and expands the feature catalogue to 88 controls. This work is still under review; no `1.4.0` public release has been made.
 - The latest recorded GitHub Actions validation for the current `main` documentation and code was [run #48795349799](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48795349799) on 11 December 2026. JavaScript syntax checks passed and all 25 automated tests passed (0 failures). The underlying implementation was last changed in commit [`7dc44f5`](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/commit/7dc44f5e466e6fd0c409b783d72ae34b25970228); the later commits updated documentation only.
 - Manual testing in current Chrome and Firefox has not yet been completed. The project is not being described as approved or published by either browser's extension store.
 
@@ -69,41 +69,40 @@ The 1.4.0 handoff's 12 individually configurable switches and options page are s
 
 ## Desktop browser support
 
-The extension is intended for desktop browsers that support Chromium/Chrome extensions, plus Firefox as a separate browser family. The operating-system matrix below records where each browser is available; it does **not** mean that every browser has already passed manual testing.
+The planned 1.4.0 release in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) uses one Chromium Manifest V3 extension package. These are the named desktop browser targets for that release.
 
-| Browser | Extension family / Chrome Web Store | macOS | Windows | Linux |
+The operating-system columns show where each browser vendor provides a desktop version. They do **not** mean that this extension has already passed manual testing in that browser.
+
+| Browser | Chrome Web Store / extension installation | macOS | Windows | Linux |
 |---|---|:---:|:---:|:---:|
-| Google Chrome | Chromium; Chrome Web Store | Yes | Yes | Yes |
-| Microsoft Edge | Chromium; Chrome Web Store (allow installation from other stores if prompted) | Yes | Yes | Yes |
-| Brave | Chromium; Chrome Web Store | Yes | Yes | Yes |
-| Vivaldi | Chromium; Chrome Web Store | Yes | Yes | Yes |
-| Opera One | Chromium; Chrome Web Store via the Opera “Install Chrome Extensions” add-on | Yes | Yes | Yes |
-| Opera GX | Chromium; Chrome Web Store via the Opera “Install Chrome Extensions” add-on | Yes | Yes | Yes |
-| Arc | Chromium; Chrome extensions / Chrome Web Store | Yes | Yes | No |
-| Chromium | Chromium; Chrome Web Store availability depends on the build and distribution | Yes* | Yes* | Yes* |
-| Mozilla Firefox | Firefox Add-ons; not the Chrome Web Store | Yes | Yes | Yes |
+| [Google Chrome](https://www.google.com/chrome/) | Native Chrome Web Store | Yes | Yes | Yes |
+| [Microsoft Edge](https://www.microsoft.com/edge/download) | Chrome Web Store; allow extensions from other stores if prompted | Yes | Yes | Yes |
+| [Brave](https://brave.com/download/) | Chrome Web Store; the store offers **Add to Brave** | Yes | Yes | Yes |
+| [Vivaldi](https://vivaldi.com/download/) | Chrome Web Store; Web Store access may need to be enabled in Vivaldi settings | Yes | Yes | Yes |
+| [Opera One](https://www.opera.com/download) | Chromium extension target; Opera documents its **Install Chrome Extensions** add-on for Chrome Web Store installation | Yes | Yes | Yes |
+| [Opera GX](https://www.opera.com/gx) | Chromium extension target; check the Chrome Web Store installation flow in the current GX version | Yes | Yes | Yes |
 
-`Yes` means the browser has a desktop version for that operating system. `Yes*` for Chromium means community or distribution builds are available; packaging, updates and Chrome Web Store integration can differ between builds. Arc is included as a compatibility target where it remains available, but it has no Linux version. Browser availability and store behaviour can change, so this matrix must be reviewed when the supported browser versions are updated.
+**Important compatibility notes**
 
-**Chrome Web Store browsers:** Chrome, Edge, Brave, Vivaldi, Opera One, Opera GX and Arc are the named Chrome-extension compatibility targets. Chromium builds are an additional compatibility target, not a guarantee that every Chromium package exposes the Web Store. Opera-based browsers may require Opera's official “Install Chrome Extensions” add-on before Chrome Web Store items can be installed.
-
-**Firefox:** Firefox remains supported separately using the Firefox extension format and Firefox Add-ons distribution. Chrome Web Store packages are not installed directly in Firefox.
-
-**Mobile browsers are outside this project's support target.** The extension is for desktop browser installations on macOS, Windows and Linux.
+- Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX are the six named browser targets for the planned Chromium release.
+- Opera's current help page describes using the **Install Chrome Extensions** add-on to add Chrome Web Store items. The exact installation flow should be checked against the current Opera One and Opera GX versions.
+- [Arc](https://arc.net/) and standalone Chromium builds are **not** targets for the planned release.
+- Firefox is a separate browser family and is not part of the planned single Chrome Web Store release. The older 0.1.0 code on the current main branch has separate temporary Firefox installation instructions; that does not establish Firefox support for the forthcoming 1.4.0 build.
+- A browser's ability to install Chrome Web Store extensions does not, by itself, prove that this particular extension works correctly in it.
 
 ### Browser testing status
 
-- The current automated tests validate the extension code; they do not prove compatibility with every browser.
-- Chrome and Firefox manual testing has not yet been completed.
-- Edge, Brave, Vivaldi, Opera One, Opera GX, Arc and Chromium still require browser-specific manual checks.
-- A browser is not considered verified merely because it is Chromium-based or can install Chrome Web Store extensions.
-- Record the browser name, exact version, operating system, installation method and test result when each manual check is completed.
+GitHub Actions runs a synthetic, headless Chromium smoke test. It does not test the extension in six separate desktop browser products or against live Google accounts and pages.
+
+Manual testing in current Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX has **not yet been completed**. Record each browser's exact version, operating system, installation method and result before describing that browser as verified.
+
+For official installation guidance, see [Microsoft Edge](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge), [Brave](https://brave.com/learn/using-chrome-extensions-in-brave/), [Vivaldi](https://help.vivaldi.com/desktop/appearance-customization/extensions/) and [Opera](https://help.opera.com/en/latest/customization/).
 
 ## Install for local testing
 
 ### Chromium-based browsers
 
-For Chrome, Edge, Brave, Vivaldi, Opera/Opera GX, Arc and Chromium builds that support unpacked extensions:
+For Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX:
 
 1. Download or clone this repository.
 2. Open the browser's extensions management page. This is usually `chrome://extensions`; Edge uses `edge://extensions`.
@@ -121,7 +120,9 @@ For Opera and Opera GX, Chrome Web Store installation may require the official *
 4. Select **Load unpacked**.
 5. Choose the repository folder containing `manifest.json`.
 
-### Mozilla Firefox
+### Mozilla Firefox (current 0.1.0 main-branch build only)
+
+These temporary-install instructions apply to the current 0.1.0 build on main. Firefox is not part of the planned 1.4.0 Chromium / Chrome Web Store release.
 
 1. Download or clone this repository.
 2. Open `about:debugging#/runtime/this-firefox`.
@@ -161,7 +162,7 @@ Additional manual browser checks are documented in [TESTING.md](TESTING.md). Con
 
 ## Preparing for public release
 
-Before submitting to the Chrome Web Store or Firefox Add-ons, the project needs:
+Before submitting the planned Chromium release to the Chrome Web Store, the project needs:
 
 1. The intended feature set implemented and reflected consistently in the source code and manifest.
 2. The version in `manifest.json`, `package.json`, documentation, and release notes aligned.
@@ -170,7 +171,7 @@ Before submitting to the Chrome Web Store or Firefox Add-ons, the project needs:
 5. A review of every requested host permission and every supported Google product.
 6. A clean, reproducible release package containing only the files required by the extension.
 
-The aim is to publish the extension as a free browser add-on. Store approval and availability are determined by the relevant store review process; publication is not claimed until it has actually been approved.
+The aim is to publish the extension as one free Chrome Web Store listing. Store approval and availability are determined by Google's review process; publication is not claimed until it has actually been approved.
 
 ## Project independence
 
