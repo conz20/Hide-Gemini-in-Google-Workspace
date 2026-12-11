@@ -281,15 +281,18 @@ test("declares no Firefox data collection", () => {
   assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions.required, ["none"]);
 });
 
-test("popup is a single scrollable page with the expanded Google AI feature catalogue", () => {
+test("popup is one scrollable page with service-level and feature-level switches", () => {
   const popup = readFileSync(join(__dirname, "..", "popup.html"), "utf8");
   const script = readFileSync(join(__dirname, "..", "popup.js"), "utf8");
   const styles = readFileSync(join(__dirname, "..", "popup.css"), "utf8");
   assert.match(popup, /id="master"/);
   assert.match(popup, /id="services"/);
+  assert.match(popup, /id="features"/);
   assert.ok(styles.includes("overflow-y:auto"));
   assert.ok(script.includes("chrome.storage.sync"));
   assert.ok(script.includes("Google Search"));
+  assert.ok(script.includes("const SERVICE_LIST"));
+  for (const service of ["search","gmail","drive","docs","sheets","slides","calendar","meet","chat","keep","sites","forms","youtube","youtubeStudio","maps","photos","ads","cloud","developers","analytics","vids","geminiApp","notebooklmApp","aiStudioApp","labsApp","pomelliApp","stitchApp","opalApp","julesApp"]) assert.ok(script.includes(`["${service}"`), `Missing ${service} service switch`);
   for (const feature of ["panel","askbutton","otherAI","bottombar","refine","menus","listen","sidetools","drivechip","drivemenu","compose","overview","aimode","searchPersonal","gmailInbox","gmailVoice","driveOverview","driveAudio","docsCreate","sheetsFunction","sheetsFill","sheetsCanvas","sheetsAnalyze","slidesVideo","slidesImages","meetNotes","meetTranslation","chatGemini","keepVoice","formsGemini","youtubeAsk","youtubeSummary","youtubeDubbing","studioAssistant","studioAssets","mapsAsk","mapsNavigation","photosAsk","photosCreate","calendarGemini","adsCreate","cloudAssist","developerAI","analyticsAI","geminiApp","notebooklmApp","aiStudioApp","labsApp","vidsVideo","vidsVoice","vidsMedia","pomelliApp","stitchApp","opalApp","julesApp"]) assert.ok(script.includes(`"${feature}"`), `Missing ${feature} toggle`);
   assert.equal(manifest.options_page, undefined);
   assert.equal(manifest.options_ui, undefined);
