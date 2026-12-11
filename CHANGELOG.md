@@ -2,7 +2,7 @@
 
 ## Unreleased - Expanded Google service coverage
 
-- Added Google Search on the canonical Google Search domains, including the Australian `.com.au` hosts.
+- Expanded Google Search matching to every domain in Google's published supported-domain list, including apex and `www` hosts, while limiting injection to the homepage, `/search` and `/ai` routes.
 - Added YouTube, YouTube Studio, Google Analytics, Google Ads, Google Cloud Console, and Google Developers.
 - Preserved the existing Gmail, Drive, Docs, Sheets, Slides, Calendar, Meet, Chat, Keep, Sites, and Forms coverage.
 - Added narrow control-name matching for Google Search AI Mode and AI Overviews; YouTube Ask YouTube; YouTube Studio Ask Studio; Google Analytics and Google Ads Ask Advisor/Ask Adviser; and Google Developers Side Panel Chat, Code Explain, and Search Summaries.
