@@ -14,13 +14,16 @@ const GROUPS = [
   ["Gmail", [
     ["compose", "Help me write and AI replies", "Hide writing, proofreading, suggested replies and AI editing."],
     ["gmailInbox", "AI Inbox and summaries", "Hide AI Inbox, email summaries and AI-generated inbox suggestions."],
-    ["gmailVoice", "Gmail Live and voice AI", "Hide voice conversations with Gmail and AI voice controls."]
+    ["gmailVoice", "Gmail Live and voice AI", "Hide voice conversations with Gmail and AI voice controls."],
+    ["gmailSchedule", "Help me schedule in Gmail", "Hide AI meeting-time suggestions inside Gmail."]
   ]],
   ["Google Drive", [
     ["drivechip", "Ask Gemini in Drive", "Hide the Ask Gemini chip and entry point."],
     ["drivemenu", "Gemini in Drive menus", "Hide Gemini actions in Drive context menus."],
     ["driveOverview", "Drive AI Overviews and summaries", "Hide AI summaries of files, folders and search results."],
-    ["driveAudio", "Drive audio overviews", "Hide generated audio summaries for files and PDFs."]
+    ["driveAudio", "Drive audio overviews", "Hide generated audio summaries for files and PDFs."],
+    ["driveCatchup", "Catch me up in Drive", "Hide AI summaries of recent file activity."],
+    ["driveOrganize", "Organize my files", "Hide Gemini file and folder organization."]
   ]],
   ["Google Docs", [
     ["bottombar", "Writing, proofreading and editing", "Hide Help me write, Proofread and AI editing controls."],
@@ -41,17 +44,27 @@ const GROUPS = [
     ["slidesVideo", "Generate video", "Hide AI video generation and Turn into video."]
   ]],
   ["Google Meet", [
+    ["meetAsk", "Ask Gemini in Meet", "Hide Gemini's in-meeting assistant and questions."],
     ["meetNotes", "AI meeting notes and summaries", "Hide Take notes for me, AI notes and meeting summaries."],
-    ["meetTranslation", "Speech translation and translated captions", "Hide AI speech translation and translated captions."]
+    ["meetTranslation", "Speech translation and translated captions", "Hide AI speech translation and translated captions."],
+    ["meetBackground", "Generate a Meet background", "Hide AI-generated video-call backgrounds."],
+    ["meetStudioEffects", "Studio sound, look and lighting", "Hide AI-enhanced meeting audio, appearance and lighting."],
+    ["meetAdaptiveAudio", "Adaptive audio", "Hide Meet's AI-assisted multi-device audio feature."]
   ]],
   ["Google Chat", [
-    ["chatGemini", "Gemini in Chat", "Hide conversation summaries, action items and Ask Gemini in Chat."]
+    ["chatAsk", "Ask Gemini in Chat", "Hide the Gemini chat assistant."],
+    ["chatSummaries", "Chat summaries and answers", "Hide AI Overviews, conversation summaries and generated action items."],
+    ["chatFiles", "Summarize files in Chat", "Hide Gemini file-summary actions inside conversations."],
+    ["chatTranslation", "Automatic Chat translation", "Hide AI-powered translation of chat messages."],
+    ["chatGemini", "Other Gemini features in Chat", "Hide other Gemini-labelled Chat controls."]
   ]],
   ["Google Keep", [
     ["keepVoice", "Keep voice and writing AI", "Hide voice-based AI note creation and Gemini writing tools."]
   ]],
   ["Google Forms", [
-    ["formsGemini", "Create forms with Gemini", "Hide Help me create a form and Gemini form generation."]
+    ["formsGemini", "Create forms with Gemini", "Hide Help me create a form and Gemini form generation."],
+    ["formsGenerateQuestions", "Generate questions", "Hide AI-generated questions for Forms."],
+    ["formsSummarize", "Summarize responses", "Hide AI summaries and analysis of form responses."]
   ]],
   ["YouTube", [
     ["youtubeAsk", "Ask YouTube and Ask AI", "Hide conversational AI while watching videos."],
@@ -104,8 +117,12 @@ const GROUPS = [
     ["voiceNotes", "Google Voice AI call notes", "Hide Take notes for me, AI call notes and AI transcription."],
     ["workspaceStudioAI", "Workspace Studio AI flows", "Hide Gemini-created flows and AI-powered workflow steps."]
   ]],
+  ["Google Labs science tools", [
+    ["labsScienceApp", "Literature Insights, Hypothesis Generation and Computational Discovery", "Hide Google Labs' AI research tools page."]
+  ]],
   ["Google Labs creative and research tools", [
     ["flowApp", "Google Flow", "Hide Google's AI image and video creative studio."],
+    ["mixboardApp", "Mixboard", "Hide Google's AI-powered concepting board."],
     ["flowMusicApp", "Google Flow Music", "Hide Google's AI music creation studio."],
     ["projectGenieApp", "Project Genie", "Hide Google's AI-generated interactive world creator."],
     ["staxApp", "Stax", "Hide Google's AI model and prompt evaluation toolkit."],
@@ -116,7 +133,7 @@ const GROUPS = [
     ["discoApp", "Disco and GenTabs", "Hide Google's AI browser experiment and generated mini-apps."],
     ["playgroundApp", "Playground", "Hide Google's prompt-based AI game creation experiment."],
     ["puttyApp", "Play with Putty", "Hide Google's AI collaborative vibe-coding experiment."],
-    ["coScientistApp", "Co-Scientist Workbench", "Hide Google's AI research and hypothesis-generation workbench."],
+
     ["stitchLoopApp", "Stitch Loop", "Hide Google's continuous AI product agent."]
   ]],
   ["Google Colab and CC", [
@@ -169,7 +186,8 @@ const SERVICE_LIST = [
   ["discoApp", "Disco", "Hide or show Disco."],
   ["playgroundApp", "Playground", "Hide or show Playground."],
   ["puttyApp", "Play with Putty", "Hide or show Play with Putty."],
-  ["coScientistApp", "Co-Scientist Workbench", "Hide or show the Co-Scientist Workbench."],
+  ["labsScienceApp", "Google Labs Science tools", "Hide or show Literature Insights, Hypothesis Generation and Computational Discovery."],
+  ["mixboardApp", "Mixboard", "Hide or show Mixboard."],
   ["stitchLoopApp", "Stitch Loop", "Hide or show Stitch Loop."],
   ["colab", "Google Colab", "Control AI hiding in Google Colab notebooks."],
   ["ccApp", "CC family AI agent", "Hide or show the CC household agent."]
