@@ -27,6 +27,7 @@
 - Preserved ordinary Calendar invitation titles and RSVP actions while targeting explicitly labelled Calendar AI controls.
 - Expanded accessible-name detection to follow `aria-labelledby` and `aria-describedby` references and to recognise additional Google tooltip attributes and dynamic attribute changes.
 - Added best-effort detection for common heading-led AI answer cards in plain sections, articles and small generic `div` containers even when Google omits a standard ARIA role or labelled region.
+- Reduced the heading-led panel text threshold so a recognised AI answer card is still hidden when Google returns only a short answer.
 - Made title and tooltip values fallback labels for icon-only controls, so unrelated tooltip text no longer overrides an ordinary accessible name or visible action label.
 - Narrowed brand matching so an incidental sentence or button label that merely mentions Gemini or AI is not hidden unless it names a recognised AI action or is an exact AI/Gemini control label.
 - Added regression tests for accessible-name references, plain heading-led panels, tooltip priority and ordinary Gemini/AI mentions.
