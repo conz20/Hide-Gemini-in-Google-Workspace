@@ -13,6 +13,13 @@
     /\bSearch\s+Summaries?\b/i
   ]);
 
+  const PROMOTION_PATTERNS = Object.freeze([
+    /\bGet\s+more\s+with\s+(?:Google\s+Workspace|Google\s+AI)\b/i,
+    /\b(?:Google\s+Workspace|Google\s+AI)\s+(?:upgrade\s+)?(?:offers?|promotions?|promos?)\b/i,
+    /\bUpgrade\s+(?:to|your)\s+(?:Google\s+Workspace|Google\s+AI|Gemini)\b/i,
+    /\bTry\s+(?:Google\s+Workspace|Google\s+AI)\s+(?:features?|plans?)\b/i
+  ]);
+
   const SEARCH_PATTERNS = Object.freeze([
     /\bAI[-\s]+answers?\b/i,
     /\bAI[-\s]+responses?\b/i,
@@ -22,7 +29,8 @@
     /\bAI\s+(?:offers?|promotions?|promos?)\b/i,
     /\bGoogle\s+AI\s+(?:offers?|promotions?|plans?)\b/i,
     /\bTry\s+(?:Google\s+AI|AI\s+Mode)\b/i,
-    /\bUpgrade\s+to\s+(?:Google\s+AI|Gemini)\b/i
+    /\bUpgrade\s+to\s+(?:Google\s+AI|Gemini)\b/i,
+    ...PROMOTION_PATTERNS
   ]);
 
   const GMAIL_PATTERNS = Object.freeze([
@@ -41,7 +49,8 @@
     /^\s*Studio\s*$/i,
     /^\s*Upgrade(?:\s+now)?\s*$/i,
     /\b(?:Upgrade\s+to|Explore)\s+(?:Google\s+Workspace|Google\s+AI|Gemini)\b/i,
-    /\b(?:Workspace|Google\s+AI)\s+upgrade\s+offers?\b/i
+    /\b(?:Workspace|Google\s+AI)\s+upgrade\s+offers?\b/i,
+    ...PROMOTION_PATTERNS
   ]);
 
   const DRIVE_PATTERNS = Object.freeze([
@@ -54,7 +63,8 @@
     /\bSearch\s+with\s+AI\b/i,
     /\bAI\s+prompt\s+suggestions?\b/i,
     /^\s*Upgrade(?:\s+now)?\s*$/i,
-    /\b(?:Upgrade\s+to|Explore)\s+(?:Google\s+Workspace|Google\s+AI|Gemini)\b/i
+    /\b(?:Upgrade\s+to|Explore)\s+(?:Google\s+Workspace|Google\s+AI|Gemini)\b/i,
+    ...PROMOTION_PATTERNS
   ]);
 
   const DOCS_COMMON_PATTERNS = Object.freeze([
@@ -222,10 +232,20 @@
       return [/^\s*(?:AI\s+Overview|AI[-\s]+answer|AI[-\s]+response|AI[-\s]+generated\s+answer)\b/i];
     }
     if (hostname === "mail.google.com") {
-      return [/^\s*(?:AI\s+Inbox|AI\s+Overview|Email\s+summary|Conversation\s+summary|Search\s+summary)\b/i];
+      return [
+        /^\s*(?:AI\s+Inbox|AI\s+Overview|Email\s+summary|Conversation\s+summary|Search\s+summary)\b/i,
+        /^\s*(?:Google\s+Workspace|Google\s+AI)\s+(?:upgrade\s+)?(?:offer|promotion|promo)\b/i,
+        /^\s*Get\s+more\s+with\s+(?:Google\s+Workspace|Google\s+AI)\b/i,
+        /^\s*Upgrade\s+to\s+(?:Google\s+Workspace|Google\s+AI|Gemini)\b/i
+      ];
     }
     if (hostname === "drive.google.com") {
-      return [/^\s*(?:AI\s+Overview|Audio\s+Overview|File\s+summary|Folder\s+summary|AI\s+search)\b/i];
+      return [
+        /^\s*(?:AI\s+Overview|Audio\s+Overview|File\s+summary|Folder\s+summary|AI\s+search)\b/i,
+        /^\s*(?:Google\s+Workspace|Google\s+AI)\s+(?:upgrade\s+)?(?:offer|promotion|promo)\b/i,
+        /^\s*Get\s+more\s+with\s+(?:Google\s+Workspace|Google\s+AI)\b/i,
+        /^\s*Upgrade\s+to\s+(?:Google\s+Workspace|Google\s+AI|Gemini)\b/i
+      ];
     }
     if (hostname === "docs.google.com") {
       if (pathname.startsWith("/spreadsheets")) {
@@ -262,7 +282,7 @@
   function isPanelLike(element) {
     const tagName = String(element && element.tagName ? element.tagName : "").toLowerCase();
     const role = String(readAttribute(element, "role") || "").toLowerCase();
-    return PANEL_ROLES.has(role) || tagName === "section" || tagName === "aside";
+    return PANEL_ROLES.has(role) || tagName === "aside" || (tagName === "section" && Boolean(role));
   }
 
   function shouldHideElement(element, context) {
