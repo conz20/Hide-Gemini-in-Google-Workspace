@@ -129,7 +129,7 @@
     /\bMagic\s+Editor\b/i, /\bReimagine\b/i, /\bAI\s+(?:create|edit|enhance)\b/i
   ]);
   const CALENDAR_PATTERNS = Object.freeze([
-    /\bGemini\b/i, /\bAsk\s+Gemini\b/i, /\bAI\s+summary\b/i,
+    /\bAsk\s+Gemini\b/i, /\bGemini\s+assistant\b/i, /\bAI\s+summary\b/i,
     /\bHelp\s+me\s+schedule\b/i, /\bSchedule\s+with\s+Gemini\b/i,
     /\bAI\s+meeting\s+notes\b/i
   ]);
@@ -324,7 +324,9 @@
     if (settings.services && settings.services[service] === false) return false;
     const text = elementText(element);
     if (!text) return false;
-    const patterns = GLOBAL_AI_PATTERNS.concat(patternsForService(service), PROMOTION_PATTERNS);
+    const patterns = service === "calendar"
+      ? patternsForService(service)
+      : GLOBAL_AI_PATTERNS.concat(patternsForService(service), PROMOTION_PATTERNS);
     const eligible = isInteractive(element) || isPanelLike(element) ||
       LABEL_ATTRIBUTES.some((name) => Boolean(readAttribute(element, name)));
     if (!eligible || !matchesAny(text, patterns)) return false;
