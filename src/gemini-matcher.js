@@ -205,10 +205,17 @@
     if (host === "labs.google") {
       if (path.startsWith("/projectgenie")) return "projectGenieApp";
       if (path.startsWith("/fx/tools/flow")) return "flowApp";
+      if (path.startsWith("/pillowfort")) return "pillowfortApp";
+      if (path.startsWith("/tabletop")) return "tabletopApp";
+      if (path.startsWith("/disco")) return "discoApp";
+      if (path.startsWith("/playground")) return "playgroundApp";
+      if (path.startsWith("/playwithputty")) return "puttyApp";
+      if (path.startsWith("/science")) return "coScientistApp";
       return "labsApp";
     }
     if (host === "vids.google.com") return "vids";
     if (host === "flow.google") return "flowApp";
+    if (host === "stitch.google") return "stitchLoopApp";
     if (host === "flowmusic.app") return "flowMusicApp";
     if (host === "stax.withgoogle.com") return "staxApp";
     if (host === "learnyourway.withgoogle.com") return "learnYourWayApp";
@@ -330,6 +337,13 @@
     if (service === "staxApp") return "staxApp";
     if (service === "learnYourWayApp") return "learnYourWayApp";
     if (service === "vantageApp") return "vantageApp";
+    if (service === "pillowfortApp") return "pillowfortApp";
+    if (service === "tabletopApp") return "tabletopApp";
+    if (service === "discoApp") return "discoApp";
+    if (service === "playgroundApp") return "playgroundApp";
+    if (service === "puttyApp") return "puttyApp";
+    if (service === "coScientistApp") return "coScientistApp";
+    if (service === "stitchLoopApp") return "stitchLoopApp";
     if (service === "vids") {
       if (/AI avatars?|AI voice[-\s]?overs?|Slides to Vids/i.test(text)) return "vidsVoice";
       if (/images?|background|music/i.test(text)) return "vidsMedia";
@@ -389,7 +403,14 @@
       projectGenieApp: "projectGenieApp",
       staxApp: "staxApp",
       learnYourWayApp: "learnYourWayApp",
-      vantageApp: "vantageApp"
+      vantageApp: "vantageApp",
+      pillowfortApp: "pillowfortApp",
+      tabletopApp: "tabletopApp",
+      discoApp: "discoApp",
+      playgroundApp: "playgroundApp",
+      puttyApp: "puttyApp",
+      coScientistApp: "coScientistApp",
+      stitchLoopApp: "stitchLoopApp"
     }[service];
     return Boolean(wholePageFeature && (!settings.features || settings.features[wholePageFeature] !== false));
   }
