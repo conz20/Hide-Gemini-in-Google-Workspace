@@ -328,7 +328,15 @@
     if (ariaLabel) return ariaLabel;
     if (isInteractive(element) || isPanelLike(element)) {
       const visibleText = normalizeText(element.textContent);
-      if (visibleText) return visibleText;
+      if (visibleText) {
+        const heading = isPanelLike(element) && typeof element.querySelector === "function"
+          ? element.querySelector("h1, h2, h3, h4, [role='heading']")
+          : null;
+        const headingText = normalizeText(heading && heading.textContent);
+        return headingText && !visibleText.startsWith(headingText)
+          ? normalizeText(headingText + " " + visibleText)
+          : visibleText;
+      }
     }
     const describedBy = referencedText(element, "aria-describedby");
     if (describedBy) return describedBy;
