@@ -99,6 +99,18 @@ const GROUPS = [
     ["stitchApp", "Hide Stitch", "Hide Google's AI interface and prototype design tool."],
     ["opalApp", "Hide Opal", "Hide Google's AI mini-app and agent workflow builder."],
     ["julesApp", "Hide Jules (legacy app)", "Hide Google's AI coding agent site. Google has announced it will wind down on December 31, 2026."]
+  ]],
+  ["Google Voice and Workspace Studio", [
+    ["voiceNotes", "Google Voice AI call notes", "Hide Take notes for me, AI call notes and AI transcription."],
+    ["workspaceStudioAI", "Workspace Studio AI flows", "Hide Gemini-created flows and AI-powered workflow steps."]
+  ]],
+  ["Google Labs creative and research tools", [
+    ["flowApp", "Google Flow", "Hide Google's AI image and video creative studio."],
+    ["flowMusicApp", "Google Flow Music", "Hide Google's AI music creation studio."],
+    ["projectGenieApp", "Project Genie", "Hide Google's AI-generated interactive world creator."],
+    ["staxApp", "Stax", "Hide Google's AI model and prompt evaluation toolkit."],
+    ["learnYourWayApp", "Learn Your Way", "Hide Google's AI learning and study experience."],
+    ["vantageApp", "Vantage", "Hide Google's GenAI-simulated teamwork and skills experiment."]
   ]]
 ];
 
@@ -132,7 +144,15 @@ const SERVICE_LIST = [
   ["pomelliApp", "Pomelli", "Hide or show Pomelli."],
   ["stitchApp", "Stitch", "Hide or show Stitch."],
   ["opalApp", "Opal", "Hide or show Opal."],
-  ["julesApp", "Jules (legacy)", "Hide or show Jules while the legacy service winds down."]
+  ["julesApp", "Jules (legacy)", "Hide or show Jules while the legacy service winds down."],
+  ["voice", "Google Voice", "Control AI call features in Google Voice."],
+  ["workspaceStudio", "Workspace Studio", "Control Gemini-powered workflow automation."],
+  ["flowApp", "Google Flow", "Hide or show Google Flow."],
+  ["flowMusicApp", "Google Flow Music", "Hide or show Google Flow Music."],
+  ["projectGenieApp", "Project Genie", "Hide or show Project Genie."],
+  ["staxApp", "Stax", "Hide or show Stax."],
+  ["learnYourWayApp", "Learn Your Way", "Hide or show Learn Your Way."],
+  ["vantageApp", "Vantage", "Hide or show Vantage."]
 ];
 
 
