@@ -106,10 +106,19 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     console.log("[browser-test] " + browserLabel + " " + (browser ? browser.version() : "version unavailable"));
 
     const extensionId = extensionIdFromUnpackedPath(extensionPath);
+    console.log("[browser-test] extension-id=" + extensionId + " path=" + extensionPath);
 
     const popup = await context.newPage();
-    await popup.goto("chrome-extension://" + extensionId + "/popup.html");
-    await popup.locator("#master").waitFor();
+    console.log("[browser-test] opening-popup");
+    await popup.goto("chrome-extension://" + extensionId + "/popup.html", { waitUntil: "domcontentloaded", timeout: 15000 });
+    console.log("[browser-test] popup-loaded url=" + popup.url());
+    try {
+      await popup.locator("#master").waitFor({ state: "attached", timeout: 15000 });
+    } catch (error) {
+      const state = await popup.locator("body").innerText().catch(() => "no readable popup body");
+      throw new Error("Extension popup did not load. url=" + popup.url() + " body=" + state, { cause: error });
+    }
+    console.log("[browser-test] popup-ready");
     assert.equal(await popup.evaluate(() => chrome.runtime.id), extensionId);
     assert.equal(await popup.locator("#services input[type=checkbox]").count(), 48);
     const popupFeatureIds = await popup.locator("#features input[type=checkbox]").evaluateAll((elements) =>
@@ -139,7 +148,8 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         "<button id=\"normal-reply\">Reply</button></body></html>"
     }));
     const gmail = await context.newPage();
-    await gmail.goto("https://mail.google.com/");
+    console.log("[browser-test] opening-gmail-fixture");
+    await gmail.goto("https://mail.google.com/", { waitUntil: "domcontentloaded", timeout: 15000 });
     const aiControl = gmail.locator("#help-me-write");
     const normalControl = gmail.locator("#normal-reply");
 
@@ -202,7 +212,8 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         "<button id=\"normal-play\">Play</button></main></body></html>"
     }));
     const flowMusic = await context.newPage();
-    await flowMusic.goto("https://flowmusic.app/");
+    console.log("[browser-test] opening-flowmusic-fixture");
+    await flowMusic.goto("https://flowmusic.app/", { waitUntil: "domcontentloaded", timeout: 15000 });
     await flowMusic.waitForFunction(() =>
       document.documentElement.getAttribute("data-hide-google-ai-page") === "true"
     );
@@ -273,6 +284,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     }
     assert.equal(await chat.locator("#ordinary-chat-reply").isVisible(), true);
 
+    console.log("[browser-test] opening-options");
     const optionsPagePromise = context.waitForEvent("page", { timeout: 10000 }).catch(() => null);
     await popup.locator("#open-options").click();
     let optionsPage = await optionsPagePromise;
