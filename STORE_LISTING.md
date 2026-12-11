@@ -14,6 +14,8 @@
 
 **Support URL:** https://github.com/conz20/Hide-Gemini-in-Google-Workspace/issues
 
+**Public-link release blocker:** This repository is private. The support URL above and the draft privacy-policy URL below are not publicly accessible to Chrome Web Store customers or reviewers. Replace both with public URLs before submission. Update the privacy-policy link in `popup.html` and `options.html` to the same public policy URL; do not publish the private source repository merely to expose these pages.
+
 **Detailed description:**
 
 Hide Gemini in Google Workspace helps you hide visible AI buttons, side panels, prompts and clearly labelled AI sections across supported Google services.
@@ -38,6 +40,8 @@ The extension has no background service worker, does not load remote code and do
 ## Privacy policy URL
 
 https://github.com/conz20/Hide-Gemini-in-Google-Workspace/blob/main/PRIVACY.md
+
+**Not a submission URL yet:** this link currently points to a private repository and must be replaced with the public privacy policy URL in the developer dashboard and both in-product notices.
 
 ## Chrome Web Store Privacy practices dashboard
 
