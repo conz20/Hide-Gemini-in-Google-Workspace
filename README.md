@@ -11,8 +11,9 @@ This repository is completely independent. Its source code, issues, version hist
 - Development version: `1.4.0` in the development branch's manifest and package metadata. This is not a public release.
 - The expanded implementation remains in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on `feature/in-popup-ai-toggles`; `main` has not been changed.
 - The development branch now combines the original full settings-page requirement with the expanded 48 Google service switches and 88 individual AI feature switches.
-- The last recorded GitHub Actions run before these documentation-only updates was [run #48794871825](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48794871825). JavaScript syntax checks passed; 62 automated tests passed, 0 failed and 1 was skipped; the Chrome Web Store ZIP package was created and verified.
-- That run's headless Chromium smoke test **failed** because Chromium did not register the unpacked extension. This is still an open validation issue and must be fixed before release. Manual checks in the intended browsers and Chrome Web Store submission have not been completed.
+- Latest development branch head: `c7bb567ceebd19524d6b5dad958a31d0e7a695aa`. The expanded implementation remains in draft [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5); the public `main` branch has not been changed.
+- GitHub Actions run [#48801032369](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48801032369) passed JavaScript syntax checks, **68 automated tests passed, 0 failed, 1 skipped**, and the headless Chromium smoke test passed. The 1.4.0 ZIP was built, verified and uploaded as a [workflow artifact](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48801032369/artifacts/16529322897).
+- The Chromium fixture is synthetic and local; it does not prove that every live Google interface is covered. Manual testing in Chrome, Edge, Brave, Vivaldi, Opera and Opera GX, and Chrome Web Store submission, are still outstanding.
 
 ## Toolbar popup, full settings page, 48 service switches and 88 feature switches
 
