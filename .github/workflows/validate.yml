@@ -35,6 +35,7 @@ jobs:
           node --check tests/manifest.test.js
           node --check tests/browser-extension.test.js
           bash -n scripts/package.sh
+          bash -n scripts/install-ci-browser.sh
 
       - name: Run tests
         run: npm test
@@ -50,10 +51,32 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  browser-smoke:
-    name: Chromium extension smoke test
+  browser-matrix:
+    name: ${{ matrix.browser.name }} extension compatibility
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser:
+          - id: chrome
+            name: Google Chrome
+            executable: google-chrome
+          - id: edge
+            name: Microsoft Edge
+            executable: microsoft-edge
+          - id: brave
+            name: Brave
+            executable: brave-browser
+          - id: vivaldi
+            name: Vivaldi
+            executable: vivaldi
+          - id: opera-one
+            name: Opera One
+            executable: opera
+          - id: opera-gx
+            name: Opera GX
+            executable: opera-gx
     steps:
       - name: Check out this repository
         uses: actions/checkout@v7
@@ -64,10 +87,40 @@ jobs:
           node-version: 26
           package-manager-cache: false
 
-      - name: Install pinned Playwright and Chromium
-        run: |
-          npm install --no-save --no-package-lock playwright@1.66.0
-          npx playwright install --with-deps chromium
+      - name: Install pinned Playwright
+        run: npm install --no-save --no-package-lock playwright@1.66.0
 
-      - name: Test the extension in headless Chromium
-        run: RUN_BROWSER_E2E=1 node --test tests/browser-extension.test.js
+      - name: Install browser runtime dependencies
+        run: npx playwright install-deps chromium
+
+      - name: Install the official browser package
+        env:
+          BROWSER_ID: ${{ matrix.browser.id }}
+        run: bash scripts/install-ci-browser.sh "$BROWSER_ID"
+
+      - name: Record browser executable and version
+        env:
+          BROWSER_EXECUTABLE: ${{ matrix.browser.executable }}
+          BROWSER_LABEL: ${{ matrix.browser.name }}
+        run: |
+          executable_path="$(command -v "$BROWSER_EXECUTABLE")"
+          test -x "$executable_path"
+          echo "BROWSER_EXECUTABLE_PATH=$executable_path" >> "$GITHUB_ENV"
+          echo "BROWSER_LABEL=$BROWSER_LABEL" >> "$GITHUB_ENV"
+          "$executable_path" --version
+
+      - name: Test the extension in the installed browser
+        env:
+          RUN_BROWSER_E2E: "1"
+          CAPTURE_STORE_SCREENSHOTS: ${{ matrix.browser.id == 'chrome' && '1' || '0' }}
+          STORE_SCREENSHOT_DIR: dist/store-screenshots
+        run: node --test tests/browser-extension.test.js
+
+      - name: Upload genuine Chrome Web Store settings screenshots
+        if: matrix.browser.id == 'chrome'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: chrome-web-store-settings-screenshots
+          path: dist/store-screenshots/*.png
+          if-no-files-found: error
+          retention-days: 14
