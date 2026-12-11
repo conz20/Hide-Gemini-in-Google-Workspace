@@ -8,7 +8,7 @@ Run the built-in Node.js test suite:
 npm test
 ```
 
-The tests cover Gemini label matching, the named Google Search, YouTube and Google for Developers AI controls, unrelated page text, the exact supported site patterns, minimal permissions and Firefox's no-data-collection declaration.
+The tests cover Gemini label matching, named AI controls for Search, YouTube, YouTube Studio, Analytics, Google Ads and Google Developers, unrelated page text, the exact supported site patterns, minimal permissions and Firefox's no-data-collection declaration.
 
 ## Manual Chrome check
 
