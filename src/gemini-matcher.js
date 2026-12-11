@@ -170,6 +170,13 @@
     /\bCreate\s+flows?\s+with\s+Gemini\b/i
   ]);
 
+  const COLAB_PATTERNS = Object.freeze([
+    /\bGemini\b/i, /\bColab\s+AI\b/i, /\bAI\s+autocomplete\b/i,
+    /\bAI[-\s]+enabled\s+autocompletions?\b/i, /\bHelp\s+me\s+code\b/i,
+    /\bExplain\s+code\b/i, /\bGenerate\s+code\b/i, /\bFix\s+errors?\b/i,
+    /\bData\s+Science\s+Agent\b/i, /\bAI[-\s]+first\s+Colab\b/i
+  ]);
+
   function readAttribute(element, name) {
     return element && typeof element.getAttribute === "function" ? element.getAttribute(name) : null;
   }
@@ -194,6 +201,7 @@
     if (host === "chat.google.com") return "chat";
     if (host === "keep.google.com") return "keep";
     if (host === "forms.google.com") return "forms";
+    if (host === "colab.research.google.com") return "colab";
     if (host === "voice.google.com") return "voice";
     if (host === "studio.workspace.google.com") return "workspaceStudio";
     if (host === "sites.google.com") return "sites";
@@ -223,7 +231,10 @@
     if (host === "jules.google") return "julesApp";
     if (host === "stitch.withgoogle.com") return "stitchApp";
     if (host === "opal.google") return "opalApp";
-    if (host === "labs.google.com") return "pomelliApp";
+    if (host === "labs.google.com") {
+      if (path.startsWith("/cc")) return "ccApp";
+      return "pomelliApp";
+    }
     if (/^google\.[a-z.]+$/.test(host)) return "search";
     if (host === "youtube.com" || host.endsWith(".youtube.com")) return host === "studio.youtube.com" ? "youtubeStudio" : "youtube";
     if (host === "ads.google.com") return "ads";
@@ -241,7 +252,8 @@
       calendar: CALENDAR_PATTERNS, youtube: YOUTUBE_PATTERNS,
       youtubeStudio: YOUTUBE_STUDIO_PATTERNS, vids: VIDS_PATTERNS, ads: ADS_PATTERNS,
       cloud: CLOUD_PATTERNS, developers: DEVELOPERS_PATTERNS, analytics: ANALYTICS_PATTERNS,
-      voice: VOICE_PATTERNS, workspaceStudio: WORKSPACE_STUDIO_PATTERNS
+      voice: VOICE_PATTERNS, workspaceStudio: WORKSPACE_STUDIO_PATTERNS,
+      colab: COLAB_PATTERNS
     };
     return map[service] || [];
   }
@@ -329,6 +341,8 @@
       if (/Photo\s+to\s+video|Photo\s+remix|Video\s+remix|Magic\s+Editor|Reimagine|AI\s+(?:create|edit|enhance)/i.test(text)) return "photosCreate";
     }
     if (service === "calendar") return "calendarGemini";
+    if (service === "colab") return "colabAI";
+    if (service === "ccApp") return "ccApp";
     if (service === "voice") return "voiceNotes";
     if (service === "workspaceStudio") return "workspaceStudioAI";
     if (service === "flowApp") return "flowApp";
@@ -410,7 +424,8 @@
       playgroundApp: "playgroundApp",
       puttyApp: "puttyApp",
       coScientistApp: "coScientistApp",
-      stitchLoopApp: "stitchLoopApp"
+      stitchLoopApp: "stitchLoopApp",
+      ccApp: "ccApp"
     }[service];
     return Boolean(wholePageFeature && (!settings.features || settings.features[wholePageFeature] !== false));
   }
