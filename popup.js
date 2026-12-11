@@ -150,7 +150,7 @@ function allHidden() {
 }
 function render() {
   master.checked = allHidden();
-  master.indeterminate = !allHidden() && featureIds.some((id) => settings.features[id] !== false);
+  master.indeterminate = !allHidden() && (featureIds.some((id) => settings.features[id] !== false) || serviceIds.some((id) => settings.services[id] !== false));
   serviceList.replaceChildren();
   for (const [id, label, description] of SERVICE_LIST) {
     const row = document.createElement("div");
