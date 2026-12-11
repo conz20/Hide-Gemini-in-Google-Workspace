@@ -248,7 +248,11 @@ test("hides dedicated Google AI websites by default and can reveal them with the
     ["gemini.google.com", "geminiApp"],
     ["notebooklm.google.com", "notebooklmApp"],
     ["aistudio.google.com", "aiStudioApp"],
-    ["labs.google", "labsApp"]
+    ["labs.google", "labsApp"],
+    ["labs.google.com", "pomelliApp"],
+    ["stitch.withgoogle.com", "stitchApp"],
+    ["opal.google", "opalApp"],
+    ["jules.google", "julesApp"]
   ]) {
     assert.equal(matcher.shouldHidePage(on(host), { features: {} }), true, host);
     assert.equal(matcher.shouldHidePage(on(host), { features: { [feature]: false } }), false, host);
