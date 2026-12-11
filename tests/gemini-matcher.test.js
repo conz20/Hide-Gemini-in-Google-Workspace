@@ -416,3 +416,20 @@ test("Google Labs Science and Mixboard have separate page switches", () => {
   assert.equal(matcher.shouldHidePage(science, { features: { labsScienceApp: true } }), true);
   assert.equal(matcher.shouldHidePage(science, { features: { labsScienceApp: false } }), false);
 });
+
+test("hides newly listed Docs, Sheets and Slides AI features with their own switches", () => {
+  const cases = [
+    ["docsCreate", "Create personalized documents", on("docs.google.com", "/document/d/x/edit")],
+    ["docsCreate", "Summarize a document", on("docs.google.com", "/document/d/x/edit")],
+    ["bottombar", "Write and edit", on("docs.google.com", "/document/d/x/edit")],
+    ["sheetsAnalyze", "Generate insights", on("docs.google.com", "/spreadsheets/d/x/edit")],
+    ["sheetsAnalyze", "Analyze data", on("docs.google.com", "/spreadsheets/d/x/edit")],
+    ["sidetools", "Generate and edit slides", on("docs.google.com", "/presentation/d/x/edit")],
+    ["gmailInbox", "AI Overview for Gmail search", on("mail.google.com")]
+  ];
+  for (const [feature, label, context] of cases) {
+    const element = makeElement({ tagName: "BUTTON", textContent: label });
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: true } }), true, feature + " on: " + label);
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: false } }), false, feature + " off: " + label);
+  }
+});
