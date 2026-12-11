@@ -22,6 +22,7 @@
   // controls, interactive elements and semantic panels - not ordinary prose.
   const GLOBAL_AI_PATTERNS = Object.freeze([
     /^\s*Gemini\s*$/i, /\b(?:Open|Launch|Start|Use)\s+(?:Google\s+)?Gemini\b/i,
+    /\bAsk\s+AI\b/i, /\bGemini\s+side\s+panel\b/i,
     /\bGemini\s+agents?\b/i,
     /\bMinis\b/i,
     /\bSpecialized\s+coworker\s+agents?\b/i,
@@ -29,7 +30,7 @@
     /^\s*AI\s*$/i,
     /\bAI[-\s]*(?:powered|generated|assisted|driven|enabled|based|enhanced)\b/i,
     /\b(?:Ask|Chat|Talk|Work|Create|Generate|Write|Summari[sz]e)\s+(?:with\s+)?(?:Google\s+)?Gemini\b/i,
-    /\b(?:Gemini|AI)\s+(?:assistant|agent|panel|overview|summary|summar(?:y|ies)|mode|tools?|function|inbox|canvas|insights?|suggestions?|generation|creation|editing|dubbing|translation)\b/i,
+    /\b(?:Gemini|AI)\s+(?:assistant|agent|panel|chat|overviews?|summary|summar(?:y|ies)|mode|tools?|function|inbox|canvas|insights?|suggestions?|generation|creation|editing|dubbing|translation)\b/i,
     /Ask (?:YouTube|Studio|Advisor|Adviser)/i,
     /\bSide\s+Panel\s+Chat\b/i,
     /\bCode\s+Explain\b/i,
@@ -84,6 +85,7 @@
     /\bGenerate\s+(?:an?\s+)?(?:AI\s+)?images?\b/i, /\bAI\s+image\s+generation\b/i,
     /\bCreate\s+(?:an?\s+)?(?:AI\s+)?images?\b/i,
     /\bGenerate\s+(?:an?\s+)?(?:AI\s+)?tables?\s+(?:with|using)\s+(?:AI|Gemini)\b/i,
+    /\bCreate\s+(?:a\s+)?(?:table|image|document|chart|content)\s+(?:with|using)\s+(?:Google\s+)?Gemini\b/i,
     /\bAI\s+tables?\b/i, /\bGenerate\s+(?:AI\s+)?columns?\s+(?:with|using)\s+(?:AI|Gemini)\b/i,
     ...PROMOTION_PATTERNS
   ]);
