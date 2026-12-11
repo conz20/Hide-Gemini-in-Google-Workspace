@@ -111,9 +111,9 @@
   ]);
   const CHAT_PATTERNS = Object.freeze([
     /\bAsk\s+Gemini\b/i, /\bGemini\s+in\s+Chat\b/i,
-    /\bSummari[sz]e\s+(?:this\s+)?(?:space|conversation|chat)\b/i,
+    /\bSummari[sz]e\s+(?:this\s+)?(?:space|conversation|chat)s?\b/i,
     /\b(?:Create|List)\s+action\s+items\b/i, /\bAsk\s+about\s+this\s+conversation\b/i,
-    /\bAI\s+Overview\b/i, /\bSummarize\s+unread\b/i, /\bSummarize\s+(?:this\s+)?file\b/i,
+    /\bAnswer\s+questions\b/i, /\bAI\s+Overview\b/i, /\bSummarize\s+unread\b/i, /\bSummarize\s+(?:this\s+)?file\b/i,
     /\bAutomatic\s+translation\b/i, /\bTranslate\s+(?:messages|conversation)\b/i,
     /\bHelp\s+me\s+write\b/i, /\bDraft\s+(?:a\s+)?(?:message|reply)\b/i
   ]);
