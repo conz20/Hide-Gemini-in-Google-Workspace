@@ -297,8 +297,11 @@ function render() {
     const groupId = "feature-group-" + groupName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const group = document.createElement("section");
     group.className = "feature-group";
+    const headingElement = document.createElement("h3");
+    headingElement.className = "feature-group-heading";
     const heading = document.createElement("button");
     heading.type = "button";
+    heading.id = groupId + "-toggle";
     heading.className = "feature-group-toggle";
     heading.setAttribute("aria-expanded", String(!collapsedGroups.has(groupId)));
     heading.setAttribute("aria-controls", groupId + "-content");
@@ -314,6 +317,8 @@ function render() {
     const content = document.createElement("div");
     content.className = "feature-group-content";
     content.id = groupId + "-content";
+    content.setAttribute("role", "group");
+    content.setAttribute("aria-labelledby", heading.id);
     content.hidden = collapsedGroups.has(groupId);
     heading.addEventListener("click", () => {
       const willCollapse = heading.getAttribute("aria-expanded") === "true";
@@ -322,7 +327,8 @@ function render() {
       if (willCollapse) collapsedGroups.add(groupId);
       else collapsedGroups.delete(groupId);
     });
-    group.append(heading, content);
+    headingElement.append(heading);
+    group.append(headingElement, content);
     list.append(group);
     for (const [id, label, description] of items) {
       const row = document.createElement("div");
