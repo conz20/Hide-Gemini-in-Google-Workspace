@@ -110,7 +110,14 @@ const GROUPS = [
     ["projectGenieApp", "Project Genie", "Hide Google's AI-generated interactive world creator."],
     ["staxApp", "Stax", "Hide Google's AI model and prompt evaluation toolkit."],
     ["learnYourWayApp", "Learn Your Way", "Hide Google's AI learning and study experience."],
-    ["vantageApp", "Vantage", "Hide Google's GenAI-simulated teamwork and skills experiment."]
+    ["vantageApp", "Vantage", "Hide Google's GenAI-simulated teamwork and skills experiment."],
+    ["pillowfortApp", "Pillowfort", "Hide Google's Gemini-powered game creation canvas."],
+    ["tabletopApp", "Tabletop", "Hide Google's AI-assisted group planning and agent workspace."],
+    ["discoApp", "Disco and GenTabs", "Hide Google's AI browser experiment and generated mini-apps."],
+    ["playgroundApp", "Playground", "Hide Google's prompt-based AI game creation experiment."],
+    ["puttyApp", "Play with Putty", "Hide Google's AI collaborative vibe-coding experiment."],
+    ["coScientistApp", "Co-Scientist Workbench", "Hide Google's AI research and hypothesis-generation workbench."],
+    ["stitchLoopApp", "Stitch Loop", "Hide Google's continuous AI product agent."]
   ]]
 ];
 
@@ -152,7 +159,14 @@ const SERVICE_LIST = [
   ["projectGenieApp", "Project Genie", "Hide or show Project Genie."],
   ["staxApp", "Stax", "Hide or show Stax."],
   ["learnYourWayApp", "Learn Your Way", "Hide or show Learn Your Way."],
-  ["vantageApp", "Vantage", "Hide or show Vantage."]
+  ["vantageApp", "Vantage", "Hide or show Vantage."],
+  ["pillowfortApp", "Pillowfort", "Hide or show Pillowfort."],
+  ["tabletopApp", "Tabletop", "Hide or show Tabletop."],
+  ["discoApp", "Disco", "Hide or show Disco."],
+  ["playgroundApp", "Playground", "Hide or show Playground."],
+  ["puttyApp", "Play with Putty", "Hide or show Play with Putty."],
+  ["coScientistApp", "Co-Scientist Workbench", "Hide or show the Co-Scientist Workbench."],
+  ["stitchLoopApp", "Stitch Loop", "Hide or show Stitch Loop."]
 ];
 
 
