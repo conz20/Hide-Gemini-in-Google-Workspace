@@ -314,7 +314,7 @@
     if (host === 'mail.google.com' && /Help me write/i.test(text)) return 'compose';
     if (host === 'docs.google.com' && /Listen to this tab/i.test(text)) return 'listen';
     if (host === 'docs.google.com' && /Refine/i.test(text)) return 'refine';
-    if (host === 'docs.google.com' && /menuitem/.test(role)) return 'menus';
+    if (/menuitem/.test(role) && /Gemini|AI|Refine|Proofread/i.test(text)) return 'menus';
     if (host === 'docs.google.com' && path.startsWith('/presentation') && /Generate|Create|image|slide|video|AI/i.test(text)) return 'sidetools';
     if (host === 'docs.google.com' && /Help me write/i.test(text)) return 'bottombar';
     if (/Ask Gemini/i.test(text)) return 'askbutton';
