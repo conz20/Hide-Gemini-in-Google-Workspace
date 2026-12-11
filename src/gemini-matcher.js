@@ -217,6 +217,7 @@
     if (host === "colab.research.google.com") return "colab";
     if (host === "voice.google.com") return "voice";
     if (host === "studio.firebase.google.com") return "firebaseStudioApp";
+    if (host === "shopping.google.com") return "search";
     if (host === "studio.workspace.google.com") return "workspaceStudio";
     if (host === "sites.google.com") return "sites";
     if (host === "maps.google.com") return "maps";
