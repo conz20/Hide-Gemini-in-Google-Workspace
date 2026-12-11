@@ -302,6 +302,32 @@
     if (host === 'developers.google.com') return 'developers';
     return null;
   }
+  function featureFor(element, context) {
+    const host = String(context && context.hostname || '').toLowerCase().replace(/^www\./, '').replace(/\.$/, '');
+    const path = String(context && context.pathname || '/');
+    const role = String(readAttribute(element, 'role') || '').toLowerCase();
+    const text = normalizeText(LABEL_ATTRIBUTES.map((name) => readAttribute(element, name) || '').concat(isInteractive(element) ? [element.textContent || ''] : []).join(' '));
+    if (/AI Mode/i.test(text)) return 'aimode';
+    if ((/^google\./.test(host)) && /AI Overview|AI answer|AI response/i.test(text)) return 'overview';
+    if (host === 'drive.google.com' && /Ask Gemini/i.test(text)) return 'drivechip';
+    if (host === 'drive.google.com' && /menuitem/.test(role) && /Gemini/i.test(text)) return 'drivemenu';
+    if (host === 'mail.google.com' && /Help me write/i.test(text)) return 'compose';
+    if (host === 'docs.google.com' && /Listen to this tab/i.test(text)) return 'listen';
+    if (host === 'docs.google.com' && /Refine/i.test(text)) return 'refine';
+    if (host === 'docs.google.com' && /menuitem/.test(role)) return 'menus';
+    if (host === 'docs.google.com' && path.startsWith('/presentation') && /Generate|Create|image|slide|video|AI/i.test(text)) return 'sidetools';
+    if (host === 'docs.google.com' && /Help me write/i.test(text)) return 'bottombar';
+    if (/Ask Gemini/i.test(text)) return 'askbutton';
+    if (isPanelLike(element) || /Gemini|Side Panel Chat|AI Inbox|summary/i.test(text)) return 'panel';
+    if (matchesAny(text, GLOBAL_FEATURE_PATTERNS.concat(getFeaturePatterns(context)))) return 'panel';
+    return null;
+  }
+
+  function featureEnabled(element, context, settings) {
+    if (!settings.features) return true;
+    const feature = featureFor(element, context);
+    return feature ? settings.features[feature] !== false : false;
+  }
   function shouldHideElement(element, context, settings = {}) {
     if (!element || typeof element !== "object") return false;
 
@@ -313,6 +339,7 @@
     const serviceEnabled = !settings.services || settings.services[serviceFor(context)] !== false;
     const globalPatterns = hostname === "calendar.google.com" || settings.globalGemini === false || !serviceEnabled ? [] : GLOBAL_FEATURE_PATTERNS;
     const featurePatterns = globalPatterns.concat(serviceEnabled ? getFeaturePatterns(context) : []);
+    if (!featureEnabled(element, context, settings)) return false;
     for (const attribute of LABEL_ATTRIBUTES) {
       if (matchesAny(readAttribute(element, attribute), featurePatterns)) return true;
     }
