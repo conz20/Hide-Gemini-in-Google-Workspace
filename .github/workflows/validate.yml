@@ -106,7 +106,19 @@ jobs:
       - name: Install pinned Playwright
         run: npm install --no-save --no-package-lock playwright@1.66.0
 
+      - name: Install Chrome for Testing
+        if: matrix.browser.id == 'chrome'
+        run: |
+          npx playwright install chrome
+          npx playwright install-deps chromium
+          executable_path="$(find "$HOME/.cache/ms-playwright" -type f -path '*/chrome-linux64/chrome' -print -quit)"
+          test -x "$executable_path"
+          echo "BROWSER_EXECUTABLE_PATH=$executable_path" >> "$GITHUB_ENV"
+          echo "BROWSER_LABEL=Google Chrome for Testing" >> "$GITHUB_ENV"
+          "$executable_path" --version
+
       - name: Record browser executable and version
+        if: matrix.browser.id != 'chrome'
         env:
           BROWSER_EXECUTABLE: ${{ matrix.browser.executable }}
           BROWSER_LABEL: ${{ matrix.browser.name }}
