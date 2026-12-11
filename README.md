@@ -75,12 +75,12 @@ The operating-system columns show where each browser vendor provides a desktop v
 
 | Browser | Chrome Web Store / extension installation | macOS | Windows | Linux |
 |---|---|:---:|:---:|:---:|
-| [Google Chrome](https://www.google.com/chrome/) | Native Chrome Web Store | Yes | Yes | Yes |
-| [Microsoft Edge](https://www.microsoft.com/edge/download) | Chrome Web Store; allow extensions from other stores if prompted | Yes | Yes | Yes |
-| [Brave](https://brave.com/download/) | Chrome Web Store; the store offers **Add to Brave** | Yes | Yes | Yes |
-| [Vivaldi](https://vivaldi.com/download/) | Chrome Web Store; Web Store access may need to be enabled in Vivaldi settings | Yes | Yes | Yes |
-| [Opera One](https://www.opera.com/download) | Chromium extension target; Opera documents its **Install Chrome Extensions** add-on for Chrome Web Store installation | Yes | Yes | Yes |
-| [Opera GX](https://www.opera.com/gx) | Chromium extension target; check the Chrome Web Store installation flow in the current GX version | Yes | Yes | Yes |
+| [Google Chrome](https://www.google.com/chrome/) | Native Chrome Web Store ([Google install help](https://support.google.com/chrome_webstore/answer/2664769)) | Yes | Yes | Yes |
+| [Microsoft Edge](https://www.microsoft.com/edge/download) | Chrome Web Store; allow extensions from other stores if prompted ([Microsoft guidance](https://learn.microsoft.com/en-us/microsoft-edge/extensions-chromium/)) | Yes | Yes | Yes |
+| [Brave](https://brave.com/download/) | Chrome Web Store; the store offers **Add to Brave** ([Brave guidance](https://brave.com/learn/using-chrome-extensions-in-brave/)) | Yes | Yes | Yes |
+| [Vivaldi](https://vivaldi.com/download/) | Chrome Web Store; Web Store access may need to be enabled in Vivaldi settings ([Vivaldi guidance](https://help.vivaldi.com/desktop/appearance-customization/extensions/)) | Yes | Yes | Yes |
+| [Opera One](https://www.opera.com/download) | Chrome Web Store after installing Opera's **Install Chrome extensions** add-on ([Opera guidance](https://help.opera.com/en/latest/customization/)) | Yes | Yes | Yes |
+| [Opera GX](https://www.opera.com/gx) | Chromium extension target; confirm the Chrome Web Store install flow in the current GX version ([Opera guidance](https://help.opera.com/en/latest/customization/)) | Yes | Yes | Yes |
 
 **Important compatibility notes**
 
