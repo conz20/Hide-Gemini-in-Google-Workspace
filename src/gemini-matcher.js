@@ -288,7 +288,21 @@
     return PANEL_ROLES.has(role) || tagName === "aside" || (tagName === "section" && Boolean(role));
   }
 
-  function shouldHideElement(element, context) {
+  function serviceFor(context) {
+    const host = String(context && context.hostname || '').toLowerCase().replace(/^www\\./, '').replace(/\\.$/, '');
+    const path = String(context && context.pathname || '/');
+    if (/^google\\.[a-z.]+$/.test(host)) return 'search';
+    if (host === 'mail.google.com') return 'gmail';
+    if (host === 'drive.google.com') return 'drive';
+    if (host === 'docs.google.com') return path.startsWith('/spreadsheets') ? 'sheets' : path.startsWith('/presentation') ? 'slides' : 'docs';
+    if (host === 'meet.google.com') return 'meet';
+    if (host === 'youtube.com' || host.endsWith('.youtube.com')) return host === 'studio.youtube.com' ? 'youtubeStudio' : 'youtube';
+    if (host === 'ads.google.com') return 'ads';
+    if (host === 'console.cloud.google.com') return 'cloud';
+    if (host === 'developers.google.com') return 'developers';
+    return null;
+  }
+  function shouldHideElement(element, context, settings = {}) {
     if (!element || typeof element !== "object") return false;
 
     const hostname = String(context && context.hostname ? context.hostname : "")
@@ -296,8 +310,8 @@
       .replace(/\.$/, "")
       .replace(/^www\./, "");
     // Calendar event and invitation controls are intentionally left untouched.
-    const globalPatterns = hostname === "calendar.google.com" ? [] : GLOBAL_FEATURE_PATTERNS;
-    const featurePatterns = globalPatterns.concat(getFeaturePatterns(context));
+    const globalPatterns = hostname === "calendar.google.com" || settings.globalGemini === false ? [] : GLOBAL_FEATURE_PATTERNS;
+    const featurePatterns = globalPatterns.concat(settings.services && settings.services[serviceFor(context)] === false ? [] : getFeaturePatterns(context));
     for (const attribute of LABEL_ATTRIBUTES) {
       if (matchesAny(readAttribute(element, attribute), featurePatterns)) return true;
     }
@@ -306,7 +320,7 @@
 
     if (isPanelLike(element)) {
       const panelText = normalizeText(element.textContent).slice(0, 240);
-      return matchesAny(panelText, getPanelHeadingPatterns(context));
+      return !(settings.services && settings.services[serviceFor(context)] === false) && matchesAny(panelText, getPanelHeadingPatterns(context));
     }
 
     return false;
