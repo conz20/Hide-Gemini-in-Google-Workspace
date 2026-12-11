@@ -204,6 +204,16 @@ function makeGroupIcon(label) {
   const initials = label.split(/\\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
   const palette = ["#4285f4", "#ea4335", "#34a853", "#fbbc04", "#673ab7", "#00897b", "#e37400"];
   const color = palette[Array.from(label).reduce((sum, character) => sum + character.charCodeAt(0), 0) % palette.length];
+  const symbols = [
+    [/search/i, "⌕"], [/shopping/i, "▣"], [/gmail/i, "✉"], [/drive/i, "△"],
+    [/docs/i, "▤"], [/sheets/i, "▦"], [/slides/i, "▧"], [/meet/i, "◉"],
+    [/chat/i, "▱"], [/keep/i, "✦"], [/forms/i, "☷"], [/youtube/i, "▶"],
+    [/maps/i, "⌖"], [/photos/i, "✿"], [/calendar/i, "▦"], [/ads/i, "◈"],
+    [/cloud/i, "☁"], [/developer/i, "‹›"], [/analytics/i, "▥"], [/vids/i, "▣"],
+    [/voice/i, "☎"], [/studio/i, "⚙"], [/labs/i, "✧"], [/colab/i, "▧"],
+    [/flow/i, "◉"], [/genie/i, "✧"], [/shared/i, "✦"], [/standalone/i, "◎"]
+  ];
+  const symbol = symbols.find(([pattern]) => pattern.test(label))?.[1] || initials;
   const namespace = "http://www.w3.org/2000/svg";
   const icon = document.createElementNS(namespace, "svg");
   icon.classList.add("group-icon");
@@ -220,10 +230,10 @@ function makeGroupIcon(label) {
   initialsText.setAttribute("y", "25");
   initialsText.setAttribute("text-anchor", "middle");
   initialsText.setAttribute("font-family", "Arial, sans-serif");
-  initialsText.setAttribute("font-size", "14");
+  initialsText.setAttribute("font-size", symbol === initials ? "14" : "22");
   initialsText.setAttribute("font-weight", "700");
   initialsText.setAttribute("fill", "#fff");
-  initialsText.textContent = initials;
+  initialsText.textContent = symbol;
   icon.append(background, initialsText);
   return icon;
 }
