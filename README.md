@@ -98,6 +98,25 @@ GitHub Actions runs a synthetic, headless Chromium smoke test. It does not test 
 
 Manual testing in current Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX has **not yet been completed**. Firefox 1.4.0 is a separate candidate and has not been approved or tested. Record each browser's exact version, operating system, installation method and result before describing that browser as verified.
 
+## Future browser compatibility candidates (separate extension stores)
+
+The browsers below are recorded for **future evaluation and possible separate releases**. They are not part of the planned 1.4.0 Chrome Web Store package, and none is approved or verified for this extension yet. Their operating-system availability is the browser's current desktop availability, not a promise that this extension will work there.
+
+| Future browser candidate | macOS | Windows | Linux | Extension distribution route to investigate |
+|---|:---:|:---:|:---:|---|
+| [Mozilla Firefox](https://www.mozilla.org/firefox/) | Yes | Yes | Yes | Mozilla Add-ons or a separately signed Firefox package. |
+| [Apple Safari](https://www.apple.com/safari/) | Yes | No | No | Safari Web Extension packaged inside a macOS app; App Store or Developer ID-signed and notarized distribution. |
+| [Zen Browser](https://zen-browser.app/) | Yes | Yes | Yes | Firefox-compatible WebExtension through [Mozilla Add-ons](https://addons.mozilla.org/); test Zen-specific behaviour. |
+| [LibreWolf](https://librewolf.net/) | Yes | Yes | Yes | Firefox-compatible add-ons; verify Mozilla Add-ons availability, package signing and browser-specific restrictions. |
+| [Waterfox](https://www.waterfox.com/) | Yes | Yes | Yes | Firefox WebExtensions through [Mozilla Add-ons](https://addons.mozilla.org/) or a trusted XPI package. |
+| [Floorp](https://floorp.app/) | Yes | Yes | Yes | Firefox-family extension route; verify Mozilla Add-ons installation and API compatibility in Floorp. |
+
+**Separate work required:** Firefox-family browsers can share a Firefox-compatible WebExtension build where their APIs allow it, but each named browser still needs installation and feature testing. Safari needs its own packaging, signing and distribution workflow; Apple documents how to convert existing WebExtensions and distribute Safari extensions through the App Store or Developer ID-signed macOS apps ([Safari Web Extensions](https://developer.apple.com/documentation/safariservices/safari-web-extensions), [distribution](https://developer.apple.com/documentation/safariservices/distributing-your-safari-web-extension)). Zen documents that it installs extensions from Mozilla Add-ons ([Zen extension guide](https://docs.zen-browser.app/user-manual/extensions)); Waterfox documents Mozilla Add-ons and XPI installation ([Waterfox guide](https://www.waterfox.com/support/addons-help/)).
+
+[Arc](https://arc.net/) is **not** included in this separate-store list: although it is not currently a project target, it is Chromium-based and can use Chrome extensions. Standalone Chromium distributions also need to be assessed individually because Chrome Web Store availability can vary by build.
+
+**Not planned for extension support:** Tor Browser is deliberately excluded from the future list. The Tor Project strongly discourages adding extensions because they can weaken privacy protections and make users easier to identify ([Tor Project guidance](https://support.torproject.org/tor-browser/features/plugins/)).
+
 For official installation guidance, see [Microsoft Edge](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge), [Brave](https://brave.com/learn/using-chrome-extensions-in-brave/), [Vivaldi](https://help.vivaldi.com/desktop/appearance-customization/extensions/) and [Opera](https://help.opera.com/en/latest/customization/).
 
 ## Install for local testing
