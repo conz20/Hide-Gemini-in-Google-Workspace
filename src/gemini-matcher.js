@@ -267,7 +267,13 @@
   function shouldHideElement(element, context) {
     if (!element || typeof element !== "object") return false;
 
-    const featurePatterns = GLOBAL_FEATURE_PATTERNS.concat(getFeaturePatterns(context));
+    const hostname = String(context && context.hostname ? context.hostname : "")
+      .toLowerCase()
+      .replace(/\.$/, "")
+      .replace(/^www\./, "");
+    // Calendar event and invitation controls are intentionally left untouched.
+    const globalPatterns = hostname === "calendar.google.com" ? [] : GLOBAL_FEATURE_PATTERNS;
+    const featurePatterns = globalPatterns.concat(getFeaturePatterns(context));
     for (const attribute of LABEL_ATTRIBUTES) {
       if (matchesAny(readAttribute(element, attribute), featurePatterns)) return true;
     }
