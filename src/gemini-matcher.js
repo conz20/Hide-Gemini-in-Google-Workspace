@@ -43,6 +43,7 @@
     /\bWhat(?:'|’)s\s+this\s+email\s+about\??/i,
     /\bHelp\s+me\s+write\b/i,
     /\bProofread\b/i,
+    /\bRefine\b/i,
     /\bAI[-\s]+(?:editing|writing)\b/i,
     /\bSuggested\s+repl(?:y|ies)\b/i,
     /\bSuggest\s+a\s+reply\b/i,
