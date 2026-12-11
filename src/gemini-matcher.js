@@ -49,14 +49,17 @@
     /\bSuggested\s+repl(?:y|ies)\b/i, /\bSuggest\s+a\s+reply\b/i,
     /\bAutomate\b/i, /\bWorkspace\s+Studio\b/i, /^\s*Studio\s*$/i,
     /\bGmail\s+Live\b/i, /\bTalk\s+to\s+(?:Gmail|your\s+inbox)\b/i,
-    /\bVoice\s+in\s+Gmail\b/i, ...PROMOTION_PATTERNS
+    /\bVoice\s+in\s+Gmail\b/i,
+    /\bHelp\s+me\s+schedule\b/i, ...PROMOTION_PATTERNS
   ]);
   const DRIVE_PATTERNS = Object.freeze([
     /\bSummari[sz](?:e|ing|ed)?\s+(?:this\s+)?(?:file|folder|document|drive)\b/i,
     /\b(?:file|folder)\s+summar(?:y|ies)\b/i, /\bCatch[-\s]?up(?:\s+suggestions?)?\b/i,
     /\bAudio\s+Overviews?\b/i, /\bCreate\s+audio\s+overview\b/i,
     /\bAI[-\s]+search\b/i, /\bSearch\s+with\s+AI\b/i,
-    /\bAI\s+prompt\s+suggestions?\b/i, /\bAsk\s+Gemini\b/i, ...PROMOTION_PATTERNS
+    /\bAI\s+prompt\s+suggestions?\b/i, /\bAsk\s+Gemini\b/i,
+    /\bCatch\s+me\s+up\b/i, /\bOrganize\s+my\s+files\b/i, /\bFile\s+organization\b/i,
+    ...PROMOTION_PATTERNS
   ]);
   const DOCS_PATTERNS = Object.freeze([
     /\bHelp\s+me\s+write\b/i, /\bProofread\b/i, /\bRefine\b/i,
@@ -101,13 +104,18 @@
   const MEET_PATTERNS = Object.freeze([
     /\bTake\s+notes\s+for\s+me\b/i, /\bIn[-\s]?person\s+(?:AI\s+)?notes\b/i,
     /\bAI\s+meeting\s+notes\b/i, /\bMeeting\s+summary\b/i,
-    /\bSummary\s+so\s+far\b/i, /\bSpeech\s+translation\b/i,
-    /\bTranslate\s+speech\b/i, /\bTranslated\s+captions\b/i
+    /\bSummary\s+so\s+far\b/i, /\bAsk\s+Gemini\b/i,
+    /\bGenerate\s+(?:a\s+)?background\b/i, /\bStudio\s+sound\b/i,
+    /\bStudio\s+look\b/i, /\bStudio\s+lighting\b/i, /\bAdaptive\s+audio\b/i,
+    /\bSpeech\s+translation\b/i, /\bTranslate\s+speech\b/i, /\bTranslated\s+captions\b/i
   ]);
   const CHAT_PATTERNS = Object.freeze([
     /\bAsk\s+Gemini\b/i, /\bGemini\s+in\s+Chat\b/i,
     /\bSummari[sz]e\s+(?:this\s+)?(?:space|conversation|chat)\b/i,
-    /\b(?:Create|List)\s+action\s+items\b/i, /\bAsk\s+about\s+this\s+conversation\b/i
+    /\b(?:Create|List)\s+action\s+items\b/i, /\bAsk\s+about\s+this\s+conversation\b/i,
+    /\bAI\s+Overview\b/i, /\bSummarize\s+unread\b/i, /\bSummarize\s+(?:this\s+)?file\b/i,
+    /\bAutomatic\s+translation\b/i, /\bTranslate\s+(?:messages|conversation)\b/i,
+    /\bHelp\s+me\s+write\b/i, /\bDraft\s+(?:a\s+)?(?:message|reply)\b/i
   ]);
   const KEEP_PATTERNS = Object.freeze([
     /\bTalk\s+to\s+Keep\b/i, /\bVoice\s+(?:notes?|assistant)\b/i,
@@ -117,7 +125,8 @@
   const FORMS_PATTERNS = Object.freeze([
     /\bHelp\s+me\s+create\s+(?:a\s+)?form\b/i,
     /\bCreate\s+(?:a\s+)?form\s+with\s+Gemini\b/i,
-    /\bGemini\s+in\s+Forms\b/i
+    /\bGemini\s+in\s+Forms\b/i,
+    /\bGenerate\s+questions?\b/i, /\bSummari[sz]e\s+responses?\b/i
   ]);
   const MAPS_PATTERNS = Object.freeze([
     /\bAsk\s+Maps\b/i, /\bGemini\s+in\s+navigation\b/i,
@@ -218,7 +227,7 @@
       if (path.startsWith("/disco")) return "discoApp";
       if (path.startsWith("/playground")) return "playgroundApp";
       if (path.startsWith("/playwithputty")) return "puttyApp";
-      if (path.startsWith("/science")) return "coScientistApp";
+      if (path.startsWith("/science")) return "labsScienceApp";
       return "labsApp";
     }
     if (host === "vids.google.com") return "vids";
@@ -233,6 +242,7 @@
     if (host === "opal.google") return "opalApp";
     if (host === "labs.google.com") {
       if (path.startsWith("/cc")) return "ccApp";
+      if (path.startsWith("/mixboard")) return "mixboardApp";
       return "pomelliApp";
     }
     if (/^google\.[a-z.]+$/.test(host)) return "search";
@@ -285,12 +295,15 @@
       if (/Personal\s+Intelligence/i.test(text)) return "searchPersonal";
     }
     if (service === "gmail") {
+      if (/Help\s+me\s+schedule/i.test(text)) return "gmailSchedule";
       if (/AI\s+Inbox|email\s+summary|conversation\s+summary|search\s+summary|suggested\s+repl|suggest\s+a\s+reply/i.test(text)) return "gmailInbox";
       if (/Gmail\s+Live|Talk\s+to\s+(?:Gmail|your\s+inbox)|Voice\s+in\s+Gmail/i.test(text)) return "gmailVoice";
       if (/Help\s+me\s+write|Proofread|Suggested\s+repl|Suggest\s+a\s+reply/i.test(text)) return "compose";
     }
     if (service === "drive") {
       if (/Audio\s+Overview|Create\s+audio\s+overview/i.test(text)) return "driveAudio";
+      if (/Catch\s+me\s+up|Catch[-\s]?up/i.test(text)) return "driveCatchup";
+      if (/Organize\s+my\s+files|File\s+organization/i.test(text)) return "driveOrganize";
       if (/AI\s+Overview|File\s+summary|Folder\s+summary|Summari[sz]e.*(?:file|folder|document|drive)/i.test(text)) return "driveOverview";
       if (/menuitem/.test(role) && /Gemini|AI/i.test(text)) return "drivemenu";
       if (/Ask\s+Gemini/i.test(text)) return "drivechip";
@@ -317,11 +330,25 @@
     }
     if (service === "meet") {
       if (/Speech\s+translation|Translate\s+speech|Translated\s+captions/i.test(text)) return "meetTranslation";
+      if (/Generate\s+(?:a\s+)?background/i.test(text)) return "meetBackground";
+      if (/Studio\s+(?:sound|look|lighting)/i.test(text)) return "meetStudioEffects";
+      if (/Adaptive\s+audio/i.test(text)) return "meetAdaptiveAudio";
+      if (/Ask\s+Gemini/i.test(text)) return "meetAsk";
       if (/Take\s+notes|meeting\s+notes|Meeting\s+summary|Summary\s+so\s+far/i.test(text)) return "meetNotes";
     }
-    if (service === "chat") return "chatGemini";
+    if (service === "chat") {
+      if (/Ask\s+Gemini|Gemini\s+in\s+Chat/i.test(text)) return "chatAsk";
+      if (/Summari[sz]e.*(?:conversation|space|chat|unread)|AI\s+Overview|action\s+items|answer\s+questions/i.test(text)) return "chatSummaries";
+      if (/Summari[sz]e.*file/i.test(text)) return "chatFiles";
+      if (/Automatic\s+translation|Translate\s+(?:messages|conversation)/i.test(text)) return "chatTranslation";
+      return "chatGemini";
+    }
     if (service === "keep") return "keepVoice";
-    if (service === "forms") return "formsGemini";
+    if (service === "forms") {
+      if (/Generate\s+questions?/i.test(text)) return "formsGenerateQuestions";
+      if (/Summari[sz]e\s+responses?/i.test(text)) return "formsSummarize";
+      return "formsGemini";
+    }
     if (service === "youtube") {
       if (/Ask\s+YouTube|Ask\s+AI/i.test(text)) return "youtubeAsk";
       if (/summari[sz]e|video\s+summary/i.test(text)) return "youtubeSummary";
@@ -356,7 +383,7 @@
     if (service === "discoApp") return "discoApp";
     if (service === "playgroundApp") return "playgroundApp";
     if (service === "puttyApp") return "puttyApp";
-    if (service === "coScientistApp") return "coScientistApp";
+    if (service === "labsScienceApp") return "labsScienceApp";
     if (service === "stitchLoopApp") return "stitchLoopApp";
     if (service === "vids") {
       if (/AI avatars?|AI voice[-\s]?overs?|Slides to Vids/i.test(text)) return "vidsVoice";
@@ -423,7 +450,8 @@
       discoApp: "discoApp",
       playgroundApp: "playgroundApp",
       puttyApp: "puttyApp",
-      coScientistApp: "coScientistApp",
+      labsScienceApp: "labsScienceApp",
+      mixboardApp: "mixboardApp",
       stitchLoopApp: "stitchLoopApp",
       ccApp: "ccApp"
     }[service];
