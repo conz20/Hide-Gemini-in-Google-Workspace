@@ -306,8 +306,8 @@ test("loads the storage adapter before the matcher and content script without a 
   assert.equal(manifest.background, undefined);
 });
 
-test("declares no Firefox data collection", () => {
-  assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions.required, ["none"]);
+test("keeps the Chrome Web Store build free of browser-specific store metadata", () => {
+  assert.equal(manifest.browser_specific_settings, undefined);
 });
 
 test("popup is one scrollable page with service-level and feature-level switches", () => {
@@ -358,4 +358,16 @@ test("every popup switch has a matching matcher entry and unique ID", () => {
   assert.equal(new Set(services).size, services.length, "Service IDs must be unique");
   for (const id of features) assert.ok(matcher.includes(`"${id}"`), `Matcher is missing feature ${id}`);
   for (const id of services) assert.ok(matcher.includes(`"${id}"`), `Matcher is missing service ${id}`);
+});
+
+
+test("prominently explains local page-data processing in the popup and full settings page", () => {
+  const policyUrl = "https://github.com/conz20/Hide-Gemini-in-Google-Workspace/blob/main/PRIVACY.md";
+  for (const filename of ["popup.html", "options.html"]) {
+    const html = readFileSync(join(__dirname, "..", filename), "utf8");
+    assert.ok(html.includes('class="privacy-notice"'), filename + " must show the privacy notice");
+    assert.ok(html.toLowerCase().includes("page address"), filename + " must disclose page-address processing");
+    assert.ok(html.toLowerCase().includes("visible ai-related interface text"), filename + " must disclose interface-text processing");
+    assert.ok(html.includes('href="' + policyUrl + '"'), filename + " must link to the privacy policy");
+  }
 });
