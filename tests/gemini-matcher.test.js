@@ -37,7 +37,7 @@ test("hides Google Search AI answer panels, tools, model picker, Labs link and p
 
 test("hides Gmail summaries, writing tools, replies, AI Inbox, Studio, Automate and clear upgrade offers", () => {
   const gmail = on("mail.google.com");
-  for (const label of ["Summarize this email", "Email summary", "Help me write", "Proofread", "Suggested replies", "Suggest a reply", "AI Inbox", "Automate", "Studio", "Upgrade"]) {
+  for (const label of ["Summarize this email", "Email summary", "Search summary", "Help me write", "Proofread", "Suggested replies", "Suggest a reply", "AI Inbox", "Automate", "Studio", "Upgrade"]) {
     assert.equal(button(label, gmail), true, label);
   }
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "SECTION", role: "region", textContent: "AI Inbox\nPriority messages and topics to catch up on." }), gmail), true);
@@ -60,7 +60,7 @@ test("hides Docs AI writing, editing, summaries, image and table tools, prompts 
 
 test("hides Sheets AI tables, analysis, Canvas, writing, summaries and suggestions", () => {
   const sheets = on("docs.google.com", "/spreadsheets/d/abc/edit");
-  for (const label of ["Canvas", "AI tables", "AI analysis", "Analysis suggestions", "Analyze this spreadsheet with AI", "Help me write", "AI summary", "Floating AI prompts", "AI search suggestions"]) {
+  for (const label of ["Canvas", "AI tables", "AI analysis", "AI columns", "Analysis suggestions", "Analyze this spreadsheet with AI", "Help me write", "AI summary", "Floating AI prompts", "AI search suggestions"]) {
     assert.equal(button(label, sheets), true, label);
   }
 });
