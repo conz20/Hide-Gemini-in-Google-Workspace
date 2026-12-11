@@ -8,11 +8,12 @@ The extension checks interface-control labels, titles, tooltips and visible text
 
 ## What it does not do
 
+- It stores only the user's on/off preferences in `chrome.storage.local` on that browser profile. These preferences are not sent to Brightdesk, Google or any external service.
 - It does not store or transmit account information, email, document contents, calendar events, chat messages or files. Local matching is performed in the current page only; no page text is sent anywhere.
 - It does not use analytics, telemetry, advertising, crash reporting or remote AI services.
 - It does not make network requests.
-- It does not use cookies, browser history, bookmarks, local storage or sync.
-- It does not request extra browser API permissions such as tabs or storage.
+- It does not use cookies, browser history, bookmarks, `localStorage`, or browser sync. The separate extension storage area is used only for the user's settings.
+- It requests only the `storage` permission. It does not request tabs, history, bookmarks or broad additional host permissions.
 
 The extension has page access only on the specific Google host and route patterns listed in `manifest.json`. Google Search coverage follows Google's published supported-domain list and is limited to Search routes; the extension does not have access to all pages on those domains or to unrelated websites. It uses no background worker and no remote code.
 
