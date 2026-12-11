@@ -22,7 +22,7 @@ The tests cover service-specific AI controls for Search, Gmail, Drive, Docs, She
 8. Refresh each page and confirm controls added after page load are also detected.
 9. Check the browser extension page for manifest or content-script errors.
 
-## Manual Firefox check
+## Manual Firefox check (current 0.1.0 main-branch build)
 
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Choose **Load Temporary Add-on**.
@@ -30,6 +30,22 @@ The tests cover service-specific AI controls for Search, Gmail, Drive, Docs, She
 4. Repeat the expanded Google service checks above.
 5. Check the browser console for extension errors.
 
+Firefox is not part of the planned 1.4.0 Chromium / Chrome Web Store release. Keep Firefox results separate from the six Chromium browser targets below.
+
+## Manual checks for the planned 1.4.0 Chromium release
+
+The planned release targets Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX using one Chromium Manifest V3 codebase and one planned Chrome Web Store listing. Test each browser separately; passing in Chrome does not automatically verify the other browsers.
+
+For each target browser:
+
+1. Record the browser name, exact version, operating system and date.
+2. Install the development build using the browser's supported unpacked-extension method, or install the test listing from the Chrome Web Store when one exists.
+3. For Edge, allow extensions from other stores if prompted. For Brave and Vivaldi, use their Chrome Web Store installation flow. For Opera One, install Opera's **Install Chrome extensions** add-on first. For Opera GX, verify the current GX installation flow rather than assuming it is identical.
+4. Confirm the extension loads and that its popup and full settings page open.
+5. Repeat the Google service checks above, including dynamic page changes and normal controls that must remain visible.
+6. Check the browser's extension manager and developer console for manifest, permission, storage or content-script errors.
+7. Record pass/fail, screenshots or relevant error details. Do not mark a browser verified based only on its Chromium engine or its ability to install Chrome Web Store items.
+
 ## Limits of current verification
 
-Automated tests do not prove that every current Google interface variant has been recognised. Some AI response panels do not expose a stable heading or accessible label and may remain visible. Google changes its interface over time, so manual checks in current Chrome and Firefox are required before calling a release fully verified.
+Automated tests and the headless Chromium smoke test do not prove that every current Google interface variant has been recognised, or that the extension works in every Chromium browser. Some AI response panels do not expose a stable heading or accessible label and may remain visible. Google changes its interface over time. Manual checks in each intended desktop browser are required before calling the release fully verified.
