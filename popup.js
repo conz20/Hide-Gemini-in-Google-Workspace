@@ -100,7 +100,7 @@ const GROUPS = [
   ]],
   ["Standalone Google AI apps", [
     ["geminiApp", "Hide the Gemini app", "Replace gemini.google.com with a simple hidden-page notice."],
-    ["notebooklmApp", "Hide NotebookLM", "Replace notebooklm.google.com with a simple hidden-page notice."],
+    ["notebooklmApp", "Hide Gemini Notebook", "Replace notebooklm.google.com with a simple hidden-page notice for Gemini Notebook (formerly NotebookLM)."],
     ["aiStudioApp", "Hide Google AI Studio", "Replace aistudio.google.com with a simple hidden-page notice."],
     ["firebaseStudioApp", "Hide Firebase Studio (legacy)", "Hide the browser-based AI development environment, which is scheduled to shut down in March 2027."],
     ["labsApp", "Hide Google Labs experiments", "Hide the Google Labs experiments page."]
@@ -169,7 +169,7 @@ const SERVICE_LIST = [
   ["analytics", "Google Analytics", "Control all AI hiding in Analytics."],
   ["vids", "Google Vids", "Control all AI hiding in Vids."],
   ["geminiApp", "Gemini", "Hide or show the Gemini app."],
-  ["notebooklmApp", "NotebookLM", "Hide or show NotebookLM."],
+  ["notebooklmApp", "Gemini Notebook", "Hide or show Gemini Notebook (formerly NotebookLM)."],
   ["aiStudioApp", "Google AI Studio", "Hide or show Google AI Studio."],
   ["labsApp", "Google Labs", "Hide or show the Google Labs experiments page."],
   ["pomelliApp", "Pomelli", "Hide or show Pomelli."],
