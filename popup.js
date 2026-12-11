@@ -201,7 +201,7 @@ const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
 const collapsedGroups = new Set();
 
 function makeGroupIcon(label) {
-  const initials = label.split(/\\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+  const initials = label.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
   const palette = ["#4285f4", "#ea4335", "#34a853", "#fbbc04", "#673ab7", "#00897b", "#e37400"];
   const color = palette[Array.from(label).reduce((sum, character) => sum + character.charCodeAt(0), 0) % palette.length];
   const symbols = [
