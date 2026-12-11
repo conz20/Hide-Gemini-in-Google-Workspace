@@ -40,7 +40,7 @@ For each target browser:
 
 1. Record the browser name, exact version, operating system and date.
 2. Install the development build using the browser's supported unpacked-extension method, or install the test listing from the Chrome Web Store when one exists.
-3. For Edge, allow extensions from other stores if prompted. For Brave and Vivaldi, use their Chrome Web Store installation flow. For Opera One, install Opera's **Install Chrome extensions** add-on first. For Opera GX, verify the current GX installation flow rather than assuming it is identical.
+3. For Edge, choose **Allow extensions from other stores** if prompted, then install the item from the Chrome Web Store. For Brave and Vivaldi, use the browser's own Chrome Web Store installation flow. For Opera One and Opera GX, follow the current **Add to Opera** prompt; Opera's help page and forum guidance describe different setup flows across versions, so install a helper add-on only if the current browser's own instructions require it.
 4. Confirm the extension loads and that its popup and full settings page open.
 5. Repeat the Google service checks above, including dynamic page changes and normal controls that must remain visible.
 6. Check the browser's extension manager and developer console for manifest, permission, storage or content-script errors.
