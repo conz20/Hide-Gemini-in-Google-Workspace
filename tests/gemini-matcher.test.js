@@ -268,7 +268,7 @@ test("each added Google feature has an independent hide switch", () => {
     ["sheetsFill", "Fill with Gemini", on("docs.google.com", "/spreadsheets/d/x/edit")],
     ["sheetsCanvas", "Canvas", on("docs.google.com", "/spreadsheets/d/x/edit")],
     ["meetTranslation", "Speech translation", on("meet.google.com")],
-    ["chatGemini", "Summarize this conversation", on("chat.google.com")],
+    ["chatGemini", "AI chat helper", on("chat.google.com")],
     ["keepVoice", "Talk to Keep", on("keep.google.com")],
     ["formsGemini", "Help me create a form", on("forms.google.com")],
     ["youtubeAsk", "Ask YouTube", on("www.youtube.com")],
