@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased - Expanded Google service coverage
+
+- Added Google Search on the canonical Google Search domains, including the Australian `.com.au` hosts.
+- Added YouTube, YouTube Studio, Google Analytics, Google Ads, Google Cloud Console, and Google Developers.
+- Preserved the existing Gmail, Drive, Docs, Sheets, Slides, Calendar, Meet, Chat, Keep, Sites, and Forms coverage.
+- Added narrow control-name matching for Google Search AI Mode and AI Overviews, YouTube Ask YouTube, and Google Developers Side Panel Chat, Code Explain, and Search Summaries.
+- Added automated tests for the new hosts and named AI controls, including checks that generic AI, Ask, and Search controls are not hidden.
+- Updated manual test steps and privacy/coverage documentation.
+
+This expansion is not a public release. The manifest and package versions remain at `0.1.0` until a release is prepared and verified.
+
 ## 0.1.0 - Initial independent implementation
 
 - Added a Chrome and Firefox Manifest V3 extension structure.
