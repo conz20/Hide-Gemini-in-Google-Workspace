@@ -433,3 +433,17 @@ test("hides newly listed Docs, Sheets and Slides AI features with their own swit
     assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: false } }), false, feature + " off: " + label);
   }
 });
+
+test("hides Google's AI virtual try-on on Search", () => {
+  const search = on("www.google.com", "/search");
+  const control = makeElement({ tagName: "BUTTON", textContent: "Try it on" });
+  assert.equal(matcher.shouldHideElement(control, search, { features: { shoppingTryOn: true } }), true);
+  assert.equal(matcher.shouldHideElement(control, search, { features: { shoppingTryOn: false } }), false);
+});
+
+test("hides Firebase Studio's legacy AI workspace by default until its own switch is disabled", () => {
+  const context = on("studio.firebase.google.com");
+  assert.equal(matcher.shouldHidePage(context, { features: { firebaseStudioApp: true } }), true);
+  assert.equal(matcher.shouldHidePage(context, { features: { firebaseStudioApp: false } }), false);
+  assert.equal(matcher.shouldHidePage(context, { services: { firebaseStudioApp: false }, features: { firebaseStudioApp: true } }), false);
+});
