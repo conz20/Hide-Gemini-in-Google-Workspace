@@ -310,8 +310,9 @@
       .replace(/\.$/, "")
       .replace(/^www\./, "");
     // Calendar event and invitation controls are intentionally left untouched.
-    const globalPatterns = hostname === "calendar.google.com" || settings.globalGemini === false ? [] : GLOBAL_FEATURE_PATTERNS;
-    const featurePatterns = globalPatterns.concat(settings.services && settings.services[serviceFor(context)] === false ? [] : getFeaturePatterns(context));
+    const serviceEnabled = !settings.services || settings.services[serviceFor(context)] !== false;
+    const globalPatterns = hostname === "calendar.google.com" || settings.globalGemini === false || !serviceEnabled ? [] : GLOBAL_FEATURE_PATTERNS;
+    const featurePatterns = globalPatterns.concat(serviceEnabled ? getFeaturePatterns(context) : []);
     for (const attribute of LABEL_ATTRIBUTES) {
       if (matchesAny(readAttribute(element, attribute), featurePatterns)) return true;
     }
@@ -320,7 +321,7 @@
 
     if (isPanelLike(element)) {
       const panelText = normalizeText(element.textContent).slice(0, 240);
-      return !(settings.services && settings.services[serviceFor(context)] === false) && matchesAny(panelText, getPanelHeadingPatterns(context));
+      return serviceEnabled && matchesAny(panelText, getPanelHeadingPatterns(context));
     }
 
     return false;
