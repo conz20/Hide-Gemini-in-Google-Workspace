@@ -3,7 +3,7 @@
   "name": "Hide Gemini in Google Workspace",
   "short_name": "Hide Gemini",
   "version": "0.1.0",
-  "description": "Hide Gemini and selected AI controls across Google Search and Google services.",
+  "description": "Hide Gemini and clearly labelled Google AI features across Google products.",
   "browser_specific_settings": {
     "gecko": {
       "id": "hide-gemini-google-workspace@conz20.github.io",
@@ -1156,7 +1156,12 @@
         "https://google.cat/ai*",
         "https://www.google.cat/",
         "https://www.google.cat/search*",
-        "https://www.google.cat/ai*"
+        "https://www.google.cat/ai*",
+        "https://maps.google.com/*",
+        "https://photos.google.com/*",
+        "https://gemini.google.com/*",
+        "https://notebooklm.google.com/*",
+        "https://aistudio.google.com/*"
       ],
       "js": [
         "src/gemini-matcher.js",
