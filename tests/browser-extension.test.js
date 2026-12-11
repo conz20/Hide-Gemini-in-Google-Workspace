@@ -82,7 +82,14 @@ test("loads the extension in Chromium and verifies live feature and service swit
     await popup.goto("chrome-extension://" + extensionId + "/popup.html");
     await popup.locator("#master").waitFor();
     assert.equal(await popup.locator("#services input[type=checkbox]").count(), 48);
-    assert.equal(await popup.locator("#features input[type=checkbox]").count(), 87);
+    const popupFeatureIds = await popup.locator("#features input[type=checkbox]").evaluateAll((elements) =>
+      elements.map((element) => element.id)
+    );
+    assert.equal(
+      popupFeatureIds.length,
+      87,
+      "Unexpected popup feature controls: " + JSON.stringify(popupFeatureIds)
+    );
 
     await context.route("https://mail.google.com/**", (route) => route.fulfill({
       status: 200,
