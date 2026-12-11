@@ -6,6 +6,8 @@
     /\bAI\s+Mode\b/i,
     /\bAI\s+Overviews?\b/i,
     /\bAsk\s+YouTube\b/i,
+    /\bAsk\s+Studio\b/i,
+    /\bAsk\s+Advis[eo]r\b/i,
     /\bSide\s+Panel\s+Chat\b/i,
     /\bCode\s+Explain\b/i,
     /\bSearch\s+Summaries?\b/i
