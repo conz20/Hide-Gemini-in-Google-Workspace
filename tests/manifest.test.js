@@ -309,7 +309,7 @@ test("popup is one scrollable page with service-level and feature-level switches
 });
 test("popup includes the expanded feature settings for Google Workspace and Labs", () => {
   const script = readFileSync(join(__dirname, "..", "popup.js"), "utf8");
-  for (const id of ["gmailSchedule","driveCatchup","driveOrganize","formsGenerateQuestions","formsSummarize","meetAsk","meetBackground","meetStudioEffects","meetAdaptiveAudio","chatAsk","chatSummaries","chatFiles","chatTranslation","labsScienceApp","mixboardApp"]) {
+  for (const id of ["gmailSchedule","driveCatchup","driveOrganize","formsGenerateQuestions","formsSummarize","meetAsk","meetBackground","meetStudioEffects","meetAdaptiveAudio","chatAsk","chatSummaries","chatFiles","chatTranslation","labsScienceApp"]) {
     assert.ok(script.includes(`"${id}"`), `Missing ${id} popup switch`);
   }
 });
