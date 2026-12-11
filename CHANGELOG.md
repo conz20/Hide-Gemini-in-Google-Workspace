@@ -1,17 +1,18 @@
 # Changelog
 
-## Unreleased - Expanded Google service coverage
+## Unreleased - Broad Google AI controls and feature settings
 
-- Expanded Google Search matching to every domain in Google's published supported-domain list, including apex and `www` hosts, while limiting injection to the homepage, `/search` and `/ai` routes.
-- Added YouTube, YouTube Studio, Google Analytics, Google Ads, Google Cloud Console, and Google Developers.
-- Preserved the existing Gmail, Drive, Docs, Sheets, Slides, Calendar, Meet, Chat, Keep, Sites, and Forms coverage.
-- Added service-specific matching for the requested AI controls across Search, Gmail, YouTube, Drive, Docs, Sheets, Slides, Meet, Chat, YouTube Studio, Analytics, Ads, Cloud Console and Google Developers.
-- Added detection for explicitly labelled AI answer/summary panels and semantic panel headings, plus new AI writing, replies, inbox, catch-up, audio overview, image/table/slide generation, note-taking, video, thumbnail, asset-generation and code-assist controls.
-- Kept generic controls and normal Calendar invitations/RSVP actions visible; Google Ads itself is not hidden as a whole.
-- Added automated tests for the expanded features, product-specific matching, semantic panels, ordinary content and Calendar RSVP protection.
-- Updated manual test steps and privacy/coverage documentation.
+- Expanded the popup from the original 12 controls to 50 individually configurable switches grouped by Google product.
+- Added a master **Hide all AI** switch and an **Other clearly labelled AI controls** catch-all switch.
+- Added coverage for AI Inbox, Gmail Live and voice features, Drive AI Overviews and audio overviews, Docs audio and Google Pics, Sheets AI function/columns/Fill/Canvas/analysis, Slides image and video generation, Meet speech translation, Chat, Keep and Forms.
+- Added Google Maps Ask Maps and Gemini navigation, Google Photos Ask Photos and AI creation/editing, YouTube AI dubbing, Google Vids AI video/voice/image features, and Google Labs.
+- Added dedicated page hiding for Gemini, NotebookLM, Google AI Studio and Google Labs with individual switches to reveal each site again.
+- Preserved ordinary Calendar invitation titles and RSVP actions while targeting explicitly labelled Calendar AI controls.
+- Added exact host permissions for the additional Google AI products rather than broad all-site access.
+- Documented the limitation that an extension cannot alter Chrome's native toolbar or internal Settings UI.
+- Expanded automated tests for new product features, independent switches, dedicated AI pages and ordinary actions.
 
-This expansion is not a public release. The manifest and package versions remain at `0.1.0` until a release is prepared and verified.
+This is development work, not a public release. The manifest and package versions remain at \`0.1.0\` until a release is prepared and verified.
 
 ## 0.1.0 - Initial independent implementation
 
@@ -19,6 +20,6 @@ This expansion is not a public release. The manifest and package versions remain
 - Added narrowly scoped Google Workspace site matching.
 - Added Gemini-labelled control detection and dynamic-page observation.
 - Added automated tests, privacy and security notes, and repository-local validation automation.
-- No browser permissions, analytics, telemetry, external requests or remote code are used.
+- No analytics, telemetry, advertising or remote code are used.
 
-This is an initial development version. Current Google Workspace UI coverage still requires manual browser verification.
+This is an initial development version. Current Google UI coverage requires manual browser verification.
