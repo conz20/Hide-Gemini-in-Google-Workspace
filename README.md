@@ -145,7 +145,24 @@ These controls are separate from the extension. The extension does not change Ch
 4. Select **Load unpacked**.
 5. Choose the repository folder containing `manifest.json`.
 
-The published product is planned as one free Google Chrome Web Store listing. Microsoft Edge, Brave and Vivaldi support installing Chrome Web Store extensions; Opera requires its **Install Chrome extensions** add-on first. Opera GX remains an intended Chromium target but must be checked separately. See [STORE_LISTING.md](STORE_LISTING.md) for the official installation references.
+## Supported desktop browsers and operating systems
+
+The planned release is one Chromium Manifest V3 extension package, with one Google Chrome Web Store listing. The named desktop browser targets and their vendor-published operating-system availability are:
+
+| Browser | Chrome Web Store / extension installation | macOS | Windows | Linux |
+|---|---|:---:|:---:|:---:|
+| [Google Chrome](https://www.google.com/chrome/) | Native Chrome Web Store | Yes | Yes | Yes |
+| [Microsoft Edge](https://www.microsoft.com/edge/download) | Chrome Web Store; allow extensions from other stores if prompted | Yes | Yes | Yes |
+| [Brave](https://brave.com/download/) | Chrome Web Store; **Add to Brave** | Yes | Yes | Yes |
+| [Vivaldi](https://vivaldi.com/download/) | Chrome Web Store; enable Web Store access in settings if needed | Yes | Yes | Yes |
+| [Opera One](https://www.opera.com/download) | Chromium extension target; Opera documents the **Install Chrome Extensions** add-on | Yes | Yes | Yes |
+| [Opera GX](https://www.opera.com/gx) | Chromium extension target; verify the current GX Chrome Web Store installation flow separately | Yes | Yes | Yes |
+
+Yes means the browser vendor provides a desktop version for that operating system. It does **not** mean Hide Gemini has passed a manual test there. Manual testing in all six browsers remains outstanding.
+
+The Chrome Web Store is the only planned extension-store listing. Microsoft documents Chrome Web Store installation in Edge; Brave and Vivaldi document Chrome Web Store support. Opera's help page describes its **Install Chrome Extensions** add-on. Check the current Opera One and Opera GX installation flow because browser behaviour can change between versions. See the official guidance for [Edge](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge), [Brave](https://brave.com/learn/using-chrome-extensions-in-brave/), [Vivaldi](https://help.vivaldi.com/desktop/appearance-customization/extensions/) and [Opera](https://help.opera.com/en/latest/customization/).
+
+Arc and standalone Chromium builds are not targets. Firefox is a separate browser family and is not included in this planned Chromium / Chrome Web Store release.
 
 ## Privacy and permissions
 
