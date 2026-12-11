@@ -13,7 +13,7 @@ This repository is completely independent. Its source code, issues, version hist
 - The extension is not yet a published Chrome Web Store product.
 - Automated tests are being expanded alongside the feature coverage. Current Google pages still require manual testing in each supported browser.
 
-## One popup, 46 service switches and 72 individual AI feature switches
+## One popup, 46 service switches and 84 individual AI feature switches
 
 The toolbar popup is one scrollable page. There is no separate settings page.
 
@@ -27,25 +27,25 @@ The toolbar popup is one scrollable page. There is no separate settings page.
 - Choices are stored with the browser's extension sync storage. The extension does not operate its own account or sync server.
 - Changes are applied to open supported Google pages without requiring a page refresh.
 
-The 72 individual feature switches cover:
+The 84 individual feature switches cover:
 
 | Google product | Individual controls |
 |---|---|
 | Shared Google AI controls | Gemini side panels, Ask Gemini buttons, and other clearly labelled AI controls |
 | Google Search | AI Overviews and answers, AI Mode, Personal Intelligence |
-| Gmail | Help me write, proofreading and AI replies, AI Inbox and summaries, Gmail Live and voice AI |
-| Google Drive | Ask Gemini, Gemini context-menu actions, AI Overviews and file summaries, audio overviews |
-| Google Docs | AI writing and editing, Refine, AI menu entries, generated audio, AI content and images |
-| Google Sheets | AI function, AI columns, Fill with Gemini, enhanced Smart Fill, Canvas and AI analysis |
-| Google Slides | AI side tools, generated images and visuals, video generation |
-| Google Meet | AI meeting notes and summaries, speech translation and translated captions |
-| Google Chat | Gemini summaries, answers and action items |
+| Gmail | Help me write, proofreading and AI replies, AI Inbox and summaries, Gmail Live and voice AI, Help me schedule |
+| Google Drive | Ask Gemini, Gemini context-menu actions, AI Overviews and file summaries, audio overviews, Catch me up, Organize my files |
+| Google Docs | AI writing and editing, Refine, AI menu entries, generated audio, personalized documents, summaries, AI content and images |
+| Google Sheets | AI function, AI columns, Fill with Gemini, enhanced Smart Fill, Canvas, AI analysis and generated insights |
+| Google Slides | AI side tools, generated and edited slides, generated images and visuals, video generation and background removal |
+| Google Meet | Ask Gemini, AI meeting notes and summaries, speech translation and translated captions, generated backgrounds, Studio effects and adaptive audio |
+| Google Chat | Ask Gemini, AI Overviews, answers, conversation and file summaries, action items and automatic translation |
 | Google Keep | Voice-based AI note creation and Gemini writing |
-| Google Forms | Create forms with Gemini |
+| Google Forms | Create forms with Gemini, generate questions and summarize responses |
 | YouTube | Ask YouTube, AI video summaries and AI dubbing |
 | YouTube Studio | Ask Studio, creator assistant, AI titles and thumbnails |
 | Google Maps | Ask Maps and Gemini navigation |
-| Google Photos | Ask Photos, AI photo and video creation and editing |
+| Google Photos | AI photo and video creation and editing on the web. Ask Photos is currently not available on the web; see the limitation below. |
 | Google Calendar | Gemini and AI scheduling or summaries |
 | Google Ads | AI ad creation and generated assets |
 | Google Cloud | Gemini, Cloud Assist and Code Assist |
@@ -57,7 +57,7 @@ The 72 individual feature switches cover:
 | Standalone Google AI apps | Gemini, NotebookLM, Google AI Studio and Google Labs |
 | Google Labs apps | Pomelli, Stitch, Opal, Jules (legacy), CC, Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop |
 
-The standalone AI destinations and experiments are hidden behind a notice by default. Turn their individual feature switches off to open them normally, or turn off the corresponding service switch. The service switch takes precedence and leaves the entire destination visible. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service.
+The standalone AI destinations and experiments are hidden behind a notice by default. Turn their individual feature switches off to open them normally, or turn off the corresponding service switch. The retired Mixboard experiment is not included: Google says it was taken offline on September 28, 2026. The service switch takes precedence and leaves the entire destination visible. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service.
 
 ## How detection works
 
@@ -94,11 +94,12 @@ The current manifest grants access only to the listed Google hosts and Search ro
 | Gemini | `gemini.google.com` |
 | NotebookLM | `notebooklm.google.com` |
 | Google AI Studio | `aistudio.google.com` |
-| Google Labs | `labs.google` (including its named experiment paths) |
+| Google Labs | `labs.google` (including its named experiment paths, including `/science`) |
 | Google Vids | `vids.google.com` |
 | Google Voice | `voice.google.com` |
 | Google Colab | `colab.research.google.com` |
 | CC family agent | `labs.google.com/cc` |
+| Google Labs Science tools | `labs.google/science` |
 | Workspace Studio | `studio.workspace.google.com` |
 | Google Flow | `flow.google`, plus its Labs route |
 | Google Flow Music | `flowmusic.app` |
@@ -115,18 +116,15 @@ The current manifest grants access only to the listed Google hosts and Search ro
 
 Google Search access is restricted to the homepage, `/search` and `/ai` routes on each listed domain. The extension does not receive broad access to all Google pages or unrelated sites. Google's [published Search domain list](https://www.google.com/supported_domains) may change.
 
-## Chrome's built-in Gemini controls
+## Chrome's built-in AI controls
 
-A normal browser extension cannot change Chrome's own toolbar, menus or internal Settings pages. This extension therefore cannot remove Chrome's native Gemini button or browser-level AI controls.
+A normal extension cannot remove Chrome's own address-bar buttons, toolbar controls, Settings pages or on-device AI models. To remove these built-in controls too, use Chrome's own settings:
 
-To hide Chrome's own Gemini button, use Chrome's setting:
+1. **Hide AI Mode in the address bar:** right-click the address bar and unselect **Always show AI Mode**. This hides AI Mode and the related **Add tabs and more** entry point. See [Use AI Mode in Chrome](https://support.google.com/chrome/answer/16704170).
+2. **Hide the Gemini toolbar button:** open Chrome **Settings → AI innovations → Gemini in Chrome**. Under **Preferences**, turn off **Show Gemini at the top of the browser**. Turn off the Mac menu-bar or Windows system-tray option too, if it appears. See [Manage Gemini in Chrome](https://support.google.com/gemini/answer/16283624).
+3. **Turn off Chrome's on-device generative AI models:** open **Settings → AI innovations** and switch **On-device AI** off. Google says this removes downloaded on-device models and prevents them being downloaded again while the setting is off. Some cloud-based AI features may still work. See [Manage on-device Generative AI models in Chrome](https://support.google.com/chrome/answer/16961953).
 
-1. Open Chrome **Settings**.
-2. Open **AI innovations**.
-3. Select **Gemini in Chrome**.
-4. Under **Preferences**, turn off **Show Gemini at the top of the browser**.
-
-Google's instructions are in [Manage Gemini in Chrome](https://support.google.com/chrome/answer/16283624). This is a Chrome setting, not an extension setting.
+These are Chrome settings, not extension switches. The extension cannot change them automatically.
 
 ## Install for local testing in Chrome
 
