@@ -8,7 +8,7 @@ Run:
 npm test
 ```
 
-The suite covers the 86 popup feature switches, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
+The suite covers the 87 popup feature switches, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
 
 ## Popup and preference checks
 
@@ -17,6 +17,7 @@ The suite covers the 86 popup feature switches, service-aware detection, shared 
 3. Confirm the Google services section has one switch for each supported Google product, and the individual feature switches are grouped by product.
 4. Turn one service off and confirm all AI features on that service become visible. Turn it back on; its individual feature choices should still be remembered.
 5. Turn one individual feature off and confirm only that AI feature becomes visible. Other switches should continue hiding their own features.
+6. Check the shared **Gemini agent and minis** switch on Gmail, Chat, Docs, Sheets, Slides and Drive. Turn it off and confirm Gemini agents and minis appear while other enabled AI features remain hidden.
 6. Turn on **Other clearly labelled AI controls** and confirm a newly labelled test control such as **AI-powered helper** is hidden. Turn that switch off and confirm the test control is visible.
 7. Close and reopen the popup. Confirm the choices are retained.
 8. Turn **Hide all AI** off, then on again. Confirm all service and feature switches move with the master setting.
@@ -26,13 +27,13 @@ The suite covers the 86 popup feature switches, service-aware detection, shared 
 On each product, confirm the listed AI features are hidden when their switches are on and visible when switched off:
 
 - Search: AI Overviews, AI Mode, Personal Intelligence.
-- Gmail: Help me write, proofreading, suggested replies, AI Inbox, summaries, voice features and Help me schedule.
+- Gmail: Help me write, proofreading, suggested replies, AI Inbox, summaries, voice features, Help me schedule and the new Gemini agent/minis.
 - Drive: Ask Gemini, file/folder summaries, AI Overviews, audio overviews, Catch me up, Organize my files and context-menu entries.
 - Docs: writing, editing, Refine, personalized documents, document summaries, image/content generation, menu entries and generated audio.
 - Sheets: AI function, AI columns, Fill with Gemini, Smart Fill, Canvas, analysis and generated insights.
 - Slides: AI side tools, generated/edited slides, image generation, background removal and video generation.
 - Meet: Ask Gemini, Take notes for me, meeting summaries, speech translation, translated captions, generated backgrounds, Studio effects and adaptive audio.
-- Chat, Keep and Forms: Ask Gemini, AI Overviews, answers, conversation/file summaries, translation, voice note, question generation and response summaries.
+- Chat, Keep and Forms: Ask Gemini, AI Overviews, answers, conversation/file summaries, translation, the Gemini agent/minis, voice notes, question generation and response summaries.
 - YouTube and Studio: Ask YouTube, AI summaries, dubbing, Ask Studio and AI titles/thumbnails.
 - Maps and Photos: Ask Maps, Gemini navigation and AI photo/video tools. Ask Photos itself is mobile-only and is not web-testable.
 - Shopping: Google AI virtual Try-on on shopping.google.com and Google Search /shopping routes.
