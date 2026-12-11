@@ -38,7 +38,8 @@
     /\bAI\s+(?:offers?|promotions?|promos?)\b/i,
     /\bGoogle\s+AI\s+(?:offers?|promotions?|plans?)\b/i,
     /\bTry\s+(?:Google\s+AI|AI\s+Mode)\b/i,
-    /\bPersonal\s+Intelligence\b/i, ...PROMOTION_PATTERNS
+    /\bPersonal\s+Intelligence\b/i, /\bTry\s+it\s+on\b/i,
+    /\bVirtual\s+try[- ]?on\b/i, ...PROMOTION_PATTERNS
   ]);
   const GMAIL_PATTERNS = Object.freeze([
     /\bAI\s+Inbox\b/i, /\b(?:email|conversation|thread|search)\s+summar(?:y|ies)\b/i,
@@ -215,6 +216,7 @@
     if (host === "forms.google.com") return "forms";
     if (host === "colab.research.google.com") return "colab";
     if (host === "voice.google.com") return "voice";
+    if (host === "studio.firebase.google.com") return "firebaseStudioApp";
     if (host === "studio.workspace.google.com") return "workspaceStudio";
     if (host === "sites.google.com") return "sites";
     if (host === "maps.google.com") return "maps";
@@ -292,6 +294,7 @@
     const text = elementText(element);
 
     if (service === "search") {
+      if (/Try\s+it\s+on|Virtual\s+try[- ]?on/i.test(text)) return "shoppingTryOn";
       if (/AI\s+Mode/i.test(text)) return "aimode";
       if (/AI\s+Overview|AI[-\s]+answer|AI[-\s]+response/i.test(text)) return "overview";
       if (/Personal\s+Intelligence/i.test(text)) return "searchPersonal";
@@ -442,6 +445,7 @@
       stitchApp: "stitchApp",
       opalApp: "opalApp",
       julesApp: "julesApp",
+      firebaseStudioApp: "firebaseStudioApp",
       flowApp: "flowApp",
       flowMusicApp: "flowMusicApp",
       projectGenieApp: "projectGenieApp",
