@@ -312,7 +312,7 @@
     }
     if (service === "docs") {
       if (/Listen\s+to|Generate\s+audio|Audio\s+generation/i.test(text)) return "listen";
-      if (/AI\s+summary|Summari[sz]e\s+(?:a|this\s+)?document|Create\s+personalized\s+documents?/i.test(text)) return "docsCreate";
+      if (/AI\s+summary|Summari[sz]e\s+(?:a\s+|this\s+)?document|Create\s+personalized\s+documents?/i.test(text)) return "docsCreate";
       if (/Write\s+and\s+edit/i.test(text)) return "bottombar";
       if (/Refine/i.test(text)) return "refine";
       if (/menuitem/.test(role) && /Gemini|AI|Proofread/i.test(text)) return "menus";
