@@ -60,6 +60,7 @@
   const DOCS_COMMON_PATTERNS = Object.freeze([
     /\bHelp\s+me\s+write\b/i,
     /\bProofread\b/i,
+    /\bAI\s+editing\b/i,
     /\bAI[-\s]+(?:editing|writing|search|prompt)\s+suggestions?\b/i,
     /\bFloating\s+AI\s+prompts?\b/i,
     /\bAI\s+summar(?:y|ies)\b/i,
