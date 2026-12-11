@@ -225,17 +225,19 @@
       if (/Personal\s+Intelligence/i.test(text)) return "searchPersonal";
     }
     if (service === "gmail") {
-      if (/AI\s+Inbox|Gmail\s+Live|Talk\s+to\s+(?:Gmail|your\s+inbox)|Voice\s+in\s+Gmail/i.test(text)) return /Inbox/i.test(text) ? "gmailInbox" : "gmailVoice";
+      if (/AI\s+Inbox|email\s+summary|conversation\s+summary|search\s+summary|suggested\s+repl|suggest\s+a\s+reply/i.test(text)) return "gmailInbox";
+      if (/Gmail\s+Live|Talk\s+to\s+(?:Gmail|your\s+inbox)|Voice\s+in\s+Gmail/i.test(text)) return "gmailVoice";
       if (/Help\s+me\s+write|Proofread|Suggested\s+repl|Suggest\s+a\s+reply/i.test(text)) return "compose";
     }
     if (service === "drive") {
       if (/Audio\s+Overview|Create\s+audio\s+overview/i.test(text)) return "driveAudio";
-      if (/AI\s+Overview|File\s+summary|Folder\s+summary/i.test(text)) return "driveOverview";
+      if (/AI\s+Overview|File\s+summary|Folder\s+summary|Summari[sz]e.*(?:file|folder|document|drive)/i.test(text)) return "driveOverview";
       if (/menuitem/.test(role) && /Gemini|AI/i.test(text)) return "drivemenu";
       if (/Ask\s+Gemini/i.test(text)) return "drivechip";
     }
     if (service === "docs") {
       if (/Listen\s+to|Generate\s+audio|Audio\s+generation/i.test(text)) return "listen";
+      if (/AI\s+summary|Summari[sz]e\s+(?:this\s+)?document/i.test(text)) return "docsCreate";
       if (/Refine/i.test(text)) return "refine";
       if (/menuitem/.test(role) && /Gemini|AI|Proofread/i.test(text)) return "menus";
       if (/Generate|Create|Google\s+Pics|image/i.test(text) && /AI|Gemini|image|Google\s+Pics/i.test(text)) return "docsCreate";
@@ -315,13 +317,12 @@
 
   function shouldHidePage(context, settings = {}) {
     const service = serviceFor(context);
-    if (!settings.features) return false;
     const wholePageFeature = {
       geminiApp: "geminiApp",
       notebooklmApp: "notebooklmApp",
       aiStudioApp: "aiStudioApp"
     }[service];
-    return Boolean(wholePageFeature && settings.features[wholePageFeature] !== false);
+    return Boolean(wholePageFeature && (!settings.features || settings.features[wholePageFeature] !== false));
   }
 
   const api = Object.freeze({
