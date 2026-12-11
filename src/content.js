@@ -96,12 +96,12 @@
     root.querySelectorAll(headingSelector).forEach((heading) => headings.push(heading));
 
     for (const heading of headings) {
-      const headingText = (heading.textContent || "").replace(/\\s+/g, " ").trim();
+      const headingText = (heading.textContent || "").replace(/\s+/g, " ").trim();
       if (!headingText) continue;
       let current = heading.parentElement;
       for (let depth = 0; current && depth < 4; depth += 1, current = current.parentElement) {
         if (String(current.tagName || "").toLowerCase() !== "div") continue;
-        const panelText = (current.textContent || "").replace(/\\s+/g, " ").trim();
+        const panelText = (current.textContent || "").replace(/\s+/g, " ").trim();
         // Skip a wrapper that contains only the heading. Prefer the nearest
         // small container that also holds the answer, and never walk up to the
         // page-wide main/body container.
