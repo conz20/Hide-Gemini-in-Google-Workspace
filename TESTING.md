@@ -105,7 +105,7 @@ For pre-release testing, use the exact unpacked build from the candidate release
 5. Turn one service switch off and on. Confirm only the relevant service's AI controls are revealed and hidden again.
 6. Turn individual features off and on. Confirm the chosen feature changes without resetting unrelated switches.
 7. Confirm settings persist after closing and reopening the popup and after restarting the browser.
-8. Check representative pages from Search, Gmail, Drive, Docs, Sheets, Slides, Meet, Chat, YouTube and other listed Google services. Confirm labelled AI controls are hidden and ordinary navigation, document, email and calendar actions remain available.
+8. Check representative pages from Search, Gmail, Drive, Docs, Sheets, Slides, Meet, Chat, YouTube, Google Flow Music and other listed Google services. Confirm labelled AI controls are hidden and ordinary navigation, document, email and calendar actions remain available.
 9. Check dynamic page changes and inspect the browser's extension manager and developer console for errors.
 10. Record the browser's exact version, operating system, package commit, installation method, date, result and any relevant error details.
 
