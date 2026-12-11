@@ -154,3 +154,21 @@ test("matches labels case-insensitively and handles missing elements", () => {
 test("does not match longer unrelated words containing Gemini letters", () => {
   assert.equal(button("Geminified", on("mail.google.com")), false);
 });
+
+test("service switches independently control each supported Google service", () => {
+  const gmail = makeElement({ tagName: "BUTTON", textContent: "Help me write" });
+  const docs = makeElement({ tagName: "BUTTON", textContent: "Help me write" });
+  assert.equal(matcher.shouldHideElement(gmail, on("mail.google.com"), { services: { gmail: false } }), false);
+  assert.equal(matcher.shouldHideElement(docs, on("docs.google.com", "/document/d/x/edit"), { services: { docs: false } }), false);
+  assert.equal(matcher.shouldHideElement(gmail, on("mail.google.com"), { services: { gmail: true } }), true);
+  assert.equal(matcher.shouldHideElement(docs, on("docs.google.com", "/document/d/x/edit"), { services: { docs: true } }), true);
+});
+
+test("turning off the global Gemini switch leaves service-specific feature matching available", () => {
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Ask Gemini" }), on("mail.google.com"), { globalGemini: false }), false);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Help me write" }), on("mail.google.com"), { globalGemini: false }), true);
+});
+
+test("turning off a service also leaves its Gemini-labelled controls visible", () => {
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Ask Gemini" }), on("mail.google.com"), { services: { gmail: false } }), false);
+});
