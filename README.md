@@ -13,11 +13,13 @@ This repository is completely independent. Its source code, issues, version hist
 - The extension is not yet a published Chrome Web Store product.
 - Automated tests are being expanded alongside the feature coverage. Current Google pages still require manual testing in each supported browser.
 
-## One popup, 54 individual switches
+## One popup, 29 service switches and 55 individual AI feature switches
 
 The toolbar popup is one scrollable page. There is no separate settings page.
 
-- **Hide all AI** turns every switch on or off.
+- **Hide all AI** turns every service and feature switch on or off.
+- The **Google services** section has a separate switch for each supported Google product. Turning a service off makes all AI controls on that service visible, without changing its individual feature settings.
+- The **Individual AI features** section lets people choose each AI control separately. A feature switch can only hide something while its service switch is on.
 - Each individual switch controls a named AI feature or group of closely related controls.
 - **On means hide it. Off means show it.**
 - New installations default to hiding all listed features.
@@ -25,7 +27,7 @@ The toolbar popup is one scrollable page. There is no separate settings page.
 - Choices are stored with the browser's extension sync storage. The extension does not operate its own account or sync server.
 - Changes are applied to open supported Google pages without requiring a page refresh.
 
-The 54 switches cover:
+The 55 individual feature switches cover:
 
 | Google product | Individual controls |
 |---|---|
@@ -52,7 +54,7 @@ The 54 switches cover:
 | Standalone Google AI apps | Gemini, NotebookLM, Google AI Studio and Google Labs |
 | Google Labs apps | Pomelli, Stitch, Opal and Jules (legacy; winding down in December 2026) |
 
-The standalone AI destinations are hidden behind a notice by default. Turn their individual switches off to open them normally. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service.
+The standalone AI destinations are hidden behind a notice by default. Turn their individual feature switches off to open them normally, or turn off the corresponding service switch. The service switch takes precedence and leaves the entire destination visible. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service.
 
 ## How detection works
 
