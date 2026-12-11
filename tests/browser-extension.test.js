@@ -53,9 +53,15 @@ async function launchVivaldiWithCdp(chromium, executablePath, userDataDir, exten
     if (browserProcess.exitCode !== null) break;
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
-  assert.ok(fs.existsSync(portFile), "Vivaldi did not expose a DevTools port. " + stderr);
+  if (!fs.existsSync(portFile)) {
+    if (browserProcess.exitCode === null) browserProcess.kill("SIGTERM");
+    throw new Error("Vivaldi did not expose a DevTools port. " + stderr);
+  }
   const port = fs.readFileSync(portFile, "utf8").split("\n")[0].trim();
-  assert.match(port, /^\d+$/, "Vivaldi DevTools port must be numeric");
+  if (!/^\d+$/.test(port)) {
+    if (browserProcess.exitCode === null) browserProcess.kill("SIGTERM");
+    throw new Error("Vivaldi DevTools port was invalid: " + port);
+  }
 
   try {
     const browser = await chromium.connectOverCDP("http://127.0.0.1:" + port, { timeout: 30000 });
