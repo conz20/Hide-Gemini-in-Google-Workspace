@@ -151,6 +151,37 @@ function allHidden() {
 function render() {
   master.checked = allHidden();
   master.indeterminate = !allHidden() && featureIds.some((id) => settings.features[id] !== false);
+  serviceList.replaceChildren();
+  for (const [id, label, description] of SERVICE_LIST) {
+    const row = document.createElement("div");
+    row.className = "service";
+    const copy = document.createElement("div");
+    copy.className = "feature-copy";
+    const name = document.createElement("label");
+    name.htmlFor = "service-" + id;
+    name.textContent = label;
+    const detail = document.createElement("small");
+    detail.textContent = description;
+    copy.append(name, detail);
+    const wrap = document.createElement("label");
+    wrap.className = "switch";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.id = "service-" + id;
+    input.checked = settings.services[id] !== false;
+    const track = document.createElement("span");
+    track.setAttribute("aria-hidden", "true");
+    const accessible = document.createElement("span");
+    accessible.className = "sr-only";
+    accessible.textContent = "Hide AI features on " + label;
+    input.addEventListener("change", () => {
+      settings.services[id] = input.checked;
+      save();
+    });
+    wrap.append(input, track, accessible);
+    row.append(copy, wrap);
+    serviceList.append(row);
+  }
   list.replaceChildren();
   for (const [groupName, items] of GROUPS) {
     const heading = document.createElement("h2");
@@ -196,6 +227,7 @@ function save() {
 }
 master.addEventListener("change", () => {
   for (const id of featureIds) settings.features[id] = master.checked;
+  for (const id of serviceIds) settings.services[id] = master.checked;
   save();
 });
 chrome.storage.sync.get(KEY, (stored) => {
@@ -206,6 +238,7 @@ chrome.storage.sync.get(KEY, (stored) => {
   const saved = stored[KEY] || {};
   settings = Object.assign(defaults(), saved);
   settings.features = Object.assign(defaults().features, saved.features || {});
+  settings.services = Object.assign(defaults().services, saved.services || {});
   status.textContent = "";
   render();
 });
