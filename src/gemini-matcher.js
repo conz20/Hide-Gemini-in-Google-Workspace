@@ -160,14 +160,14 @@
     /\bAI\s+analytics?\b/i
   ]);
   const VOICE_PATTERNS = Object.freeze([
-    /\\bTake\\s+notes\\s+for\\s+me\\b/i, /\\bAI\\s+call\\s+notes?\\b/i,
-    /\\bCall\\s+summary\\b/i, /\\bCall\\s+transcription\\b/i
+    /\bTake\s+notes\s+for\s+me\b/i, /\bAI\s+call\s+notes?\b/i,
+    /\bCall\s+summary\b/i, /\bCall\s+transcription\b/i
   ]);
   const WORKSPACE_STUDIO_PATTERNS = Object.freeze([
-    /\\bDescribe\\s+a\\s+task\\s+for\\s+Gemini\\b/i,
-    /\\bCreate\\s+(?:a\\s+)?flow\\s+with\\s+Gemini\\b/i,
-    /\\bWorkspace\\s+Studio\\b/i, /\\bAI[-\\s]+powered\\s+steps?\\b/i,
-    /\\bCreate\\s+flows?\\s+with\\s+Gemini\\b/i
+    /\bDescribe\s+a\s+task\s+for\s+Gemini\b/i,
+    /\bCreate\s+(?:a\s+)?flow\s+with\s+Gemini\b/i,
+    /\bWorkspace\s+Studio\b/i, /\bAI[-\s]+powered\s+steps?\b/i,
+    /\bCreate\s+flows?\s+with\s+Gemini\b/i
   ]);
 
   function readAttribute(element, name) {
