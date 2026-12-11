@@ -56,7 +56,7 @@ The 63 individual feature switches cover:
 | Standalone Google AI apps | Gemini, NotebookLM, Google AI Studio and Google Labs |
 | Google Labs apps | Pomelli, Stitch, Opal, Jules (legacy), Google Flow, Flow Music, Project Genie, Stax, Learn Your Way and Vantage |
 
-The standalone AI destinations and experiments are hidden behind a notice by default. Turn their individual feature switches off to open them normally, or turn off the corresponding service switch. The service switch takes precedence and leaves the entire destination visible. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service.
+The standalone AI destinations and experiments are hidden behind a notice by default. Turn their individual feature switches off to open them normally, or turn off the corresponding service switch. The service switch takes precedence and leaves the entire destination visible. Google says Jules will wind down on December 31, 2026; it is included as a legacy destination, not a continuing service.
 
 ## How detection works
 
