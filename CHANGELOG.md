@@ -12,7 +12,7 @@
 - Documented the limitation that an extension cannot alter Chrome's native toolbar or internal Settings UI.
 - Expanded automated tests for new product features, independent switches, dedicated AI pages and ordinary actions.
 
-This is development work, not a public release. The manifest and package versions remain at \`0.1.0\` until a release is prepared and verified.
+This is development work, not a public release. The manifest and package versions remain at `0.1.0` until a release is prepared and verified.
 
 ## 0.1.0 - Initial independent implementation
 
