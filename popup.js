@@ -198,6 +198,20 @@ const SERVICE_LIST = [
 
 
 const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
+const collapsedGroups = new Set();
+
+function makeGroupIcon(label) {
+  const initials = label.split(/\\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+  const palette = ["#4285f4", "#ea4335", "#34a853", "#fbbc04", "#673ab7", "#00897b", "#e37400"];
+  const color = palette[Array.from(label).reduce((sum, character) => sum + character.charCodeAt(0), 0) % palette.length];
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="' + color + '"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff">' + initials + '</text></svg>';
+  const image = document.createElement("img");
+  image.className = "group-icon";
+  image.alt = "";
+  image.setAttribute("aria-hidden", "true");
+  image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  return image;
+}
 const serviceIds = SERVICE_LIST.map(([id]) => id);
 const defaults = () => ({ features: Object.fromEntries(featureIds.map((id) => [id, true])), services: Object.fromEntries(serviceIds.map((id) => [id, true])) });
 const master = document.getElementById("master");
@@ -231,7 +245,7 @@ function render() {
     name.textContent = label;
     const detail = document.createElement("small");
     detail.textContent = description;
-    copy.append(name, detail);
+    copy.append(name, detail);\n    copy.prepend(makeGroupIcon(label));
     const wrap = document.createElement("label");
     wrap.className = "switch";
     const input = document.createElement("input");
@@ -253,9 +267,36 @@ function render() {
   }
   list.replaceChildren();
   for (const [groupName, items] of GROUPS) {
-    const heading = document.createElement("h2");
-    heading.textContent = groupName;
-    list.append(heading);
+    const groupId = "feature-group-" + groupName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const group = document.createElement("section");
+    group.className = "feature-group";
+    const heading = document.createElement("button");
+    heading.type = "button";
+    heading.className = "feature-group-toggle";
+    heading.setAttribute("aria-expanded", String(!collapsedGroups.has(groupId)));
+    heading.setAttribute("aria-controls", groupId + "-content");
+    heading.append(makeGroupIcon(groupName));
+    const headingText = document.createElement("span");
+    headingText.className = "feature-group-title";
+    headingText.textContent = groupName;
+    const chevron = document.createElement("span");
+    chevron.className = "group-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    chevron.textContent = "⌄";
+    heading.append(headingText, chevron);
+    const content = document.createElement("div");
+    content.className = "feature-group-content";
+    content.id = groupId + "-content";
+    content.hidden = collapsedGroups.has(groupId);
+    heading.addEventListener("click", () => {
+      const willCollapse = heading.getAttribute("aria-expanded") === "true";
+      heading.setAttribute("aria-expanded", String(!willCollapse));
+      content.hidden = willCollapse;
+      if (willCollapse) collapsedGroups.add(groupId);
+      else collapsedGroups.delete(groupId);
+    });
+    group.append(heading, content);
+    list.append(group);
     for (const [id, label, description] of items) {
       const row = document.createElement("div");
       row.className = "service";
