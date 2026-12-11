@@ -322,7 +322,8 @@ test("hides more Google Labs AI apps by default and can reveal them individually
     ["labs.google", "/projectgenie", "projectGenieApp"],
     ["stax.withgoogle.com", "/", "staxApp"],
     ["learnyourway.withgoogle.com", "/", "learnYourWayApp"],
-    ["research.google.com", "/p/vantage", "vantageApp"]
+    ["research.google.com", "/p/vantage", "vantageApp"],
+    ["labs.google.com", "/mixboard/welcome", "mixboardApp"]
   ]) {
     const context = { hostname: host, pathname: path };
     assert.equal(matcher.shouldHidePage(context, { features: {} }), true, host + path);
@@ -345,7 +346,7 @@ test("hides current AI-powered Google Labs experiments individually", () => {
     ["labs.google", "/disco", "discoApp"],
     ["labs.google", "/playground", "playgroundApp"],
     ["labs.google", "/playwithputty", "puttyApp"],
-    ["labs.google", "/science", "coScientistApp"],
+    ["labs.google", "/science", "labsScienceApp"],
     ["stitch.google", "/loop/waitlist", "stitchLoopApp"]
   ]) {
     const context = { hostname: host, pathname: path };
@@ -373,4 +374,49 @@ test("Colab AI and the CC family agent have separate controls", () => {
   assert.equal(matcher.shouldHidePage(cc, { features: { ccApp: true } }), true);
   assert.equal(matcher.shouldHidePage(cc, { features: { ccApp: false } }), false);
   assert.equal(matcher.shouldHidePage(cc, { services: { ccApp: false }, features: { ccApp: true } }), false);
+});
+
+test("hides the full official Workspace AI feature list for Gmail, Drive, Forms, Meet and Chat", () => {
+  const gmail = on("mail.google.com");
+  for (const label of ["Help me schedule", "AI Inbox", "AI Overview for Gmail search", "AI Overview for email threads", "Help me write", "Proofread", "Suggested replies"]) assert.equal(button(label, gmail), true, label);
+  const drive = on("drive.google.com");
+  for (const label of ["AI Overviews", "Ask Gemini", "Audio overviews for PDFs", "Catch me up", "Organize my files"]) assert.equal(button(label, drive), true, label);
+  const forms = on("forms.google.com");
+  for (const label of ["Generate questions", "Help me create a form", "Summarize responses"]) assert.equal(button(label, forms), true, label);
+  const meet = on("meet.google.com");
+  for (const label of ["Ask Gemini", "Generate a background", "Studio sound", "Studio look", "Studio lighting", "Take notes for me", "Translated captions", "Speech translation", "Adaptive audio"]) assert.equal(button(label, meet), true, label);
+  const chat = on("chat.google.com");
+  for (const label of ["Ask Gemini", "AI Overviews", "Answer questions", "Automatic Translation", "Summarize conversations", "Summarize this file"]) assert.equal(button(label, chat), true, label);
+});
+
+test("new official Workspace AI features have independent switches", () => {
+  const cases = [
+    ["gmailSchedule", "Help me schedule", on("mail.google.com")],
+    ["driveCatchup", "Catch me up", on("drive.google.com")],
+    ["driveOrganize", "Organize my files", on("drive.google.com")],
+    ["formsGenerateQuestions", "Generate questions", on("forms.google.com")],
+    ["formsSummarize", "Summarize responses", on("forms.google.com")],
+    ["meetAsk", "Ask Gemini", on("meet.google.com")],
+    ["meetBackground", "Generate a background", on("meet.google.com")],
+    ["meetStudioEffects", "Studio sound", on("meet.google.com")],
+    ["meetAdaptiveAudio", "Adaptive audio", on("meet.google.com")],
+    ["chatAsk", "Ask Gemini", on("chat.google.com")],
+    ["chatSummaries", "Summarize conversations", on("chat.google.com")],
+    ["chatFiles", "Summarize this file", on("chat.google.com")],
+    ["chatTranslation", "Automatic Translation", on("chat.google.com")]
+  ];
+  for (const [feature, label, context] of cases) {
+    const element = makeElement({ tagName: "BUTTON", textContent: label });
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: true } }), true, feature + " on");
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: false } }), false, feature + " off");
+  }
+});
+
+test("Google Labs Science and Mixboard have separate page switches", () => {
+  const science = { hostname: "labs.google", pathname: "/science" };
+  const mixboard = { hostname: "labs.google.com", pathname: "/mixboard/welcome" };
+  assert.equal(matcher.shouldHidePage(science, { features: { labsScienceApp: true } }), true);
+  assert.equal(matcher.shouldHidePage(science, { features: { labsScienceApp: false } }), false);
+  assert.equal(matcher.shouldHidePage(mixboard, { features: { mixboardApp: true } }), true);
+  assert.equal(matcher.shouldHidePage(mixboard, { features: { mixboardApp: false } }), false);
 });
