@@ -327,6 +327,7 @@ test("hides more Google Labs AI apps by default and can reveal them individually
     ["flow.google", "/", "flowApp"],
     ["labs.google", "/fx/tools/flow", "flowApp"],
     ["flowmusic.app", "/", "flowMusicApp"],
+    ["www.flowmusic.app", "/", "flowMusicApp"],
     ["labs.google", "/projectgenie", "projectGenieApp"],
     ["stax.withgoogle.com", "/", "staxApp"],
     ["learnyourway.withgoogle.com", "/", "learnYourWayApp"],
