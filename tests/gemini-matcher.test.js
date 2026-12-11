@@ -172,3 +172,25 @@ test("turning off the global Gemini switch leaves service-specific feature match
 test("turning off a service also leaves its Gemini-labelled controls visible", () => {
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Ask Gemini" }), on("mail.google.com"), { services: { gmail: false } }), false);
 });
+
+test("the 12 named feature switches independently control their matching controls", () => {
+  const cases = [
+    ["panel", "Gemini side panel", on("docs.google.com", "/document/d/x/edit"), {}],
+    ["askbutton", "Ask Gemini", on("docs.google.com", "/document/d/x/edit"), {}],
+    ["bottombar", "Help me write", on("docs.google.com", "/document/d/x/edit"), {}],
+    ["refine", "Refine", on("docs.google.com", "/document/d/x/edit"), {}],
+    ["menus", "Gemini", on("docs.google.com", "/document/d/x/edit"), { role: "menuitem" }],
+    ["listen", "Listen to this tab", on("docs.google.com", "/document/d/x/edit"), {}],
+    ["sidetools", "Generate slides", on("docs.google.com", "/presentation/d/x/edit"), {}],
+    ["drivechip", "Ask Gemini", on("drive.google.com"), {}],
+    ["drivemenu", "Gemini", on("drive.google.com"), { role: "menuitem" }],
+    ["compose", "Help me write", on("mail.google.com"), {}],
+    ["overview", "AI Overview", on("www.google.com"), {}],
+    ["aimode", "AI Mode", on("www.google.com"), {}]
+  ];
+  for (const [feature, label, context, extra] of cases) {
+    const element = makeElement({ tagName: "BUTTON", textContent: label, ...extra });
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: true } }), true, feature + " enabled");
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: false } }), false, feature + " disabled");
+  }
+});
