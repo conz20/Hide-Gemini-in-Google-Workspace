@@ -14,6 +14,7 @@ const optionsStyles = fs.readFileSync(path.join(root, "options.css"), "utf8");
 
 test("Google service rows show a self-contained icon beside the service name", () => {
   assert.match(script, /function makeGroupIcon\(label\)/);
+  assert.match(script, /label\.split\(\/\\s\+\/\)/, "Icon initials must split names on whitespace.");
   assert.match(script, /document\.createElementNS\(namespace, "svg"\)/);
   assert.match(script, /icon\.classList\.add\("group-icon"\)/);
   assert.match(script, /copy\.append\(makeGroupIcon\(label\), textCopy\)/);
@@ -45,6 +46,7 @@ test("popup and full settings page share the same group renderer and stylesheet"
   assert.match(options, /src="popup\.js"/);
   assert.match(optionsStyles, /#features>\.feature-group\{grid-column:1\/-1\}/);
   assert.match(optionsStyles, /#features \.feature-group-content/);
+  assert.match(optionsStyles, /#features \.feature-group-content\[hidden\]\{display:none\}/, "The options grid must honour the collapsed state.");
 });
 
 test("feature dropdowns contain their own switches instead of inserting rows at the outer list level", () => {
