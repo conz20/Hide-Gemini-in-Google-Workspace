@@ -9,11 +9,11 @@ This repository is completely independent. Its source code, issues, version hist
 ## Current status
 
 - Development version: `1.4.0` in the development branch's manifest and package metadata. This is not a public release.
-- The expanded implementation remains in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on `feature/in-popup-ai-toggles`; `main` has not been changed.
-- The development branch now combines the original full settings-page requirement with the expanded 48 Google service switches and 88 individual AI feature switches.
-- The expanded implementation is being developed on `feature/in-popup-ai-toggles` and remains in draft [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5). It has not been merged into `main`.
-- GitHub Actions runs JavaScript syntax checks, unit tests, package verification and a six-browser matrix using the current vendor packages for Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The matrix tests the exact packaged 1.4.0 ZIP separately in each browser by unpacking it into a clean test profile and records its version.
-- The browser matrix uses synthetic local Google-page fixtures. It does not prove that every live Google interface is covered or that a published Chrome Web Store listing installs correctly in each browser. Live-page checks and post-publication store-install checks remain outstanding.
+- All pending 1.4.0 implementation work is in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on `feature/in-popup-ai-toggles`; `main` has not been changed.
+- The branch includes the full settings page, 48 Google service switches, 88 individual AI feature switches, the icon-led service rows and collapsible icon-led feature groups.
+- GitHub Actions is configured for JavaScript syntax checks, unit tests, package verification and a six-browser vendor-package matrix. Recent jobs have failed before starting: GitHub assigned no runner and recorded no test steps. Automated validation is therefore unverified until GitHub-hosted runners can execute the workflow.
+- The matrix uses local synthetic Google-page fixtures. It does not prove live Google-page coverage or installation from a published Chrome Web Store listing. Real-page checks and post-publication store-install checks remain outstanding.
+- See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for every remaining release gate.
 
 ## Toolbar popup, full settings page, 48 service switches and 88 feature switches
 
