@@ -75,17 +75,18 @@ The operating-system columns show where each browser vendor provides a desktop v
 
 | Browser | Chrome Web Store / extension installation | macOS | Windows | Linux |
 |---|---|:---:|:---:|:---:|
-| [Google Chrome](https://www.google.com/chrome/) | Native Chrome Web Store | Yes | Yes | Yes |
-| [Microsoft Edge](https://www.microsoft.com/edge/download) | Chrome Web Store; allow extensions from other stores if prompted | Yes | Yes | Yes |
-| [Brave](https://brave.com/download/) | Chrome Web Store; the store offers **Add to Brave** | Yes | Yes | Yes |
-| [Vivaldi](https://vivaldi.com/download/) | Chrome Web Store; Web Store access may need to be enabled in Vivaldi settings | Yes | Yes | Yes |
-| [Opera One](https://www.opera.com/download) | Chromium extension target; Opera documents its **Install Chrome Extensions** add-on for Chrome Web Store installation | Yes | Yes | Yes |
-| [Opera GX](https://www.opera.com/gx) | Chromium extension target; check the Chrome Web Store installation flow in the current GX version | Yes | Yes | Yes |
+| [Google Chrome](https://www.google.com/chrome/) | Native Chrome Web Store ([Google install help](https://support.google.com/chrome_webstore/answer/2664769)) | Yes | Yes | Yes |
+| [Microsoft Edge](https://www.microsoft.com/edge/download) | Chrome Web Store; allow extensions from other stores when prompted ([Microsoft install steps](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge)) | Yes | Yes | Yes |
+| [Brave](https://brave.com/download/) | Chrome Web Store; the store offers **Add to Brave** ([Brave guidance](https://brave.com/learn/using-chrome-extensions-in-brave/)) | Yes | Yes | Yes |
+| [Vivaldi](https://vivaldi.com/download/) | Chrome Web Store; Web Store access may need to be enabled in Vivaldi settings ([Vivaldi guidance](https://help.vivaldi.com/desktop/appearance-customization/extensions/)) | Yes | Yes | Yes |
+| [Opera One](https://www.opera.com/download) | Chrome Web Store; follow the current **Add to Opera** installation flow ([Opera guidance](https://help.opera.com/en/latest/customization/)) | Yes | Yes | Yes |
+| [Opera GX](https://www.opera.com/gx/linux) | Chrome Web Store; follow the current **Add to Opera** installation flow ([Opera guidance](https://help.opera.com/en/latest/customization/)) | Yes | Yes | Yes |
 
 **Important compatibility notes**
 
 - Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX are the six named browser targets for the planned Chromium release.
-- Opera's current help page describes using the **Install Chrome Extensions** add-on to add Chrome Web Store items. The exact installation flow should be checked against the current Opera One and Opera GX versions.
+- Opera's help page still describes the **Install Chrome Extensions** add-on, while Opera forum moderators have also explained that newer Opera builds can install Chrome Web Store extensions directly. The exact route can vary by version, so follow the current **Add to Opera** prompt and only install a helper if the current browser's own instructions require it ([Opera help](https://help.opera.com/en/latest/customization/), [Opera forum guidance](https://forums.opera.com/topic/72036/duplicated-install-chrome-extensions-is-no-longer-available-in-opera-extensions-store/2?lang=en-GB)).
+- Opera GX is now officially available on Linux as well as macOS and Windows ([Opera GX for Linux](https://www.opera.com/gx/linux), [Opera's Linux announcement](https://press.opera.com/2026/03/19/opera-gx-gaming-browser-lands-on-linux/)).
 - [Arc](https://arc.net/) and standalone Chromium builds are **not** targets for the planned release.
 - Firefox is a separate browser family and is not part of the planned single Chrome Web Store release. The older 0.1.0 code on the current main branch has separate temporary Firefox installation instructions; that does not establish Firefox support for the forthcoming 1.4.0 build.
 - A browser's ability to install Chrome Web Store extensions does not, by itself, prove that this particular extension works correctly in it.
