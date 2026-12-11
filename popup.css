@@ -17,3 +17,5 @@
 .feature-group-toggle[aria-expanded="true"] .group-chevron{transform:rotate(180deg)}
 .feature-group-content{padding:4px 0 2px}
 .feature-group-content[hidden]{display:none}
+
+.feature-group-heading{margin:0;font:inherit}
