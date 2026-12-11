@@ -4,7 +4,7 @@ Hide Gemini in Google Workspace is designed to detect visible Google AI controls
 
 ## What the extension reads
 
-On the exact hosts listed in \`manifest.json\`, the content script checks:
+On the exact hosts listed in `manifest.json`, the content script checks:
 - Accessible names and labels on controls.
 - Titles and tooltip text.
 - Text inside interactive controls.
@@ -14,18 +14,18 @@ It does not scan ordinary paragraphs or document content as a general data-colle
 
 ## What the extension stores
 
-The extension stores the user's on/off feature switches under one settings key in \`chrome.storage.sync\`. This is the browser's built-in extension sync storage. When browser extension sync is enabled, the browser may synchronise these preferences between the user's browser profiles. The extension does not run its own account system or sync server.
+The extension stores the user's on/off feature switches under one settings key in `chrome.storage.sync`. This is the browser's built-in extension sync storage. When browser extension sync is enabled, the browser may synchronise these preferences between the user's browser profiles. The extension does not run its own account system or sync server.
 
 ## What it does not do
 
 - It does not collect or transmit emails, documents, chats, calendar events, files, photos or account details.
 - It does not use analytics, telemetry, advertising, crash reporting or remote AI services.
 - Its own source code does not make network requests.
-- It does not use cookies, browser history, bookmarks or web-page \`localStorage\`.
+- It does not use cookies, browser history, bookmarks or web-page `localStorage`.
 - It does not load remotely hosted scripts or code.
 - It does not request tabs, history, bookmarks or broad all-site host permissions.
 
-The only additional browser API permission is \`storage\`. Page access is restricted to the Google hosts and Search routes listed in \`manifest.json\`.
+The only additional browser API permission is `storage`. Page access is restricted to the Google hosts and Search routes listed in `manifest.json`.
 
 ## What it hides
 
