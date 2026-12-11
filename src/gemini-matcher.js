@@ -20,6 +20,8 @@
     /\bTry\s+(?:Google\s+Workspace|Google\s+AI)\s+(?:features?|plans?)\b/i
   ]);
 
+  const PROMOTION_PANEL_PATTERN = /^\s*(?:(?:Google\s+Workspace|Google\s+AI)\s+(?:upgrade\s+)?(?:offer|promotion|promo)|Get\s+more\s+with\s+(?:Google\s+Workspace|Google\s+AI)|Upgrade\s+to\s+(?:Google\s+Workspace|Google\s+AI|Gemini))\b/i;
+
   const SEARCH_PATTERNS = Object.freeze([
     /\bAI[-\s]+answers?\b/i,
     /\bAI[-\s]+responses?\b/i,
@@ -77,7 +79,8 @@
     /\bAI\s+columns?\b/i,
     /\bListen\s+to\s+this\s+tab\b/i,
     /^\s*Upgrade(?:\s+now)?\s*$/i,
-    /\b(?:Upgrade\s+to|Explore)\s+(?:Google\s+Workspace|Google\s+AI|Gemini)\b/i
+    /\b(?:Upgrade\s+to|Explore)\s+(?:Google\s+Workspace|Google\s+AI|Gemini)\b/i,
+    ...PROMOTION_PATTERNS
   ]);
 
   const DOCS_PATTERNS = Object.freeze([
@@ -249,12 +252,12 @@
     }
     if (hostname === "docs.google.com") {
       if (pathname.startsWith("/spreadsheets")) {
-        return [/^\s*(?:Gemini|AI\s+summary|Spreadsheet\s+summary|AI\s+analysis)\b/i];
+        return [/^\s*(?:Gemini|AI\s+summary|Spreadsheet\s+summary|AI\s+analysis)\b/i, PROMOTION_PANEL_PATTERN];
       }
       if (pathname.startsWith("/presentation")) {
-        return [/^\s*(?:Gemini|AI\s+summary|Presentation\s+summary)\b/i];
+        return [/^\s*(?:Gemini|AI\s+summary|Presentation\s+summary)\b/i, PROMOTION_PANEL_PATTERN];
       }
-      return [/^\s*(?:Gemini|AI\s+summary|Document\s+summary)\b/i];
+      return [/^\s*(?:Gemini|AI\s+summary|Document\s+summary)\b/i, PROMOTION_PANEL_PATTERN];
     }
     if (hostname === "meet.google.com") {
       return [/^\s*(?:AI\s+meeting\s+notes|Meeting\s+summary|Summary\s+so\s+far)\b/i];
