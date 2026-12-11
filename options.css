@@ -4,3 +4,6 @@ body{width:auto;min-width:320px;max-height:none;overflow-x:hidden;overflow-y:aut
 
 #features .feature-group-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 18px}
 #features .feature-group-content>.service{background:#fff;border:1px solid #e0e3e7;border-radius:9px;padding:12px 14px;margin-bottom:8px;min-height:62px}
+
+/* Override the expanded grid layout when an individual group is collapsed. */
+#features .feature-group-content[hidden]{display:none}
