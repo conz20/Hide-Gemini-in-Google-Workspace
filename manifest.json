@@ -1161,7 +1161,9 @@
         "https://photos.google.com/*",
         "https://gemini.google.com/*",
         "https://notebooklm.google.com/*",
-        "https://aistudio.google.com/*"
+        "https://aistudio.google.com/*",
+        "https://vids.google.com/*",
+        "https://labs.google/*"
       ],
       "js": [
         "src/gemini-matcher.js",
