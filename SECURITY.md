@@ -2,36 +2,48 @@
 
 ## Supported code and release status
 
-The latest code on `main` remains the repository's current default-branch build. The `1.4.0` implementation in pull request #5 is still development work and is not a public or store-approved release.
+The default `main` branch is the repository's current default-branch build (version `0.1.0`). The expanded `1.4.0` implementation is development work on `feature/in-popup-ai-toggles` in draft [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5). It is not a public release, has not been submitted to the Chrome Web Store and has not been approved by Google.
 
-Security fixes should be made against the affected current code and reviewed before release. Older copies, unofficial modified builds and unreleased draft builds may not receive security fixes.
+When reporting a security issue, identify the affected version or commit and branch where possible. Draft builds, older copies and unofficial modified builds are not released versions and may not receive fixes.
 
 ## Reporting a vulnerability
 
-Please report suspected security vulnerabilities privately. Use GitHub's **Report a vulnerability** option in this repository's Security tab when private vulnerability reporting is enabled.
+Please report suspected vulnerabilities privately. Use GitHub's **Report a vulnerability** option in this repository's **Security** tab when private vulnerability reporting is enabled.
 
-If that option is unavailable, contact the repository maintainer privately through GitHub rather than opening a public issue or pull request with exploit details.
+If that option is unavailable, contact the repository maintainer privately through GitHub. Do not publish exploit details, credentials, proof-of-concept code or sensitive reproduction steps in a public issue, discussion or pull request.
 
-Include the affected commit or version, browser and version, affected host or page route, security impact and clear reproduction steps. Share a minimal proof of concept only when needed. Do not include passwords, authentication tokens, recovery details, private documents, email contents, account identifiers or other personal information.
+Include, where relevant:
 
-Please allow the maintainer an opportunity to assess and address a report before publicly disclosing technical details. This policy does not promise a response or remediation deadline.
+- The affected version, branch or commit.
+- The browser and version, and operating system.
+- The affected Google host and page route (leave out personal query strings and account-specific details).
+- The security impact and clear, repeatable steps to reproduce it.
+- A small proof of concept using synthetic data, if one is needed to explain the issue.
+
+Do not include passwords, authentication tokens, recovery details, private documents, email contents, chat messages, calendar details, account identifiers or other personal information. Do not access, change or extract another person's data. Stop testing once the impact has been demonstrated.
+
+Please give the maintainer a reasonable opportunity to assess and address a report before publicly disclosing technical details. This policy does not promise a response time, remediation deadline, bounty or other reward.
 
 ## Security design of the 1.4.0 development branch
 
-- The extension uses Manifest V3.
-- The manifest requests only the browser `storage` permission for the settings popup and options page. It does not declare a separate `host_permissions` list or request `<all_urls>`.
-- Content-script access is limited to the explicit service-specific Google host and route patterns in `manifest.json`.
-- There is no background service worker, remote code, analytics, telemetry, advertising, crash reporting or remote AI service.
-- The content script checks interface labels, titles, tooltips, interactive-control text and selected labelled AI panels in the current page. Page text is used locally for matching and is not sent to an extension server.
-- The popup and full settings page store only service and feature on/off preferences under the extension's settings key.
-- The existing storage adapter uses browser-managed sync storage when it is available and falls back to local extension storage when sync is unavailable. Browser-managed sync may synchronise preferences according to the browser's own sync settings; local fallback preferences stay in that browser profile.
-- The extension does not operate its own account or sync server and does not make external network requests or load remotely hosted code.
-- The GitHub Actions workflow declares `contents: read` and validates the project on GitHub-hosted runners. It runs syntax checks, automated tests, package creation and a headless Chromium smoke test.
+The following describes the current `1.4.0` development implementation. It must be checked against the exact release candidate before publication.
+
+- The extension uses Chromium Manifest V3.
+- The only declared browser API permission is `storage`. The manifest does not declare a separate `host_permissions` list or request `<all_urls>`.
+- Website access is provided by the explicit HTTPS host and route patterns in `manifest.json` under `content_scripts.matches`. Those patterns cover the listed Google services and the documented Google Search routes; they do not grant access to unrelated websites or every page on every Google domain.
+- The manifest does not declare a background service worker. The extension does not load remotely hosted code or make external network requests from its own runtime code.
+- There is no analytics, telemetry, advertising, crash reporting, account system, extension-operated sync server or remote AI service.
+- The content script reads the current supported page's hostname and path and visible interface information, such as accessible names, labels, titles, tooltips, control text and selected AI-panel headings. It uses that information locally to decide what to hide; it does not send page addresses or page content to an extension-operated server.
+- The popup and full settings page store only service and individual-feature on/off preferences under the extension's settings key.
+- The storage adapter uses browser-managed sync storage when it is available and falls back to local extension storage when it is not. Browser-managed sync may synchronise preferences according to the user's browser sync settings. Local fallback preferences remain in that browser profile.
+- The GitHub Actions validation workflow runs on GitHub-hosted runners with read-only repository contents permission. It performs syntax checks, automated tests, package creation/verification and a synthetic headless Chromium smoke test. These are build-time checks, not extension runtime services.
+
+The separate [privacy policy](PRIVACY.md) describes the information processed in the browser and the settings stored by the extension. Keep this policy, the privacy policy, the manifest and the actual release package consistent whenever permissions, website access, storage, data handling or network behaviour changes.
 
 ## Scope and limitations
 
-This policy covers code and documentation in this repository. It does not cover Google websites, Google accounts, browser applications, browser extension stores or Google's own AI services.
+This policy covers the extension's code and documentation in this repository. It does not cover vulnerabilities in Google websites or services, Google accounts, Chrome or other browsers, browser extension stores, or Google's own AI systems.
 
-The extension hides matching visible interface controls and selected AI destinations. It does not disable Google's AI models, change account permissions, prevent server-side AI processing or remove data held by Google.
+The extension hides matching visible Google AI controls and selected interface panels. It does not disable Google's AI models, change Google account permissions, prevent server-side AI processing or delete information held by Google. It is not a security boundary or a tool for preventing Google from processing account or page data.
 
-Unlabelled controls and invisible background AI behaviour may not be detected. Report vulnerabilities in the extension itself separately from ordinary Google website or product bugs.
+Google may change page layouts, labels and accessibility information. Unlabelled controls and invisible background behaviour may not be detected. Report security vulnerabilities in this extension separately from ordinary Google website or product bugs.
