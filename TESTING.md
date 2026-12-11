@@ -56,7 +56,7 @@ GitHub Actions installs the current stable vendor package separately for each of
 
 | Browser | Vendor package | Test |
 |---|---|---|
-| Google Chrome | `google-chrome-stable` | Unpacked extension smoke test |
+| Google Chrome | Google's official Chrome for Testing build on the Stable channel | Packaged ZIP extension smoke test |
 | Microsoft Edge | `microsoft-edge-stable` | Unpacked extension smoke test |
 | Brave | `brave-browser` | Unpacked extension smoke test |
 | Vivaldi | `vivaldi-stable` | Unpacked extension smoke test |
@@ -67,7 +67,7 @@ Google Chrome CI uses Google's official **Chrome for Testing** stable-engine bui
 
 The test pages are local synthetic fixtures. They are not live Google pages, do not sign in to Google and do not prove that every current Google interface is covered. A successful unpacked test is not the same as installing the published item from the Chrome Web Store.
 
-The Chrome job also captures genuine screenshots of the extension's own settings page at **1280×800**. The screenshots are uploaded as the `chrome-web-store-settings-screenshots` GitHub Actions artifact for owner review and possible use in the store listing. They show the actual extension UI, not a fabricated Google page.
+The Chrome job captures two genuine screenshots of the extension's own settings page at **1280×800** and renders the required **440×280 PNG small promotional image** from the editable `store-assets/promo.svg` artwork. All three files are uploaded together as the `chrome-web-store-listing-assets` GitHub Actions artifact, retained for 90 days (subject to repository retention settings). The screenshot images show the actual extension UI, not fabricated Google pages.
 
 To run the browser test locally with a Playwright-managed Chromium build:
 
