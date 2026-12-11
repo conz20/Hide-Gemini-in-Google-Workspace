@@ -4,7 +4,7 @@ Hide Gemini in Google Workspace is designed to work locally in the browser.
 
 ## What it does
 
-The extension checks interface-control labels, titles, tooltips and the visible text of interactive controls on the exact Google sites listed in `manifest.json`. It hides controls that mention “Gemini” and a small set of explicitly recognised feature names: AI Mode and AI Overviews in Search; Ask YouTube; and Side Panel Chat, Code Explain and Search Summaries on Google Developers. It does not hide generic controls merely because they say “AI”, “Ask”, or “Search”.
+The extension checks interface-control labels, titles, tooltips and the visible text of interactive controls on the exact Google sites listed in `manifest.json`. It hides controls that mention “Gemini” and a small set of explicitly recognised feature names: AI Mode and AI Overviews in Search; Ask YouTube; Ask Studio; Ask Advisor/Ask Adviser; and Side Panel Chat, Code Explain and Search Summaries on Google Developers. It does not hide generic controls merely because they say “AI”, “Ask”, or “Search".
 
 ## What it does not do
 
