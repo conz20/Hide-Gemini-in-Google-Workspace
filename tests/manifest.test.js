@@ -316,3 +316,22 @@ test("popup includes the expanded feature settings for Google Workspace and Labs
     assert.ok(script.includes(`"${id}"`), `Missing ${id} popup switch`);
   }
 });
+
+test("every popup switch has a matching matcher entry and unique ID", () => {
+  const popup = readFileSync(join(__dirname, "..", "popup.js"), "utf8");
+  const matcher = readFileSync(join(__dirname, "..", "src", "gemini-matcher.js"), "utf8");
+  const featureStart = popup.indexOf("const GROUPS");
+  const serviceStart = popup.indexOf("const SERVICE_LIST");
+  const featureEnd = serviceStart;
+  const serviceEnd = popup.indexOf("const featureIds", serviceStart);
+  const featureBlock = popup.slice(featureStart, featureEnd);
+  const serviceBlock = popup.slice(serviceStart, serviceEnd);
+  const features = [...featureBlock.matchAll(/^\\s*\\["([A-Za-z][A-Za-z0-9]+)",\\s*"/gm)].map((match) => match[1]);
+  const services = [...serviceBlock.matchAll(/^\\s*\\["([A-Za-z][A-Za-z0-9]+)",\\s*"/gm)].map((match) => match[1]);
+  assert.equal(features.length, 86);
+  assert.equal(new Set(features).size, features.length, "Feature IDs must be unique");
+  assert.equal(services.length, 48);
+  assert.equal(new Set(services).size, services.length, "Service IDs must be unique");
+  for (const id of features) assert.ok(matcher.includes(`"${id}"`), `Matcher is missing feature ${id}`);
+  for (const id of services) assert.ok(matcher.includes(`"${id}"`), `Matcher is missing service ${id}`);
+});
