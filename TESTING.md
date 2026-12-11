@@ -8,7 +8,7 @@ Run:
 npm test
 ```
 
-The suite covers the 63 popup feature switches, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
+The suite covers the 84 popup feature switches, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
 
 ## Popup and preference checks
 
@@ -26,13 +26,13 @@ The suite covers the 63 popup feature switches, service-aware detection, shared 
 On each product, confirm the listed AI features are hidden when their switches are on and visible when switched off:
 
 - Search: AI Overviews, AI Mode, Personal Intelligence.
-- Gmail: Help me write, proofreading, suggested replies, AI Inbox, summaries and voice features.
-- Drive: Ask Gemini, file/folder summaries, AI Overviews, audio overviews and context-menu entries.
-- Docs: writing, editing, Refine, image/content generation, menu entries and generated audio.
-- Sheets: AI function, AI columns, Fill with Gemini, Smart Fill, Canvas and analysis.
-- Slides: AI side tools, image generation and video generation.
-- Meet: Take notes for me, meeting summaries, speech translation and translated captions.
-- Chat, Keep and Forms: Gemini assistant, voice note and form-generation controls.
+- Gmail: Help me write, proofreading, suggested replies, AI Inbox, summaries, voice features and Help me schedule.
+- Drive: Ask Gemini, file/folder summaries, AI Overviews, audio overviews, Catch me up, Organize my files and context-menu entries.
+- Docs: writing, editing, Refine, personalized documents, document summaries, image/content generation, menu entries and generated audio.
+- Sheets: AI function, AI columns, Fill with Gemini, Smart Fill, Canvas, analysis and generated insights.
+- Slides: AI side tools, generated/edited slides, image generation, background removal and video generation.
+- Meet: Ask Gemini, Take notes for me, meeting summaries, speech translation, translated captions, generated backgrounds, Studio effects and adaptive audio.
+- Chat, Keep and Forms: Ask Gemini, AI Overviews, answers, conversation/file summaries, translation, voice note, question generation and response summaries.
 - YouTube and Studio: Ask YouTube, AI summaries, dubbing, Ask Studio and AI titles/thumbnails.
 - Maps and Photos: Ask Maps, Gemini navigation, Ask Photos and AI photo/video tools.
 - Calendar, Ads, Cloud, Developers and Analytics: AI scheduling, generated ad assets, Cloud Assist, Code Assist, AI summaries and Ask Advisor.
@@ -40,10 +40,10 @@ On each product, confirm the listed AI features are hidden when their switches a
 - Google Voice and Workspace Studio: AI call notes, Gemini-built flows and AI-powered steps.
 - Google Colab: Gemini chat, AI autocompletion, generated/explained code, error fixing and Data Science Agent.
 - CC: the CC household-agent web page.
-- Google Labs tools: Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop.
+- Google Labs tools: Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Literature Insights, Hypothesis Generation, Computational Discovery and Stitch Loop.
 - Standalone AI websites: Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal, Jules, CC, Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop should display the extension's hidden-page notice until their individual switch is turned off.
 
-Also confirm that ordinary page content, normal navigation, ordinary Search/Write/Reply/Create actions, normal Colab notebook actions, email content and Calendar invitations/RSVP actions remain available.
+Also confirm that ordinary page content, normal navigation, ordinary Search/Write/Reply/Create actions, normal Colab notebook actions, email content and Calendar invitations/RSVP actions remain available. Ask Photos itself is currently unavailable on the web, so do not treat it as browser-tested.
 
 ## Search host checks
 
@@ -53,9 +53,9 @@ Use several domains from Google's published [supported Search domain list](https
 
 The only planned store listing is the Google Chrome Web Store. Validate the shared extension package separately in Chrome, Microsoft Edge, Brave, Vivaldi, Opera, Opera GX and Arc where supported. Check popup display, sync storage, settings change propagation, page matching, and browser errors. Do not claim compatibility for a browser until it has been tested.
 
-## Chrome's native Gemini controls
+## Chrome's native AI controls
 
-A normal extension cannot change Chrome's own toolbar or internal Settings UI. Check the README instructions for manually hiding Chrome's native Gemini toolbar button.
+A normal extension cannot change Chrome's address-bar or toolbar controls, Settings pages or on-device AI models. Follow the README steps to hide Chrome AI Mode, the Gemini toolbar icon and on-device generative models in Chrome Settings. This is a separate manual check.
 
 ## Verification limits
 
