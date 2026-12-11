@@ -35,7 +35,7 @@ Jules is included as a legacy destination only. Google has announced that it wil
 
 Google Voice, Google Colab and Workspace Studio AI controls are also targeted on their exact web hosts.
 
-Native mobile and on-device AI apps such as Dreambeans, Google AI Edge Foresight and Google AI Edge Eloquent are outside the scope of a desktop browser extension.
+Google Photos Help currently says Ask Photos is not available on the web. This extension cannot remove Ask Photos from the native Photos mobile app. Native mobile and on-device AI apps such as Dreambeans, Google AI Edge Foresight and Google AI Edge Eloquent are outside the scope of a desktop browser extension. The retired Mixboard experiment is not included because Google took it offline on September 28, 2026.
 
 ## Limitations
 
