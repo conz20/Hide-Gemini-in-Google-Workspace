@@ -20,7 +20,7 @@ Hide Gemini in Google Workspace helps you hide visible AI buttons, side panels, 
 
 Use the toolbar popup for quick changes or open the full settings page for all controls. Hide all supported AI features, switch off hiding for a whole Google service, or control individual features separately. **On means hide. Off means show.** Changes apply to supported pages that are already open, including controls added after a page loads.
 
-**Privacy and local processing:** On supported Google pages, the extension checks the current page address (hostname and path) and visible website interface text—such as control labels, accessible names, titles, tooltips and headings of clearly labelled AI panels—locally in your browser to decide what to hide. It does not save or send page addresses or page text to the developer or an extension server. Your settings are stored by your browser using sync storage when available, or local extension storage otherwise. See the linked privacy policy for the full explanation.
+**Privacy and local processing:** On supported Google pages, the extension checks the current page address (hostname and path) and visible website interface text—such as control labels, accessible names, titles, tooltips and headings of clearly labelled AI panels—locally in your browser to decide what to hide. It does not save or send page addresses or page text to the developer or an extension server. Your settings are stored by your browser using sync storage when available, or local extension storage otherwise. By choosing to install this extension after reviewing this disclosure, you consent to this limited local processing for the single purpose described above. Do not install it if you do not agree. See the linked privacy policy for the full explanation.
 
 The extension does not disable Google's underlying AI services, change Google account settings or prevent invisible AI processing that happens on Google's servers. Hide Gemini in Google Workspace is an independent project and is not affiliated with Google.
 
@@ -41,9 +41,17 @@ https://github.com/conz20/Hide-Gemini-in-Google-Workspace/blob/main/PRIVACY.md
 
 ## Chrome Web Store Privacy practices dashboard
 
-The dashboard declarations must match the extension's actual local processing and the public privacy policy. The extension uses the current supported page hostname/path (web-browsing activity) and visible interface text such as accessible labels, control text, tooltips and labelled panel headings (website content) locally to provide its single purpose. Do not declare that the extension handles no data merely because it does not transmit page content to a developer-operated server. Declare only the categories that match the final submitted code and review the exact wording shown by the dashboard at submission time.
+The dashboard declarations must match the extension's actual local processing and the public privacy policy. The extension accesses user data in these categories:
 
-The dashboard must also describe the storage permission and the limited Google website access consistently with the manifest. The privacy policy URL must be entered in the dedicated Privacy practices field, not only in the description.
+| Chrome Web Store data category | Exact information accessed | Purpose | Stored or shared by the extension? |
+|---|---|---|---|
+| **Web browsing activity** | Current page hostname and pathname on the supported HTTPS Google pages. Query strings and URL fragments are not read. | Decide whether the current page and route have hiding rules. | Not saved as browsing history or logs; not sent to the developer or an extension server; not shared with third parties. |
+| **Website content** | Visible interface text and labels used by the matcher: accessible names, visible control text, titles, tooltips, headings and opening text from clearly labelled AI panels. | Identify the AI controls and panels the user chose to hide. | Processed locally in the active tab; not saved, transmitted or shared by the extension. |
+| **Extension settings** | Service and individual-feature on/off preferences. | Remember the user's choices. | Stored under one extension settings key in browser sync storage when available, otherwise browser local extension storage. Browser-managed sync may synchronise these preferences according to the user's browser settings. |
+
+For the dashboard, answer that the extension **does handle user data** and select the data categories that match the final source: **Web browsing activity** and **Website content**. Describe their purpose as the extension's single purpose, and declare that the extension does not sell or share those page data with third parties. Do not declare that the extension handles no data merely because it does not transmit page content to a developer-operated server. Do not claim that browser-managed preference sync is a project-operated server.
+
+The dashboard must also describe the storage permission and the limited Google website access consistently with the manifest. The privacy policy URL must be entered in the dedicated Privacy practices field, not only in the description. Re-check the exact dashboard wording at submission time and do not certify any statement that does not match the final uploaded ZIP.
 
 ## Supported Chrome Web Store browsers
 
