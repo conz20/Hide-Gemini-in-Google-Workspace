@@ -184,6 +184,7 @@
     if (host === "chat.google.com") return "chat";
     if (host === "keep.google.com") return "keep";
     if (host === "forms.google.com") return "forms";
+    if (host === "sites.google.com") return "sites";
     if (host === "maps.google.com") return "maps";
     if (host === "photos.google.com") return "photos";
     if (host === "gemini.google.com") return "geminiApp";
@@ -343,6 +344,7 @@
 
   function shouldHidePage(context, settings = {}) {
     const service = serviceFor(context);
+    if (settings.services && settings.services[service] === false) return false;
     const wholePageFeature = {
       geminiApp: "geminiApp",
       notebooklmApp: "notebooklmApp",
