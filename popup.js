@@ -201,7 +201,7 @@ const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
 const collapsedGroups = new Set();
 
 function makeGroupIcon(label) {
-  const initials = label.split(/\\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+  const initials = label.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
   const palette = ["#4285f4", "#ea4335", "#34a853", "#fbbc04", "#673ab7", "#00897b", "#e37400"];
   const color = palette[Array.from(label).reduce((sum, character) => sum + character.charCodeAt(0), 0) % palette.length];
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="' + color + '"/><text x="20" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#fff">' + initials + '</text></svg>';
@@ -245,7 +245,9 @@ function render() {
     name.textContent = label;
     const detail = document.createElement("small");
     detail.textContent = description;
-    copy.append(name, detail);\n    copy.prepend(makeGroupIcon(label));
+    const textCopy = document.createElement("div");
+    textCopy.append(name, detail);
+    copy.append(makeGroupIcon(label), textCopy);
     const wrap = document.createElement("label");
     wrap.className = "switch";
     const input = document.createElement("input");
@@ -325,7 +327,7 @@ function render() {
       });
       wrap.append(input, track, accessible);
       row.append(copy, wrap);
-      list.append(row);
+      content.append(row);
     }
   }
 }
