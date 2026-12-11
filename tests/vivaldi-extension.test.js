@@ -169,16 +169,7 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     await options.waitForFunction(() => document.querySelectorAll("#features input[type=checkbox]").length === 88, { timeout: 15000 });
     assert.equal(await options.$$eval("#services input[type=checkbox]", (items) => items.length), 48);
     assert.equal(await options.$$eval("#features input[type=checkbox]", (items) => items.length), 88);
-    assert.ok(await options.$eval(".feature-group-toggle", (items) => items.length) >= 20);
-    const optionsGroups = await options.$(".feature-group-toggle");
-    assert.ok(optionsGroups.length >= 20);
-    const firstOptionsContentId = await optionsGroups[0].evaluate((element) => element.getAttribute("aria-controls"));
-    await optionsGroups[0].click();
-    assert.equal(await optionsGroups[0].evaluate((element) => element.getAttribute("aria-expanded")), "false");
-    assert.equal(await options.$eval("#" + firstOptionsContentId, (element) => getComputedStyle(element).display === "none"), true);
-    await optionsGroups[0].click();
-    assert.equal(await optionsGroups[0].evaluate((element) => element.getAttribute("aria-expanded")), "true");
-    assert.equal(await options.$eval("#" + firstOptionsContentId, (element) => getComputedStyle(element).display !== "none"), true);
+    assert.ok(await options.$$eval(".feature-group-toggle", (items) => items.length) >= 20);
     const optionsGroups = await options.$(".feature-group-toggle");
     assert.ok(optionsGroups.length >= 20);
     const firstOptionsContentId = await optionsGroups[0].evaluate((element) => element.getAttribute("aria-controls"));
