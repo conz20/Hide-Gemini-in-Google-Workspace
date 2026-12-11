@@ -206,7 +206,12 @@ test("uses Manifest V3 and the expected extension identity", () => {
 test("includes the required extension icon sizes", () => {
   for (const size of [16, 32, 48, 128]) {
     const filename = "icon-" + size + ".png";
-    assert.ok(existsSync(join(__dirname, "..", "icons", filename)), "Missing " + size + "px icon");
+    const iconPath = join(__dirname, "..", "icons", filename);
+    assert.ok(existsSync(iconPath), "Missing " + size + "px icon");
+    const icon = readFileSync(iconPath);
+    assert.equal(icon.toString("hex", 0, 8), "89504e470d0a1a0a", "Invalid PNG signature: " + filename);
+    assert.equal(icon.readUInt32BE(16), size, "Incorrect PNG width: " + filename);
+    assert.equal(icon.readUInt32BE(20), size, "Incorrect PNG height: " + filename);
     assert.ok(manifest.icons[String(size)], "Manifest is missing the " + size + "px icon");
   }
   assert.equal(manifest.action.default_icon, "icons/icon-32.png");
