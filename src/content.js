@@ -105,7 +105,7 @@
         // Skip a wrapper that contains only the heading. Prefer the nearest
         // small container that also holds the answer, and never walk up to the
         // page-wide main/body container.
-        if (panelText.length < headingText.length + 20 || panelText.length > 15000) continue;
+        if (panelText.length <= headingText.length + 1 || panelText.length > 15000) continue;
         updateElement(current);
         break;
       }
