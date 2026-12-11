@@ -22,15 +22,19 @@ The tests cover service-specific AI controls for Search, Gmail, Drive, Docs, She
 8. Refresh each page and confirm controls added after page load are also detected.
 9. Check the browser extension page for manifest or content-script errors.
 
-## Manual Firefox check (current 0.1.0 main-branch build)
+## Manual Firefox check (1.4.0 compatibility candidate)
 
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Choose **Load Temporary Add-on**.
-3. Select this repository's `manifest.json`.
-4. Repeat the expanded Google service checks above.
-5. Check the browser console for extension errors.
+Firefox cannot install the Chrome Web Store package directly. It uses Mozilla Add-ons and Mozilla's add-on signing process. The 1.4.0 manifest contains Gecko-specific metadata, but that alone does not prove full Firefox compatibility or approve a Firefox release.
 
-Firefox is not part of the planned 1.4.0 Chromium / Chrome Web Store release. Keep Firefox results separate from the six Chromium browser targets below.
+1. Use a separate Firefox test profile and the 1.4.0 development branch/package.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Choose **Load Temporary Add-on** and select the Firefox test package's `manifest.json`.
+4. Check for unsupported manifest keys or APIs, permission differences, popup/options-page errors and storage behaviour.
+5. Repeat the expanded Google service checks above, including dynamic page changes and ordinary controls that must remain visible.
+6. Check the browser console and extension manager for errors.
+7. Record the Firefox version, operating system, package revision, test date and pass/fail result.
+
+Do not list Firefox as a Chrome Web Store browser. Before public Firefox distribution, prepare and validate a Firefox-compatible package and submit it through Mozilla's signing/review process for Mozilla Add-ons (or another supported Mozilla-signed distribution channel). Keep Firefox results separate from the six Chrome Web Store targets.
 
 ## Manual checks for the planned 1.4.0 Chromium release
 
