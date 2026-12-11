@@ -147,7 +147,7 @@ The published product is planned as one free Google Chrome Web Store listing. Ot
 
 ## Privacy and permissions
 
-The extension requests only the browser's `storage` permission for the popup preferences. It does not operate a project account, subscription, telemetry, advertising, analytics, crash reporting or remote AI service. It does not send page text, emails, documents, messages or files to an extension server.
+The extension requests only the browser's `storage` permission for the popup preferences. The manifest does not declare a separate `host_permissions` list or request broad all-sites access; page access is defined by the explicit, service-specific content-script match patterns in `manifest.json`. It does not operate a project account, subscription, telemetry, advertising, analytics, crash reporting or remote AI service. It does not send page text, emails, documents, messages or files to an extension server.
 
 The browser manages `chrome.storage.sync`. When browser extension sync is enabled, the browser may sync the small settings object between the user's browser profiles. The extension itself does not make network requests or run remotely hosted code.
 
