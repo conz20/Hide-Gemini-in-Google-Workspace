@@ -71,6 +71,7 @@
   ]);
 
   const DOCS_COMMON_PATTERNS = Object.freeze([
+    /\\bRefine\\b/i,
     /\bHelp\s+me\s+write\b/i,
     /\bProofread\b/i,
     /\bAI\s+editing\b/i,
