@@ -191,6 +191,10 @@
     if (host === "aistudio.google.com") return "aiStudioApp";
     if (host === "labs.google") return "labsApp";
     if (host === "vids.google.com") return "vids";
+    if (host === "jules.google") return "julesApp";
+    if (host === "stitch.withgoogle.com") return "stitchApp";
+    if (host === "opal.google") return "opalApp";
+    if (host === "labs.google.com") return "pomelliApp";
     if (/^google\.[a-z.]+$/.test(host)) return "search";
     if (host === "youtube.com" || host.endsWith(".youtube.com")) return host === "studio.youtube.com" ? "youtubeStudio" : "youtube";
     if (host === "ads.google.com") return "ads";
@@ -343,7 +347,11 @@
       geminiApp: "geminiApp",
       notebooklmApp: "notebooklmApp",
       aiStudioApp: "aiStudioApp",
-      labsApp: "labsApp"
+      labsApp: "labsApp",
+      pomelliApp: "pomelliApp",
+      stitchApp: "stitchApp",
+      opalApp: "opalApp",
+      julesApp: "julesApp"
     }[service];
     return Boolean(wholePageFeature && (!settings.features || settings.features[wholePageFeature] !== false));
   }
