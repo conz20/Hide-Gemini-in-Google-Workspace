@@ -10,7 +10,7 @@ npm test
 
 The suite covers the 88 popup feature switches, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
 
-The matcher regression tests also cover `aria-labelledby` and `aria-describedby` references, tooltip fallback for icon-only controls, heading-led answer cards without explicit ARIA roles, and ordinary buttons whose tooltip or visible text merely mentions Gemini. A real accessible name or ordinary visible label takes priority over unrelated tooltip text.
+The matcher regression tests also cover `aria-labelledby` and `aria-describedby` references, tooltip fallback for icon-only controls, heading-led answer cards without explicit ARIA roles, and ordinary buttons whose tooltip or visible text merely mentions Gemini. A real accessible name or ordinary visible label takes priority over unrelated tooltip text. Further regression tests cover the Gemini agent, personal/team/coworker minis and hand-off labels; Gmail AI Inbox sections (Suggested to-dos, Topics to catch up on, Bundled for you and Priority tasks); and automated meeting recap cards in Chat. They also protect normal to-do labels and ordinary meeting-recap text.
 
 ## Popup and preference checks
 
@@ -20,7 +20,7 @@ The matcher regression tests also cover `aria-labelledby` and `aria-describedby`
 4. Confirm the Google services section has one switch for each supported Google product, and the individual feature switches are grouped by product.
 5. Turn one service off and confirm all AI features on that service become visible. Turn it back on; its individual feature choices should still be remembered.
 6. Turn one individual feature off and confirm only that AI feature becomes visible. Other switches should continue hiding their own features.
-7. Check the shared **Gemini agent and minis** switch on Gmail, Chat, Docs, Sheets, Slides and Drive. Turn it off and confirm Gemini agents and minis appear while other enabled AI features remain hidden.
+7. Check the shared **Gemini agent and minis** switch on Gmail, Chat, Docs, Sheets, Slides and Drive. Turn it off and confirm Gemini agents, personal/team minis and explicit agent hand-off controls appear while other enabled AI features remain hidden.
 8. Turn on **Other clearly labelled AI controls** and confirm a newly labelled test control such as **AI-powered helper** is hidden. Turn that switch off and confirm the test control is visible.
 9. Change a switch in the options page and confirm the popup reflects the same change. Close and reopen both views; confirm all choices are retained.
 10. Turn **Hide all AI** off, then on again. Confirm all service and feature switches move with the master setting.
@@ -30,13 +30,13 @@ The matcher regression tests also cover `aria-labelledby` and `aria-describedby`
 On each product, confirm the listed AI features are hidden when their switches are on and visible when switched off:
 
 - Search: AI Overviews, AI Mode, Personal Intelligence.
-- Gmail: Help me write, proofreading, suggested replies, AI Inbox, summaries, voice features, Help me schedule and the new Gemini agent/minis.
+- Gmail: Help me write, proofreading, suggested replies, AI Inbox, Suggested to-dos, Topics to catch up on, Bundled for you, summaries, voice features, Help me schedule and Gemini agent/minis.
 - Drive: Ask Gemini, file/folder summaries, AI Overviews, audio overviews, Catch me up, Organize my files and context-menu entries.
 - Docs: writing, editing, Refine, personalized documents, document summaries, image/content generation, menu entries and generated audio.
 - Sheets: AI function, AI columns, Fill with Gemini, Smart Fill, Canvas, analysis and generated insights.
 - Slides: AI side tools, generated/edited slides, image generation, background removal and video generation.
 - Meet: Ask Gemini, Take notes for me, meeting summaries, speech translation, translated captions, generated backgrounds, Studio effects and adaptive audio.
-- Chat, Keep and Forms: Ask Gemini, AI Overviews, answers, conversation/file summaries, translation, the Gemini agent/minis, voice notes, question generation and response summaries.
+- Chat, Keep and Forms: Ask Gemini, AI Overviews, answers, conversation/file summaries, automated Meet recap cards, translation, the Gemini agent/minis, voice notes, question generation and response summaries.
 - YouTube and Studio: Ask YouTube, AI summaries, dubbing, Ask Studio and AI titles/thumbnails.
 - Maps and Photos: Ask Maps, Gemini navigation and AI photo/video tools. Ask Photos itself is mobile-only and is not web-testable.
 - Shopping: Google AI virtual Try-on on shopping.google.com and Google Search /shopping routes.
@@ -52,7 +52,7 @@ Also confirm that ordinary page content, normal navigation, ordinary Search/Writ
 
 ## Automated Chromium browser smoke test
 
-GitHub Actions installs a pinned Playwright version and a Playwright-managed Chromium build on an Ubuntu runner. The smoke test loads the extension unpacked, verifies the popup and options page, checks all 48 service and 88 feature switches, and exercises a local Gmail fixture containing a labelled AI control, an icon-only tooltip control, an `aria-labelledby` AI control, heading-led AI Overview cards in semantic sections and generic `div` containers, an ordinary Save button with a Gemini tooltip, an ordinary article about Gemini, and a control whose accessible label changes after page load. It checks that AI controls are hidden, ordinary controls stay visible, dynamic labels are rechecked, and feature/service switches reveal the relevant controls. The fixture is synthetic; it does not sign in to Google or prove that current live Google interfaces are fully covered.
+GitHub Actions installs a pinned Playwright version and a Playwright-managed Chromium build on an Ubuntu runner. The smoke test loads the extension unpacked, verifies the popup and options page, checks all 48 service and 88 feature switches, and exercises local Gmail and Chat fixtures containing labelled AI controls, icon-only tooltip controls, an `aria-labelledby` AI control, heading-led AI Overview cards, an AI Inbox Suggested to-dos panel, an automated meeting recap card, a Personal mini control, an ordinary Save button with a Gemini tooltip, ordinary Gemini-related content, and a control whose accessible label changes after page load. It checks that AI controls are hidden, ordinary controls stay visible, dynamic labels are rechecked, and feature/service switches reveal the relevant controls. The fixture is synthetic; it does not sign in to Google or prove that current live Google interfaces are fully covered.
 
 To run it on a supported Linux or Windows development machine with Playwright installed:
 
