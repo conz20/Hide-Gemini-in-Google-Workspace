@@ -118,6 +118,10 @@ const GROUPS = [
     ["puttyApp", "Play with Putty", "Hide Google's AI collaborative vibe-coding experiment."],
     ["coScientistApp", "Co-Scientist Workbench", "Hide Google's AI research and hypothesis-generation workbench."],
     ["stitchLoopApp", "Stitch Loop", "Hide Google's continuous AI product agent."]
+  ]],
+  ["Google Colab and CC", [
+    ["colabAI", "Google Colab AI", "Hide Gemini chat, AI autocomplete, code generation, code explanations and the Data Science Agent."],
+    ["ccApp", "CC family AI agent", "Hide Google's CC household agent page."]
   ]]
 ];
 
@@ -166,7 +170,9 @@ const SERVICE_LIST = [
   ["playgroundApp", "Playground", "Hide or show Playground."],
   ["puttyApp", "Play with Putty", "Hide or show Play with Putty."],
   ["coScientistApp", "Co-Scientist Workbench", "Hide or show the Co-Scientist Workbench."],
-  ["stitchLoopApp", "Stitch Loop", "Hide or show Stitch Loop."]
+  ["stitchLoopApp", "Stitch Loop", "Hide or show Stitch Loop."],
+  ["colab", "Google Colab", "Control AI hiding in Google Colab notebooks."],
+  ["ccApp", "CC family AI agent", "Hide or show the CC household agent."]
 ];
 
 
