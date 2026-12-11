@@ -22,7 +22,7 @@ Use the toolbar popup for quick changes or open the full settings page for all c
 
 **Privacy and local processing:** On supported Google pages, the extension checks the current page address (hostname and path) and visible website interface text—such as control labels, accessible names, titles, tooltips and headings of clearly labelled AI panels—locally in your browser to decide what to hide. It does not save or send page addresses or page text to the developer or an extension server. Your settings are stored by your browser using sync storage when available, or local extension storage otherwise. By choosing to install this extension after reviewing this disclosure, you consent to this limited local processing for the single purpose described above. Do not install it if you do not agree. See the linked privacy policy for the full explanation.
 
-The extension does not disable Google's underlying AI services, change Google account settings or prevent invisible AI processing that happens on Google's servers. Hide Gemini in Google Workspace is an independent project and is not affiliated with Google.
+The extension does not disable Google's underlying AI services, change Google account settings, bypass AI safety guardrails or service restrictions, or prevent invisible AI processing that happens on Google's servers. It only changes the visibility of matching controls and panels in your browser. Hide Gemini in Google Workspace is an independent project and is not affiliated with Google.
 
 ## Single purpose
 
