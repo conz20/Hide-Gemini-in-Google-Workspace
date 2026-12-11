@@ -78,15 +78,20 @@ Firefox, Safari, Arc, Zen, LibreWolf, Waterfox and Floorp are not 1.4.0 release 
 
 ## Required store images
 
-- **128×128 PNG extension icon:** included in the extension package. Confirm the image meets Google's current icon artwork and padding guidance before upload.
-- **Settings screenshots:** the GitHub Actions Chrome job captures the real extension's full settings page at 1280×800 and uploads the images as the `chrome-web-store-settings-screenshots` artifact. The owner must review the screenshots and upload at least one accepted image to the store dashboard. Google accepts 1280×800 or 640×400 screenshots and allows up to five. Any screenshot showing a Google product page must come from a genuine, current browser session; do not present synthetic Google pages, mock-ups, fabricated testimonials or generated images as real product screenshots.
-- Promotional images are optional and are not currently prepared.
+The current Chrome Web Store image guide requires all three of these asset types:
 
-Suggested real screenshots:
+- **128×128 PNG extension icon:** included in the extension ZIP. The dashboard uses this icon from the package.
+- **440×280 PNG or JPEG small promotional image:** the editable artwork source is [`store-assets/promo.svg`](store-assets/promo.svg). The Chrome job renders it as a 440×280 PNG and includes it in the `chrome-web-store-listing-assets` GitHub Actions artifact. Upload the generated PNG, not the SVG source.
+- **At least one screenshot:** the Chrome job captures two genuine 1280×800 screenshots of the actual extension settings page. Both are included in the same artifact. Chrome Web Store accepts 1280×800 or 640×400 screenshots and allows up to five. A screenshot showing a Google product page must come from a genuine, current browser session; do not present synthetic Google pages, mock-ups, fabricated testimonials or generated images as real product screenshots.
 
-1. Toolbar popup showing the Hide all, service and feature controls.
-2. Full settings page showing service switches and grouped individual feature switches.
-3. A real supported Google page showing an AI control hidden while ordinary page actions remain available.
+The 1400×560 marquee image is optional. A promotional video is not required by the current image guide.
+
+The `chrome-web-store-listing-assets` artifact contains:
+1. `chrome-web-store-small-promo-440x280.png`
+2. `settings-services-1280x800.png`
+3. `settings-features-1280x800.png`
+
+Reference: [Google Chrome Web Store image requirements](https://developer.chrome.com/docs/webstore/images).
 
 ## Remaining owner actions before submission
 
