@@ -209,7 +209,8 @@ test("covers every Google Search domain in Google's published supported-domain l
     [domain, `www.${domain}`].flatMap((host) => [
       `https://${host}/`,
       `https://${host}/search*`,
-      `https://${host}/ai*`
+      `https://${host}/ai*`,
+      `https://${host}/shopping*`
     ])
   );
   const searchPatterns = contentScript.matches.filter((pattern) =>
@@ -249,6 +250,7 @@ test("preserves the other explicitly supported Google services", () => {
     "https://console.cloud.google.com/*",
     "https://developers.google.com/*",
     "https://studio.firebase.google.com/*",
+    "https://shopping.google.com/*",
     "https://maps.google.com/*",
     "https://photos.google.com/*",
     "https://gemini.google.com/*",
