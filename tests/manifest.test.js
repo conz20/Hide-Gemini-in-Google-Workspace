@@ -214,9 +214,9 @@ test("covers every Google Search domain in Google's published supported-domain l
     ])
   );
   const searchPatterns = contentScript.matches.filter((pattern) =>
-    /google\.[^/]+\/(?:$|search|ai)/.test(pattern)
+    /google\.[^/]+\/(?:$|search|ai|shopping)/.test(pattern)
   );
-  assert.deepEqual(searchPatterns, expected);
+  assert.deepEqual(searchPatterns.sort(), expected.sort());
   assert.equal(supportedSearchDomains.length, 187);
 });
 
