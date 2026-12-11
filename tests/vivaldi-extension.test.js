@@ -1,0 +1,158 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { spawn } = require("node:child_process");
+
+function extensionIdFromUnpackedPath(extensionPath) {
+  const hash = require("node:crypto").createHash("sha256").update(extensionPath).digest("hex").slice(0, 32);
+  return hash.replace(/[0-9a-f]/g, (digit) =>
+    String.fromCharCode("a".charCodeAt(0) + Number.parseInt(digit, 16))
+  );
+}
+
+const gmailFixture = `<!doctype html><html lang="en"><head><title>Local Gmail fixture</title></head><body>
+  <button id="help-me-write" aria-label="Help me write">Help me write</button>
+  <button id="icon-ai" title="Ask Gemini"></button>
+  <button id="ordinary-tooltip" title="Gemini">Save</button>
+  <span id="ai-feature-name">AI-powered helper</span>
+  <button id="aria-labelled-ai" aria-labelledby="ai-feature-name"></button>
+  <section id="ai-overview"><h2>AI Overview</h2><p>Generated search answer.</p></section>
+  <div id="generic-ai-overview"><div><h2>AI Overview</h2></div><p>Generated answer in a generic container.</p></div>
+  <div id="short-ai-overview"><h2>AI Overview</h2><p>Yes.</p></div>
+  <div id="ai-inbox-suggestions"><h2>Suggested to-dos</h2><p>Tasks suggested from recent messages.</p></div>
+  <section id="gemini-news"><h2>Gemini news</h2><p>Ordinary article content.</p></section>
+  <button id="dynamic-control">Save</button>
+  <button id="normal-reply">Reply</button>
+</body></html>`;
+
+const flowFixture = `<!doctype html><html lang="en"><head><title>Google Flow Music fixture</title></head><body>
+  <main id="flow-app"><h1>Google Flow Music</h1><button id="music-generation">Music generation</button>
+  <button id="normal-play">Play</button></main>
+</body></html>`;
+
+async function waitForHidden(page, selector) {
+  await page.waitForFunction((value) => {
+    const element = document.querySelector(value);
+    return element && element.getAttribute("data-hide-gemini-google-workspace") === "true";
+  }, { timeout: 15000 }, selector);
+  assert.equal(await page.$eval(selector, (element) => getComputedStyle(element).display), "none", selector);
+}
+
+async function installFixture(page, url, html) {
+  await page.setRequestInterception(true);
+  page.on("request", (request) => {
+    if (request.url().startsWith(url)) {
+      request.respond({ status: 200, contentType: "text/html", body: html }).catch(() => {});
+    } else {
+      request.continue().catch(() => {});
+    }
+  });
+  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 15000 });
+}
+
+test("loads the packaged extension in Vivaldi and checks its service and feature controls", {
+  skip: process.env.RUN_VIVALDI_E2E !== "1",
+  timeout: 180000
+}, async () => {
+  const puppeteer = require("puppeteer-core");
+  const extensionPath = path.resolve(process.env.EXTENSION_PATH || path.resolve(__dirname, ".."));
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "hide-gemini-vivaldi-"));
+  const executablePath = process.env.BROWSER_EXECUTABLE_PATH;
+  assert.ok(executablePath && fs.existsSync(executablePath), "Vivaldi executable path is required.");
+
+  const browserProcess = spawn(executablePath, [
+    "--user-data-dir=" + userDataDir,
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--remote-debugging-port=0",
+    "--remote-allow-origins=*",
+    "--disable-extensions-except=" + extensionPath,
+    "--load-extension=" + extensionPath,
+    "about:blank"
+  ], { stdio: ["ignore", "ignore", "pipe"], env: process.env, detached: true });
+
+  let browser;
+  let stderr = "";
+  browserProcess.stderr.on("data", (chunk) => {
+    if (stderr.length < 5000) stderr += chunk.toString();
+  });
+
+  try {
+    const portFile = path.join(userDataDir, "DevToolsActivePort");
+    for (let attempt = 0; attempt < 80 && !fs.existsSync(portFile); attempt += 1) {
+      if (browserProcess.exitCode !== null) break;
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+    assert.ok(fs.existsSync(portFile), "Vivaldi did not expose a DevTools port. " + stderr);
+    const port = Number(fs.readFileSync(portFile, "utf8").split("\n")[0].trim());
+    assert.ok(Number.isInteger(port) && port > 0, "Vivaldi DevTools port must be valid.");
+
+    browser = await puppeteer.connect({ browserURL: "http://127.0.0.1:" + port, defaultViewport: { width: 1280, height: 800 } });
+    console.log("[vivaldi-test] " + await browser.version());
+    const extensionId = extensionIdFromUnpackedPath(extensionPath);
+
+    const popup = await browser.newPage();
+    await popup.goto("chrome-extension://" + extensionId + "/popup.html", { waitUntil: "domcontentloaded", timeout: 15000 });
+    await popup.waitForSelector("#master", { timeout: 15000 });
+    assert.equal(await popup.$$eval("#services input[type=checkbox]", (items) => items.length), 48);
+    assert.equal(await popup.$$eval("#features input[type=checkbox]", (items) => items.length), 88);
+    assert.equal(await popup.$eval(".privacy-notice", (element) => element.textContent.includes("page address")), true);
+
+    const gmail = await browser.newPage();
+    await installFixture(gmail, "https://mail.google.com/", gmailFixture);
+    for (const selector of ["#help-me-write", "#icon-ai", "#aria-labelled-ai", "#ai-overview", "#generic-ai-overview", "#short-ai-overview", "#ai-inbox-suggestions"]) {
+      await waitForHidden(gmail, selector);
+    }
+    assert.equal(await gmail.$eval("#normal-reply", (element) => getComputedStyle(element).display !== "none"), true);
+    assert.equal(await gmail.$eval("#ordinary-tooltip", (element) => getComputedStyle(element).display !== "none"), true);
+    assert.equal(await gmail.$eval("#gemini-news", (element) => getComputedStyle(element).display !== "none"), true);
+
+    await gmail.$eval("#dynamic-control", (element) => element.setAttribute("aria-label", "Ask Gemini"));
+    await waitForHidden(gmail, "#dynamic-control");
+    await gmail.$eval("#dynamic-control", (element) => element.setAttribute("aria-label", "Save"));
+    await gmail.waitForFunction(() => !document.querySelector("#dynamic-control").hasAttribute("data-hide-gemini-google-workspace"));
+    assert.equal(await gmail.$eval("#dynamic-control", (element) => getComputedStyle(element).display !== "none"), true);
+
+    await popup.click("#feature-compose");
+    await gmail.waitForFunction(() => !document.querySelector("#help-me-write").hasAttribute("data-hide-gemini-google-workspace"));
+    await popup.click("#feature-compose");
+    await waitForHidden(gmail, "#help-me-write");
+
+    const flowMusic = await browser.newPage();
+    await installFixture(flowMusic, "https://flowmusic.app/", flowFixture);
+    await flowMusic.waitForFunction(() => document.documentElement.getAttribute("data-hide-google-ai-page") === "true");
+    assert.equal(await flowMusic.$eval("#flow-app", (element) => getComputedStyle(element).visibility), "hidden");
+    await popup.click("#service-flowMusicApp");
+    await flowMusic.waitForFunction(() => !document.documentElement.hasAttribute("data-hide-google-ai-page"));
+    assert.equal(await flowMusic.$eval("#flow-app", (element) => getComputedStyle(element).visibility), "visible");
+    await popup.click("#service-flowMusicApp");
+    await flowMusic.waitForFunction(() => document.documentElement.getAttribute("data-hide-google-ai-page") === "true");
+
+    const optionsTargetPromise = browser.waitForTarget((target) => target.url().endsWith("/options.html"), { timeout: 15000 });
+    await popup.click("#open-options");
+    const optionsTarget = await optionsTargetPromise;
+    const options = await optionsTarget.page();
+    await options.waitForSelector(".privacy-notice", { timeout: 15000 });
+    assert.equal(await options.$$eval("#services input[type=checkbox]", (items) => items.length), 48);
+    assert.equal(await options.$$eval("#features input[type=checkbox]", (items) => items.length), 88);
+    console.log("[vivaldi-test] popup, Gmail, Flow Music and options page checks passed.");
+  } finally {
+    if (browser) await browser.disconnect().catch(() => {});
+    if (browserProcess.pid) {
+      try { process.kill(-browserProcess.pid, "SIGTERM"); } catch {}
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      try { process.kill(-browserProcess.pid, "SIGKILL"); } catch {}
+    }
+    try {
+      fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    } catch (error) {
+      console.warn("Could not completely remove the Vivaldi profile:", error.message);
+    }
+  }
+});
