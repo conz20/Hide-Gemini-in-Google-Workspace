@@ -9,7 +9,7 @@
   const PANEL_HEADING_PATTERNS = Object.freeze([
     /^AI\s+Overview\b/i, /^AI[-\s]+generated\s+(?:answer|response|summary)\b/i,
     /^AI\s+(?:answer|response|summary|inbox)\b/i,
-    /^Gemini(?:\s+(?:assistant|response|summary|side\s+panel))?\b/i,
+    /^Gemini\s*$/i, /^Gemini\s+(?:assistant|response|summary|side\s+panel)\b/i,
     /^Ask\s+(?:Maps|Photos|YouTube|Studio)\b/i
   ]);
   const INTERACTIVE_ROLES = new Set([
