@@ -24,22 +24,59 @@ test("loads the extension in Chromium and verifies live feature and service swit
       ]
     });
 
-    const preferencesPath = path.join(userDataDir, "Default", "Preferences");
+    const preferencesPaths = [
+      path.join(userDataDir, "Default", "Preferences"),
+      path.join(userDataDir, "Preferences")
+    ];
     let extensionId = null;
+    let preferenceDiagnostics = "No Chromium Preferences file was found.";
     for (let attempt = 0; attempt < 80 && !extensionId; attempt += 1) {
-      if (fs.existsSync(preferencesPath)) {
+      const preferencesPath = preferencesPaths.find((candidate) => fs.existsSync(candidate));
+      if (preferencesPath) {
         const preferences = JSON.parse(fs.readFileSync(preferencesPath, "utf8"));
         const settings = preferences.extensions && preferences.extensions.settings || {};
         const entries = Object.entries(settings);
         const match = entries.find((entry) => {
           const item = entry[1];
-          return item && item.manifest && item.manifest.name === "Hide Gemini in Google Workspace";
+          return item && (
+            item.path === extensionPath ||
+            (item.manifest && item.manifest.name === "Hide Gemini in Google Workspace")
+          );
         });
         if (match) extensionId = match[0];
+        preferenceDiagnostics = JSON.stringify(entries.map((entry) => ({
+          id: entry[0],
+          path: entry[1] && entry[1].path,
+          name: entry[1] && entry[1].manifest && entry[1].manifest.name
+        })));
       }
       if (!extensionId) await new Promise((resolve) => setTimeout(resolve, 100));
     }
-    assert.ok(extensionId, "Chromium did not register the unpacked extension");
+
+    if (!extensionId) {
+      const extensionsPage = await context.newPage();
+      await extensionsPage.goto("chrome://extensions/");
+      extensionId = await extensionsPage.evaluate(() => new Promise((resolve) => {
+        const api = globalThis.chrome && chrome.developerPrivate;
+        if (!api || typeof api.getExtensionsInfo !== "function") {
+          resolve(null);
+          return;
+        }
+        api.getExtensionsInfo((items) => {
+          const match = (items || []).find((item) =>
+            item.name === "Hide Gemini in Google Workspace"
+          );
+          resolve(match ? match.id : null);
+        });
+      }));
+      await extensionsPage.close();
+    }
+
+    assert.ok(
+      extensionId,
+      "Chromium did not expose the unpacked extension ID. Profile files: " +
+        fs.readdirSync(userDataDir).join(", ") + ". Extensions: " + preferenceDiagnostics
+    );
 
     const popup = await context.newPage();
     await popup.goto("chrome-extension://" + extensionId + "/popup.html");
