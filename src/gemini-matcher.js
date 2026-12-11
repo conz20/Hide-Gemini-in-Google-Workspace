@@ -3,7 +3,7 @@
 
   const LABEL_ATTRIBUTES = Object.freeze([
     "aria-label", "title", "data-tooltip", "data-original-title", "data-tooltip-text",
-    "data-tooltip-content", "data-tooltip-label", "data-title", "data-label"
+    "data-tooltip-content", "data-tooltip-label", "data-title", "data-label", "aria-description"
   ]);
   const REFERENCE_LABEL_ATTRIBUTES = Object.freeze(["aria-labelledby", "aria-describedby"]);
   const PANEL_HEADING_PATTERNS = Object.freeze([
