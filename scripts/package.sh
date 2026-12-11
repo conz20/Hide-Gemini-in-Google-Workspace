@@ -29,7 +29,7 @@ for required in manifest.json popup.html popup.js options.html options.css src/s
   grep -Fx "$required" "$ARCHIVE_CONTENTS_FILE" >/dev/null || { echo "Package is missing $required" >&2; exit 1; }
 done
 
-if unzip -Z1 "$ARCHIVE" | grep -Eq "(^|/)(tests|scripts|node_modules|\.github)/|^README\.md$"; then
+if grep -E "(^|/)(tests|scripts|node_modules|\.github)/|^README\.md$" "$ARCHIVE_CONTENTS_FILE" >/dev/null; then
   echo "The release package contains development-only files." >&2
   exit 1
 fi
