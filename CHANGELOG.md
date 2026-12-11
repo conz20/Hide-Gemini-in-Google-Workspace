@@ -2,14 +2,17 @@
 
 ## Unreleased - Broad Google AI controls and feature settings
 
-- Expanded the popup from the original 12 controls to 72 individually configurable feature switches grouped by Google product.
+- Expanded the popup from the original 12 controls to 84 individually configurable feature switches grouped by Google product.
 - Added 46 independent Google service switches, a master **Hide all AI** switch, and an **Other clearly labelled AI controls** catch-all switch.
-- Added coverage for AI Inbox, Gmail Live and voice features, Drive AI Overviews and audio overviews, Docs audio and Google Pics, Sheets AI function/columns/Fill/Canvas/analysis, Slides image and video generation, Meet speech translation, Chat, Keep and Forms.
+- Added coverage for Gmail Help me schedule, Drive Catch me up and Organize my files, Docs personalized documents and summaries, Sheets generated insights, Slides generated and edited slides, Meet backgrounds/Studio effects/adaptive audio, Chat answers/summaries/files/translation and Forms question generation/response summaries.
 - Added Google Maps Ask Maps and Gemini navigation, Google Photos Ask Photos and AI creation/editing, YouTube AI dubbing, Google Vids AI video/voice/image features, and Google Labs.
 - Added Google Voice AI call notes and Gemini-built automation flows in Workspace Studio.
 - Added Google Colab's AI chat, code help, autocompletion and Data Science Agent controls, plus a separate CC household-agent web-page switch.
-- Added individual hiding for Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop.
-- Added dedicated page hiding for Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal, Jules, Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop with individual switches to reveal each site again.
+- Added individual hiding for Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Literature Insights, Hypothesis Generation, Computational Discovery and Stitch Loop.
+- Added dedicated page hiding for Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal, Jules, Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Google Labs Science tools and Stitch Loop with individual switches to reveal each site again.
+- Removed Mixboard from the catalogue after its announced shutdown on September 28, 2026.
+- Documented the browser-level AI controls that must be switched off separately in Chrome Settings; a normal extension cannot change Chrome's own toolbar or on-device AI settings.
+- Documented that Ask Photos is currently unavailable on the web, so its native mobile feature cannot be hidden by this desktop extension.
 - Added Jules as a legacy AI app target. Google has announced its wind-down for December 31, 2026.
 - Preserved ordinary Calendar invitation titles and RSVP actions while targeting explicitly labelled Calendar AI controls.
 - Added exact host permissions for the additional Google AI products rather than broad all-site access.
