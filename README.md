@@ -164,7 +164,7 @@ The planned release is one Chromium Manifest V3 extension package, with one Goog
 | [Opera One](https://www.opera.com/download) | Chrome Web Store; follow the current **Add to Opera** installation flow ([Opera guidance](https://help.opera.com/en/latest/customization/)) | Yes | Yes | Yes |
 | [Opera GX](https://www.opera.com/gx/linux) | Chrome Web Store; follow the current **Add to Opera** installation flow ([Opera guidance](https://help.opera.com/en/latest/customization/)) | Yes | Yes | Yes |
 
-Yes means the browser vendor provides a desktop version for that operating system. The GitHub Actions matrix separately checks the Linux vendor build of each of the six browsers; live Google-page checks and post-publication Chrome Web Store installation checks remain outstanding.
+Yes means the browser vendor provides a desktop version for that operating system. The GitHub Actions matrix checks the Linux vendor builds of Edge, Brave, Vivaldi, Opera One and Opera GX, plus Google's official Chrome for Testing build on the stable Chrome engine. Live Google-page checks and post-publication installation from the Chrome Web Store in retail Chrome remain outstanding.
 
 **Compatibility notes:** Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX are the six named targets for the planned 1.4.0 Chromium release. Arc and standalone Chromium builds are not targets. Firefox, Safari and other non-Chromium families are reserved for separate future extension projects, not this 1.4.0 release. A browser's ability to install Chrome Web Store extensions does not prove that this extension itself works correctly there.
 
