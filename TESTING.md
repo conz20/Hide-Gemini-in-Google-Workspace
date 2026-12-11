@@ -8,7 +8,7 @@ Run:
 npm test
 ```
 
-The suite covers the 50 popup feature switches, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
+The suite covers the 54 popup feature switches, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
 
 ## Popup and preference checks
 
@@ -36,7 +36,7 @@ On each product, confirm the listed AI features are hidden when their switches a
 - Maps and Photos: Ask Maps, Gemini navigation, Ask Photos and AI photo/video tools.
 - Calendar, Ads, Cloud, Developers and Analytics: AI scheduling, generated ad assets, Cloud Assist, Code Assist, AI summaries and Ask Advisor.
 - Vids: AI video, voiceover, avatar, image, music and background tools.
-- Standalone AI websites: Gemini, NotebookLM, Google AI Studio and Google Labs should display the extension's hidden-page notice until their individual switch is turned off.
+- Standalone AI websites: Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal and Jules should display the extension's hidden-page notice until their individual switch is turned off.
 
 Also confirm that ordinary page content, normal navigation, ordinary Search/Write/Reply/Create actions, email content and Calendar invitations/RSVP actions remain available.
 
