@@ -103,15 +103,50 @@ const GROUPS = [
 ];
 
 const KEY = "hideGeminiSettings";
+const SERVICE_LIST = [
+  ["search", "Google Search", "Control all AI hiding on Search."],
+  ["gmail", "Gmail", "Control all AI hiding in Gmail."],
+  ["drive", "Google Drive", "Control all AI hiding in Drive."],
+  ["docs", "Google Docs", "Control all AI hiding in Docs."],
+  ["sheets", "Google Sheets", "Control all AI hiding in Sheets."],
+  ["slides", "Google Slides", "Control all AI hiding in Slides."],
+  ["calendar", "Google Calendar", "Control all AI hiding in Calendar."],
+  ["meet", "Google Meet", "Control all AI hiding in Meet."],
+  ["chat", "Google Chat", "Control all AI hiding in Chat."],
+  ["keep", "Google Keep", "Control all AI hiding in Keep."],
+  ["sites", "Google Sites", "Control all AI hiding in Sites."],
+  ["forms", "Google Forms", "Control all AI hiding in Forms."],
+  ["youtube", "YouTube", "Control all AI hiding on YouTube."],
+  ["youtubeStudio", "YouTube Studio", "Control all AI hiding in YouTube Studio."],
+  ["maps", "Google Maps", "Control all AI hiding in Maps."],
+  ["photos", "Google Photos", "Control all AI hiding in Photos."],
+  ["ads", "Google Ads", "Control all AI hiding in Ads."],
+  ["cloud", "Google Cloud Console", "Control all AI hiding in Cloud Console."],
+  ["developers", "Google Developers", "Control all AI hiding on Google Developers."],
+  ["analytics", "Google Analytics", "Control all AI hiding in Analytics."],
+  ["vids", "Google Vids", "Control all AI hiding in Vids."],
+  ["geminiApp", "Gemini", "Hide or show the Gemini app."],
+  ["notebooklmApp", "NotebookLM", "Hide or show NotebookLM."],
+  ["aiStudioApp", "Google AI Studio", "Hide or show Google AI Studio."],
+  ["labsApp", "Google Labs", "Hide or show the Google Labs experiments page."],
+  ["pomelliApp", "Pomelli", "Hide or show Pomelli."],
+  ["stitchApp", "Stitch", "Hide or show Stitch."],
+  ["opalApp", "Opal", "Hide or show Opal."],
+  ["julesApp", "Jules (legacy)", "Hide or show Jules while the legacy service winds down."]
+];
+
+
 const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
-const defaults = () => ({ features: Object.fromEntries(featureIds.map((id) => [id, true])) });
+const serviceIds = SERVICE_LIST.map(([id]) => id);
+const defaults = () => ({ features: Object.fromEntries(featureIds.map((id) => [id, true])), services: Object.fromEntries(serviceIds.map((id) => [id, true])) });
 const master = document.getElementById("master");
-const list = document.getElementById("services");
+const serviceList = document.getElementById("services");
+const list = document.getElementById("features");
 const status = document.getElementById("status");
 let settings = defaults();
 
 function allHidden() {
-  return featureIds.every((id) => settings.features[id] !== false);
+  return featureIds.every((id) => settings.features[id] !== false) && serviceIds.every((id) => settings.services[id] !== false);
 }
 function render() {
   master.checked = allHidden();
