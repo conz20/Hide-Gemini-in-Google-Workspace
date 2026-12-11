@@ -41,7 +41,7 @@ The automated matrix uses GitHub-hosted Ubuntu runners. It tests the packaged ex
 - [ ] Perform real Google-page checks in all six target browsers, recording browser version, operating system and installation method.
 - [ ] After Chrome Web Store publication, separately test installation and updates from the live listing in retail Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
 
-**Current CI blocker:** Recent workflow runs complete within a few seconds with every job showing `runner_id: 0`, an empty runner name and no steps. No tests have run in those attempts. The owner must restore GitHub-hosted Actions runner availability for this private repository and rerun the workflow. Do not replace this requirement with an unapproved self-hosted runner or report the tests as passed.
+**Current CI blocker (12 December 2026):** The latest run for PR head `0d44c44c9c3cd7ce9d31cf724d8cc7df2678caac` is [run #415](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48897355125). All seven jobs completed as failures and GitHub returned an empty step list for every job. This means the jobs never started; it is not a test failure and it is not a passing test result. Earlier attempts show the same runner-allocation symptom (`runner_id: 0`). Do not keep rerunning while this persists. The owner must restore GitHub-hosted Actions runner availability for this private repository and rerun the workflow. Do not replace this requirement with an unapproved self-hosted runner or report the tests as passed.
 
 ## Store images and listing
 
