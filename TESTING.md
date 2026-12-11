@@ -52,7 +52,7 @@ Also confirm that ordinary page content, normal navigation, ordinary Search/Writ
 
 ## Automated Chromium browser smoke test
 
-GitHub Actions installs a pinned Playwright version and a Playwright-managed Chromium build on an Ubuntu runner. The smoke test loads the extension unpacked, verifies the popup and options page, checks the 48 service and 88 feature switches, and tests a labelled Gmail AI control being hidden and revealed by its feature and service switches. The Gmail page is a local test fixture; this does not claim that the live Google interface was manually verified.
+GitHub Actions installs a pinned Playwright version and a Playwright-managed Chromium build on an Ubuntu runner. The smoke test loads the extension unpacked, verifies the popup and options page, checks all 48 service and 88 feature switches, and exercises a local Gmail fixture containing a labelled AI control, an icon-only tooltip control, an `aria-labelledby` AI control, a heading-led AI Overview card, an ordinary Save button with a Gemini tooltip, an ordinary article about Gemini, and a control whose accessible label changes after page load. It checks that AI controls are hidden, ordinary controls stay visible, dynamic labels are rechecked, and feature/service switches reveal the relevant controls. The fixture is synthetic; it does not sign in to Google or prove that current live Google interfaces are fully covered.
 
 To run it on a supported Linux or Windows development machine with Playwright installed:
 
