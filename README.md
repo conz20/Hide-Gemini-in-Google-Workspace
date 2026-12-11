@@ -1,6 +1,6 @@
 # Hide Gemini in Google Workspace
 
-A free Manifest V3 browser extension that hides Google’s visible AI controls and AI-generated interface panels. It is built for Google Chrome, with one shared Chromium-based codebase intended for Microsoft Edge, Brave, Vivaldi, Opera and Opera GX where supported.
+A free Manifest V3 browser extension that hides Google’s visible AI controls and AI-generated interface panels. The planned 1.4.0 release targets six desktop Chromium browsers: Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX. Firefox installation notes apply only to the separate 0.1.0 build currently on `main`.
 
 The only planned store listing is the **Google Chrome Web Store**. No separate extension-store listings are planned. See [STORE_LISTING.md](STORE_LISTING.md) for the prepared listing draft.
 
