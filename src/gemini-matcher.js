@@ -217,7 +217,7 @@
     if (host === "colab.research.google.com") return "colab";
     if (host === "voice.google.com") return "voice";
     if (host === "studio.firebase.google.com") return "firebaseStudioApp";
-    if (host === "shopping.google.com") return "search";
+    if (host === "shopping.google.com") return "shopping";
     if (host === "studio.workspace.google.com") return "workspaceStudio";
     if (host === "sites.google.com") return "sites";
     if (host === "maps.google.com") return "maps";
@@ -250,7 +250,7 @@
       if (path.startsWith("/cc")) return "ccApp";
       return "pomelliApp";
     }
-    if (/^google\.[a-z.]+$/.test(host)) return "search";
+    if (/^google\.[a-z.]+$/.test(host)) return path.startsWith("/shopping") ? "shopping" : "search";
     if (host === "youtube.com" || host.endsWith(".youtube.com")) return host === "studio.youtube.com" ? "youtubeStudio" : "youtube";
     if (host === "ads.google.com") return "ads";
     if (host === "console.cloud.google.com") return "cloud";
@@ -260,7 +260,7 @@
   }
   function patternsForService(service) {
     const map = {
-      search: SEARCH_PATTERNS, gmail: GMAIL_PATTERNS, drive: DRIVE_PATTERNS,
+      search: SEARCH_PATTERNS, shopping: SEARCH_PATTERNS, gmail: GMAIL_PATTERNS, drive: DRIVE_PATTERNS,
       docs: DOCS_PATTERNS, sheets: SHEETS_PATTERNS, slides: SLIDES_PATTERNS,
       meet: MEET_PATTERNS, chat: CHAT_PATTERNS, keep: KEEP_PATTERNS,
       forms: FORMS_PATTERNS, maps: MAPS_PATTERNS, photos: PHOTOS_PATTERNS,
@@ -294,7 +294,7 @@
     const role = String(readAttribute(element, "role") || "").toLowerCase();
     const text = elementText(element);
 
-    if (service === "search") {
+    if (service === "search" || service === "shopping") {
       if (/Try\s+it\s+on|Virtual\s+try[- ]?on/i.test(text)) return "shoppingTryOn";
       if (/AI\s+Mode/i.test(text)) return "aimode";
       if (/AI\s+Overview|AI[-\s]+answer|AI[-\s]+response/i.test(text)) return "overview";
