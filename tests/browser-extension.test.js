@@ -10,7 +10,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
   skip: process.env.RUN_BROWSER_E2E !== "1"
 }, async () => {
   const { chromium } = require("playwright");
-  const extensionPath = path.resolve(__dirname, "..");
+  const extensionPath = path.resolve(process.env.EXTENSION_PATH || path.resolve(__dirname, ".."));
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "hide-gemini-browser-"));
   const executablePath = process.env.BROWSER_EXECUTABLE_PATH || undefined;
   const browserLabel = process.env.BROWSER_LABEL || (executablePath ? path.basename(executablePath) : "Playwright Chromium");
