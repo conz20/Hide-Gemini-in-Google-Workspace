@@ -47,7 +47,7 @@
     /\bWhat(?:'|’)s\s+this\s+email\s+about\??/i, /\bHelp\s+me\s+write\b/i,
     /\bProofread\b/i, /\bRefine\b/i, /\bAI[-\s]+(?:editing|writing)\b/i,
     /\bSuggested\s+repl(?:y|ies)\b/i, /\bSuggest\s+a\s+reply\b/i,
-    /^\s*Studio\s*$/i,
+    /\bAutomate\b/i, /\bWorkspace\s+Studio\b/i, /^\s*Studio\s*$/i,
     /\bGmail\s+Live\b/i, /\bTalk\s+to\s+(?:Gmail|your\s+inbox)\b/i,
     /\bVoice\s+in\s+Gmail\b/i, ...PROMOTION_PATTERNS
   ]);
