@@ -147,11 +147,17 @@ jobs:
           STORE_SCREENSHOT_DIR: dist/store-screenshots
         run: dbus-run-session -- xvfb-run -a node --test tests/browser-extension.test.js
 
-      - name: Upload genuine Chrome Web Store settings screenshots
+      - name: Render the required Chrome Web Store promotional image
+        if: matrix.browser.id == 'chrome'
+        run: node scripts/capture-store-assets.js
+
+      - name: Upload Chrome Web Store listing assets
         if: matrix.browser.id == 'chrome'
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: chrome-web-store-settings-screenshots
-          path: dist/store-screenshots/*.png
+          name: chrome-web-store-listing-assets
+          path: |
+            dist/store-screenshots/*.png
+            dist/store-assets/*.png
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
