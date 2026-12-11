@@ -15,20 +15,6 @@ function extensionIdFromUnpackedPath(extensionPath) {
   );
 }
 
-async function installThroughExtensionsPage(context, extensionPath, extensionsPageUrl) {
-  const extensionsPage = await context.newPage();
-  await extensionsPage.goto(extensionsPageUrl, { waitUntil: "domcontentloaded" });
-  await extensionsPage.getByLabel("Developer mode").click();
-  const loadUnpackedButton = extensionsPage.getByRole("button", { name: "Load unpacked" });
-  await loadUnpackedButton.waitFor({ state: "visible" });
-  const chooserPromise = extensionsPage.waitForEvent("filechooser", { timeout: 10000 });
-  await loadUnpackedButton.click();
-  const chooser = await chooserPromise;
-  await chooser.element().then((input) => input.setInputFiles(extensionPath));
-  await extensionsPage.getByText("Hide Gemini in Google Workspace", { exact: true }).waitFor({ timeout: 15000 });
-  await extensionsPage.close();
-}
-
 async function launchVivaldiWithCdp(chromium, executablePath, userDataDir, extensionPath) {
   fs.mkdirSync(userDataDir, { recursive: true });
   const browserProcess = spawn(executablePath, [
@@ -111,21 +97,13 @@ test("loads the extension in the selected Chromium-based browser and verifies li
           "--disable-dev-shm-usage",
           "--no-first-run",
           "--no-default-browser-check",
-          ...(["chrome", "edge"].includes(process.env.BROWSER_ID) ? [] : [
-            "--disable-extensions-except=" + extensionPath,
-            "--load-extension=" + extensionPath
-          ])
+          "--disable-extensions-except=" + extensionPath,
+          "--load-extension=" + extensionPath
         ]
       });
       browser = context.browser();
     }
     console.log("[browser-test] " + browserLabel + " " + (browser ? browser.version() : "version unavailable"));
-
-    if (process.env.BROWSER_ID === "chrome") {
-      await installThroughExtensionsPage(context, extensionPath, "chrome://extensions");
-    } else if (process.env.BROWSER_ID === "edge") {
-      await installThroughExtensionsPage(context, extensionPath, "edge://extensions");
-    }
 
     const extensionId = extensionIdFromUnpackedPath(extensionPath);
 
