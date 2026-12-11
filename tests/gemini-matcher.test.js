@@ -336,3 +336,20 @@ test("Google Voice and Workspace Studio features each have their own switches", 
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Describe a task for Gemini" }), on("studio.workspace.google.com"), { features: { workspaceStudioAI: true } }), true);
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Describe a task for Gemini" }), on("studio.workspace.google.com"), { features: { workspaceStudioAI: false } }), false);
 });
+
+
+test("hides current AI-powered Google Labs experiments individually", () => {
+  for (const [host, path, feature] of [
+    ["labs.google", "/pillowfort", "pillowfortApp"],
+    ["labs.google", "/tabletop", "tabletopApp"],
+    ["labs.google", "/disco", "discoApp"],
+    ["labs.google", "/playground", "playgroundApp"],
+    ["labs.google", "/playwithputty", "puttyApp"],
+    ["labs.google", "/science", "coScientistApp"],
+    ["stitch.google", "/loop/waitlist", "stitchLoopApp"]
+  ]) {
+    const context = { hostname: host, pathname: path };
+    assert.equal(matcher.shouldHidePage(context, { features: {} }), true, feature);
+    assert.equal(matcher.shouldHidePage(context, { features: { [feature]: false } }), false, feature);
+  }
+});
