@@ -1,6 +1,6 @@
 # Hide Gemini in Google Workspace
 
-A free Manifest V3 browser extension that hides Google’s visible AI controls and AI-generated interface panels. The planned 1.4.0 release targets six desktop Chromium browsers: Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX. Firefox installation notes apply only to the separate 0.1.0 build currently on `main`.
+A free Manifest V3 browser extension that hides Google’s visible AI controls and AI-generated interface panels. The 1.4.0 release is being prepared for one Google Chrome Web Store listing and six desktop Chromium browsers: Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX. Other browser families are reserved for separate future extension projects.
 
 The only planned store listing is the **Google Chrome Web Store**. No separate extension-store listings are planned. See [STORE_LISTING.md](STORE_LISTING.md) for the prepared listing draft.
 
@@ -149,18 +149,7 @@ For Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX:
 4. Select **Load unpacked**.
 5. Choose the repository folder containing `manifest.json`.
 
-Opera One and Opera GX may require Opera's official **Install Chrome Extensions** add-on to install items from the Chrome Web Store. Local unpacked testing uses the browser's extensions management page.
-
-### Firefox (current 0.1.0 main-branch build only)
-
-These temporary-install steps apply only to the older 0.1.0 code on `main`. Firefox is not part of the planned 1.4.0 Chromium / Chrome Web Store release.
-
-1. Download or clone this repository.
-2. Open `about:debugging#/runtime/this-firefox`.
-3. Select **Load Temporary Add-on**.
-4. Choose this repository's `manifest.json` file.
-
-A temporary Firefox add-on is removed when Firefox restarts. Public Firefox distribution requires a signed add-on.
+For Opera One and Opera GX, follow the current steps shown by Opera. Opera's official help currently describes installing the **Install Chrome extensions** add-on from Opera's add-ons store before selecting **Add to Opera** on the Chrome Web Store. The exact flow can change between browser versions; use a helper only when Opera's current instructions require it. Local unpacked testing uses the browser's extensions management page.
 
 ## Supported desktop browsers and operating systems
 
@@ -181,7 +170,22 @@ Yes means the browser vendor provides a desktop version for that operating syste
 
 The Chrome Web Store is the only planned extension-store listing. Edge, Brave and Vivaldi each document Chrome Web Store installation. Opera's help page still describes the **Install Chrome Extensions** add-on, while Opera forum moderators have also explained that newer builds can install Chrome Web Store extensions directly. Follow the current **Add to Opera** prompt and install a helper add-on only when the current browser's own instructions require it ([Opera help](https://help.opera.com/en/latest/customization/), [Opera forum guidance](https://forums.opera.com/topic/72036/duplicated-install-chrome-extensions-is-no-longer-available-in-opera-extensions-store/2?lang=en-GB)). Opera GX is officially available on Linux as well as macOS and Windows ([Opera GX for Linux](https://www.opera.com/gx/linux), [Opera's Linux announcement](https://press.opera.com/2026/03/19/opera-gx-gaming-browser-lands-on-linux/)).
 
-Arc and standalone Chromium builds are not targets. Firefox is a separate browser family and is not included in this planned Chromium / Chrome Web Store release.
+Arc and standalone Chromium builds are not targets. Firefox, Safari and other non-Chromium browser families are not part of this release. They are reserved for separate future extension projects, with their own packages, testing and distribution.
+
+## Future separate browser projects (not part of 1.4.0)
+
+These browsers are recorded as possible **separate future extension projects or ports**. They are not targets for the current 1.4.0 release, are not included in its Chrome Web Store package, and are not being described as supported. Each future version would need its own compatible build, testing and distribution route.
+
+| Future browser project | macOS | Windows | Linux | Separate distribution route to investigate |
+|---|:---:|:---:|:---:|---|
+| [Mozilla Firefox](https://www.mozilla.org/firefox/) | Yes | Yes | Yes | Mozilla Add-ons or a separately signed Firefox package. |
+| [Apple Safari](https://www.apple.com/safari/) | Yes | No | No | Safari Web Extension packaged inside a macOS app; App Store or Developer ID-signed and notarized distribution. |
+| [Zen Browser](https://zen-browser.app/) | Yes | Yes | Yes | A separate Firefox-compatible WebExtension build through [Mozilla Add-ons](https://addons.mozilla.org/), followed by Zen-specific testing. |
+| [LibreWolf](https://librewolf.net/) | Yes | Yes | Yes | A separate Firefox-compatible add-on build; verify Mozilla Add-ons availability, signing and browser-specific restrictions. |
+| [Waterfox](https://www.waterfox.com/) | Yes | Yes | Yes | A separate Firefox WebExtension build through [Mozilla Add-ons](https://addons.mozilla.org/) or a trusted XPI package. |
+| [Floorp](https://floorp.app/) | Yes | Yes | Yes | A separate Firefox-family extension build; verify Mozilla Add-ons installation and API compatibility in Floorp. |
+
+The operating-system columns describe the browsers' desktop availability only. They do not promise that this extension works in those browsers. These projects will be considered after the Chrome Web Store release is complete.
 
 ## Privacy and permissions
 
@@ -214,18 +218,18 @@ The GitHub Actions workflow checks JavaScript syntax, runs the unit tests, packa
 
 ## Chrome Web Store release checklist
 
-Before the one Chrome Web Store listing is submitted, the project needs:
+Before the one Chrome Web Store listing is submitted, all of the following must be complete:
 
-1. The full set of feature switches and supported pages verified against current Google interfaces.
-2. Automated tests passing on the exact pull request head.
-3. Manual testing in Chrome and the other intended Chromium browsers recorded.
-4. Store icons, screenshots, listing text and support information prepared.
-5. The privacy declaration checked against the final code and permission list.
-6. A clean, reproducible extension package created by `npm run package` and verified by GitHub Actions.
-7. A final Chrome Web Store privacy and permission review, plus screenshots captured from a real supported browser session.
+1. Automated tests pass on the exact release commit and the reproducible package is built and verified by GitHub Actions.
+2. Manual testing is recorded separately for Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. Browser availability or the ability to install from the Chrome Web Store is not proof that this extension works correctly.
+3. The listing prominently explains that the extension locally processes the current supported page address and visible interface text to identify AI controls, and explains what is and is not transmitted.
+4. The Chrome Web Store Privacy practices declarations match the actual manifest, source code and PRIVACY.md, including the limited local use of website content and page-address information.
+5. The privacy policy is published at the linked public URL and the link is tested.
+6. At least one genuine screenshot from the real extension is captured at an accepted Chrome Web Store size (1280×800 or 640×400). More screenshots can be added, up to five. Do not use synthetic Google pages, mock-ups or fabricated testimonials as product screenshots.
+7. The 128×128 PNG store icon is present in the ZIP, the name, description, category, support details and permission justifications are checked, and the archive contains only required release files.
+8. The developer dashboard account, distribution settings and final listing details are completed by the account owner.
 
-A store listing or approval is not claimed until Google has reviewed and approved it.
-
+The extension has not been submitted to the Chrome Web Store. A store listing or approval is not claimed until Google has reviewed and approved it. See STORE_LISTING.md for the prepared listing copy and outstanding dashboard items.
 ## Project independence
 
 This is a standalone repository: [conz20/Hide-Gemini-in-Google-Workspace](https://github.com/conz20/Hide-Gemini-in-Google-Workspace). Its source, code, issues, branches, pull requests, release history, documentation, validation and maintenance remain here.
