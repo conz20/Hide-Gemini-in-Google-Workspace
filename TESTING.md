@@ -8,7 +8,7 @@ Run:
 npm test
 ```
 
-The suite covers the 84 popup feature switches, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
+The suite covers the 86 popup feature switches, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax.
 
 ## Popup and preference checks
 
@@ -34,16 +34,17 @@ On each product, confirm the listed AI features are hidden when their switches a
 - Meet: Ask Gemini, Take notes for me, meeting summaries, speech translation, translated captions, generated backgrounds, Studio effects and adaptive audio.
 - Chat, Keep and Forms: Ask Gemini, AI Overviews, answers, conversation/file summaries, translation, voice note, question generation and response summaries.
 - YouTube and Studio: Ask YouTube, AI summaries, dubbing, Ask Studio and AI titles/thumbnails.
-- Maps and Photos: Ask Maps, Gemini navigation, Ask Photos and AI photo/video tools.
+- Maps and Photos: Ask Maps, Gemini navigation and AI photo/video tools. Ask Photos itself is mobile-only and is not web-testable.
+- Shopping: Google AI virtual Try-on on shopping.google.com and Google Search /shopping routes.
 - Calendar, Ads, Cloud, Developers and Analytics: AI scheduling, generated ad assets, Cloud Assist, Code Assist, AI summaries and Ask Advisor.
 - Vids: AI video, voiceover, avatar, image, music and background tools.
 - Google Voice and Workspace Studio: AI call notes, Gemini-built flows and AI-powered steps.
 - Google Colab: Gemini chat, AI autocompletion, generated/explained code, error fixing and Data Science Agent.
 - CC: the CC household-agent web page.
 - Google Labs tools: Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Literature Insights, Hypothesis Generation, Computational Discovery and Stitch Loop.
-- Standalone AI websites: Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal, Jules, CC, Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop should display the extension's hidden-page notice until their individual switch is turned off.
+- Standalone AI websites: Gemini, NotebookLM, Google AI Studio, Google Labs, Firebase Studio (legacy), Pomelli, Stitch, Opal, Jules, CC, Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop should display the extension's hidden-page notice until their individual switch is turned off. Firebase Studio is scheduled to shut down on March 22, 2027; only existing workspaces remain usable.
 
-Also confirm that ordinary page content, normal navigation, ordinary Search/Write/Reply/Create actions, normal Colab notebook actions, email content and Calendar invitations/RSVP actions remain available. Ask Photos itself is currently unavailable on the web, so do not treat it as browser-tested.
+Also confirm that ordinary page content, normal navigation, ordinary Search/Write/Reply/Create actions, normal Colab notebook actions, email content and Calendar invitations/RSVP actions remain available. Ask Photos and Translate AI conversation practice are mobile-only and cannot be browser-tested here. Mixboard is shut down and is no longer in the active feature catalogue.
 
 ## Search host checks
 
