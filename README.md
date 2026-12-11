@@ -67,11 +67,11 @@ Mixboard is not included because Google took it offline on September 28, 2026. G
 
 ## How detection works
 
-The extension checks accessible labels, titles, tooltips and text on interactive controls. It also checks the headings of labelled AI panels. It watches for controls added or changed after the page loads.
+The detector checks accessible names and visible text on interactive controls. It reads direct ARIA labels, text connected through `aria-labelledby` and `aria-describedby`, and common tooltip attributes used by Google interfaces. Tooltip and title text are fallback sources for icon-only controls; they do not override an ordinary accessible name such as **Save** or **Reply**. It also recognises common AI answer-panel headings when they appear in an ARIA-labelled container or at the start of a plain section/article. The extension watches for relevant label, tooltip, text and page changes after the page loads.
 
-It aims to hide **visible AI features**, not ordinary actions. For example, a normal Search, Write, Reply or Create button is not hidden just because it uses one of those words. A button labelled AI or Gemini is treated as AI-related. Ordinary Calendar invitations and RSVP controls are protected; a meeting whose title merely mentions Gemini is not treated as an AI control.
+It aims to hide **visible AI features**, not ordinary actions. For example, a normal Search, Write, Reply, Save or Create button is not hidden just because it uses one of those words or has an unrelated Gemini tooltip. An exact AI/Gemini control label or a label naming a recognised AI feature is hidden. An incidental mention such as **Read about Gemini** is not enough by itself. Ordinary Calendar invitations and RSVP actions remain protected.
 
-Google changes page layouts and names frequently. The catch-all AI switch helps cover new labelled AI controls, but an unlabeled or unrecognisable interface may still get through.
+Google changes page layouts and names frequently. These improvements cover more common accessible-name and panel patterns, but they cannot identify a control whose interface exposes no useful label, heading, relationship or feature text. The catch-all AI switch remains a safety net rather than a guarantee.
 
 ## Supported Google websites
 
