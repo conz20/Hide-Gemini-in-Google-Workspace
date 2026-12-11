@@ -18,7 +18,7 @@
     /\bAI\b/i,
     /\bAI[-\s]*(?:powered|generated|assisted|driven|enabled|based|enhanced)\b/i,
     /\b(?:Ask|Chat|Talk|Work|Create|Generate|Write|Summari[sz]e)\s+(?:with\s+)?(?:Google\s+)?Gemini\b/i,
-    /\b(?:Gemini|AI)\s+(?:assistant|agent|panel|overview|summary|summar(?:y|ies)|mode|tools?|function|inbox|canvas|insights?|suggestions?|generation|creation|editing|dubbing|translation)\b/i
+    /\b(?:Gemini|AI)\s+(?:assistant|agent|panel|overview|summary|summar(?:y|ies)|mode|tools?|function|inbox|canvas|insights?|suggestions?|generation|creation|editing|dubbing|translation)\b/i,
     /\bAsk\s+(?:YouTube|Studio|Advis[eo]r)\b/i,
     /\bSide\s+Panel\s+Chat\b/i,
     /\bCode\s+Explain\b/i,
