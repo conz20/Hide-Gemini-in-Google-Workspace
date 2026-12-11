@@ -7,7 +7,7 @@ This repository is separate from every other project. Its source code, version n
 ## Current version and release status
 
 - **Repository version: `0.1.0`** — this is the version currently declared by both `manifest.json` and `package.json`.
-- **Settings work in progress:** a single scrollable popup now provides a master switch and individual Google-service switches. Preferences are saved locally in the browser. Fine-grained switches for each named AI feature are still being implemented; do not treat the current popup as the final feature-level settings design.
+- **Settings work in progress:** a single scrollable popup provides 12 individually configurable AI feature switches, grouped by Google service, plus a master switch. Preferences are saved with the browser's extension sync storage.
 - The README deliberately reports the version that the checked-in application actually uses. Do not describe this repository as version 1.4.0 until the implementation, manifest, package metadata, tests, and release files have all been brought into agreement.
 
 The current code is an early development build. It is **not yet verified as ready for Chrome Web Store publication**. The only planned store listing is the Google Chrome Web Store; other Chromium browsers use the same codebase where their compatibility and installation rules allow. Automated tests are available, but current browser-interface coverage still needs manual verification.
@@ -64,7 +64,7 @@ The current `manifest.json` grants page access to these Google hosts:
 
 The manifest includes every domain currently published by Google at [google.com/supported_domains](https://www.google.com/supported_domains), with both the apex and `www` hostname forms. For each domain, access is restricted to the Search homepage, `/search` routes and `/ai` routes; it does not grant access to every page on those domains. Google has announced that it is redirecting country-code Search domains to `google.com`, but legacy and still-listed regional addresses are included for coverage. This list follows Google's published list and may need updating if Google adds domains. Unrelated websites and Google account sign-in pages are not added.
 
-The popup is a single page opened from the browser toolbar. It has no separate options page. The current master and service switches are an implementation step; individual named feature switches remain unfinished.
+The popup is a single page opened from the browser toolbar. It has no separate options page. Its 12 switches cover the Gemini panel, Ask Gemini button, Docs bottom bar, Refine, menu entries, Listen to this tab, Slides side-rail AI tools, Drive chip and context-menu entries, Gmail Help me write, Search AI Overview and Search AI Mode.
 
 ## Install for local testing
 
@@ -87,7 +87,7 @@ A temporary Firefox add-on is removed when Firefox restarts. Public Firefox dist
 
 ## Privacy and permissions
 
-The manifest requests only the browser's `storage` permission so the popup can save preferences locally. It uses `chrome.storage.local`; preferences stay in that browser profile and are not synced or transmitted. The extension has no background worker and does not use account access, analytics, telemetry, advertising, crash reporting, remote AI, external network requests, or remotely hosted code.
+The manifest requests only the browser's `storage` permission so the popup can save preferences using `chrome.storage.sync`. The browser manages preference sync; the extension itself does not transmit data to a project server or third party. The extension has no background worker and does not use account access, analytics, telemetry, advertising, crash reporting, remote AI, external network requests, or remotely hosted code.
 
 Page access is limited to the Google host patterns listed in `manifest.json`. The extension examines interface-control labels and text in the current page to identify matching controls. It does not need or intentionally collect the contents of emails, documents, chats, calendars, or files.
 
@@ -110,7 +110,7 @@ Additional manual browser checks are documented in [TESTING.md](TESTING.md). Con
 - Google can change its interface, labels, tooltips, and page structure at any time.
 - A control whose accessible label, tooltip, title, or interactive text does not include a recognised feature name may not be detected. AI panels are hidden only when their semantic container or accessible name exposes a supported heading; unlabelled or differently structured AI answer panels may remain visible.
 - Broad text matching can hide a control whose label contains “Gemini” even if that particular control is not an AI action; selectors and behaviour need ongoing review.
-- The current popup has a master switch and per-service switches. Individual controls within each service are not yet independently configurable; that is still being implemented.
+- The 12 switches target the named controls described above. Google can change labels and layouts, so individual selectors still need ongoing verification in current browser versions.
 - Automated tests cannot prove that every current Google interface variant is correctly handled. Chrome and Firefox manual testing is required.
 - Hiding a page control does not disable Gemini in a Google account, change Google's services, or alter data stored by Google.
 
@@ -118,7 +118,7 @@ Additional manual browser checks are documented in [TESTING.md](TESTING.md). Con
 
 Before submitting to the Google Chrome Web Store, the project needs:
 
-1. Every planned feature-level switch implemented and reflected consistently in the source code and popup.
+1. The 12 planned feature-level switches verified in the current Google interfaces and reflected consistently in the source code and popup.
 2. The version in `manifest.json`, `package.json`, documentation, and release notes aligned.
 3. Automated checks passing and current Chrome and Firefox manual testing recorded.
 4. Store-ready extension icons, screenshots, descriptions, support details, and a privacy disclosure that matches the actual code.
