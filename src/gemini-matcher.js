@@ -27,7 +27,7 @@
 
   const GMAIL_PATTERNS = Object.freeze([
     /\bAI\s+Inbox\b/i,
-    /\b(?:email|conversation|thread)\s+summar(?:y|ies)\b/i,
+    /\b(?:email|conversation|thread|search)\s+summar(?:y|ies)\b/i,
     /\bAI\s+Overview\b/i,
     /\bSummari[sz]e\s+(?:this\s+)?(?:email|thread|conversation|message)\b/i,
     /\bWhat(?:'|’)s\s+this\s+email\s+about\??/i,
@@ -63,6 +63,7 @@
     /\bAI[-\s]+(?:editing|writing|search|prompt)\s+suggestions?\b/i,
     /\bFloating\s+AI\s+prompts?\b/i,
     /\bAI\s+summar(?:y|ies)\b/i,
+    /\bAI\s+columns?\b/i,
     /\bListen\s+to\s+this\s+tab\b/i,
     /^\s*Upgrade(?:\s+now)?\s*$/i,
     /\b(?:Upgrade\s+to|Explore)\s+(?:Google\s+Workspace|Google\s+AI|Gemini)\b/i
@@ -73,13 +74,15 @@
     /\b(?:Generate|Create)\s+(?:an?\s+)?(?:AI\s+)?images?\b/i,
     /\bAI\s+image\s+generation\b/i,
     /\b(?:Generate|Create)\s+(?:an?\s+)?(?:AI\s+)?tables?\s+(?:with|using)\s+(?:AI|Gemini)\b/i,
-    /\bAI\s+tables?\b/i
+    /\bAI\s+tables?\b/i,
+    /\b(?:Generate|Create)\s+(?:AI\s+)?columns?\s+(?:with|using)\s+(?:AI|Gemini)\b/i
   ]);
 
   const SHEETS_PATTERNS = Object.freeze([
     ...DOCS_COMMON_PATTERNS,
     /\bCanvas\b/i,
     /\bAI\s+tables?\b/i,
+    /\bAI\s+columns?\b/i,
     /\bAI\s+analysis\b/i,
     /\bAnalysis\s+suggestions?\b/i,
     /\bAnaly[sz]e\s+(?:this\s+)?(?:spreadsheet|sheet|data)\s+with\s+AI\b/i,
@@ -218,7 +221,7 @@
       return [/^\s*(?:AI\s+Overview|AI[-\s]+answer|AI[-\s]+response|AI[-\s]+generated\s+answer)\b/i];
     }
     if (hostname === "mail.google.com") {
-      return [/^\s*(?:AI\s+Inbox|AI\s+Overview|Email\s+summary|Conversation\s+summary)\b/i];
+      return [/^\s*(?:AI\s+Inbox|AI\s+Overview|Email\s+summary|Conversation\s+summary|Search\s+summary)\b/i];
     }
     if (hostname === "drive.google.com") {
       return [/^\s*(?:AI\s+Overview|Audio\s+Overview|File\s+summary|Folder\s+summary|AI\s+search)\b/i];
