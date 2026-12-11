@@ -13,12 +13,13 @@ The suite covers the 54 popup feature switches, service-aware detection, shared 
 ## Popup and preference checks
 
 1. Open the extension popup from the browser toolbar.
-2. Confirm there is one scrollable page with **Hide all AI** and the individual feature switches.
-3. Confirm the switches are grouped by Google product.
-4. Turn one feature off and confirm only that AI feature becomes visible. Other switches should continue hiding their own features.
-5. Turn on **Other clearly labelled AI controls** and confirm a newly labelled test control such as **AI-powered helper** is hidden. Turn that switch off and confirm the test control is visible.
-6. Close and reopen the popup. Confirm the choices are retained.
-7. Turn **Hide all AI** off, then on again. Confirm all switches move with the master setting.
+2. Confirm there is one scrollable page with **Hide all AI**, a Google services section and an Individual AI features section.
+3. Confirm the Google services section has one switch for each supported Google product, and the individual feature switches are grouped by product.
+4. Turn one service off and confirm all AI features on that service become visible. Turn it back on; its individual feature choices should still be remembered.
+5. Turn one individual feature off and confirm only that AI feature becomes visible. Other switches should continue hiding their own features.
+6. Turn on **Other clearly labelled AI controls** and confirm a newly labelled test control such as **AI-powered helper** is hidden. Turn that switch off and confirm the test control is visible.
+7. Close and reopen the popup. Confirm the choices are retained.
+8. Turn **Hide all AI** off, then on again. Confirm all service and feature switches move with the master setting.
 
 ## Google product checks
 
