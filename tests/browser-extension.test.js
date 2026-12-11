@@ -80,6 +80,16 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.ok(await groupToggles.count() >= 20, "Every feature category should have a labelled dropdown group.");
     assert.equal(await groupToggles.first().locator("svg.group-icon").count(), 1);
     assert.ok(await groupToggles.first().getAttribute("aria-controls"));
+    const firstPopupGroup = groupToggles.first();
+    const firstPopupGroupId = await firstPopupGroup.getAttribute("id");
+    assert.ok(firstPopupGroupId);
+    const firstPopupContent = popup.locator("#" + await firstPopupGroup.getAttribute("aria-controls"));
+    assert.equal(await firstPopupContent.getAttribute("role"), "group");
+    assert.equal(await firstPopupContent.getAttribute("aria-labelledby"), firstPopupGroupId);
+    await firstPopupGroup.press("Enter");
+    assert.equal(await firstPopupGroup.getAttribute("aria-expanded"), "false");
+    await firstPopupGroup.press("Space");
+    assert.equal(await firstPopupGroup.getAttribute("aria-expanded"), "true");
     await groupToggles.first().click();
     assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "false");
     await groupToggles.first().click();
