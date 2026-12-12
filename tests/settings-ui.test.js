@@ -124,6 +124,7 @@ test("the master Hide all switch includes every service and every individual fea
   assert.match(script, /masterLabel\.textContent = "Hide all"/);
 });
 
+// Regression guard for the full-settings layout visible in the actual store screenshot.
 test("individual feature labels and descriptions stack as separate readable lines", () => {
   const featureCopyRule = popupStyles.match(/\.product-options-content \.feature-copy\{([^}]*)\}/);
   assert.ok(featureCopyRule, "Feature rows need a dedicated layout rule.");
