@@ -6,6 +6,8 @@ The 1.4.0 implementation was merged into `main` through [pull request #5](https:
 
 The final original-palette correction was merged through [PR #18](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/18). The exact PR source commit passed [validation run #669](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48954256982) before merge: all 7 jobs passed, including all six browser targets; `npm test` reported 110 entries, 108 passed, 0 failed and 2 skipped.
 
+The neutral-monogram replacement and refreshed promotional image are proposed in [PR #20](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/20). Its final source passed [validation run #676](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48957607962): all 7 jobs passed, including all six browser targets; `npm test` reported 111 entries, 109 passed, 0 failed and 2 skipped. The verified candidate package SHA-256 is `175e77c78d009d334c14cfa31e16fdcd676b4e0ed2bd382a8f4496cb847ce5b5`. The package and screenshots were downloaded and reviewed; the promo and UI badges are legible and use the original teal/warm-neutral identity. PR #20 remains unmerged at this checklist revision.
+
 ## Documentation and project policies
 
 - [x] README intentionally has no right-aligned **More** navigation dropdown. Core contributor, security, licensing and conduct guidance remains in its own root-level documents.
@@ -90,7 +92,7 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 - [x] The Chrome job captures two 360×600 popup previews (service list and expanded individual feature groups) and two 1280×800 screenshots of the full settings UI.
 - [x] The Chrome job captures an actual 360×600 toolbar-popup preview for review. It was generated and visually inspected in PR #10 run #598. This additional preview is not a Chrome Web Store listing screenshot.
 - [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #669, artifact ID `16608057219`).
-- [ ] Visually inspect the regenerated popup and full-settings screenshots and the 440×280 promotional PNG from the neutral-monogram PR validation run. Confirm the badges are legible at 360×600 and 1280×800. Uploading accepted listing screenshots to the Chrome Web Store dashboard remains an owner step.
+- [x] Visually inspect the regenerated popup and full-settings screenshots and the 440×280 promotional PNG from PR #20 validation run #676. Confirm the badges are legible at 360×600 and 1280×800 and that the promo uses the same neutral monograms and palette. Uploading accepted listing screenshots to the Chrome Web Store dashboard remains an owner step.
 - [x] Check the prepared listing draft against the verified 1.4.0 package; it accurately describes the 48 products/services, 89 individual feature switches, local processing and browser-test limits. Reconfirm the final dashboard preview against the uploaded ZIP before submission.
 
 ## Privacy and customer support links
