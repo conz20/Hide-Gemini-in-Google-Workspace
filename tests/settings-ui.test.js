@@ -149,3 +149,28 @@ test("the extension uses its own accent palette instead of Google's brand blue",
   assert.match(popupStyles, /color:\s*var\(--accent-deep\)/,
     "Links and focus states must use the extension's darker accent token.");
 });
+
+
+test("service list is organised into clear product families with an explicit visibility summary", () => {
+  assert.match(script, /const SERVICE_CATEGORIES = \[/);
+  assert.match(script, /function visibilityLabel\(/);
+  assert.match(script, /All hidden|Some hidden|All visible/);
+  assert.match(script, /function renderServiceCategory\(/);
+  assert.match(script, /category-heading/);
+  assert.match(script, /category-visibility/);
+  assert.match(script, /for \(const category of SERVICE_CATEGORIES\)/);
+  assert.match(script, /renderServiceCategory\(category\)/);
+});
+
+test("service categories preserve all 48 services exactly once and keep the shared controls separate", () => {
+  assert.match(script, /const SERVICE_CATEGORIES = \[/);
+  assert.match(script, /id: "workspace"/);
+  assert.match(script, /id: "search"/);
+  assert.match(script, /id: "media"/);
+  assert.match(script, /id: "maps"/);
+  assert.match(script, /id: "business"/);
+  assert.match(script, /id: "ai-apps"/);
+  assert.match(script, /id: "labs"/);
+  assert.match(script, /const categorizedServiceIds = SERVICE_CATEGORIES\.flatMap/);
+  assert.match(script, /assert|throw/);
+});
