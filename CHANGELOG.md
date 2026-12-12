@@ -68,7 +68,7 @@
 - Documented the limitation that an extension cannot alter Chrome's native toolbar or internal Settings UI.
 - Expanded automated tests for new product features, independent switches, dedicated AI pages and ordinary actions.
 
-The 1.4.0 implementation is merged into `main` through PR #5, with the final product-by-product settings layout completed in PR #13. The post-merge build passed all seven jobs in workflow run #662; `npm test` reported 108 tests, 106 passed, 0 failed and 2 skipped. The verified ZIP and listing assets are available as workflow artifacts, but the Chrome Web Store listing has not been submitted, approved or published. No public release tag has been created.
+The 1.4.0 implementation is merged into `main` through PR #5, with the final product-by-product settings layout completed in PR #13 and the feature-row readability correction merged in PR #15. The post-merge build passed all seven jobs in workflow run #662; `npm test` reported 109 test entries, 107 passed, 0 failed and 2 skipped. The verified ZIP and listing assets are available as workflow artifacts. The Chrome Web Store listing has not been submitted, approved or published. The current extension title and visual identity require owner review under Google's trademark and brand guidelines, as recorded in `GOOGLE_BRAND_ASSET_REVIEW.md`. No public release tag has been created.
 
 ## 0.1.0 - Initial independent implementation
 
