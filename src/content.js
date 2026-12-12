@@ -193,6 +193,9 @@
 
     for (const record of records) {
       if (record.type === "childList") {
+        // A referenced label can be replaced with textContent, which produces a childList
+        // mutation on the label element rather than a characterData mutation on its text node.
+        addLabelledCandidates(record.target, rootsToScan);
         for (const addedNode of record.addedNodes) {
           if (addedNode.nodeType === Node.ELEMENT_NODE) {
             rootsToScan.add(addedNode);

@@ -21,6 +21,20 @@ test("resolves changed label IDs with one targeted, deduplicated selector instea
   assert.equal((labelledCandidateLookup.match(/document\.querySelectorAll\(/g) || []).length, 1);
   assert.doesNotMatch(labelledCandidateLookup, /document\.querySelectorAll\("\[aria-labelledby\], \[aria-describedby\]"\)/);
 });
+
+const observerStart = contentScript.indexOf("const observer = new MutationObserver((records) => {");
+const observerEnd = contentScript.indexOf("\n  observer.observe", observerStart);
+assert.ok(observerStart >= 0 && observerEnd > observerStart, "Mutation observer must exist.");
+const observerCallback = contentScript.slice(observerStart, observerEnd);
+
+test("rechecks ARIA-referenced controls when a label element's child text is replaced", () => {
+  const childListStart = observerCallback.indexOf('if (record.type === "childList") {');
+  const attributesStart = observerCallback.indexOf('} else if (record.type === "attributes")', childListStart);
+  assert.ok(childListStart >= 0 && attributesStart > childListStart, "Child-list mutation handling must exist.");
+  const childListHandler = observerCallback.slice(childListStart, attributesStart);
+  assert.match(childListHandler, /addLabelledCandidates\\(record\\.target,\\s*rootsToScan\\)/);
+});
+
 test("deduplicates ancestor IDs and resolves matching ARIA references in one lookup", () => {
   const vm = require("node:vm");
   let queryCount = 0;
