@@ -20,6 +20,8 @@ Verified on **13 December 2026 (Australia/Sydney)**. The current implementation 
 - [ ] Perform real Google-page checks in all six target browsers, recording browser version, operating system and installation method. The automated matrix uses local synthetic page fixtures; it does not log into or test real Google accounts.
 - [ ] Confirm the written approval document covers the exact service marks, icons and public extension distribution. The repository records that the owner said approval exists, but the approval document has not been added to the repository or reviewed here.
 - [x] Set the extension title to **Workspace Service Controls**, a neutral name that does not contain Google trademarks.
+- [x] Update the popup and full settings page headings and browser titles to the neutral **Workspace Controls** short name.
+- [x] Add compatible-product wording and Google/YouTube trademark attribution to the store listing.
 - [ ] Review Google trademark wording in the store listing. Apply the required ™ symbols, compatibility wording and trademark attribution wherever needed.
 - [ ] Open the privacy and support URLs in a signed-out browser and confirm they work.
 - [ ] In the developer account, confirm 2-Step Verification, current contact information and support details.
