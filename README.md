@@ -18,9 +18,9 @@ This repository is completely independent. Its source code, issues, version hist
 - The repository is public, and `PRIVACY.md` and `SUPPORT.md` are hosted as public GitHub HTTPS pages. The redesigned 1280×800 screenshots and 440×280 promotional image have been visually reviewed. The owner still needs to confirm the URLs in a signed-out browser and complete the Chrome Web Store dashboard and submission.
 - See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for every remaining release gate.
 
-## Toolbar popup, full settings page, 48 service switches and 88 feature switches
+## Toolbar popup, full settings page, 48 product/service switches and 89 individual feature switches
 
-The toolbar popup is the quick-control page, fixed to a compact **360×600-pixel** size. It contains the master switch, all 48 Google service switches and all 88 individual feature switches inside one vertical, independently scrollable list. Feature groups start collapsed. Select **Open full settings** to open the separate single-column options page, which flows normally and is capped at 720 pixels wide. Both views share browser storage, listen for changes made in the other settings view and update supported pages that are already open. When both views are open, their switches update in place without rebuilding the interface.
+The toolbar popup is the quick-control page, fixed to a compact **360×600-pixel** size. It contains the global Hide all switch and all 48 product/service Hide all switches. Each product has its own dropdown containing its individual feature switches (89 in total across products and shared controls). Dropdowns start expanded, and the list scrolls vertically within the popup. The full settings page uses the same product-by-product arrangement. Select **Open full settings** to open the separate single-column options page, which flows normally and is capped at 720 pixels wide. Both views share browser storage, listen for changes made in the other settings view and update supported pages that are already open. When both views are open, their switches update in place without rebuilding the interface.
 
 - **Hide all AI** turns every service and feature switch on or off.
 - The **Google services** section has a separate switch for each supported Google product. Turning a service off makes all AI controls on that service visible, without changing its individual feature settings.
@@ -34,7 +34,7 @@ The toolbar popup is the quick-control page, fixed to a compact **360×600-pixel
 - The extension uses browser sync storage when available and falls back to local extension storage when sync is unavailable. In browsers using local storage, preferences stay within that browser profile and are not synchronised across browsers or devices. The extension does not operate its own account or sync server.
 - Changes are applied to open supported Google pages without requiring a page refresh.
 
-The 88 individual feature switches cover:
+The 89 individual feature switches cover:
 
 | Google product | Individual controls |
 |---|---|
