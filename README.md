@@ -198,6 +198,10 @@ The extension uses the browser's sync storage when that API is available and fal
 
 See [PRIVACY.md](PRIVACY.md) for details.
 
+## Help and support
+
+For customer help, troubleshooting and safe bug-reporting instructions, read [SUPPORT.md](SUPPORT.md). Customers can use the linked GitHub Issues page to ask for help or report a problem. Do not post passwords, account details, private Google content or security vulnerabilities in public issues.
+
 ## Tests and development
 
 No third-party npm packages are required. Use Node.js 20 or newer.
