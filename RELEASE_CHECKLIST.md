@@ -19,10 +19,11 @@ Verified on **13 December 2026 (Australia/Sydney)**. The current implementation 
 
 - [ ] Perform real Google-page checks in all six target browsers, recording browser version, operating system and installation method. The automated matrix uses local synthetic page fixtures; it does not log into or test real Google accounts.
 - [ ] Confirm the written approval document covers the exact service marks, icons and public extension distribution. The repository records that the owner said approval exists, but the approval document has not been added to the repository or reviewed here.
-- [x] Set the extension title to **Workspace Service Controls**, a neutral name that does not contain Google trademarks.
-- [x] Update the popup and full settings page headings and browser titles to the neutral **Workspace Controls** short name.
-- [x] Add compatible-product wording and Google/YouTube trademark attribution to the store listing.
-- [ ] Review Google trademark wording in the store listing. Apply the required ™ symbols, compatibility wording and trademark attribution wherever needed.
+- [x] Set the proposed Chrome Web Store title to **AI Feature Hider for Google Workspace™**; keep **AI Feature Hider** as the extension's own product name.
+- [x] Update the popup and full settings page headings and browser titles to **AI Feature Hider**.
+- [x] Use compatibility wording (“for Google Workspace™”), Gemini™ in the short description, and trademark attribution in the listing.
+- [x] Align the title and description with published Chrome Web Store compatibility-reference wording. This is not Google's approval or a guarantee against a legal objection.
+- [ ] Verify the owner's written permission covers every bundled Google product image/icon and public distribution; replace any asset not covered.
 - [ ] Open the privacy and support URLs in a signed-out browser and confirm they work.
 - [ ] In the developer account, confirm 2-Step Verification, current contact information and support details.
 - [ ] Complete the Chrome Web Store Privacy practices declarations to match the final ZIP and `PRIVACY.md`, including Web browsing activity, Website content and stored settings/preferences where the dashboard requests them.
@@ -170,11 +171,11 @@ See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the officia
 
 ## Google trademark, extension title and product identity
 
-- [x] Update `manifest.json`, `STORE_LISTING.md`, README, promotional artwork and the manifest title assertion to use **Workspace Service Controls**.
+- [x] Update `manifest.json`, `STORE_LISTING.md`, README, promotional artwork and the manifest title assertion to for **AI Feature Hider for Google Workspace™**.
 - [ ] Rebuild the package and rerun the full test suite and six-browser matrix with the renamed extension before submission.
 - [ ] Review all Google trademark references in the store listing. Use accurate compatibility wording, apply ™ as required, and include Google's required trademark attribution. Verify each product mark's proper trademark name and attribution.
 - [x] Replace the familiar Google-like blue accents and blue-tinted panels with an original deep-teal and warm-neutral palette; keep Arial/system sans-serif rather than using a Google brand font. Google's guidance says not to use Google's brand colours or brand fonts.
 - [x] Review the current service-row treatment: product images and official-site/app identifiers appear only beside the matching service names; the extension retains its own teal/warm-neutral palette and independent layout. The final package screenshot review is recorded with PR #27's validation artifacts.
 - [ ] Re-run the full test suite, package checksum validation and six-browser matrix after the neutral-name update and final listing wording changes.
 
-See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for source guidance and history. The extension title is now neutral; separate permission for any third-party product marks remains an owner responsibility. The teal and warm-neutral palette remain the extension's own visual identity; service images are used only for identification and must remain within the scope of the owner's written permission.
+See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for source guidance and history. The proposed title is a compatibility reference rather than a Google-branded product name; trademark review and written artwork permission remain separate owner responsibilities. The teal and warm-neutral palette remain the extension's own visual identity; service images are used only for identification and must remain within the scope of the owner's written permission.
