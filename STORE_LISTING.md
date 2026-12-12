@@ -1,24 +1,18 @@
 # Chrome Web Store listing draft
 
-> **Owner review required before submission:** the extension title is now `Workspace Service Controls`, a neutral name that does not include Google trademarks. This addresses the specific title concern; it does not grant permission for third-party product marks or imply endorsement. The owner must retain and verify any written permission covering the product artwork used. Also review compatibility wording, trademark attribution, privacy declarations and the final package against current store guidance. See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+> **Owner review required before submission:** the proposed listing title is `AI Feature Hider for Google Workspace™`. The extension's own product name is `AI Feature Hider`; “for Google Workspace™” is a compatibility reference, not a claim that Google made, approved or sponsors the extension. This wording follows Google's published Chrome Web Store compatibility-reference guidance, but it is not Google's approval or a guarantee against a trademark objection. The owner must retain and verify written permission for all bundled Google product artwork. Rebuild and validate the package and listing images after this change, then complete the owner-only store checks. See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
-**Status:** the 1.4.0 source implementation is merged into `main`, and the verified package and listing assets are ready for owner submission. The Chrome Web Store listing has not been submitted or approved. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the remaining account-owner steps.
+**Status:** the 1.4.0 source implementation is merged into `main`. The updated title and package naming are being prepared on PR #29; the previous candidate package and screenshots are superseded and must not be submitted. The Chrome Web Store listing has not been submitted or approved. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the remaining account-owner steps.
 
-## Final verified files — 13 December 2026
+## Previous candidate files — superseded
 
-- Main-branch verification: [GitHub Actions run #752](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332), all seven jobs passed.
-- Extension ZIP: [Actions artifact #16621040780](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332/artifacts/16621040780).
-- Inner ZIP filename: `workspace-service-controls-1.4.0.zip`.
-- Inner ZIP SHA-256: `aa088857dbcbe6da6226fae19e75a8d799ed77281fa25f3ffe8f3e5e2f3d1ae2`.
-- Listing assets: [Actions artifact #16620699032](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332/artifacts/16620699032).
-- Required images include the 440×280 small promotional PNG and two 1280×800 settings screenshots. Two 360×600 popup screenshots are also included as supplementary assets.
-- All seven post-merge jobs passed against the exact final `main` commit. The Chrome Web Store listing remains a draft; no submission or publication is claimed.
+The earlier Workspace Service Controls package and listing screenshots were built before the AI Feature Hider title was selected. They are not release files for this listing and must not be submitted. PR #29 must produce a fresh `ai-feature-hider-1.4.0.zip`, checksum and updated listing images, followed by the full test suite and six-browser validation.
 
 ## Listing information
 
-**Name:** Workspace Service Controls
+**Name:** AI Feature Hider for Google Workspace™
 
-**Short description:** Hide selected AI controls on Google™ services and YouTube™.
+**Short description:** Hide Gemini™ buttons, side panels and other visible AI controls across supported Google services.
 
 **Category:** Productivity
 
@@ -30,21 +24,21 @@
 
 **Detailed description:**
 
-Workspace Service Controls is an independent extension for use with Google™ services and YouTube™. It is not affiliated with or endorsed by Google LLC.
+AI Feature Hider is an independent browser extension for use with Google Workspace™ and other supported Google services. It is not affiliated with, endorsed by or sponsored by Google LLC.
 
-Workspace Service Controls helps you hide visible AI buttons, side panels, prompts and clearly labelled AI sections across supported services.
+AI Feature Hider helps you hide visible AI buttons, side panels, prompts and clearly labelled AI sections across supported services.
 
 Use the compact 360×600-pixel toolbar popup for quick changes or open the full settings page for all controls. Both settings views use a single vertical list with clear separators and compact service rows. The popup has its own scrollbar and hides longer service descriptions, which remain available in the full settings page. All individual-options dropdowns start expanded by default, so you can see the switches directly underneath each product. Each dropdown can still be collapsed to shorten the list. Feature names and explanations are displayed on separate lines in the full settings page; the compact toolbar popup hides the longer explanations. Hide all supported AI features, switch off hiding for a whole Google service, or control individual features separately. **On means hide. Off means show.** Changes apply to supported pages that are already open, including controls added after a page loads.
 
 **Privacy and local processing:** On supported Google pages and Google Flow Music, the extension checks the current page address (hostname and path) and labelled interface text locally in your browser. This includes accessible names and descriptions, titles, tooltips, text inside interactive controls, and DOM text within accessibility-labelled elements or recognised AI-panel candidates. Some candidate text may be inside collapsed or currently hidden interface elements. The extension does not perform a general-purpose scan of ordinary page paragraphs or whole document bodies. This page-data processing is strictly necessary to identify and hide the supported AI controls and panels, and is not used for unrelated purposes. It does not save page content or send page addresses or page text to the developer or an extension server. Your settings are stored by your browser using sync storage when available, or local extension storage otherwise. By choosing to install this extension after reviewing this disclosure, you consent to this limited local processing for the single purpose described above. Do not install it if you do not agree. See the linked privacy policy for the full explanation.
 
-The extension does not disable Google's underlying AI services, change Google account settings, bypass AI safety guardrails or service restrictions, or prevent invisible AI processing that happens on Google's servers. It only changes the visibility of matching controls and panels in your browser. Workspace Service Controls is an independent project and is not affiliated with Google.
+The extension does not disable Google's underlying AI services, change Google account settings, bypass AI safety guardrails or service restrictions, or prevent invisible AI processing that happens on Google's servers. It only changes the visibility of matching controls and panels in your browser. AI Feature Hider is an independent project and is not affiliated with Google.
 
 ## Single purpose
 
 Hide recognisable AI controls and selected AI panels on supported websites, so people can choose which visible AI entry points remain on screen.
 
-**Trademark attribution:** Google is a trademark of Google LLC. YouTube is a trademark of Google LLC. Use of these trademarks is subject to Google Permissions.
+**Trademark attribution:** Gemini is a trademark of Google LLC. Google Workspace is a trademark of Google LLC. Google is a trademark of Google LLC. YouTube is a trademark of Google LLC. Use of these trademarks is subject to Google Permissions.
 
 ## Permission explanations
 
