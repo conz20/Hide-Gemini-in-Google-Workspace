@@ -137,12 +137,12 @@ test("individual feature labels and descriptions stack as separate readable line
 
 test("the extension uses its own accent palette instead of Google's brand blue", () => {
   const styles = popupStyles + "\n" + optionsStyles;
-  assert.doesNotMatch(styles, /#(?:1a73e8|174ea6|f8fafd|eef3fb)\\b/i,
+  assert.doesNotMatch(styles, /#(?:1a73e8|174ea6|f8fafd|eef3fb)\b/i,
     "Do not reuse Google's familiar blue accents or blue-tinted surface pairing.");
-  assert.match(popupStyles, /:root\\{[^}]*--accent:\\s*#[0-9a-f]{6};[^}]*--accent-deep:\\s*#[0-9a-f]{6};/i,
+  assert.match(popupStyles, /:root\{[^}]*--accent:\s*#[0-9a-f]{6};[^}]*--accent-deep:\s*#[0-9a-f]{6};/i,
     "The popup stylesheet must define the extension's own documented accent colours.");
-  assert.match(popupStyles, /background:\\s*var\\(--accent\\)/,
+  assert.match(popupStyles, /background:\s*var\(--accent\)/,
     "The switch state must use the extension accent token.");
-  assert.match(popupStyles, /color:\\s*var\\(--accent-deep\\)/,
+  assert.match(popupStyles, /color:\s*var\(--accent-deep\)/,
     "Links and focus states must use the extension's darker accent token.");
 });
