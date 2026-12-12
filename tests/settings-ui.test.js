@@ -65,7 +65,7 @@ test("feature dropdowns contain their own switches instead of inserting rows at 
 test("open popup and settings views keep their switches in sync without rebuilding focused controls", () => {
   assert.match(script, /chrome\.storage\.onChanged\.addListener/);
   assert.match(script, /function syncControlsFromSettings\(\)/);
-  assert.match(script, /area !== storageSelection\.name/);
+  assert.match(script, /areaName !== storageSelection\.name/);
   const saveStart = script.indexOf("function save()");
   const saveEnd = script.indexOf("\nmaster.addEventListener", saveStart);
   assert.ok(saveStart >= 0 && saveEnd > saveStart, "Settings save callback must exist.");
