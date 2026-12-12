@@ -2,13 +2,22 @@
 
 ## Current implementation
 
-The current feature branch replaces the initials-only service boxes with locally bundled product artwork for **29 of the 48 service rows**, plus the shared Workspace controls. The other **19 rows** retain neutral fallback badges because no verifiable service-specific image was found for those individual Labs experiments and specialist services. The existing names, order, switches and saved settings are unchanged.
+All **48 service rows** and the shared Workspace controls now have local image markers:
 
-The local artwork is copied into the extension package; the popup does not request images from Google or any third-party host. Most images come from the MIT-licensed icon library [glincker/thesvg](https://github.com/glincker/thesvg), with the Google Developers and Google G assets from the CC0 [gilbarbara/logos](https://github.com/gilbarbara/logos) collection. Full licence texts and a per-service source map are included in the repository.
+- **30 product SVG files** cover 29 individual service rows plus the shared Workspace section.
+- **19 service rows** use **10 distinct Google-hosted site favicons**. Rows sharing a website hostname share that hostname's favicon.
+- No text-monogram fallback is used in the popup or full settings page.
+- All images are bundled into the extension ZIP. The popup makes no network requests when opened.
 
-The project owner confirmed in chat on **12 December 2026** that written permission for the intended use of Google marks has been obtained. The approval document itself has not been supplied to this repository or independently reviewed here; the owner must retain it and ensure it covers this publicly distributed extension.
+The 30 SVG assets come from the MIT-licensed icon library [glincker/thesvg](https://github.com/glincker/thesvg) and the CC0 [gilbarbara/logos](https://github.com/gilbarbara/logos) collection. Their full upstream licence notices are included. The package builder first checks Google's S2 favicon service using the official hostnames in `assets/service-icons/favicons.json`, with `alt=404` to avoid generic fallback images. If the service has no indexed icon, it checks each official site for `favicon.ico`, `favicon.png`, `apple-touch-icon.png` and `favicon.svg`, converting non-PNG artwork to PNG when ImageMagick is available. The package fails if no official, usable icon can be obtained.
 
-Google announced a refreshed Workspace product-icon identity on **26 May 2026**. The update covered Gmail, Calendar, Chat, Meet, Drive, Docs, Slides, Sheets, Vids, Keep, Forms, Voice, Sites and Tasks. The previous extension artwork predated that refresh and did not reproduce that official 2026 icon set.
+Google's favicon guidance supports one favicon per hostname, and that favicon applies to the hostname's subpaths. As a result, Labs experiments hosted under `labs.google` share the Google Labs site favicon. This is intentional: it uses the actual host identity rather than pretending that each experiment has a separate Google logo.
+
+The S2 favicon endpoint is not documented as a stable general-purpose developer API. It is used only during packaging, not from the extension at runtime. Google Flow uses its current favicon asset hosted on `www.gstatic.com` when the S2 endpoint and root-level favicon paths do not return a usable image. CI verifies the image files and all six browser tests load the packaged images.
+
+The project owner confirmed in chat on **12 December 2026** that written permission for the intended use of Google marks has been obtained. The approval document itself has not been supplied to this repository or independently reviewed here; the owner must retain it and ensure its scope covers public distribution of this extension.
+
+Google announced a refreshed Workspace product-icon identity on **26 May 2026**. The update covered Gmail, Calendar, Chat, Meet, Drive, Docs, Slides, Sheets, Vids, Keep, Forms, Voice, Sites and Tasks. The extension uses that refreshed artwork for the matching Workspace products.
 
 ## What Google's own guidance says
 
@@ -17,9 +26,9 @@ Google announced a refreshed Workspace product-icon identity on **26 May 2026**.
 3. The [Google Brand Resource Center](https://about.google/brand-resource-center/products-and-services/) directs people to the relevant product guidance. Google's [brand-use guidance](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/) says product icons should be used only when necessary and in context, with the extension's own identity remaining clear.
 4. For third-party product-icon use, Google's [Partner Marketing Hub guidance](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/) says to create an account, access the current assets and request permission through its approval form. Google's [product-compatibility guidance](https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/) recommends plain-text references in most cases and says product icons should only be used when needed to identify compatible products.
 
-This extension lists supported services by name and now displays locally bundled product artwork for the 29 rows with a matching source image. The previous neutral fallback remains only where no exact service icon could be verified. Publicly visible logos, internal-communications downloads, favicons and community icon packs do not by themselves prove that Google has approved their use; the project owner has separately stated that written permission exists for this extension.
+The extension displays local images beside all service names. The Labs experiments hosted under one hostname share that site's favicon in accordance with Google's one-favicon-per-host model. Stitch Loop reuses Stitch's current site favicon because the legacy `stitch.google` host did not resolve during packaging. Site favicons are not presented as separately approved product logos. The project owner has separately stated that written permission for the intended Google mark use in this extension exists.
 
-## Required asset process if official Google artwork is reconsidered
+## Additional product-specific logos
 
 Before adding official Google product icons to a future version:
 
@@ -36,7 +45,7 @@ The owner can start from the [Partner Marketing Hub](https://partnermarketinghub
 
 Earlier 1.4.0 development packages included 26 community-sourced SVG files from [Simple Icons](https://github.com/simple-icons/simple-icons). Although that artwork was CC0, it was not Google-provided, was not the refreshed May 2026 icon set, and was not approval for this extension's use. PR #20 removes those files from the repository and the release-package builder.
 
-The current code and release notes describe a mixed icon implementation accurately: 29 service rows plus the shared Workspace section use matching local product artwork; the remaining 19 service rows retain neutral fallback labels. The assets and their upstream licence notices are included in the source and release package.
+The current code and release notes describe the complete image implementation: 29 service rows plus the shared Workspace section use matching product SVGs, and the remaining 19 service rows use 10 Google-hosted site favicons. The Labs sub-products share the Labs hostname favicon; no monogram fallback remains. The assets, source map and upstream licence notices are included in the source and release package.
 
 ## Sources
 
@@ -45,6 +54,8 @@ The current code and release notes describe a mixed icon implementation accurate
 - [Google Brand Resource Center — Products and services](https://about.google/brand-resource-center/products-and-services/)
 - [Google Partner Marketing Hub — How to show Google's brand](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/)
 - [Google Partner Marketing Hub — Product co-branding and compatibility](https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/)
+- [Google Search Central — Favicon guidance (one favicon per hostname, including subpaths)](https://developers.google.com/search/docs/appearance/favicon-in-search)
+- [Chromium source — server favicon URL with the `alt=404` option](https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/search/ntp_icon_source.cc)
 
 
 ## Access and approval caveat
