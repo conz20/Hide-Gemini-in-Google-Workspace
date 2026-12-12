@@ -546,6 +546,29 @@ test("detects panels through ARIA references and plain heading-led answer cards"
   assert.equal(matcher.shouldHideElement(ordinaryArticle, search), false);
 });
 
+test("does not treat an ordinary unlabelled sidebar as an AI panel", () => {
+  const search = on("www.google.com", "/search");
+  const ordinaryAside = makeElement({
+    tagName: "ASIDE",
+    textContent: "A sidebar article discussing Gemini and AI history."
+  });
+  assert.equal(matcher.shouldHideElement(ordinaryAside, search), false);
+
+  const labelledAside = makeElement({
+    tagName: "ASIDE",
+    attributes: { "aria-label": "Gemini assistant sidebar" },
+    textContent: "Gemini assistant controls."
+  });
+  assert.equal(matcher.shouldHideElement(labelledAside, search), true);
+
+  const headingAside = makeElement({
+    tagName: "ASIDE",
+    textContent: "Gemini summary\nAn AI-generated answer.",
+    heading: { textContent: "Gemini summary" }
+  });
+  assert.equal(matcher.shouldHideElement(headingAside, search), true);
+});
+
 test("uses accessible names first and only falls back to tooltips for icon-only controls", () => {
   const docs = on("docs.google.com", "/document/d/abc/edit");
   const iconOnly = makeElement({
