@@ -263,6 +263,18 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(await optionsPage.locator("#services input[type=checkbox]").count(), 48);
     assert.equal(await optionsPage.locator("#features input[type=checkbox]").count(), 88);
     assert.equal(await optionsPage.locator("#feature-compose").isChecked(), true);
+
+    // Both settings views remain open. A change in either view must update
+    // the other view from browser-managed storage without requiring a reload.
+    await optionsPage.locator("#feature-compose").uncheck();
+    await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === false);
+    await optionsPage.locator("#feature-compose").check();
+    await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === true);
+
+    await popup.locator("#service-gmail").uncheck();
+    await optionsPage.waitForFunction(() => document.querySelector("#service-gmail")?.checked === false);
+    await popup.locator("#service-gmail").check();
+    await optionsPage.waitForFunction(() => document.querySelector("#service-gmail")?.checked === true);
     assert.equal(await optionsPage.locator(".privacy-notice").count(), 1);
     const optionsGroupToggles = optionsPage.locator(".feature-group-toggle");
     assert.ok(await optionsGroupToggles.count() >= 20);
