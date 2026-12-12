@@ -13,6 +13,7 @@ test("package verification checks a saved archive listing without grep -q pipeli
   assert.match(script, /unzip -Z1 "\$ARCHIVE" > "\$ARCHIVE_CONTENTS_FILE"/);
   assert.match(script, /grep -Fx "\$required" "\$ARCHIVE_CONTENTS_FILE" >\/dev\/null/);
   assert.match(script, /grep -E ".*" "\$ARCHIVE_CONTENTS_FILE" >\/dev\/null/);
+  assert.match(script, /node "\$ROOT_DIR\/scripts\/write-checksum\.js" "\$ARCHIVE" "\$OUTPUT_DIR\/SHA256SUMS\.txt"/);
   assert.doesNotMatch(script, /unzip -Z1 "\$ARCHIVE"\s*\|/);
 });
 
