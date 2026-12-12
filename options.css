@@ -10,7 +10,7 @@ header p{font-size:14px;line-height:1.5;margin:0 0 14px;color:#5f6368;max-width:
 .section-heading{font-size:16px;margin:22px 0 6px;color:#202124}
 #services{display:flex;flex-direction:column;gap:0;margin:0}
 .service{background:#fff;border-bottom:1px solid #e0e3e7;padding:10px 12px;min-height:58px}
-.service-icon{width:30px;height:30px;flex-basis:30px}
+.service-monogram{width:30px;height:30px;flex-basis:30px;font-size:10px}
 .feature-copy label{font-size:13px}
 .feature-copy small{font-size:11px;max-width:560px}
 .feature-group{margin:4px 0}

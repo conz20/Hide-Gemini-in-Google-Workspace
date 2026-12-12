@@ -1,10 +1,12 @@
 # Google product artwork review
 
-## Status
+## Current implementation
 
-The extension's current bundled service artwork is sourced from the Simple Icons community project. Those SVGs are not a Google-provided asset pack and must not be described as Google's current official Workspace artwork.
+The current interface uses **49 original neutral text monogram badges**: one for each of the 48 service rows and one for the shared Workspace controls. The badges are generated locally from short, unique letter pairs. They are generic interface markers, not Google product logos and not copies of third-party product artwork.
 
-Google announced a refreshed Workspace product-icon identity on **26 May 2026**. The update covered Gmail, Calendar, Chat, Meet, Drive, Docs, Slides, Sheets, Vids, Keep, Forms, Voice, Sites and Tasks. The current extension artwork predates that refresh and does not reproduce that official 2026 icon set.
+The previous 26 Simple Icons SVGs have been removed from the source tree and release package by the neutral-monogram update. No third-party service-logo artwork is currently bundled, and the service rows make no remote image requests. Product names and all 48 service switches remain unchanged.
+
+Google announced a refreshed Workspace product-icon identity on **26 May 2026**. The update covered Gmail, Calendar, Chat, Meet, Drive, Docs, Slides, Sheets, Vids, Keep, Forms, Voice, Sites and Tasks. The previous extension artwork predated that refresh and did not reproduce that official 2026 icon set.
 
 ## What Google's own guidance says
 
@@ -13,11 +15,11 @@ Google announced a refreshed Workspace product-icon identity on **26 May 2026**.
 3. The [Google Brand Resource Center](https://about.google/brand-resource-center/products-and-services/) directs people to the relevant product guidance. Google's [brand-use guidance](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/) says product icons should be used only when necessary and in context, with the extension's own identity remaining clear.
 4. For third-party product-icon use, Google's [Partner Marketing Hub guidance](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/) says to create an account, access the current assets and request permission through its approval form. Google's [product-compatibility guidance](https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/) recommends plain-text references in most cases and says product icons should only be used when needed to identify compatible products.
 
-This extension lists Google services it supports and uses product imagery beside their switches. That is a compatibility-style use. Do not assume that a publicly visible logo, an internal-communications download, a favicon, a screenshot, or a community icon pack is a substitute for Google's approved product assets and permission process.
+This extension lists supported services by name. An earlier build displayed third-party product imagery beside its switches; the current interface instead uses original text-only monogram badges. Do not assume that a publicly visible logo, an internal-communications download, a favicon, a screenshot, or a community icon pack is a substitute for Google's approved product assets and permission process.
 
-## Required asset process
+## Required asset process if official Google artwork is reconsidered
 
-Before replacing the current artwork with official Google product icons:
+Before adding official Google product icons to a future version:
 
 - The project owner must complete the relevant Partner Marketing Hub application/sign-in.
 - Request approval for use of Google product icons in this extension's service-selection/compatibility interface.
@@ -28,11 +30,11 @@ Before replacing the current artwork with official Google product icons:
 
 The owner can start from the [Partner Marketing Hub](https://partnermarketinghub.withgoogle.com/) and its [asset-approval area](https://partnermarketinghub.withgoogle.com/submit-assets/).
 
-## Current local files
+## Removed previous artwork
 
-The current `assets/service-icons/` SVG files are community-sourced through [Simple Icons](https://github.com/simple-icons/simple-icons). The project's artwork is CC0, but this does not make the artwork an official Google asset, certify it as the May 2026 design, or replace Google's own brand-use approval process. The current icons remain local and do not cause remote requests.
+Earlier 1.4.0 development packages included 26 community-sourced SVG files from [Simple Icons](https://github.com/simple-icons/simple-icons). Although that artwork was CC0, it was not Google-provided, was not the refreshed May 2026 icon set, and was not approval for this extension's use. PR #20 removes those files from the repository and the release-package builder.
 
-The code and release notes must describe these as bundled service artwork, not Google-approved official product icons, until the owner has obtained approved files and permission.
+The current code and release notes describe the text-only monogram fallback accurately. No Google product logos or third-party service-logo files are included in the current source or package.
 
 ## Sources
 
@@ -51,7 +53,7 @@ Google's non-partner guidance allows accurate plain-text references in appropria
 
 For this extension, any request must describe the actual intended use: a standalone, publicly distributed browser extension that displays product marks beside service-specific hide/show controls, with screenshots and a downloadable extension package. Approval for another context, such as internal communications, would not automatically cover this use.
 
-Until the project owner receives written approval for this exact use and the approved asset files, keep the current artwork accurately labelled as community-sourced interim artwork. Do not copy icons from product pages, favicons, screenshots, search results or third-party image collections and treat them as authorised assets.
+Until the project owner receives written approval for this exact use and approved asset files, keep the current text-only monogram fallback. Do not copy icons from product pages, favicons, screenshots, search results or third-party image collections and treat them as authorised assets.
 
 If Google does not grant access or permission, the compliant fallback is to use accurate product names as text with original, neutral interface symbols that do not imitate Google's marks, distinctive shapes, colour treatment or typography.
 
@@ -86,32 +88,36 @@ Sources:
 
 ## Product colour and visual identity review
 
-The current interface stylesheet includes the colours `#1a73e8` and `#174ea6`, and the interface uses a visual treatment that should be reviewed against Google's guidance. Google's Brand Resource Center says third-party work should not use Google's brand colours or brand fonts, and should not imitate Google's distinctive visual identity, colour combinations, typography, graphic designs or product icons.
+The earlier interface stylesheet included the colours `#1a73e8` and `#174ea6`, and the visual treatment was reviewed against Google's guidance. Google's Brand Resource Center says third-party work should not use Google's brand colours or brand fonts, and should not imitate Google's distinctive visual identity, colour combinations, typography, graphic designs or product icons.
 
-Google's current guidance says **never use Google's brand colours or brand fonts** in third-party work, and requires the work to look like its own brand. This is not recorded as a permission-by-exception item: the extension must use its own palette and typography rather than Google's brand colours or fonts. The current CSS uses Arial/system sans-serif, not a Google brand font. PR #18 replaces the Google-like blue accents (`#1a73e8`, `#174ea6`) and blue-tinted panels (`#f8fafd`, `#eef3fb`) with an original deep-teal accent (`#176b5b`, darker state `#14564b`) and warm-neutral surfaces (`#f7f6f2`, `#ece9e2`). Recheck screenshots and computed styles after the change. This does not resolve the separate product-icon approval requirement or the extension-name trademark issue.
+Google's current guidance says **never use Google's brand colours or brand fonts** in third-party work, and requires the work to look like its own brand. This is not recorded as a permission-by-exception item: the extension must use its own palette and typography rather than Google's brand colours or fonts. The current CSS uses Arial/system sans-serif, not a Google brand font. PR #18 replaces the Google-like blue accents (`#1a73e8`, `#174ea6`) and blue-tinted panels (`#f8fafd`, `#eef3fb`) with an original deep-teal accent (`#176b5b`, darker state `#14564b`) and warm-neutral surfaces (`#f7f6f2`, `#ece9e2`). Recheck screenshots and computed styles after the change. This resolves the prior use of third-party service marks by removing them; the extension-name trademark issue remains a separate store-release item.
 
 The goal is to keep the extension's own identity prominent, make its independent status clear, and avoid implying that Google created, sponsors or endorses it.
 
 
-## Verified interim artwork inventory (run #662)
+## Historical interim artwork inventory (run #662; removed later)
 
-The exact 1.4.0 ZIP produced by post-merge workflow run #662 was downloaded and checked against its SHA-256 sidecar. The package contains **26 local SVG files** under `assets/service-icons/`:
+The exact 1.4.0 ZIP produced by post-merge workflow run #662 was downloaded and checked against its SHA-256 sidecar. That historical package contained **26 local SVG files** under `assets/service-icons/`; these files were subsequently removed by PR #20:
 
 `firebase.svg`, `gmail.svg`, `google.svg`, `googleads.svg`, `googleanalytics.svg`, `googlecalendar.svg`, `googlechat.svg`, `googlecloud.svg`, `googlecolab.svg`, `googledocs.svg`, `googledrive.svg`, `googleearth.svg`, `googleforms.svg`, `googlegemini.svg`, `googlejules.svg`, `googlekeep.svg`, `googlelens.svg`, `googlemaps.svg`, `googlemeet.svg`, `googlephotos.svg`, `googlesearchconsole.svg`, `googlesheets.svg`, `googleslides.svg`, `notebooklm.svg`, `youtube.svg`, and `youtubestudio.svg`.
 
-There are 48 product/service controls, so some rows use a shared/general symbol or reuse an available mapped asset; 26 is the number of packaged SVG files, not the number of distinct official Google marks. All 26 remain community-sourced interim artwork and are not approved Google 2026 product icons.
+There are 48 product/service controls, so some rows used a shared/general symbol or reused an available mapped asset. The 26 files were community-sourced interim artwork, not approved Google 2026 product icons; none remain in the current source tree or package.
 
 The checked inner ZIP SHA-256 from run #662 is `425664b1fde8eda128714847929841974eba3a868d0f0a1926330a8df876a4f5`. The workflow package artifact is [#16607512866](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48952642925/artifacts/16607512866).
 
 
-## Latest verified package and palette (PR #18, run #669)
+## Historical package before the neutral-monogram update (PR #18, run #669)
 
-The final 1.4.0 package produced by PR #18 validation run #669 was downloaded and inspected after the original palette correction. Its inner ZIP hash matches the workflow's `SHA256SUMS.txt` sidecar:
+The final 1.4.0 package produced by PR #18 validation run #669 was downloaded and inspected after the original palette correction. Its inner ZIP hash matched the workflow's `SHA256SUMS.txt` sidecar. That package predates PR #20:
 
 - SHA-256: `8a7eb7daabd2d9ead3c3adccfeafb38adf002843cdc57999e8228304ec66d8a4`
 - Package artifact: [#16607848988](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48954256982/artifacts/16607848988)
 - Listing assets: [#16608057219](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48954256982/artifacts/16608057219)
 
-The ZIP still contains 26 bundled SVG files under `assets/service-icons/`. They remain community-sourced interim artwork, not official or Google-approved current product icons. The package manifest remains version `1.4.0` and requests only the `storage` API permission. Its CSS now uses the original deep-teal/warm-neutral accent palette; the previous Google-like blue and blue-tinted panel values are absent.
+That historical ZIP contained 26 bundled SVG files under `assets/service-icons/`; the neutral-monogram update removes them from the current package. The package manifest was version `1.4.0` and requested only the `storage` API permission. Its CSS used the original deep-teal/warm-neutral accent palette; the previous Google-like blue and blue-tinted panel values were absent.
+
+## Current neutral-monogram candidate package (PR #20, run #676)
+
+The final PR #20 source commit was validated by [run #676](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48957607962), with all seven jobs passing and 111 Node test entries (109 passed, 0 failed, 2 skipped). The 1.4.0 ZIP is [artifact #16609507893](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48957607962/artifacts/16609507893); its SHA-256 sidecar matches `175e77c78d009d334c14cfa31e16fdcd676b4e0ed2bd382a8f4496cb847ce5b5`. The package contains **zero SVG files** and retains only the `storage` API permission. The corresponding Chrome Web Store screenshots and updated monogram promotional image are in [listing-assets artifact #16609553154](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48957607962/artifacts/16609553154). This PR candidate is not part of `main` until PR #20 is merged.
 
 Run #669 passed all seven jobs, including Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The final Node suite reported 110 entries: 108 passed, 0 failed and 2 skipped. The screenshots were regenerated from the real extension interface and visually reviewed.

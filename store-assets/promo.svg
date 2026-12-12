@@ -1,12 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="280" viewBox="0 0 440 280">
-<rect width="440" height="280" fill="#f8f9fa"/>
-<rect x="12" y="12" width="416" height="256" rx="18" fill="#fff" stroke="#dadce0"/>
-<text x="28" y="42" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#202124">Hide Google AI</text>
-<text x="28" y="65" font-family="Arial,sans-serif" font-size="12" fill="#5f6368">Keep the Google tools you use. Hide the AI controls you don't.</text>
-<g transform="translate(28 100)"><rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3e7"/><g transform="translate(12 11)" fill="#EA4335"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></g><text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Gmail</text><rect x="154" y="17" width="22" height="12" rx="6" fill="#1a73e8"/><circle cx="168" cy="23" r="4.5" fill="#fff"/></g>
-<g transform="translate(224 100)"><rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3e7"/><g transform="translate(12 11)" fill="#0F9D58"><path d="M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z"/></g><text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Google Drive</text><rect x="154" y="17" width="22" height="12" rx="6" fill="#1a73e8"/><circle cx="168" cy="23" r="4.5" fill="#fff"/></g>
-<g transform="translate(28 154)"><rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3e7"/><g transform="translate(12 11)" fill="#4285F4"><path d="M14.727 6.727H14V0H4.91c-.905 0-1.637.732-1.637 1.636v20.728c0 .904.732 1.636 1.636 1.636h14.182c.904 0 1.636-.732 1.636-1.636V6.727h-6zm-.545 10.455H7.09v-1.364h7.09v1.364zm2.727-3.273H7.091v-1.364h9.818v1.364zm0-3.273H7.091V9.273h9.818v1.363zM14.727 6h6l-6-6v6z"/></g><text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Google Docs</text><rect x="154" y="17" width="22" height="12" rx="6" fill="#1a73e8"/><circle cx="168" cy="23" r="4.5" fill="#fff"/></g>
-<g transform="translate(224 154)"><rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3e7"/><g transform="translate(12 11)" fill="#0F9D58"><path d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></g><text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Google Sheets</text><rect x="154" y="17" width="22" height="12" rx="6" fill="#1a73e8"/><circle cx="168" cy="23" r="4.5" fill="#fff"/></g>
-<g transform="translate(28 208)"><rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3e7"/><g transform="translate(12 11)" fill="#00897B"><path d="M5.53 2.13 0 7.75h5.53zm.398 0v5.62h7.608v3.65l5.47-4.45c-.014-1.22.031-2.25-.025-3.46-.148-1.09-1.287-1.47-2.236-1.36zM23.1 4.32c-.802.295-1.358.995-2.047 1.49-2.506 2.05-4.982 4.12-7.468 6.19 3.025 2.59 6.04 5.18 9.065 7.76 1.218.671 1.428-.814 1.328-1.64v-13a.828.828 0 0 0-.877-.825zM.038 8.15v7.7h5.53v-7.7zm13.577 8.1H6.008v5.62c3.864-.006 7.737.011 11.58-.009 1.02-.07 1.618-1.12 1.468-2.07v-2.51l-5.47-4.68v3.65zm-13.577 0c.02 1.44-.041 2.88.033 4.31.162.948 1.158 1.43 2.047 1.31h3.464v-5.62z"/></g><text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Google Meet</text><rect x="154" y="17" width="22" height="12" rx="6" fill="#1a73e8"/><circle cx="168" cy="23" r="4.5" fill="#fff"/></g>
-<g transform="translate(224 208)"><rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3e7"/><g transform="translate(12 11)" fill="#FF0033"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></g><text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">YouTube</text><rect x="154" y="17" width="22" height="12" rx="6" fill="#1a73e8"/><circle cx="168" cy="23" r="4.5" fill="#fff"/></g>
+  <rect width="440" height="280" fill="#f7f6f2"/>
+  <rect x="12" y="12" width="416" height="256" rx="18" fill="#ffffff" stroke="#d9d6ce"/>
+  <text x="28" y="42" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#202124">Hide Google AI</text>
+  <text x="28" y="65" font-family="Arial,sans-serif" font-size="12" fill="#5f6368">Keep the Google tools you use. Hide the AI controls you don't.</text>
+  <g transform="translate(28 100)">
+    <rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3dc"/>
+    <rect x="12" y="11" width="24" height="24" rx="7" fill="#e8f1ee" stroke="#c8d8d4"/>
+    <text x="24" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#14564b">GM</text>
+    <text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Gmail</text>
+    <rect x="154" y="17" width="22" height="12" rx="6" fill="#176b5b"/>
+    <circle cx="168" cy="23" r="4.5" fill="#fff"/>
+  </g>
+  <g transform="translate(224 100)">
+    <rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3dc"/>
+    <rect x="12" y="11" width="24" height="24" rx="7" fill="#e8f1ee" stroke="#c8d8d4"/>
+    <text x="24" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#14564b">DR</text>
+    <text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Google Drive</text>
+    <rect x="154" y="17" width="22" height="12" rx="6" fill="#176b5b"/>
+    <circle cx="168" cy="23" r="4.5" fill="#fff"/>
+  </g>
+  <g transform="translate(28 154)">
+    <rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3dc"/>
+    <rect x="12" y="11" width="24" height="24" rx="7" fill="#e8f1ee" stroke="#c8d8d4"/>
+    <text x="24" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#14564b">DC</text>
+    <text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Google Docs</text>
+    <rect x="154" y="17" width="22" height="12" rx="6" fill="#176b5b"/>
+    <circle cx="168" cy="23" r="4.5" fill="#fff"/>
+  </g>
+  <g transform="translate(224 154)">
+    <rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3dc"/>
+    <rect x="12" y="11" width="24" height="24" rx="7" fill="#e8f1ee" stroke="#c8d8d4"/>
+    <text x="24" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#14564b">SH</text>
+    <text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Google Sheets</text>
+    <rect x="154" y="17" width="22" height="12" rx="6" fill="#176b5b"/>
+    <circle cx="168" cy="23" r="4.5" fill="#fff"/>
+  </g>
+  <g transform="translate(28 208)">
+    <rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3dc"/>
+    <rect x="12" y="11" width="24" height="24" rx="7" fill="#e8f1ee" stroke="#c8d8d4"/>
+    <text x="24" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#14564b">MT</text>
+    <text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Google Meet</text>
+    <rect x="154" y="17" width="22" height="12" rx="6" fill="#176b5b"/>
+    <circle cx="168" cy="23" r="4.5" fill="#fff"/>
+  </g>
+  <g transform="translate(224 208)">
+    <rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3dc"/>
+    <rect x="12" y="11" width="24" height="24" rx="7" fill="#e8f1ee" stroke="#c8d8d4"/>
+    <text x="24" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#14564b">YT</text>
+    <text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">YouTube</text>
+    <rect x="154" y="17" width="22" height="12" rx="6" fill="#176b5b"/>
+    <circle cx="168" cy="23" r="4.5" fill="#fff"/>
+  </g>
 </svg>

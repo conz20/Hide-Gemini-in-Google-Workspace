@@ -201,31 +201,63 @@ const SERVICE_LIST = [
 
 
 const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
-// Interim community-sourced Simple Icons artwork; not Google-approved 2026 Workspace product assets.
-// See GOOGLE_BRAND_ASSET_REVIEW.md before replacing these files with approved artwork.
-const SERVICE_ICONS = {
-  search: "google", shopping: "google", gmail: "gmail", drive: "googledrive",
-  docs: "googledocs", sheets: "googlesheets", slides: "googleslides",
-  calendar: "googlecalendar", meet: "googlemeet", chat: "googlechat",
-  keep: "googlekeep", sites: "google", forms: "googleforms", youtube: "youtube",
-  youtubeStudio: "youtubestudio", maps: "googlemaps", photos: "googlephotos",
-  ads: "googleads", cloud: "googlecloud", developers: "google",
-  analytics: "googleanalytics", vids: "google", geminiApp: "googlegemini",
-  notebooklmApp: "notebooklm", aiStudioApp: "google", labsApp: "google",
-  pomelliApp: "google", stitchApp: "google", opalApp: "google", julesApp: "googlejules",
-  firebaseStudioApp: "firebase", voice: "google", workspaceStudio: "google",
-  flowApp: "google", flowMusicApp: "google", projectGenieApp: "google",
-  staxApp: "google", learnYourWayApp: "google", vantageApp: "google",
-  pillowfortApp: "google", tabletopApp: "google", discoApp: "google",
-  playgroundApp: "google", puttyApp: "google", labsScienceApp: "google",
-  stitchLoopApp: "google", colab: "googlecolab", ccApp: "google"
+// Original neutral text badges; these are interface identifiers, not product logos.
+const SERVICE_MONOGRAMS = {
+  shared: "AI",
+  search: "SR",
+  shopping: "SP",
+  gmail: "GM",
+  drive: "DR",
+  docs: "DC",
+  sheets: "SH",
+  slides: "SD",
+  calendar: "CA",
+  meet: "MT",
+  chat: "CT",
+  keep: "KP",
+  sites: "ST",
+  forms: "FR",
+  youtube: "YT",
+  youtubeStudio: "YS",
+  maps: "MP",
+  photos: "PH",
+  ads: "AD",
+  cloud: "CL",
+  developers: "DV",
+  analytics: "AN",
+  vids: "VD",
+  geminiApp: "GA",
+  notebooklmApp: "NB",
+  aiStudioApp: "AS",
+  labsApp: "LB",
+  pomelliApp: "PM",
+  stitchApp: "SI",
+  opalApp: "OP",
+  julesApp: "JU",
+  firebaseStudioApp: "FB",
+  voice: "VO",
+  workspaceStudio: "WS",
+  flowApp: "FL",
+  flowMusicApp: "FU",
+  projectGenieApp: "PG",
+  staxApp: "SX",
+  learnYourWayApp: "LY",
+  vantageApp: "VG",
+  pillowfortApp: "PF",
+  tabletopApp: "TB",
+  discoApp: "DI",
+  playgroundApp: "PY",
+  puttyApp: "PT",
+  labsScienceApp: "LS",
+  stitchLoopApp: "SL",
+  colab: "CB",
+  ccApp: "CC"
 };
 
-function makeServiceIcon(id) {
-  const icon = document.createElement("img");
-  icon.className = "service-icon";
-  icon.src = chrome.runtime.getURL("assets/service-icons/" + (SERVICE_ICONS[id] || "google") + ".svg");
-  icon.alt = "";
+function makeServiceMonogram(id) {
+  const icon = document.createElement("span");
+  icon.className = "service-monogram";
+  icon.textContent = SERVICE_MONOGRAMS[id] || "•";
   icon.setAttribute("aria-hidden", "true");
   return icon;
 }
@@ -413,7 +445,7 @@ function renderProductGroup(id, label, description, featureIdsForProduct, isShar
   serviceRow.className = "service product-service";
   const copy = document.createElement("div");
   copy.className = "feature-copy";
-  copy.append(makeServiceIcon(id === "shared" ? "search" : id));
+  copy.append(makeServiceMonogram(id));
   const textCopy = document.createElement("div");
   const name = document.createElement("strong");
   name.className = "product-name";

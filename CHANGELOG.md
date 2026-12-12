@@ -2,6 +2,10 @@
 
 ## 1.4.0 - Expanded Google AI controls and settings
 
+- Replaced the 26 community-sourced Simple Icons service SVGs with 49 original neutral text monogram badges (48 service rows plus the shared Workspace group). All badges are distinct and generated locally; service names, product switches and the 89 individual feature controls are unchanged.
+- Removed the third-party service artwork from the repository and package builder. Updated Chrome and Vivaldi browser checks to validate monogram rendering rather than logo image files.
+- Updated the Chrome Web Store promotional image to use the same neutral monograms and deep-teal palette. Final PR #20 validation run #676 passed all seven jobs; `npm test` reported 111 entries (109 passed, 0 failed, 2 skipped), and the final 1.4.0 package matched SHA-256 `175e77c78d009d334c14cfa31e16fdcd676b4e0ed2bd382a8f4496cb847ce5b5`.
+
 - Finalised the toolbar popup as a 360×600-pixel, vertically scrollable product-by-product settings list, shared with the full settings page.
 - Added 48 individual product/service **Hide all** controls and 89 individual AI feature switches under their matching products; the four shared Workspace controls have their own group.
 - Added separate Google Search and Google Shopping virtual try-on switches, including independent stored preferences and migration coverage.
@@ -17,8 +21,8 @@
 - Added storage regression tests for partial preferences, malformed maps, defaults preservation and unknown saved fields.
 - Narrowed AI-panel detection so an ordinary unlabelled `aside` is not treated as an AI panel; recognised heading-led and accessibility-labelled AI sidebars remain supported. The focused matcher tests cover all three cases.
 
-- Added icon-led, keyboard-accessible dropdown headings for every individual AI feature group in the popup and full settings page; added local service icons beside all 48 service switches, with expansion state preserved while settings are saved.
-- Added automated browser checks for group icons, dropdown expand/collapse behaviour and unchanged service/feature switch counts, including the separate Vivaldi test.
+- Added keyboard-accessible dropdown headings for every individual AI feature group in the popup and full settings page. An earlier development build used local community-sourced SVG service icons; PR #20 later removed that third-party artwork and replaced it with original neutral monogram badges.
+- Added automated browser checks for monogram badges, dropdown expand/collapse behaviour and unchanged service/feature switch counts, including the separate Vivaldi test.
 
 - Added a dedicated full-size options page that shares the same 48 service and 88 feature switches as the toolbar popup.
 - Kept already-open popup and full settings views synchronised through browser storage change events; update checkbox states in place so changing settings does not discard keyboard focus.
@@ -70,7 +74,7 @@
 - Documented the limitation that an extension cannot alter Chrome's native toolbar or internal Settings UI.
 - Expanded automated tests for new product features, independent switches, dedicated AI pages and ordinary actions.
 
-The 1.4.0 implementation is merged into `main` through PR #5, with the final product-by-product settings layout completed in PR #13, the feature-row readability correction merged in PR #15, the Google trademark release gates recorded in PR #16, and the original palette merged in PR #18. The earlier post-merge build passed all seven jobs in workflow run #662. The final palette source was tested in PR validation run #669: all seven jobs passed and `npm test` reported 110 entries, 108 passed, 0 failed and 2 skipped. The final verified ZIP and listing assets are available as run #669 workflow artifacts. The Chrome Web Store listing has not been submitted, approved or published. The current extension title and official product-icon permissions remain outstanding and are recorded in `GOOGLE_BRAND_ASSET_REVIEW.md`. No public release tag has been created.
+The 1.4.0 implementation is merged into `main` through PR #5, with the final product-by-product settings layout completed in PR #13, the feature-row readability correction merged in PR #15, the Google trademark release gates recorded in PR #16, and the original palette merged in PR #18. The earlier post-merge build passed all seven jobs in workflow run #662. The final palette source was tested in PR validation run #669: all seven jobs passed and `npm test` reported 110 entries, 108 passed, 0 failed and 2 skipped. The final verified ZIP and listing assets are available as run #669 workflow artifacts. The Chrome Web Store listing has not been submitted, approved or published. The current extension title remains subject to the separate trademark decision recorded in `GOOGLE_BRAND_ASSET_REVIEW.md`. The current interface uses original neutral monograms and does not bundle Google product artwork. No public release tag has been created.
 
 ## 0.1.0 - Initial independent implementation
 

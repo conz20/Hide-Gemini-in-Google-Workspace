@@ -12,19 +12,17 @@ const options = fs.readFileSync(path.join(root, "options.html"), "utf8");
 const popupStyles = fs.readFileSync(path.join(root, "popup.css"), "utf8");
 const optionsStyles = fs.readFileSync(path.join(root, "options.css"), "utf8");
 
-test("service artwork is bundled locally and disclosed as interim community artwork", () => {
-  assert.match(script, /const SERVICE_ICONS = \{/);
-  assert.match(script, /Interim community-sourced Simple Icons artwork; not Google-approved 2026 Workspace product assets/);
-  const attribution = fs.readFileSync(path.join(root, "assets", "service-icons", "ATTRIBUTION.md"), "utf8");
-  assert.match(attribution, /certified or approved copies of Google's refreshed May 2026 Google Workspace product icons/);
-  assert.match(script, /function makeServiceIcon\(id\)/);
-  assert.match(script, /assets\/service-icons\//);
-  assert.match(script, /copy\.append\(makeServiceIcon\(id === "shared" \? "search" : id\)\)/);
-  assert.match(script, /notebooklmApp:\s*"notebooklm"/);
-  assert.match(script, /julesApp:\s*"googlejules"/);
-  assert.match(script, /firebaseStudioApp:\s*"firebase"/);
-  assert.match(popupStyles, /\.service-icon/);
-  assert.doesNotMatch(script, /(?:image|icon)\.src\s*=\s*["']https?:/i);
+test("service rows use original neutral monograms instead of third-party product artwork", () => {
+  assert.match(script, /const SERVICE_MONOGRAMS = \{/);
+  assert.match(script, /function makeServiceMonogram\(id\)/);
+  assert.match(script, /icon\.className = "service-monogram"/);
+  assert.match(script, /icon\.textContent = SERVICE_MONOGRAMS\[id\]/);
+  assert.match(script, /copy\.append\(makeServiceMonogram\(id\)\)/);
+  assert.doesNotMatch(script, /SERVICE_ICONS|assets\/service-icons|\.svg/);
+  assert.match(popupStyles, /\.service-monogram/);
+  assert.doesNotMatch(popupStyles, /\.service-icon/);
+  assert.equal(fs.existsSync(path.join(root, "assets", "service-icons")), false,
+    "Third-party service artwork must not remain in the repository.");
 });
 
 test("toolbar popup stays compact and vertically scrollable", () => {
@@ -106,16 +104,21 @@ test("product dropdowns start expanded and remain keyboard-operable", () => {
   assert.match(script, /dropdown\.addEventListener\("click"/);
 });
 
-test("the icon map references only valid local SVG assets", () => {
-  const start = script.indexOf("const SERVICE_ICONS = {");
+test("every product and shared service group has its own unique monogram", () => {
+  const start = script.indexOf("const SERVICE_MONOGRAMS = {");
   const end = script.indexOf("\n};", start);
-  const slugs = [...new Set([...script.slice(start, end).matchAll(/:\s*"([a-z0-9-]+)"/g)].map((match) => match[1]))];
-  assert.ok(slugs.length >= 20);
-  for (const slug of slugs) {
-    const icon = fs.readFileSync(path.join(root, "assets", "service-icons", slug + ".svg"), "utf8");
-    assert.match(icon, /<svg[^>]*viewBox=/, slug + " must be a valid bundled SVG.");
-    assert.match(icon, /<title>[^<]+<\/title>/, slug + " must identify its product mark.");
-  }
+  assert.ok(start >= 0 && end > start);
+  const entries = [...script.slice(start, end).matchAll(/^\s*([A-Za-z][A-Za-z0-9]*):\s*"([A-Z0-9]{2,3})",?$/gm)];
+  const keys = entries.map((match) => match[1]);
+  const values = entries.map((match) => match[2]);
+  assert.equal(entries.length, 49, "48 services plus the shared controls need monograms.");
+  assert.equal(new Set(keys).size, 49, "Every service must have exactly one monogram.");
+  assert.equal(new Set(values).size, 49, "Monograms must remain distinct.");
+  const listStart = script.indexOf("const SERVICE_LIST = [");
+  const listEnd = script.indexOf("\n];", listStart);
+  const serviceIds = [...script.slice(listStart, listEnd).matchAll(/^\s*\["([A-Za-z][A-Za-z0-9]*)",/gm)].map((match) => match[1]);
+  assert.equal(serviceIds.length, 48);
+  assert.deepEqual([...keys].sort(), ["shared", ...serviceIds].sort());
 });
 
 test("the master Hide all switch includes every service and every individual feature", () => {
