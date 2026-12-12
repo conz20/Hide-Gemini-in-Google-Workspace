@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { getStorageArea } = require("../src/storage");
+const { getStorageArea, mergeSettings } = require("../src/storage");
 
 test("uses sync storage when the browser provides it", () => {
   const sync = { get() {}, set() {} };
