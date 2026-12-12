@@ -168,7 +168,7 @@ test("service categories preserve all 48 services exactly once and keep shared c
   for (const id of ["search-shopping", "gmail", "youtube", "creator-tools", "maps", "photos", "workspace", "business", "analytics", "developer-tools", "cloud", "ai-apps", "labs"]) {
     assert.ok(script.includes(`id: "${id}"`), `Missing service category: ${id}`);
   }
-  assert.match(script, /const categorizedServiceIds = SERVICE_CATEGORIES\\.flatMap/);
+  assert.match(script, /const categorizedServiceIds = SERVICE_CATEGORIES\.flatMap/);
   assert.match(script, /assert|throw/);
 });
 
