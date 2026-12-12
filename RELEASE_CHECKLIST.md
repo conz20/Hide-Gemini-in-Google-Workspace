@@ -150,4 +150,4 @@ See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the officia
 - [ ] Review the extension icon, service artwork, screenshots and promotional artwork to ensure the overall identity is clearly original and does not imitate Google. Official Google product icons remain blocked on the required asset approval.
 - [ ] Re-run the full test suite, package checksum validation and six-browser matrix after any approved title, attribution or visual identity change.
 
-See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the source guidance and decision details. The present title and palette have not been recorded as approved by Google.
+See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the source guidance and decision details. The current extension title still requires the trademark decision or written permission noted above. The new teal and warm-neutral palette is the extension's own original visual treatment, not a Google brand palette. Official Google product icons remain unavailable pending approval.
