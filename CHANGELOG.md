@@ -5,6 +5,8 @@
 - Added a right-aligned **More** dropdown at the end of the README, with Contributing, Security, Licensing and Code of Conduct links in that order.
 - Added the Code of Conduct and a clear licensing-status notice to both the current main branch and the 1.4.0 development branch. No licence terms have been selected or invented.
 - Added automated documentation checks for the README menu order, linked policy files and licensing-status wording.
+- Hardened saved-settings loading so invalid top-level values and null/array feature or service maps fall back safely to the default switches while preserving valid saved choices.
+- Added storage regression tests for partial preferences, malformed maps, defaults preservation and unknown saved fields.
 
 - Added icon-led, keyboard-accessible dropdown headings for every individual AI feature group in the popup and full settings page; added local service icons beside all 48 service switches, with expansion state preserved while settings are saved.
 - Added automated browser checks for group icons, dropdown expand/collapse behaviour and unchanged service/feature switch counts, including the separate Vivaldi test.
