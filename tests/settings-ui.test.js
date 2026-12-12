@@ -112,3 +112,12 @@ test("feature groups start collapsed so the compact popup opens as a readable li
 test("full settings page is a normal flowing document, not a fixed-height popup", () => {
   assert.match(optionsStyles, /main\{[^}]*height:auto;[^}]*display:block;/);
 });
+
+
+test("toolbar popup keeps service rows compact while retaining the full descriptions on the settings page", () => {
+  assert.match(popup, /<body class="popup-view">/);
+  assert.match(popupStyles, /body\.popup-view \.feature-copy small\{display:none\}/);
+  assert.match(popupStyles, /\.service\{[^}]*min-height:42px/s);
+  assert.match(options, /<body class="options-view">/);
+  assert.doesNotMatch(optionsStyles, /body\.options-view \.feature-copy small\{display:none\}/);
+});
