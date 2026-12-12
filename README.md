@@ -22,12 +22,12 @@ This repository is completely independent. Its source code, issues, version hist
 
 The toolbar popup is the quick-control page, fixed to a compact **360×600-pixel** size. It contains the global Hide all switch and all 48 product/service Hide all switches. Each product has its own dropdown containing its individual feature switches (89 in total across products and shared controls). Dropdowns start expanded, and the list scrolls vertically within the popup. The full settings page uses the same product-by-product arrangement. Select **Open full settings** to open the separate single-column options page, which flows normally and is capped at 720 pixels wide. Both views share browser storage, listen for changes made in the other settings view and update supported pages that are already open. When both views are open, their switches update in place without rebuilding the interface.
 
-- **Hide all AI** turns every service and feature switch on or off.
-- The **Google services** section has a separate switch for each supported Google product. Turning a service off makes all AI controls on that service visible, without changing its individual feature settings.
-- Every Google service row has locally bundled service artwork on the left, the service name beside it and its switch on the right. The current artwork comes from the Simple Icons community project and is not an official Google asset pack or a verified copy of the May 2026 Workspace redesign. Official product-icon replacements are pending the Google permission and asset process described in [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md). The extension makes no network request to display artwork.
-- The **Individual AI features** section lets people choose each AI control separately. A feature switch can only hide something while its service switch is on.
-- Individual feature controls sit in a dropdown immediately beneath the matching product row. Search and Shopping have separate virtual try-on controls. All product dropdowns start open, and each can be closed or reopened. The same vertical list appears in the toolbar popup and full settings page.
-- Each individual switch controls a named AI feature or group of closely related controls.
+- **Hide all AI features** at the top controls every supported product and the shared Google AI controls at once.
+- Every product has its own clearly labelled **Hide all** switch. Its **Individual options** dropdown sits immediately underneath, with a separate switch for each supported AI feature.
+- Turning a product's **Hide all** switch off turns off the individual feature switches in that product. You can then turn any single feature back on without turning the others back on. The product switch shows a partial state when only some individual options are on.
+- Google Search and Google Shopping have separate virtual try-on switches. The four controls that apply across multiple Workspace apps are grouped separately under **Across Google Workspace**.
+- Every product row displays locally bundled artwork where an asset is available. The current SVG artwork comes from the Simple Icons community project; it is not Google's refreshed 2026 product-icon pack or Google-approved artwork. See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the official asset and permission requirements. The extension makes no remote image requests.
+- Product dropdowns start expanded, and each can be closed or reopened. The toolbar popup and full settings page use the same vertical product list.
 - **On means hide it. Off means show it.**
 - New installations default to hiding all listed features.
 - A final catch-all switch hides other visible controls that are clearly labelled AI, Gemini or artificial intelligence.
