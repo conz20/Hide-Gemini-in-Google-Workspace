@@ -62,6 +62,14 @@ test("feature dropdowns contain their own switches instead of inserting rows at 
   assert.doesNotMatch(renderer, /list\.append\(row\)/);
 });
 
+test("defines exactly 26 expandable feature groups", () => {
+  const groupsStart = script.indexOf("const GROUPS = [");
+  const groupsEnd = script.indexOf("\n\nconst KEY", groupsStart);
+  assert.ok(groupsStart >= 0 && groupsEnd > groupsStart, "Feature groups must be declared.");
+  const groupDeclarations = script.slice(groupsStart, groupsEnd).match(/^  \\["[^"]+", \\[/gm) || [];
+  assert.equal(groupDeclarations.length, 26);
+});
+
 test("open popup and settings views keep their switches in sync without rebuilding focused controls", () => {
   assert.match(script, /chrome\.storage\.onChanged\.addListener/);
   assert.match(script, /function syncControlsFromSettings\(\)/);
