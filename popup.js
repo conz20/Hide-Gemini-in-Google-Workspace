@@ -203,40 +203,70 @@ const SERVICE_LIST = [
 // Presentation groups only; original service keys and saved preferences stay unchanged.
 const SERVICE_CATEGORIES = [
   {
-    id: "workspace",
-    label: "Google Workspace",
-    description: "Everyday email, files, documents, meetings and teamwork.",
-    services: ["gmail", "calendar", "drive", "docs", "sheets", "slides", "meet", "chat", "forms", "keep", "sites", "vids", "voice", "workspaceStudio"]
-  },
-  {
-    id: "search",
+    id: "search-shopping",
     label: "Search and shopping",
     description: "Google Search results, AI answers and shopping.",
     services: ["search", "shopping"]
   },
   {
-    id: "media",
-    label: "YouTube and creator tools",
-    description: "Watching videos and managing a YouTube channel.",
-    services: ["youtube", "youtubeStudio"]
+    id: "gmail",
+    label: "Gmail",
+    description: "Email, writing assistance and inbox features.",
+    services: ["gmail"]
+  },
+  {
+    id: "youtube",
+    label: "YouTube",
+    description: "Watching videos and YouTube AI features.",
+    services: ["youtube"]
+  },
+  {
+    id: "creator-tools",
+    label: "Creator tools",
+    description: "YouTube Studio and tools for managing a channel.",
+    services: ["youtubeStudio"]
   },
   {
     id: "maps",
-    label: "Maps and photos",
-    description: "Places, navigation, photo search and editing.",
-    services: ["maps", "photos"]
+    label: "Maps",
+    description: "Google Maps search, navigation and assistance.",
+    services: ["maps"]
+  },
+  {
+    id: "photos",
+    label: "Photos",
+    description: "Google Photos search, editing and creation.",
+    services: ["photos"]
+  },
+  {
+    id: "workspace",
+    label: "Google Workspace",
+    description: "Documents, files, meetings, calendars and teamwork.",
+    services: ["calendar", "drive", "docs", "sheets", "slides", "meet", "chat", "forms", "keep", "sites", "vids", "voice", "workspaceStudio"]
   },
   {
     id: "business",
-    label: "Business and analytics",
-    description: "Advertising campaigns and website or product measurement.",
-    services: ["ads", "analytics"]
+    label: "Business",
+    description: "Google business and advertising tools.",
+    services: ["ads"]
   },
   {
-    id: "developer",
-    label: "Developer tools and cloud",
-    description: "Cloud services, coding, AI development and data science.",
-    services: ["cloud", "developers", "aiStudioApp", "firebaseStudioApp", "colab"]
+    id: "analytics",
+    label: "Analytics",
+    description: "Website and product measurement.",
+    services: ["analytics"]
+  },
+  {
+    id: "developer-tools",
+    label: "Developer tools",
+    description: "Coding, AI development and data science tools.",
+    services: ["developers", "aiStudioApp", "firebaseStudioApp", "colab"]
+  },
+  {
+    id: "cloud",
+    label: "Cloud",
+    description: "Google Cloud services and AI assistance.",
+    services: ["cloud"]
   },
   {
     id: "ai-apps",
