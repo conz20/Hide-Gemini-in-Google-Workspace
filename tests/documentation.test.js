@@ -10,14 +10,14 @@ const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
 
 test("README does not restore the removed More navigation dropdown", () => {
   const readme = read("README.md");
-  assert.doesNotMatch(readme, /<div align="right">\\s*<details>\\s*<summary>More<\\/summary>/);
-  assert.doesNotMatch(readme, /<summary>More<\\/summary>/);
+  assert.equal(readme.includes('<div align="right">'), false);
+  assert.equal(readme.includes("<summary>More</summary>"), false);
 });
 
 test("README does not repeat core document links in a More dropdown list", () => {
-  const readme = read("README.md");
+  const readmeLines = read("README.md").split("\\n");
   for (const label of ["Contributing", "Security", "Licensing", "Code of Conduct"]) {
-    assert.doesNotMatch(readme, new RegExp("^- \\[" + label + "\\]\\(", "m"));
+    assert.equal(readmeLines.some((line) => line.startsWith("- [" + label + "](")), false);
   }
 });
 
