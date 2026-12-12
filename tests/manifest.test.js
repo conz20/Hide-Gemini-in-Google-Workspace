@@ -436,3 +436,12 @@ test("labels Jules and Firebase Studio with their current legacy access windows"
   assert.ok(readme.includes("Jules became read-only on November 11, 2026"));
   assert.ok(readme.includes("disabled workspace sharing on December 2, 2026"));
 });
+
+test("states that page-data processing is strictly necessary for the extension's single purpose", () => {
+  const root = join(__dirname, "..");
+  for (const filename of ["PRIVACY.md", "STORE_LISTING.md"]) {
+    const content = readFileSync(join(root, filename), "utf8").toLowerCase();
+    assert.ok(content.includes("strictly necessary"), filename + " must limit page-data processing to what the single purpose requires");
+    assert.ok(content.includes("not for unrelated purposes"), filename + " must rule out unrelated use");
+  }
+});
