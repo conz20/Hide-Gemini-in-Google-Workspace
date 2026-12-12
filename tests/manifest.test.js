@@ -442,6 +442,6 @@ test("states that page-data processing is strictly necessary for the extension's
   for (const filename of ["PRIVACY.md", "STORE_LISTING.md"]) {
     const content = readFileSync(join(root, filename), "utf8").toLowerCase();
     assert.ok(content.includes("strictly necessary"), filename + " must limit page-data processing to what the single purpose requires");
-    assert.ok(content.includes("not for unrelated purposes"), filename + " must rule out unrelated use");
+    assert.match(content, /not (?:used )?for unrelated purposes/, filename + " must rule out unrelated use");
   }
 });
