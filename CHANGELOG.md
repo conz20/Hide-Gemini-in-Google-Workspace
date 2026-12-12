@@ -5,7 +5,8 @@
 - Finalised the toolbar popup as a 360×600-pixel, vertically scrollable product-by-product settings list, shared with the full settings page.
 - Added 48 individual product/service **Hide all** controls and 89 individual AI feature switches under their matching products; the four shared Workspace controls have their own group.
 - Added separate Google Search and Google Shopping virtual try-on switches, including independent stored preferences and migration coverage.
-- Merged the final arrangement through PR #13 and validated the post-merge `main` build in workflow run #649: all seven jobs passed, with 108 automated test entries (106 passed, 0 failed, 2 skipped) and all six browser jobs successful.
+- Merged the final arrangement through PR #13 and validated the post-merge `main` build in workflow run #662: all seven jobs passed, with 109 automated test entries (107 passed, 0 failed, 2 skipped) and all six browser jobs successful.
+- Fixed individual feature rows so each feature name appears above its explanation with clear spacing in the full settings page; the compact popup continues to hide descriptions. Added source-level and browser-computed-layout regression checks, then verified all six browser targets in PR #15 and post-merge run #662.
 
 - Initially added a right-aligned **More** dropdown at the end of the README; it was subsequently removed. Contributing, Security, Licensing and Code of Conduct remain available as separate root-level documents.
 - Added the Code of Conduct and a clear licensing-status notice to both the current main branch and the 1.4.0 development branch. No licence terms have been selected or invented.
@@ -67,7 +68,7 @@
 - Documented the limitation that an extension cannot alter Chrome's native toolbar or internal Settings UI.
 - Expanded automated tests for new product features, independent switches, dedicated AI pages and ordinary actions.
 
-The 1.4.0 implementation is merged into `main` through PR #5, with the final product-by-product settings layout completed in PR #13. The post-merge build passed all seven jobs in workflow run #649; `npm test` reported 108 tests, 106 passed, 0 failed and 2 skipped. The verified ZIP and listing assets are available as workflow artifacts, but the Chrome Web Store listing has not been submitted, approved or published. No public release tag has been created.
+The 1.4.0 implementation is merged into `main` through PR #5, with the final product-by-product settings layout completed in PR #13. The post-merge build passed all seven jobs in workflow run #662; `npm test` reported 108 tests, 106 passed, 0 failed and 2 skipped. The verified ZIP and listing assets are available as workflow artifacts, but the Chrome Web Store listing has not been submitted, approved or published. No public release tag has been created.
 
 ## 0.1.0 - Initial independent implementation
 
