@@ -202,13 +202,54 @@ const SERVICE_LIST = [
 
 // Presentation groups only; original service keys and saved preferences stay unchanged.
 const SERVICE_CATEGORIES = [
-  { id: "workspace", label: "Google Workspace", description: "Everyday work, communication and collaboration.", services: ["gmail", "drive", "docs", "sheets", "slides", "calendar", "meet", "chat", "keep", "sites", "forms", "vids", "workspaceStudio", "voice"] },
-  { id: "search", label: "Search and shopping", description: "Search results, AI answers and shopping assistance.", services: ["search", "shopping"] },
-  { id: "media", label: "Video and media", description: "YouTube, creator tools and media features.", services: ["youtube", "youtubeStudio"] },
-  { id: "maps", label: "Maps and photos", description: "Places, navigation and personal media.", services: ["maps", "photos"] },
-  { id: "business", label: "Business, analytics and development", description: "Advertising, cloud, developer tools and data analysis.", services: ["ads", "cloud", "developers", "analytics", "colab"] },
-  { id: "ai-apps", label: "Google AI apps", description: "Standalone AI destinations and tools.", services: ["geminiApp", "notebooklmApp", "aiStudioApp", "labsApp", "firebaseStudioApp"] },
-  { id: "labs", label: "Labs and experiments", description: "Experimental creative, research and agent tools.", services: ["pomelliApp", "stitchApp", "opalApp", "julesApp", "flowApp", "flowMusicApp", "projectGenieApp", "staxApp", "learnYourWayApp", "vantageApp", "pillowfortApp", "tabletopApp", "discoApp", "playgroundApp", "puttyApp", "stitchLoopApp", "labsScienceApp", "ccApp"] }
+  {
+    id: "workspace",
+    label: "Google Workspace",
+    description: "Everyday email, files, documents, meetings and teamwork.",
+    services: ["gmail", "calendar", "drive", "docs", "sheets", "slides", "meet", "chat", "forms", "keep", "sites", "vids", "voice", "workspaceStudio"]
+  },
+  {
+    id: "search",
+    label: "Search and shopping",
+    description: "Google Search results, AI answers and shopping.",
+    services: ["search", "shopping"]
+  },
+  {
+    id: "media",
+    label: "YouTube and creator tools",
+    description: "Watching videos and managing a YouTube channel.",
+    services: ["youtube", "youtubeStudio"]
+  },
+  {
+    id: "maps",
+    label: "Maps and photos",
+    description: "Places, navigation, photo search and editing.",
+    services: ["maps", "photos"]
+  },
+  {
+    id: "business",
+    label: "Business and analytics",
+    description: "Advertising campaigns and website or product measurement.",
+    services: ["ads", "analytics"]
+  },
+  {
+    id: "developer",
+    label: "Developer tools and cloud",
+    description: "Cloud services, coding, AI development and data science.",
+    services: ["cloud", "developers", "aiStudioApp", "firebaseStudioApp", "colab"]
+  },
+  {
+    id: "ai-apps",
+    label: "Google AI apps",
+    description: "Standalone AI destinations and research apps.",
+    services: ["geminiApp", "notebooklmApp", "labsApp"]
+  },
+  {
+    id: "labs",
+    label: "Labs and experiments",
+    description: "Experimental creative, learning, research and agent projects.",
+    services: ["pomelliApp", "stitchApp", "opalApp", "julesApp", "flowApp", "flowMusicApp", "projectGenieApp", "staxApp", "learnYourWayApp", "vantageApp", "pillowfortApp", "tabletopApp", "discoApp", "playgroundApp", "puttyApp", "labsScienceApp", "stitchLoopApp", "ccApp"]
+  }
 ];
 const categorizedServiceIds = SERVICE_CATEGORIES.flatMap((category) => category.services);
 if (categorizedServiceIds.length !== SERVICE_LIST.length || new Set(categorizedServiceIds).size !== SERVICE_LIST.length || SERVICE_LIST.some(([id]) => !categorizedServiceIds.includes(id))) {
