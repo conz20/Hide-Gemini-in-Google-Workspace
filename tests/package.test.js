@@ -8,6 +8,15 @@ const os = require("node:os");
 const crypto = require("node:crypto");
 const { spawnSync } = require("node:child_process");
 
+test("pins setup-node to the immutable stable v7.1.0 release", () => {
+  const workflow = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "validate.yml"), "utf8");
+  assert.match(
+    workflow,
+    /uses: actions\/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7\.1\.0/
+  );
+});
+
+
 test("package verification checks a saved archive listing without grep -q pipelines", () => {
   const script = fs.readFileSync(path.join(__dirname, "..", "scripts", "package.sh"), "utf8");
   assert.match(script, /unzip -Z1 "\$ARCHIVE" > "\$ARCHIVE_CONTENTS_FILE"/);
