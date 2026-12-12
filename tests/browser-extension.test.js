@@ -68,8 +68,8 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     // Wait for asynchronous settings rendering before measuring the popup's scroll area.
     await popup.waitForFunction(() => {
       const scroll = document.querySelector(".settings-scroll");
-      return document.querySelectorAll("#services input[type=checkbox]").length === 48 &&
-        document.querySelectorAll("#features input[type=checkbox]").length === 88 &&
+      return document.querySelectorAll("#services input[id^=service-]").length === 48 &&
+        document.querySelectorAll("#services input[id^=feature-]").length === 89 &&
         scroll && scroll.scrollHeight > scroll.clientHeight;
     }, null, { timeout: 15000 });
     const popupLayout = await popup.evaluate(() => {
@@ -100,19 +100,19 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(serviceIconState.allLoaded, true, "Every service mark must load from its bundled SVG asset.");
     assert.equal(serviceIconState.allLocal, true, "Service marks must be local assets, not remote images.");
     assert.equal(await popup.evaluate(() => chrome.runtime.id), extensionId);
-    assert.equal(await popup.locator("#services input[type=checkbox]").count(), 48);
-    assert.equal(await popup.locator("#services img.service-icon").count(), 48, "Every Google service should have its own local icon.");
-    const popupFeatureIds = await popup.locator("#features input[type=checkbox]").evaluateAll((elements) =>
+    assert.equal(await popup.locator("#services input[id^=\"service-\"]").count(), 48);
+    assert.equal(await popup.locator("#services .product-service img.service-icon").count(), 49, "Every Google product or service should have its own local icon.");
+    const popupFeatureIds = await popup.locator("#services input[id^=\"feature-\"]").evaluateAll((elements) =>
       elements.map((element) => element.id)
     );
     assert.equal(
       popupFeatureIds.length,
-      88,
+      89,
       "Unexpected popup feature controls: " + JSON.stringify(popupFeatureIds)
     );
-    const groupToggles = popup.locator(".feature-group-toggle");
-    assert.equal(await groupToggles.count(), 26, "All 26 feature categories should have a labelled dropdown group.");
-    assert.equal(await groupToggles.first().locator("img.service-icon").count(), 1);
+    const groupToggles = popup.locator(".product-options-toggle");
+    assert.equal(await groupToggles.count(), 49, "The shared controls and all 48 products/services should have their own dropdown.");
+    assert.equal(await popup.locator("#product-shared .service-icon").count(), 1);
     assert.ok(await groupToggles.first().getAttribute("aria-controls"));
     const firstPopupGroup = groupToggles.first();
     const firstPopupGroupId = await firstPopupGroup.getAttribute("id");
@@ -126,10 +126,10 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       return heading.getAttribute("aria-expanded") === "true" && content && !content.hidden;
     }));
     assert.equal(initialPopupGroups, true, "All individual AI feature toggles must be visible under their group headings.");
-    const initiallyVisibleFeatureSwitches = await popup.locator("#features input[type=checkbox]").evaluateAll((inputs) =>
-      inputs.length === 88 && inputs.every((input) => !input.closest(".feature-group-content").hidden)
+    const initiallyVisibleFeatureSwitches = await popup.locator("#services input[id^=\"feature-\"]").evaluateAll((inputs) =>
+      inputs.length === 89 && inputs.every((input) => !input.closest(".product-options-content").hidden)
     );
-    assert.equal(initiallyVisibleFeatureSwitches, true, "All 88 feature switches must be inside visible expanded groups.");
+    assert.equal(initiallyVisibleFeatureSwitches, true, "All 89 feature switches must be inside visible product dropdowns.");
     await firstPopupGroup.press("Enter");
     assert.equal(await firstPopupGroup.getAttribute("aria-expanded"), "false");
     await firstPopupGroup.press("Space");
@@ -138,7 +138,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "false");
     await groupToggles.first().click();
     assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "true");
-    assert.equal(await popup.locator("#features input[type=checkbox]").count(), 88);
+    assert.equal(await popup.locator("#services input[id^=\"feature-\"]").count(), 89);
 
     await context.route("https://mail.google.com/**", (route) => route.fulfill({
       status: 200,
@@ -292,11 +292,25 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       return control && control.getAttribute("data-hide-gemini-google-workspace") === "true";
     });
     await popup.locator("#service-gmail").uncheck();
+    await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === false);
     await gmail.waitForFunction(() => {
       const control = document.querySelector("#help-me-write");
       return control && !control.hasAttribute("data-hide-gemini-google-workspace");
     });
     assert.equal(await aiControl.isVisible(), true);
+
+    // A child option must work independently after the product-wide Hide all switch is off.
+    await popup.locator("#feature-compose").check();
+    await gmail.waitForFunction(() => {
+      const control = document.querySelector("#help-me-write");
+      return control && control.getAttribute("data-hide-gemini-google-workspace") === "true";
+    });
+    await popup.waitForFunction(() => document.querySelector("#service-gmail")?.indeterminate === true);
+    await popup.locator("#feature-compose").uncheck();
+    await gmail.waitForFunction(() => {
+      const control = document.querySelector("#help-me-write");
+      return control && !control.hasAttribute("data-hide-gemini-google-workspace");
+    });
 
     await popup.locator("#service-gmail").check();
     await gmail.waitForFunction(() => {
@@ -333,22 +347,25 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.ok(optionsPage, "Open full settings did not open the extension options page.");
     await optionsPage.waitForLoadState("domcontentloaded");
     assert.ok(optionsPage.url().endsWith("/options.html"));
-    assert.equal(await optionsPage.locator("#services input[type=checkbox]").count(), 48);
-    assert.equal(await optionsPage.locator("#features input[type=checkbox]").count(), 88);
-    const fullSettingsDescriptions = await optionsPage.locator("#services .service small").evaluateAll((elements) =>
+    assert.equal(await optionsPage.locator("#services input[id^=service-]").count(), 48);
+    assert.equal(await optionsPage.locator("#services input[id^=feature-]").count(), 89);
+    const fullSettingsDescriptions = await optionsPage.locator("#services .product-service small").evaluateAll((elements) =>
       elements.map((element) => getComputedStyle(element).display)
     );
-    assert.equal(fullSettingsDescriptions.length, 48, "The full settings page should retain service descriptions.");
+    assert.equal(fullSettingsDescriptions.length, 49, "The full settings page should retain service descriptions.");
     assert.ok(fullSettingsDescriptions.every((display) => display !== "none"), "Service descriptions should remain visible on the full settings page.");
     assert.equal(await optionsPage.locator("#feature-compose").isChecked(), true);
 
     // Both settings views remain open. A change in either view must update
     // the other view from browser-managed storage without requiring a reload.
-    assert.equal(await optionsPage.locator("#feature-compose").isVisible(), true, "The Gmail feature switch should be visible without opening its group.");
+    assert.equal(await optionsPage.locator("#feature-compose").isVisible(), true, "The Gmail feature switch should be visible under Gmail without opening its group.");
     await optionsPage.locator("#feature-compose").uncheck();
-    await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === false);
+    await popup.waitForFunction(() => document.querySelector("#service-gmail")?.indeterminate === true);
+    await popup.locator("#service-gmail").check();
+    await optionsPage.waitForFunction(() => document.querySelector("#feature-compose")?.checked === true);
+    await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === true);
     assert.equal(await optionsPage.evaluate(() => document.activeElement?.id), "feature-compose", "A settings update must keep keyboard focus in the options page.");
-    await optionsPage.locator("#feature-compose").check();
+    await popup.locator("#feature-compose").check();
     await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === true);
 
     await popup.locator("#service-gmail").uncheck();
@@ -357,9 +374,9 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     await popup.locator("#service-gmail").check();
     await optionsPage.waitForFunction(() => document.querySelector("#service-gmail")?.checked === true);
     assert.equal(await optionsPage.locator(".privacy-notice").count(), 1);
-    const optionsGroupToggles = optionsPage.locator(".feature-group-toggle");
-    assert.equal(await optionsGroupToggles.count(), 26);
-    assert.equal(await optionsPage.locator("#services img.service-icon").count(), 48);
+    const optionsGroupToggles = optionsPage.locator(".product-options-toggle");
+    assert.equal(await optionsGroupToggles.count(), 49);
+    assert.equal(await optionsPage.locator("#services .product-service img.service-icon").count(), 49);
     const firstOptionsGroup = optionsGroupToggles.first();
     const firstOptionsContentId = await firstOptionsGroup.getAttribute("aria-controls");
     assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "true", "The full settings page should also start with its feature groups expanded.");
@@ -383,7 +400,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         path: path.join(screenshotDir, "toolbar-popup-preview-360x600.png"),
         fullPage: false
       });
-      await popup.locator("#features").evaluate((element) => element.scrollIntoView({ block: "start" }));
+      await popup.locator("#product-gmail").evaluate((element) => element.scrollIntoView({ block: "start" }));
       await popup.screenshot({
         path: path.join(screenshotDir, "toolbar-popup-features-360x600.png"),
         fullPage: false
@@ -394,7 +411,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         path: path.join(screenshotDir, "settings-services-1280x800.png"),
         fullPage: false
       });
-      await optionsPage.locator("#features").evaluate((element) => element.scrollIntoView({ block: "start" }));
+      await optionsPage.locator("#product-gmail").evaluate((element) => element.scrollIntoView({ block: "start" }));
       await optionsPage.screenshot({
         path: path.join(screenshotDir, "settings-features-1280x800.png"),
         fullPage: false

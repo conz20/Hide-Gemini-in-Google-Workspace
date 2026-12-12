@@ -8,7 +8,7 @@ header p{font-size:14px;line-height:1.5;margin:0 0 14px;color:#5f6368;max-width:
 #status{margin:8px 0 4px}
 .settings-scroll{display:block;min-height:0;overflow:visible}
 .section-heading{font-size:16px;margin:22px 0 6px;color:#202124}
-#services,#features{display:flex;flex-direction:column;gap:0;margin:0}
+#services{display:flex;flex-direction:column;gap:0;margin:0}
 .service{background:#fff;border-bottom:1px solid #e0e3e7;padding:10px 12px;min-height:58px}
 .service-icon{width:30px;height:30px;flex-basis:30px}
 .feature-copy label{font-size:13px}
@@ -18,5 +18,16 @@ header p{font-size:14px;line-height:1.5;margin:0 0 14px;color:#5f6368;max-width:
 .feature-group-toggle:hover{background:#f8fafd}
 .feature-group-content{padding:2px 0 2px 16px}
 .feature-group-content[hidden]{display:none}
+
+.product-service{min-height:60px;padding:10px 12px 6px}
+.product-name{font-size:14px}
+.hide-all-label{font-size:12px}
+.product-options-toggle{width:calc(100% - 44px);margin-left:44px;min-height:36px;padding:7px 10px;font-size:13px}
+.product-options-count{font-size:12px}
+.product-options-content{padding-left:44px}
+.product-options-content .feature-row{min-height:48px;padding:8px 10px}
+.product-options-content .feature-copy label{font-size:13px}
+.product-options-content .feature-copy small{font-size:11px}
+.no-product-options{font-size:12px;padding:8px 10px}
 footer{padding:18px 0 0;font-size:11px;color:#5f6368}
 @media(max-width:560px){main{padding:16px 12px 24px}}

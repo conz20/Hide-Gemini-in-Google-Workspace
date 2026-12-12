@@ -443,11 +443,11 @@ test("hides newly listed Docs, Sheets and Slides AI features with their own swit
   }
 });
 
-test("hides Google's AI virtual try-on on Search", () => {
+test("Google Search has an independent AI virtual try-on switch", () => {
   const search = on("www.google.com", "/search");
   const control = makeElement({ tagName: "BUTTON", textContent: "Try it on" });
-  assert.equal(matcher.shouldHideElement(control, search, { features: { shoppingTryOn: true } }), true);
-  assert.equal(matcher.shouldHideElement(control, search, { features: { shoppingTryOn: false } }), false);
+  assert.equal(matcher.shouldHideElement(control, search, { features: { searchTryOn: true, shoppingTryOn: false } }), true);
+  assert.equal(matcher.shouldHideElement(control, search, { features: { searchTryOn: false, shoppingTryOn: true } }), false);
 });
 
 test("hides Firebase Studio's legacy AI workspace by default until its own switch is disabled", () => {
@@ -457,19 +457,18 @@ test("hides Firebase Studio's legacy AI workspace by default until its own switc
   assert.equal(matcher.shouldHidePage(context, { services: { firebaseStudioApp: false }, features: { firebaseStudioApp: true } }), false);
 });
 
-test("hides Google Shopping AI virtual try-on on Search and Shopping hosts", () => {
-  for (const context of [on("www.google.com", "/shopping/tryon"), on("shopping.google.com", "/")]) {
-    const control = makeElement({ tagName: "BUTTON", textContent: "Try it on" });
-    assert.equal(matcher.shouldHideElement(control, context, { features: { shoppingTryOn: true } }), true);
-    assert.equal(matcher.shouldHideElement(control, context, { features: { shoppingTryOn: false } }), false);
-  }
+test("Google Shopping has an independent AI virtual try-on switch", () => {
+  const shopping = on("shopping.google.com", "/");
+  const control = makeElement({ tagName: "BUTTON", textContent: "Try it on" });
+  assert.equal(matcher.shouldHideElement(control, shopping, { features: { shoppingTryOn: true, searchTryOn: false } }), true);
+  assert.equal(matcher.shouldHideElement(control, shopping, { features: { shoppingTryOn: false, searchTryOn: true } }), false);
 });
 
 test("Google Shopping service switch controls its AI try-on feature", () => {
   const control = makeElement({ tagName: "BUTTON", textContent: "Try it on" });
   assert.equal(matcher.shouldHideElement(control, on("shopping.google.com"), { features: { shoppingTryOn: true }, services: { shopping: true } }), true);
   assert.equal(matcher.shouldHideElement(control, on("shopping.google.com"), { features: { shoppingTryOn: true }, services: { shopping: false } }), false);
-  assert.equal(matcher.shouldHideElement(control, on("www.google.com", "/shopping/tryon"), { features: { shoppingTryOn: true }, services: { shopping: true } }), true);
+  assert.equal(matcher.shouldHideElement(control, on("www.google.com", "/shopping/tryon"), { features: { searchTryOn: true }, services: { search: true } }), true);
 });
 
 test("the Gemini agent and Workspace minis switch controls the new cross-app agent", () => {

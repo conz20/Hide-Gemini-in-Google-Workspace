@@ -11,7 +11,10 @@ const GROUPS = [
     ["overview", "AI Overviews and AI answers", "Hide AI-generated answer panels in Search."],
     ["aimode", "AI Mode", "Hide AI Mode tabs, buttons and entry points."],
     ["searchPersonal", "Personal Intelligence", "Hide Search features that connect personal apps to AI Mode."],
-    ["shoppingTryOn", "AI virtual try-on", "Hide AI-generated clothing try-on on Google Search and Shopping."]
+    ["searchTryOn", "AI virtual try-on", "Hide AI-generated clothing try-on on Google Search."]
+  ]],
+  ["Google Shopping", [
+    ["shoppingTryOn", "AI virtual try-on", "Hide AI-generated clothing try-on in Google Shopping."]
   ]],
   ["Gmail", [
     ["compose", "Help me write and AI replies", "Hide writing, proofreading, suggested replies and AI editing."],
@@ -198,9 +201,6 @@ const SERVICE_LIST = [
 
 
 const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
-// Keep every feature group open on first load so all individual switches are immediately visible.
-const collapsedGroups = new Set();
-
 // Interim community-sourced Simple Icons artwork; not Google-approved 2026 Workspace product assets.
 // See GOOGLE_BRAND_ASSET_REVIEW.md before replacing these files with approved artwork.
 const SERVICE_ICONS = {
@@ -230,36 +230,10 @@ function makeServiceIcon(id) {
   return icon;
 }
 
-function groupIconId(label) {
-  const name = label.toLowerCase();
-  if (name.includes("search")) return "search";
-  if (name.includes("gmail")) return "gmail";
-  if (name.includes("drive")) return "drive";
-  if (name.includes("docs")) return "docs";
-  if (name.includes("sheets")) return "sheets";
-  if (name.includes("slides")) return "slides";
-  if (name.includes("meet")) return "meet";
-  if (name.includes("chat")) return "chat";
-  if (name.includes("keep")) return "keep";
-  if (name.includes("forms")) return "forms";
-  if (name.includes("youtube")) return "youtube";
-  if (name.includes("maps")) return "maps";
-  if (name.includes("photos")) return "photos";
-  if (name.includes("calendar")) return "calendar";
-  if (name.includes("ads")) return "ads";
-  if (name.includes("cloud")) return "cloud";
-  if (name.includes("analytics")) return "analytics";
-  if (name.includes("vids")) return "vids";
-  if (name.includes("colab")) return "colab";
-  if (name.includes("gemini")) return "geminiApp";
-  return "google";
-}
-
 const serviceIds = SERVICE_LIST.map(([id]) => id);
 const defaults = () => ({ features: Object.fromEntries(featureIds.map((id) => [id, true])), services: Object.fromEntries(serviceIds.map((id) => [id, true])) });
 const master = document.getElementById("master");
 const serviceList = document.getElementById("services");
-const list = document.getElementById("features");
 const status = document.getElementById("status");
 const openOptionsButton = document.getElementById("open-options");
 if (openOptionsButton && chrome.runtime && typeof chrome.runtime.openOptionsPage === "function") {
@@ -271,15 +245,46 @@ const storageSelection = globalThis.HideGeminiStorage
   : null;
 let settings = defaults();
 
+function groupHideState(ids, serviceEnabled = true) {
+  if (!ids.length) return serviceEnabled;
+  if (!serviceEnabled) return false;
+  const hiddenCount = ids.filter((id) => settings.features[id] !== false).length;
+  if (hiddenCount === ids.length) return true;
+  if (hiddenCount === 0) return false;
+  return null;
+}
+function productHideState(id) {
+  return groupHideState(SERVICE_FEATURE_IDS[id] || [], settings.services[id] !== false);
+}
+function globalHideStates() {
+  return [
+    groupHideState(SERVICE_FEATURE_IDS.shared || []),
+    ...serviceIds.map((id) => productHideState(id))
+  ];
+}
 function allHidden() {
-  return featureIds.every((id) => settings.features[id] !== false) && serviceIds.every((id) => settings.services[id] !== false);
+  return globalHideStates().every((state) => state === true);
+}
+function globalPartiallyHidden() {
+  const states = globalHideStates();
+  return !states.every((state) => state === true) &&
+    states.some((state) => state === null || state === true);
 }
 function syncControlsFromSettings() {
   master.checked = allHidden();
-  master.indeterminate = !allHidden() && (featureIds.some((id) => settings.features[id] !== false) || serviceIds.some((id) => settings.services[id] !== false));
+  master.indeterminate = globalPartiallyHidden();
+  const sharedInput = document.getElementById("shared-hide-all");
+  if (sharedInput) {
+    const sharedState = groupHideState(SERVICE_FEATURE_IDS.shared || []);
+    sharedInput.checked = sharedState === true;
+    sharedInput.indeterminate = sharedState === null;
+  }
   for (const id of serviceIds) {
     const input = document.getElementById("service-" + id);
-    if (input) input.checked = settings.services[id] !== false;
+    if (!input) continue;
+    const productState = productHideState(id);
+    input.checked = productState === true;
+    input.indeterminate = productState === null;
   }
   for (const id of featureIds) {
     const input = document.getElementById("feature-" + id);
@@ -288,114 +293,227 @@ function syncControlsFromSettings() {
 }
 function applyStoredSettings(saved) {
   settings = globalThis.HideGeminiStorage.mergeSettings(saved, defaults());
+  let migrated = false;
+  for (const id of serviceIds) {
+    const productFeatureIds = SERVICE_FEATURE_IDS[id] || [];
+    if (productFeatureIds.length && saved && saved.services && saved.services[id] === false) {
+      // The old product-level switch disabled the whole service. Move that
+      // preference into its individual options so those options can now work
+      // independently beneath the new Hide all switch.
+      for (const featureId of productFeatureIds) settings.features[featureId] = false;
+      settings.services[id] = true;
+      migrated = true;
+    }
+  }
+  return migrated;
 }
-function render() {
-  master.checked = allHidden();
-  master.indeterminate = !allHidden() && (featureIds.some((id) => settings.features[id] !== false) || serviceIds.some((id) => settings.services[id] !== false));
-  serviceList.replaceChildren();
-  for (const [id, label, description] of SERVICE_LIST) {
+
+const SERVICE_FEATURE_IDS = {
+  shared: ["panel", "askbutton", "otherAI", "workspaceAgent"],
+  search: ["overview", "aimode", "searchPersonal", "searchTryOn"],
+  shopping: ["shoppingTryOn"],
+  gmail: ["compose", "gmailInbox", "gmailVoice", "gmailSchedule"],
+  drive: ["drivechip", "drivemenu", "driveOverview", "driveAudio", "driveCatchup", "driveOrganize"],
+  docs: ["bottombar", "refine", "menus", "listen", "docsCreate"],
+  sheets: ["sheetsFunction", "sheetsFill", "sheetsCanvas", "sheetsAnalyze"],
+  slides: ["sidetools", "slidesImages", "slidesVideo"],
+  meet: ["meetAsk", "meetNotes", "meetTranslation", "meetBackground", "meetStudioEffects", "meetAdaptiveAudio"],
+  chat: ["chatAsk", "chatSummaries", "chatFiles", "chatTranslation", "chatGemini"],
+  keep: ["keepVoice"],
+  forms: ["formsGemini", "formsGenerateQuestions", "formsSummarize"],
+  youtube: ["youtubeAsk", "youtubeSummary", "youtubeDubbing"],
+  youtubeStudio: ["studioAssistant", "studioAssets"],
+  maps: ["mapsAsk", "mapsNavigation"],
+  photos: ["photosAsk", "photosCreate"],
+  calendar: ["calendarGemini"],
+  ads: ["adsCreate"],
+  cloud: ["cloudAssist"],
+  developers: ["developerAI"],
+  analytics: ["analyticsAI"],
+  geminiApp: ["geminiApp"],
+  notebooklmApp: ["notebooklmApp"],
+  aiStudioApp: ["aiStudioApp"],
+  firebaseStudioApp: ["firebaseStudioApp"],
+  labsApp: ["labsApp"],
+  vids: ["vidsVideo", "vidsVoice", "vidsMedia"],
+  pomelliApp: ["pomelliApp"],
+  stitchApp: ["stitchApp"],
+  opalApp: ["opalApp"],
+  julesApp: ["julesApp"],
+  voice: ["voiceNotes"],
+  workspaceStudio: ["workspaceStudioAI"],
+  flowApp: ["flowApp"],
+  flowMusicApp: ["flowMusicApp"],
+  projectGenieApp: ["projectGenieApp"],
+  staxApp: ["staxApp"],
+  learnYourWayApp: ["learnYourWayApp"],
+  vantageApp: ["vantageApp"],
+  pillowfortApp: ["pillowfortApp"],
+  tabletopApp: ["tabletopApp"],
+  discoApp: ["discoApp"],
+  playgroundApp: ["playgroundApp"],
+  puttyApp: ["puttyApp"],
+  stitchLoopApp: ["stitchLoopApp"],
+  labsScienceApp: ["labsScienceApp"],
+  colab: ["colabAI"],
+  ccApp: ["ccApp"]
+};
+
+const FEATURE_ITEMS = new Map(GROUPS.flatMap(([, items]) => items.map((item) => [item[0], item])));
+const collapsedProducts = new Set();
+
+function makeSwitch(id, checked, accessibleLabel, onChange) {
+  const wrap = document.createElement("label");
+  wrap.className = "switch";
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.id = id;
+  input.checked = checked;
+  const track = document.createElement("span");
+  track.setAttribute("aria-hidden", "true");
+  const accessible = document.createElement("span");
+  accessible.className = "sr-only";
+  accessible.textContent = accessibleLabel;
+  input.addEventListener("change", () => onChange(input.checked));
+  wrap.append(input, track, accessible);
+  return { wrap, input };
+}
+
+function renderFeatureRows(container, ids, serviceId = null) {
+  for (const id of ids) {
+    const item = FEATURE_ITEMS.get(id);
+    if (!item) continue;
+    const [, label, description] = item;
     const row = document.createElement("div");
-    row.className = "service";
+    row.className = "service feature-row";
     const copy = document.createElement("div");
     copy.className = "feature-copy";
     const name = document.createElement("label");
-    name.htmlFor = "service-" + id;
+    name.htmlFor = "feature-" + id;
     name.textContent = label;
     const detail = document.createElement("small");
     detail.textContent = description;
-    const textCopy = document.createElement("div");
-    textCopy.append(name, detail);
-    copy.append(makeServiceIcon(id), textCopy);
-    const wrap = document.createElement("label");
-    wrap.className = "switch";
-    const input = document.createElement("input");
-    input.type = "checkbox";
-    input.id = "service-" + id;
-    input.checked = settings.services[id] !== false;
-    const track = document.createElement("span");
-    track.setAttribute("aria-hidden", "true");
-    const accessible = document.createElement("span");
-    accessible.className = "sr-only";
-    accessible.textContent = "Hide AI features on " + label;
-    input.addEventListener("change", () => {
-      settings.services[id] = input.checked;
+    copy.append(name, detail);
+    const toggle = makeSwitch("feature-" + id, settings.features[id] !== false, "Hide " + label, (checked) => {
+      settings.features[id] = checked;
+      if (serviceId) settings.services[serviceId] = true;
       save();
     });
-    wrap.append(input, track, accessible);
-    row.append(copy, wrap);
-    serviceList.append(row);
-  }
-  list.replaceChildren();
-  for (const [groupName, items] of GROUPS) {
-    const groupId = "feature-group-" + groupName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const group = document.createElement("section");
-    group.className = "feature-group";
-    const headingElement = document.createElement("h3");
-    headingElement.className = "feature-group-heading";
-    const heading = document.createElement("button");
-    heading.type = "button";
-    heading.id = groupId + "-toggle";
-    heading.className = "feature-group-toggle";
-    heading.setAttribute("aria-expanded", String(!collapsedGroups.has(groupId)));
-    heading.setAttribute("aria-controls", groupId + "-content");
-    const groupIcon = groupIconId(groupName);
-    heading.append(makeServiceIcon(groupIcon));
-    const headingText = document.createElement("span");
-    headingText.className = "feature-group-title";
-    headingText.textContent = groupName;
-    const chevron = document.createElement("span");
-    chevron.className = "group-chevron";
-    chevron.setAttribute("aria-hidden", "true");
-    chevron.textContent = "⌄";
-    heading.append(headingText, chevron);
-    const content = document.createElement("div");
-    content.className = "feature-group-content";
-    content.id = groupId + "-content";
-    content.setAttribute("role", "group");
-    content.setAttribute("aria-labelledby", heading.id);
-    content.hidden = collapsedGroups.has(groupId);
-    heading.addEventListener("click", () => {
-      const willCollapse = heading.getAttribute("aria-expanded") === "true";
-      heading.setAttribute("aria-expanded", String(!willCollapse));
-      content.hidden = willCollapse;
-      if (willCollapse) collapsedGroups.add(groupId);
-      else collapsedGroups.delete(groupId);
-    });
-    headingElement.append(heading);
-    group.append(headingElement, content);
-    list.append(group);
-    for (const [id, label, description] of items) {
-      const row = document.createElement("div");
-      row.className = "service";
-      const copy = document.createElement("div");
-      copy.className = "feature-copy";
-      const name = document.createElement("label");
-      name.htmlFor = "feature-" + id;
-      name.textContent = label;
-      const detail = document.createElement("small");
-      detail.textContent = description;
-      copy.append(name, detail);
-      const wrap = document.createElement("label");
-      wrap.className = "switch";
-      const input = document.createElement("input");
-      input.type = "checkbox";
-      input.id = "feature-" + id;
-      input.checked = settings.features[id] !== false;
-      const track = document.createElement("span");
-      track.setAttribute("aria-hidden", "true");
-      const accessible = document.createElement("span");
-      accessible.className = "sr-only";
-      accessible.textContent = "Hide " + label;
-      input.addEventListener("change", () => {
-        settings.features[id] = input.checked;
-        save();
-      });
-      wrap.append(input, track, accessible);
-      row.append(copy, wrap);
-      content.append(row);
-    }
+    row.append(copy, toggle.wrap);
+    container.append(row);
   }
 }
+
+function renderProductGroup(id, label, description, featureIdsForProduct, isShared = false) {
+  const group = document.createElement("section");
+  group.className = "product-group";
+  group.id = "product-" + id;
+
+  const serviceRow = document.createElement("div");
+  serviceRow.className = "service product-service";
+  const copy = document.createElement("div");
+  copy.className = "feature-copy";
+  copy.append(makeServiceIcon(id === "shared" ? "search" : id));
+  const textCopy = document.createElement("div");
+  const name = document.createElement("strong");
+  name.className = "product-name";
+  name.textContent = label;
+  const detail = document.createElement("small");
+  detail.textContent = description;
+  textCopy.append(name, detail);
+  copy.append(textCopy);
+
+  const masterControl = document.createElement("div");
+  masterControl.className = "product-master-control";
+  const masterLabel = document.createElement("label");
+  masterLabel.className = "hide-all-label";
+  masterLabel.textContent = "Hide all";
+  const toggleId = isShared ? "shared-hide-all" : "service-" + id;
+  masterLabel.htmlFor = toggleId;
+  const productState = isShared
+    ? groupHideState(featureIdsForProduct)
+    : productHideState(id);
+  const masterToggle = makeSwitch(
+    toggleId,
+    productState === true,
+    "Hide all AI features in " + label,
+    (checked) => {
+      if (featureIdsForProduct.length) {
+        if (!isShared) settings.services[id] = true;
+        for (const featureId of featureIdsForProduct) settings.features[featureId] = checked;
+      } else {
+        settings.services[id] = checked;
+      }
+      save();
+    }
+  );
+  masterToggle.input.indeterminate = productState === null;
+  masterControl.append(masterLabel, masterToggle.wrap);
+  serviceRow.append(copy, masterControl);
+  group.append(serviceRow);
+
+  const contentId = "product-options-" + id;
+  const dropdown = document.createElement("button");
+  dropdown.type = "button";
+  dropdown.className = "product-options-toggle";
+  dropdown.id = contentId + "-toggle";
+  dropdown.setAttribute("aria-expanded", String(!collapsedProducts.has(id)));
+  dropdown.setAttribute("aria-controls", contentId);
+  const dropdownLabel = document.createElement("span");
+  dropdownLabel.className = "product-options-label";
+  dropdownLabel.textContent = isShared ? "Individual shared options" : "Individual options";
+  const count = document.createElement("span");
+  count.className = "product-options-count";
+  count.textContent = String(featureIdsForProduct.length);
+  const chevron = document.createElement("span");
+  chevron.className = "group-chevron";
+  chevron.setAttribute("aria-hidden", "true");
+  chevron.textContent = "⌄";
+  dropdown.append(dropdownLabel, count, chevron);
+
+  const content = document.createElement("div");
+  content.className = "product-options-content";
+  content.id = contentId;
+  content.setAttribute("role", "group");
+  content.setAttribute("aria-labelledby", dropdown.id);
+  content.hidden = collapsedProducts.has(id);
+  if (featureIdsForProduct.length) {
+    renderFeatureRows(content, featureIdsForProduct, isShared ? null : id);
+  } else {
+    const empty = document.createElement("p");
+    empty.className = "no-product-options";
+    empty.textContent = "No individual AI controls are currently available for this product.";
+    content.append(empty);
+  }
+  dropdown.addEventListener("click", () => {
+    const willCollapse = dropdown.getAttribute("aria-expanded") === "true";
+    dropdown.setAttribute("aria-expanded", String(!willCollapse));
+    content.hidden = willCollapse;
+    if (willCollapse) collapsedProducts.add(id);
+    else collapsedProducts.delete(id);
+  });
+  group.append(dropdown, content);
+  serviceList.append(group);
+}
+
+function render() {
+  master.checked = allHidden();
+  master.indeterminate = globalPartiallyHidden();
+  serviceList.replaceChildren();
+
+  renderProductGroup(
+    "shared",
+    "Across Google Workspace",
+    "Shared Gemini controls that can appear in more than one Google app.",
+    SERVICE_FEATURE_IDS.shared,
+    true
+  );
+
+  for (const [id, label, description] of SERVICE_LIST) {
+    renderProductGroup(id, label, description, SERVICE_FEATURE_IDS[id] || []);
+  }
+}
+
 function save() {
   if (!storageSelection) {
     status.textContent = "Settings storage is unavailable.";
@@ -410,14 +528,17 @@ function save() {
 }
 master.addEventListener("change", () => {
   for (const id of featureIds) settings.features[id] = master.checked;
-  for (const id of serviceIds) settings.services[id] = master.checked;
+  for (const id of serviceIds) {
+    settings.services[id] = (SERVICE_FEATURE_IDS[id] || []).length ? true : master.checked;
+  }
   save();
 });
 if (storageSelection && chrome.storage && chrome.storage.onChanged) {
   chrome.storage.onChanged.addListener((changes, areaName) => {
     if (areaName !== storageSelection.name || !changes[KEY]) return;
-    applyStoredSettings(changes[KEY].newValue || {});
+    const migrated = applyStoredSettings(changes[KEY].newValue || {});
     syncControlsFromSettings();
+    if (migrated) save();
   });
 }
 if (!storageSelection) {
@@ -429,8 +550,9 @@ if (!storageSelection) {
       status.textContent = "Could not load settings.";
       return;
     }
-    applyStoredSettings(stored[KEY] || {});
+    const migrated = applyStoredSettings(stored[KEY] || {});
     status.textContent = "";
     render();
+    if (migrated) save();
   });
 }

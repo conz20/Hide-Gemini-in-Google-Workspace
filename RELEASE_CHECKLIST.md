@@ -23,9 +23,9 @@ The 1.4.0 implementation was merged into `main` through [pull request #5](https:
 - [x] Group headings are real keyboard-accessible buttons with `aria-expanded` and `aria-controls`.
 - [x] Expanding and collapsing a group only hides or shows that group's own feature switches. It does not change saved feature preferences.
 - [x] The popup is fixed at 360×600 pixels and contains one independently scrollable vertical list. The full settings page is a normal-flowing, single-column page capped at 720 pixels wide; its footer no longer overlaps the list.
-- [x] Existing totals remain 48 service switches and 88 individual feature switches across 26 expandable feature groups. All 26 groups start expanded so all switches are visible beneath their headings.
+- [x] Product settings are arranged vertically: 48 product/service Hide all switches plus 89 individual feature switches, grouped beneath each matching product. The four cross-product Workspace controls have their own shared group. All dropdowns start expanded.
 - [x] Unit/source-contract tests cover the local product-icon map, bundled icon files, popup size and scrollbar, dropdown structure, accessible attributes, grouped switch placement and full-page single-column styling.
-- [x] A source-contract test requires exactly 26 expandable feature groups, matching the 88 feature switches.
+- [x] Source-contract tests require all 89 individual feature switches to be assigned exactly once to the correct product or shared group.
 - [x] Browser smoke tests cover the service icons and expand/collapse interaction in the supported-browser test flows.
 - [x] The complete test suite and all six browser jobs passed on the redesigned main build in run #588.
 
@@ -68,7 +68,7 @@ The automated matrix uses GitHub-hosted Ubuntu runners. It tests the packaged ex
 
 The redesigned main build was validated in [run #588](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48942449541). All seven jobs passed: source/tests/package validation, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The complete Node test suite reported 106 tests, 104 passed, 0 failed and 2 skipped because browser checks run separately. The 1.4.0 ZIP contains the 23 local Google product SVG marks, passed ZIP integrity validation and was checksum-verified. All six browser jobs downloaded and tested the same package.
 
-Chrome, Edge, Brave, Opera One and Opera GX ran the synthetic Google-page hiding and live popup/options settings-sync checks. Vivaldi passed the popup/options-page compatibility smoke test with all 48 service and 88 feature controls. The matrix uses synthetic pages, not live Google accounts. Live Google-page checks and macOS/Windows testing remain separate manual checks.
+Chrome, Edge, Brave, Opera One and Opera GX ran the synthetic Google-page hiding and live popup/options settings-sync checks. Vivaldi passed the popup/options-page compatibility smoke test with all 48 product/service and 89 feature controls. The matrix uses synthetic pages, not live Google accounts. Live Google-page checks and macOS/Windows testing remain separate manual checks.
 
 The exact package SHA-256 is `e02d265a3c6f8d31f29b1c86aa520495f14ac00790d8c300e17db6b5d403a0ba`. The package artifact is ID `16602913019`; the redesigned Chrome Web Store listing-assets artifact is ID `16603545456`. Both are retained for 90 days.
 
@@ -87,7 +87,7 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 - [x] The Chrome job captures an actual 360×600 toolbar-popup preview for review. It was generated and visually inspected in PR #10 run #598. This additional preview is not a Chrome Web Store listing screenshot.
 - [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #588, artifact ID `16603545456`).
 - [x] Visually inspect the generated popup and full-settings screenshots and the 440×280 promotional PNG from the successful PR validation run; they show the real extension interface and current interim service artwork. Uploading accepted listing screenshots to the Chrome Web Store dashboard remains an owner step.
-- [x] Check the prepared listing draft against the verified 1.4.0 package; it accurately describes the 48 services, 88 feature switches, local processing and browser-test limits. Reconfirm the final dashboard preview against the uploaded ZIP before submission.
+- [x] Check the prepared listing draft against the verified 1.4.0 package; it accurately describes the 48 products/services, 89 individual feature switches, local processing and browser-test limits. Reconfirm the final dashboard preview against the uploaded ZIP before submission.
 
 ## Privacy and customer support links
 

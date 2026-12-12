@@ -316,13 +316,16 @@ test("popup is one scrollable page with service-level and feature-level switches
   const styles = readFileSync(join(__dirname, "..", "popup.css"), "utf8");
   assert.match(popup, /id="master"/);
   assert.match(popup, /id="services"/);
-  assert.match(popup, /id="features"/);
+  assert.doesNotMatch(popup, /id="features"/);
+  assert.ok(script.includes("const SERVICE_FEATURE_IDS"));
+  assert.ok(script.includes("function renderProductGroup"));
+  assert.ok(script.includes('masterLabel.textContent = "Hide all"'));
   assert.ok(styles.includes("overflow-y:auto"));
   assert.ok(script.includes("HideGeminiStorage.getStorageArea"));
   assert.ok(script.includes("Google Search"));
   assert.ok(script.includes("const SERVICE_LIST"));
   for (const service of ["search","shopping","gmail","drive","sheets","slides","calendar","meet","chat","keep","sites","forms","youtube","youtubeStudio","maps","photos","ads","cloud","developers","analytics","vids","firebaseStudioApp","geminiApp","notebooklmApp","aiStudioApp","labsApp","pomelliApp","stitchApp","opalApp","julesApp","voice","workspaceStudio","flowApp","flowMusicApp","projectGenieApp","staxApp","learnYourWayApp","vantageApp","pillowfortApp","tabletopApp","discoApp","playgroundApp","puttyApp","labsScienceApp","stitchLoopApp","colab","ccApp"]) assert.ok(script.includes(`["${service}"`), `Missing ${service} service switch`);
-  for (const feature of ["panel","askbutton","otherAI","workspaceAgent","bottombar","refine","menus","listen","sidetools","drivechip","drivemenu","compose","overview","aimode","searchPersonal","gmailInbox","gmailVoice","driveOverview","driveAudio","docsCreate","sheetsFunction","sheetsFill","sheetsCanvas","sheetsAnalyze","slidesVideo","slidesImages","meetNotes","meetTranslation","chatGemini","keepVoice","formsGemini","youtubeAsk","youtubeSummary","youtubeDubbing","studioAssistant","studioAssets","mapsAsk","mapsNavigation","photosAsk","photosCreate","calendarGemini","adsCreate","cloudAssist","developerAI","analyticsAI","geminiApp","notebooklmApp","aiStudioApp","labsApp","vidsVideo","vidsVoice","vidsMedia","pomelliApp","stitchApp","opalApp","julesApp","voiceNotes","workspaceStudioAI","flowApp","flowMusicApp","projectGenieApp","staxApp","learnYourWayApp","vantageApp","pillowfortApp","tabletopApp","discoApp","playgroundApp","puttyApp","labsScienceApp","stitchLoopApp","colabAI","ccApp"]) assert.ok(script.includes(`"${feature}"`), `Missing ${feature} toggle`);
+  for (const feature of ["panel","askbutton","otherAI","workspaceAgent","bottombar","refine","menus","listen","sidetools","drivechip","drivemenu","compose","overview","aimode","searchPersonal","searchTryOn","shoppingTryOn","gmailInbox","gmailVoice","driveOverview","driveAudio","docsCreate","sheetsFunction","sheetsFill","sheetsCanvas","sheetsAnalyze","slidesVideo","slidesImages","meetNotes","meetTranslation","chatGemini","keepVoice","formsGemini","youtubeAsk","youtubeSummary","youtubeDubbing","studioAssistant","studioAssets","mapsAsk","mapsNavigation","photosAsk","photosCreate","calendarGemini","adsCreate","cloudAssist","developerAI","analyticsAI","geminiApp","notebooklmApp","aiStudioApp","labsApp","vidsVideo","vidsVoice","vidsMedia","pomelliApp","stitchApp","opalApp","julesApp","voiceNotes","workspaceStudioAI","flowApp","flowMusicApp","projectGenieApp","staxApp","learnYourWayApp","vantageApp","pillowfortApp","tabletopApp","discoApp","playgroundApp","puttyApp","labsScienceApp","stitchLoopApp","colabAI","ccApp"]) assert.ok(script.includes(`"${feature}"`), `Missing ${feature} toggle`);
   assert.equal(manifest.options_ui.page, "options.html");
   assert.equal(manifest.options_ui.open_in_tab, true);
   assert.match(popup, /id="open-options"/);
@@ -331,7 +334,8 @@ test("popup is one scrollable page with service-level and feature-level switches
   const options = readFileSync(join(__dirname, "..", "options.html"), "utf8");
   assert.match(options, /id="master"/);
   assert.match(options, /id="services"/);
-  assert.match(options, /id="features"/);
+  assert.doesNotMatch(options, /id="features"/);
+  assert.ok(options.includes("Google products and individual AI features"));
   assert.ok(options.includes('src="src/storage.js"'));
 });
 test("popup includes the expanded feature settings for Google Workspace and Labs", () => {
@@ -352,7 +356,7 @@ test("every popup switch has a matching matcher entry and unique ID", () => {
   const serviceBlock = popup.slice(serviceStart, serviceEnd);
   const features = [...featureBlock.matchAll(/\["([A-Za-z][A-Za-z0-9]+)",\s*"/g)].map((match) => match[1]);
   const services = [...serviceBlock.matchAll(/^\s*\["([A-Za-z][A-Za-z0-9]+)",\s*"/gm)].map((match) => match[1]);
-  assert.equal(features.length, 88);
+  assert.equal(features.length, 89);
   assert.equal(new Set(features).size, features.length, "Feature IDs must be unique");
   assert.equal(services.length, 48);
   assert.equal(new Set(services).size, services.length, "Service IDs must be unique");
