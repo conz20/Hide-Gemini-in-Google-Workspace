@@ -23,8 +23,18 @@
   function mergeSettings(saved, defaults) {
     const base = isRecord(defaults) ? defaults : {};
     const stored = isRecord(saved) ? saved : {};
+    const defaultFeatures = isRecord(base.features) ? base.features : {};
+    const savedFeatures = isRecord(stored.features) ? stored.features : {};
+    const features = Object.assign({}, defaultFeatures, savedFeatures);
+    // The former shoppingTryOn switch also controlled Search. Preserve an existing
+    // user's choice when introducing the new independent Search control.
+    if (Object.prototype.hasOwnProperty.call(defaultFeatures, "searchTryOn") &&
+        !Object.prototype.hasOwnProperty.call(savedFeatures, "searchTryOn") &&
+        Object.prototype.hasOwnProperty.call(savedFeatures, "shoppingTryOn")) {
+      features.searchTryOn = savedFeatures.shoppingTryOn !== false;
+    }
     return Object.assign({}, base, stored, {
-      features: Object.assign({}, isRecord(base.features) ? base.features : {}, isRecord(stored.features) ? stored.features : {}),
+      features,
       services: Object.assign({}, isRecord(base.services) ? base.services : {}, isRecord(stored.services) ? stored.services : {})
     });
   }
