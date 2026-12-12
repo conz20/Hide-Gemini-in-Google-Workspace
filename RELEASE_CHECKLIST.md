@@ -41,6 +41,7 @@ The 1.4.0 implementation is being prepared in [draft pull request #5](https://gi
 - [x] Dynamic `aria-labelledby` / `aria-describedby` changes resolve only matching ID references through one deduplicated selector; the focused source-contract and simulation tests pass (2/2).
 - [x] Saved-settings merging now safely handles missing or malformed top-level settings and null/array feature or service maps; regression tests cover defaults, partial preferences and preservation of valid values.
 - [x] The focused storage module test run passed 8/8 cases in an isolated Node harness using the current branch's storage implementation and corresponding test cases; this is not the complete repository test suite.
+- [x] The matcher leaves ordinary unlabelled `aside` content visible while retaining recognised AI sidebars; the complete 54-case matcher test file passed in an isolated harness.
 - [x] Parsed all 16 JavaScript source, test and build files from the current branch; no syntax errors were found.
 - [x] Parsed the manifest and package metadata: both report version `1.4.0`, the manifest declares only `storage`, contains no broad host permission or all-sites match, and its 1,536 HTTPS match patterns are unique.
 - [ ] Run the expanded storage regression tests and complete suite on the final PR head.
