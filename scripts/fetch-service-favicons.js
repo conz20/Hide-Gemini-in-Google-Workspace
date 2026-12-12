@@ -38,9 +38,9 @@ function validatePng(filePath, hostname) {
 
   const width = bytes.readUInt32BE(16);
   const height = bytes.readUInt32BE(20);
-  if (width < 16 || height < 16 || width > 1024 || height > 1024) {
+  if (width !== height || width < 16 || height < 16 || width > 1024 || height > 1024) {
     throw new Error(
-      "The favicon for " + hostname + " has unsuitable dimensions: " + width + "x" + height + "."
+      "The image for " + hostname + " must be square and between 16px and 1024px; received " + width + "x" + height + "."
     );
   }
 
@@ -129,8 +129,8 @@ async function fetchOne(hostname) {
       })()
     },
     ...(hostname === "flow.google" ? [{
-      label: "Google-hosted Flow favicon asset",
-      url: "https://www.gstatic.com/aitestkitchen/website/flow/favicon/flow_favicon_b.png"
+      label: "Google Flow Beta app icon from Apple TestFlight",
+      url: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cc/83/72/cc8372f7-fc0b-dba6-69bd-bcc7a1346d07/AppIcon-0-0-1x_U007emarketing-0-0-0-8-0-0-0-0-85-220.png/512x512bb.png"
     }] : []),
     { label: "the site's favicon.ico", url: "https://" + hostname + "/favicon.ico" },
     { label: "the site's favicon.png", url: "https://" + hostname + "/favicon.png" },
