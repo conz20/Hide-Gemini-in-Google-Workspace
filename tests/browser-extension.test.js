@@ -268,6 +268,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     // the other view from browser-managed storage without requiring a reload.
     await optionsPage.locator("#feature-compose").uncheck();
     await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === false);
+    assert.equal(await optionsPage.evaluate(() => document.activeElement?.id), "feature-compose", "A settings update must keep keyboard focus in the options page.");
     await optionsPage.locator("#feature-compose").check();
     await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === true);
 
