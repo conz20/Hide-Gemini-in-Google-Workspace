@@ -10,6 +10,7 @@ The 1.4.0 implementation is being prepared in [draft pull request #5](https://gi
 - [x] The Code of Conduct is present on `main` and the 1.4.0 development branch.
 - [x] The licensing status is documented on both branches. No software licence has been selected, so the project is not described as open source and no licence terms have been invented.
 - [x] The contributor guide links to the Code of Conduct and licensing status.
+- [x] Checked relative links across the 12 Markdown files in the development branch; all 10 distinct local link targets resolve to repository files.
 - [ ] Run the new `tests/documentation.test.js` as part of the complete `npm test` suite on the final PR head; its workflow syntax check is configured.
 
 ## Settings interface acceptance
