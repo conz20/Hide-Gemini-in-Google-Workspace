@@ -219,9 +219,9 @@ test("the thirteen display categories contain every existing service exactly onc
 });
 
 
-test("uses the neutral Workspace Controls name in both settings views", () => {
-  assert.ok(popup.includes("<title>Workspace Controls — Quick settings</title>"));
-  assert.ok(options.includes("<title>Workspace Controls — Full settings</title>"));
-  assert.ok(popup.includes("<h1>Workspace Controls</h1>"));
-  assert.ok(options.includes("<h1>Workspace Controls</h1>"));
+test("uses the AI Feature Hider name in both settings views", () => {
+  assert.ok(popup.includes("<title>AI Feature Hider — Quick settings</title>"));
+  assert.ok(options.includes("<title>AI Feature Hider — Full settings</title>"));
+  assert.ok(popup.includes("<h1>AI Feature Hider</h1>"));
+  assert.ok(options.includes("<h1>AI Feature Hider</h1>"));
 });
