@@ -72,12 +72,16 @@ The current extension display name in `manifest.json` is **Hide Gemini in Google
 
 This repository does not currently contain written permission for the present extension title. Do not treat the current draft title as approved.
 
-Before submission, the project owner must choose one of these paths:
+## Owner-approved parallel naming plan
 
-1. Obtain written permission from Google covering the exact extension title **Hide Gemini in Google Workspace** and its Chrome Web Store listing; or
-2. Choose and approve a neutral extension name that does not incorporate Google trademarks, then update the manifest, store listing, README, screenshots and tests consistently.
+The project will prepare both naming routes in parallel rather than discard either option during development:
 
-Do not silently rename the extension. The title is a product identity decision for the owner.
+1. **Original-name route:** retain **Hide Gemini in Google Workspace** as the current working title and prepare an owner-controlled request for Google's written permission to use that exact name on the extension and its Chrome Web Store listing.
+2. **Neutral-name fallback:** separately research and prepare a shortlist of original names that do not use Google trademarks or confusingly similar marks. Check likely existing product/store-name conflicts and trademark concerns before presenting candidates for the owner's approval.
+
+Neither route is complete yet: this repository contains no written permission for the current title, and no neutral replacement name has been selected or approved. Keep the current `manifest.json` name and draft listing unchanged while both routes are prepared. Do not describe the current title as approved, silently rename the extension, or submit the listing until one route is documented as resolved. At submission, the owner can use the original title only if the required written permission has been obtained; otherwise, use an owner-approved neutral name.
+
+If the neutral fallback is approved, update `manifest.json`, package metadata where applicable, `STORE_LISTING.md`, README references, screenshots/promotional artwork and title assertions together, then rebuild and retest the package.
 
 When the listing refers to supported Google products, follow Google's current Chrome Web Store wording requirements: describe the relationship accurately using terms such as **for**, **for use with**, or **compatible with**, apply the appropriate ™ symbol to the Google trademark, and include the required attribution line where the trademark is referenced. Google's example attribution is: “Google Maps is a trademark of Google LLC. Use of this trademark is subject to Google Permissions.” Confirm the correct trademark names and attribution wording for each mark before submission.
 
