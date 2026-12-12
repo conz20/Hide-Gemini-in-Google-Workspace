@@ -2,7 +2,12 @@
 
 ## 1.4.0 - Expanded Google AI controls and settings
 
-- Added a right-aligned **More** dropdown at the end of the README, with Contributing, Security, Licensing and Code of Conduct links in that order.
+- Finalised the toolbar popup as a 360×600-pixel, vertically scrollable product-by-product settings list, shared with the full settings page.
+- Added 48 individual product/service **Hide all** controls and 89 individual AI feature switches under their matching products; the four shared Workspace controls have their own group.
+- Added separate Google Search and Google Shopping virtual try-on switches, including independent stored preferences and migration coverage.
+- Merged the final arrangement through PR #13 and validated the post-merge `main` build in workflow run #649: all seven jobs passed, with 108 automated test entries (106 passed, 0 failed, 2 skipped) and all six browser jobs successful.
+
+- Initially added a right-aligned **More** dropdown at the end of the README; it was subsequently removed. Contributing, Security, Licensing and Code of Conduct remain available as separate root-level documents.
 - Added the Code of Conduct and a clear licensing-status notice to both the current main branch and the 1.4.0 development branch. No licence terms have been selected or invented.
 - Added automated documentation checks for the README menu order, linked policy files and licensing-status wording.
 - Hardened saved-settings loading so invalid top-level values and null/array feature or service maps fall back safely to the default switches while preserving valid saved choices.
@@ -47,7 +52,7 @@
 - Expanded accessible-name detection to follow `aria-labelledby` and `aria-describedby` references and to recognise additional Google tooltip attributes and dynamic attribute changes.
 - Added best-effort detection for common heading-led AI answer cards in plain sections, articles and small generic `div` containers even when Google omits a standard ARIA role or labelled region.
 - Reduced the heading-led panel text threshold so a recognised AI answer card is still hidden when Google returns only a short answer.
-- Added browser-by-operating-system availability and local installation guidance for the six intended Chromium targets; clarified that Arc is not a 1.4.0 target and Firefox instructions apply only to the older 0.1.0 main-branch build.
+- Added browser-by-operating-system availability and local installation guidance for the six intended Chromium targets; clarified that Arc is not a 1.4.0 target and Firefox remains a separate future-browser evaluation, not a verified 1.4.0 target.
 - Updated Edge, Brave, Vivaldi, Opera One and Opera GX installation guidance with current vendor instructions. For Opera, follow the current **Add to Opera** prompt and install a helper only if the browser itself requires it; documented Opera GX Linux availability.
 - Made title and tooltip values fallback labels for icon-only controls, so unrelated tooltip text no longer overrides an ordinary accessible name or visible action label.
 - Narrowed brand matching so an incidental sentence or button label that merely mentions Gemini or AI is not hidden unless it names a recognised AI action or is an exact AI/Gemini control label.
@@ -62,7 +67,7 @@
 - Documented the limitation that an extension cannot alter Chrome's native toolbar or internal Settings UI.
 - Expanded automated tests for new product features, independent switches, dedicated AI pages and ordinary actions.
 
-This is development work, not a public release. The development manifest and package metadata are version `1.4.0`; `main` remains on the separate public `0.1.0` code until the draft pull request is reviewed and merged.
+The 1.4.0 implementation is merged into `main` through PR #5, with the final product-by-product settings layout completed in PR #13. The post-merge build passed all seven jobs in workflow run #649; `npm test` reported 108 tests, 106 passed, 0 failed and 2 skipped. The verified ZIP and listing assets are available as workflow artifacts, but the Chrome Web Store listing has not been submitted, approved or published. No public release tag has been created.
 
 ## 0.1.0 - Initial independent implementation
 

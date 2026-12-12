@@ -41,3 +41,22 @@ The code and release notes must describe these as bundled service artwork, not G
 - [Google Brand Resource Center — Products and services](https://about.google/brand-resource-center/products-and-services/)
 - [Google Partner Marketing Hub — How to show Google's brand](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/)
 - [Google Partner Marketing Hub — Product co-branding and compatibility](https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/)
+
+
+## Access and approval caveat
+
+The Partner Marketing Hub is not a general public icon library. Google's Brand Resource Center describes it as a resource for existing OEM, retailer and developer partners. The project owner must not assume that an ordinary account can obtain access or that downloading a visible asset grants permission to use it.
+
+Google's non-partner guidance allows accurate plain-text references in appropriate circumstances, but does not create a general permission to use Google logos or product icons. Google's Partner Marketing Hub FAQ says that other reproduction of Google brand features requires permission and that approvals are not transferable; each request is reviewed for its specific context, form factor and feature.
+
+For this extension, any request must describe the actual intended use: a standalone, publicly distributed browser extension that displays product marks beside service-specific hide/show controls, with screenshots and a downloadable extension package. Approval for another context, such as internal communications, would not automatically cover this use.
+
+Until the project owner receives written approval for this exact use and the approved asset files, keep the current artwork accurately labelled as community-sourced interim artwork. Do not copy icons from product pages, favicons, screenshots, search results or third-party image collections and treat them as authorised assets.
+
+If Google does not grant access or permission, the compliant fallback is to use accurate product names as text with original, neutral interface symbols that do not imitate Google's marks, distinctive shapes, colour treatment or typography.
+
+Additional official guidance:
+
+- [Google Brand Resource Center — Guidance for partnerships and non-partners](https://about.google/brand-resource-center/guidance/partnerships/)
+- [Google Partner Marketing Hub — FAQ](https://partnermarketinghub.withgoogle.com/support/faq/)
+- [Google Brand Resource Center — Brand terms and conditions](https://about.google/intl/en/brand-resource-center/brand-terms/)

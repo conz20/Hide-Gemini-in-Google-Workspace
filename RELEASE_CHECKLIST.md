@@ -2,7 +2,7 @@
 
 **Release state: IMPLEMENTATION COMPLETE — OWNER SUBMISSION PENDING**
 
-The 1.4.0 implementation was merged into `main` through [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on 12 December 2026. All seven checks passed on the redesigned `main` build in [workflow run #588](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48942449541). The code is merged but has not been submitted to or published by the Chrome Web Store.
+The 1.4.0 implementation was merged into `main` through [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on 12 December 2026. All seven checks passed on the redesigned `main` build in [workflow run #649](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48950648746). The code is merged but has not been submitted to or published by the Chrome Web Store.
 
 ## Documentation and project policies
 
@@ -11,7 +11,7 @@ The 1.4.0 implementation was merged into `main` through [pull request #5](https:
 - [x] The licensing status is documented on both branches. No software licence has been selected, so the project is not described as open source and no licence terms have been invented.
 - [x] The contributor guide links to the Code of Conduct and licensing status.
 - [x] Checked relative links across the 12 Markdown files in the development branch; all 10 distinct local link targets resolve to repository files.
-- [x] Run `tests/documentation.test.js` as part of the complete `npm test` suite on the redesigned main build; it passed in run #588.
+- [x] Run `tests/documentation.test.js` as part of the complete `npm test` suite on the redesigned main build; it passed in run #649.
 
 ## Settings interface acceptance
 
@@ -27,13 +27,13 @@ The 1.4.0 implementation was merged into `main` through [pull request #5](https:
 - [x] Unit/source-contract tests cover the local product-icon map, bundled icon files, popup size and scrollbar, dropdown structure, accessible attributes, grouped switch placement and full-page single-column styling.
 - [x] Source-contract tests require all 89 individual feature switches to be assigned exactly once to the correct product or shared group.
 - [x] Browser smoke tests cover the service icons and expand/collapse interaction in the supported-browser test flows.
-- [x] The complete test suite and all six browser jobs passed on the redesigned main build in run #588.
+- [x] The complete test suite and all six browser jobs passed on the redesigned main build in run #649.
 
 ## Code and package gates
 
 - [x] PR #5 was squash-merged into `main` after all seven final-head workflow jobs passed.
-- [x] Run `npm test` successfully: 106 tests, 104 passed, 0 failed and 2 browser E2E entries skipped by the unit-test command because they run separately in the browser jobs.
-- [x] Run the real package build successfully on the redesigned main build; the 1.4.0 ZIP includes all 23 bundled product SVG marks and passed archive-integrity validation.
+- [x] Run `npm test` successfully on the post-merge build: 108 test entries, 106 passed, 0 failed and 2 skipped; the six browser validation jobs ran separately.
+- [x] Run the real package build successfully on the redesigned main build; the 1.4.0 ZIP includes all bundled service SVG artwork and passed archive-integrity validation.
 - [x] The workflow creates one release ZIP and SHA-256 sidecar, then shares the same verified artifact, including all bundled product marks, with all six browser jobs.
 - [x] The package script normalises staged file timestamps, sorts archive paths and strips extra ZIP metadata before writing the archive.
 - [x] A regression test guards the deterministic ZIP command and the single-artifact/checksum workflow.
@@ -44,7 +44,7 @@ The 1.4.0 implementation was merged into `main` through [pull request #5](https:
 - [x] The matcher leaves ordinary unlabelled `aside` content visible while retaining recognised AI sidebars; the complete 54-case matcher test file passed in an isolated harness.
 - [x] Parsed all 16 JavaScript source, test and build files from the current branch; no syntax errors were found.
 - [x] Parsed the manifest and package metadata: both report version `1.4.0`, the manifest declares only `storage`, contains no broad host permission or all-sites match, and its 1,536 HTTPS match patterns are unique.
-- [x] Run the expanded storage regression tests and complete suite on the redesigned main build; the complete suite passed in run #588.
+- [x] Run the expanded storage regression tests and complete suite on the redesigned main build; the complete suite passed in run #649.
 - [x] Confirm the exact ZIP tested by the browser matrix is the same verified 1.4.0 package artifact intended for owner review and store submission; its packaged SVG product icons were checked in every browser.
 - [x] Verify `SHA256SUMS.txt` against the package locally and in all six browser jobs; retain the workflow artifacts for 90 days.
 - [x] Confirm the manifest and package both report version `1.4.0`; no public release tag has been created.
@@ -53,24 +53,24 @@ The 1.4.0 implementation was merged into `main` through [pull request #5](https:
 
 The automated matrix uses GitHub-hosted Ubuntu runners. It tests the packaged extension with local synthetic Google-page fixtures. Chrome automation uses Google's Chrome for Testing stable-engine build rather than the retail Chrome Web Store install flow.
 
-- [x] GitHub Actions validation job passed on the redesigned main build in run #588.
+- [x] GitHub Actions validation job passed on the redesigned main build in run #649.
 - [x] Google Chrome matrix job passed (Chrome for Testing stable-engine build).
 - [x] Microsoft Edge matrix job passed.
 - [x] Brave matrix job passed.
 - [x] Vivaldi popup/options-page compatibility smoke test passed. Page-fixture content-script checks are not claimed for Vivaldi.
 - [x] Opera One matrix job passed.
 - [x] Opera GX matrix job passed.
-- [x] The browser jobs recorded their browser executable/version information in their logs; see run #588.
+- [x] The browser jobs recorded their browser executable/version information in their logs; see run #649.
 - [ ] Perform real Google-page checks in all six target browsers, recording browser version, operating system and installation method.
 - [ ] After Chrome Web Store publication, separately test installation and updates from the live listing in retail Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
 
 **Current runner and CI status (12 December 2026):** The repository is public and uses standard `ubuntu-latest` GitHub-hosted runners. No paid larger runners or self-hosted runners were used.
 
-The redesigned main build was validated in [run #588](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48942449541). All seven jobs passed: source/tests/package validation, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The complete Node test suite reported 106 tests, 104 passed, 0 failed and 2 skipped because browser checks run separately. The 1.4.0 ZIP contains the 23 local Google product SVG marks, passed ZIP integrity validation and was checksum-verified. All six browser jobs downloaded and tested the same package.
+The redesigned main build was validated in [run #649](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48950648746). All seven jobs passed: source/tests/package validation, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The complete Node test suite reported 108 tests, 106 passed, 0 failed and 2 skipped because browser checks run separately. The 1.4.0 ZIP contains the bundled local service SVG artwork, passed ZIP integrity validation and was checksum-verified by the browser jobs. All six browser jobs downloaded and tested the same package.
 
 Chrome, Edge, Brave, Opera One and Opera GX ran the synthetic Google-page hiding and live popup/options settings-sync checks. Vivaldi passed the popup/options-page compatibility smoke test with all 48 product/service and 89 feature controls. The matrix uses synthetic pages, not live Google accounts. Live Google-page checks and macOS/Windows testing remain separate manual checks.
 
-The exact package SHA-256 is `e02d265a3c6f8d31f29b1c86aa520495f14ac00790d8c300e17db6b5d403a0ba`. The package artifact is ID `16602913019`; the redesigned Chrome Web Store listing-assets artifact is ID `16603545456`. Both are retained for 90 days.
+The latest rebuilt package is artifact ID `16606094444`, and the redesigned Chrome Web Store listing-assets artifact is ID `16606054876`. Both were produced by post-merge run #649 and are retained for 90 days. The package artifact includes the ZIP and its SHA-256 sidecar; use that sidecar to verify the downloaded ZIP.
 
 ### Runner recovery checks (no paid or self-hosted runner)
 
@@ -85,7 +85,7 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 - [x] The workflow contains a step to render the promotional image as PNG.
 - [x] The Chrome job captures two 360×600 popup previews (service list and expanded individual feature groups) and two 1280×800 screenshots of the full settings UI.
 - [x] The Chrome job captures an actual 360×600 toolbar-popup preview for review. It was generated and visually inspected in PR #10 run #598. This additional preview is not a Chrome Web Store listing screenshot.
-- [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #588, artifact ID `16603545456`).
+- [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #649, artifact ID `16606054876`).
 - [x] Visually inspect the generated popup and full-settings screenshots and the 440×280 promotional PNG from the successful PR validation run; they show the real extension interface and current interim service artwork. Uploading accepted listing screenshots to the Chrome Web Store dashboard remains an owner step.
 - [x] Check the prepared listing draft against the verified 1.4.0 package; it accurately describes the 48 products/services, 89 individual feature switches, local processing and browser-test limits. Reconfirm the final dashboard preview against the uploaded ZIP before submission.
 
