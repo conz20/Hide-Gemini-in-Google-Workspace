@@ -5,7 +5,7 @@
 All **48 service rows** and the shared Workspace controls now have local image markers:
 
 - **30 product SVG files** cover 29 individual service rows plus the shared Workspace section.
-- **19 service rows** use **10 distinct Google-hosted site favicons**. Rows sharing a website hostname share that hostname's favicon.
+- **19 service rows** use **9 Google-hosted site favicons plus the Google Flow app icon** from Google's official TestFlight listing. Rows sharing a website hostname share that hostname's favicon.
 - No text-monogram fallback is used in the popup or full settings page.
 - All images are bundled into the extension ZIP. The popup makes no network requests when opened.
 
@@ -13,7 +13,7 @@ The 30 SVG assets come from the MIT-licensed icon library [glincker/thesvg](http
 
 Google's favicon guidance supports one favicon per hostname, and that favicon applies to the hostname's subpaths. As a result, Labs experiments hosted under `labs.google` share the Google Labs site favicon. This is intentional: it uses the actual host identity rather than pretending that each experiment has a separate Google logo.
 
-The S2 favicon endpoint is not documented as a stable general-purpose developer API. It is used only during packaging, not from the extension at runtime. Google Flow uses its current favicon asset hosted on `www.gstatic.com` when the S2 endpoint and root-level favicon paths do not return a usable image. CI verifies the image files and all six browser tests load the packaged images.
+The S2 favicon endpoint is not documented as a stable general-purpose developer API. It is used only during packaging, not from the extension at runtime. Google Flow uses the square app icon shown on Google's official Apple TestFlight listing because the site's favicon response is not a usable product image. CI verifies the image files and all six browser tests load the packaged images.
 
 The project owner confirmed in chat on **12 December 2026** that written permission for the intended use of Google marks has been obtained. The approval document itself has not been supplied to this repository or independently reviewed here; the owner must retain it and ensure its scope covers public distribution of this extension.
 
@@ -45,7 +45,7 @@ The owner can start from the [Partner Marketing Hub](https://partnermarketinghub
 
 Earlier 1.4.0 development packages included 26 community-sourced SVG files from [Simple Icons](https://github.com/simple-icons/simple-icons). Although that artwork was CC0, it was not Google-provided, was not the refreshed May 2026 icon set, and was not approval for this extension's use. PR #20 removes those files from the repository and the release-package builder.
 
-The current code and release notes describe the complete image implementation: 29 service rows plus the shared Workspace section use matching product SVGs, and the remaining 19 service rows use 10 Google-hosted site favicons. The Labs sub-products share the Labs hostname favicon; no monogram fallback remains. The assets, source map and upstream licence notices are included in the source and release package.
+The current code and release notes describe the complete image implementation: 29 service rows plus the shared Workspace section use matching product SVGs, and the remaining 19 service rows use 9 Google-hosted site favicons plus the Google Flow app icon from the official TestFlight listing. The Labs sub-products share the Labs hostname favicon; no monogram fallback remains. The assets, source map and upstream licence notices are included in the source and release package.
 
 ## Sources
 
