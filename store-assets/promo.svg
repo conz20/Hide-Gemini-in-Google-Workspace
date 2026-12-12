@@ -1,92 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="280" viewBox="0 0 440 280">
-  <defs>
-    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#071a43"/>
-      <stop offset=".55" stop-color="#102b78"/>
-      <stop offset="1" stop-color="#24105d"/>
-    </linearGradient>
-    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2b477e" stop-opacity=".96"/>
-      <stop offset="1" stop-color="#101e49" stop-opacity=".96"/>
-    </linearGradient>
-    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#28e3ff"/>
-      <stop offset=".52" stop-color="#2878ff"/>
-      <stop offset="1" stop-color="#8b50ff"/>
-    </linearGradient>
-    <linearGradient id="shieldFace" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#164f9e"/>
-      <stop offset="1" stop-color="#071f57"/>
-    </linearGradient>
-    <linearGradient id="toggleOn" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#04b9e8"/>
-      <stop offset="1" stop-color="#2a82ff"/>
-    </linearGradient>
-    <radialGradient id="glow">
-      <stop offset="0" stop-color="#9b72ff" stop-opacity=".9"/>
-      <stop offset="1" stop-color="#9b72ff" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="9"/>
-    </filter>
-    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="6"/>
-      <feOffset dy="5"/>
-      <feComponentTransfer><feFuncA type="linear" slope=".42"/></feComponentTransfer>
-      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
-
-  <rect width="440" height="280" fill="url(#background)"/>
-  <circle cx="362" cy="62" r="105" fill="url(#glow)" opacity=".48"/>
-  <path d="M0 228 C86 194 136 251 213 224 S347 206 440 168" fill="none" stroke="#13c6ff" stroke-width="2" opacity=".25"/>
-  <path d="M0 252 C112 216 161 280 273 243 S374 226 440 201" fill="none" stroke="#7b55ff" stroke-width="2" opacity=".3"/>
-  <path d="M0 269 H440" stroke="#25c6ff" stroke-width="2" opacity=".45"/>
-  <path d="M315 20 L329 53 L362 67 L329 81 L315 114 L301 81 L268 67 L301 53 Z" fill="#b9a0ff" opacity=".9"/>
-  <path d="M315 20 L329 53 L362 67 L329 81 L315 114 L301 81 L268 67 L301 53 Z" fill="#ffffff" opacity=".42" filter="url(#softGlow)"/>
-
-  <g filter="url(#shadow)">
-    <rect x="22" y="42" width="258" height="196" rx="18" fill="url(#panel)" stroke="#64dcff" stroke-width="2"/>
-    <path d="M22 63 Q22 42 43 42 H259 Q280 42 280 63 V75 H22 Z" fill="#91baff" opacity=".16"/>
-    <circle cx="44" cy="58" r="5" fill="#ff6c7c"/>
-    <circle cx="61" cy="58" r="5" fill="#ffd65a"/>
-    <circle cx="78" cy="58" r="5" fill="#54e49b"/>
-    <path d="M22 76 H280" stroke="#91cbff" opacity=".35"/>
-
-    <g transform="translate(39 91)">
-      <rect width="34" height="34" rx="9" fill="#0b1d49" opacity=".8"/>
-      <path d="M17 6 L20.5 13.5 L28 17 L20.5 20.5 L17 28 L13.5 20.5 L6 17 L13.5 13.5 Z" fill="#d5e8ff"/>
-      <rect x="48" y="12" width="92" height="10" rx="5" fill="#a9c2ed" opacity=".75"/>
-      <rect x="166" y="7" width="47" height="21" rx="10.5" fill="url(#toggleOn)"/>
-      <circle cx="199" cy="17.5" r="8" fill="#fff"/>
-    </g>
-    <g transform="translate(39 135)">
-      <rect width="34" height="34" rx="9" fill="#0b1d49" opacity=".8"/>
-      <path d="M8 10 H26 M8 17 H26 M8 24 H26" stroke="#d5e8ff" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="14" cy="10" r="3" fill="#eaf5ff"/><circle cx="21" cy="17" r="3" fill="#eaf5ff"/><circle cx="12" cy="24" r="3" fill="#eaf5ff"/>
-      <rect x="48" y="12" width="92" height="10" rx="5" fill="#a9c2ed" opacity=".75"/>
-      <rect x="166" y="7" width="47" height="21" rx="10.5" fill="#0b1a3f" stroke="#7797cb" stroke-width="1.5"/>
-      <circle cx="177" cy="17.5" r="8" fill="#e5f1ff"/>
-    </g>
-    <g transform="translate(39 179)">
-      <rect width="34" height="34" rx="9" fill="#0b1d49" opacity=".8"/>
-      <path d="M5 17 Q17 4 29 17 Q17 30 5 17 Z" fill="none" stroke="#d5e8ff" stroke-width="2.5"/>
-      <circle cx="17" cy="17" r="4.5" fill="#d5e8ff"/>
-      <rect x="48" y="12" width="92" height="10" rx="5" fill="#a9c2ed" opacity=".75"/>
-      <rect x="166" y="7" width="47" height="21" rx="10.5" fill="#0b1a3f" stroke="#7797cb" stroke-width="1.5"/>
-      <circle cx="177" cy="17.5" r="8" fill="#e5f1ff"/>
-    </g>
-  </g>
-
-  <g filter="url(#shadow)">
-    <path d="M320 91 L394 122 V170 C394 216 365 247 320 265 C275 247 246 216 246 170 V122 Z"
-      fill="url(#shield)" stroke="#73eaff" stroke-width="2.5"/>
-    <path d="M320 103 L382 129 V169 C382 207 358 232 320 249 C282 232 258 207 258 169 V129 Z"
-      fill="url(#shieldFace)" stroke="#a6d9ff" stroke-opacity=".65" stroke-width="1.5"/>
-    <path d="M278 174 C290 156 304 148 320 148 C336 148 350 156 362 174 C350 192 336 200 320 200 C304 200 290 192 278 174 Z"
-      fill="none" stroke="#f3f8ff" stroke-width="7" stroke-linejoin="round"/>
-    <circle cx="320" cy="174" r="12" fill="none" stroke="#f3f8ff" stroke-width="6"/>
-    <path d="M286 215 L354 133" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-  </g>
-  <path d="M198 259 C261 246 324 234 414 183" fill="none" stroke="#24dfff" stroke-width="3" opacity=".8"/>
+<rect width="440" height="280" rx="0" fill="#f8f9fa"/>
+<circle cx="394" cy="36" r="90" fill="#e8f0fe"/>
+<rect x="12" y="12" width="416" height="256" rx="18" fill="#fff" stroke="#dadce0"/>
+<g transform="translate(28 28)"><text x="0" y="18" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#202124">Hide Google AI</text><text x="0" y="42" font-family="Arial,sans-serif" font-size="12" fill="#5f6368">Keep the Google tools you use. Hide the AI controls you don't.</text></g>
+<g transform="translate(28 112)"><rect width="112" height="54" rx="10" fill="#ffffff" stroke="#e0e3e7"/><g transform="translate(12 15) scale(1) " fill="#EA4335"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></g><text x="44" y="32" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Gmail</text><rect x="82" y="19" width="20" height="12" rx="6" fill="#1a73e8"/><circle cx="95" cy="25" r="4.5" fill="#fff"/></g>
+<g transform="translate(164 112)"><rect width="112" height="54" rx="10" fill="#ffffff" stroke="#e0e3e7"/><g transform="translate(12 15) scale(1) " fill="#0F9D58"><path d="M12.01 1.485c-2.082 0-3.754.02-3.743.047.01.02 1.708 3.001 3.774 6.62l3.76 6.574h3.76c2.081 0 3.753-.02 3.742-.047-.005-.02-1.708-3.001-3.775-6.62l-3.76-6.574zm-4.76 1.73a789.828 789.861 0 0 0-3.63 6.319L0 15.868l1.89 3.298 1.885 3.297 3.62-6.335 3.618-6.33-1.88-3.287C8.1 4.704 7.255 3.22 7.25 3.214zm2.259 12.653-.203.348c-.114.198-.96 1.672-1.88 3.287a423.93 423.948 0 0 1-1.698 2.97c-.01.026 3.24.042 7.222.042h7.244l1.796-3.157c.992-1.734 1.85-3.23 1.906-3.323l.104-.167h-7.249z"/></g><text x="44" y="32" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Drive</text><rect x="82" y="19" width="20" height="12" rx="6" fill="#1a73e8"/><circle cx="95" cy="25" r="4.5" fill="#fff"/></g>
+<g transform="translate(300 112)"><rect width="112" height="54" rx="10" fill="#ffffff" stroke="#e0e3e7"/><g transform="translate(12 15) scale(1) " fill="#4285F4"><path d="M14.727 6.727H14V0H4.91c-.905 0-1.637.732-1.637 1.636v20.728c0 .904.732 1.636 1.636 1.636h14.182c.904 0 1.636-.732 1.636-1.636V6.727h-6zm-.545 10.455H7.09v-1.364h7.09v1.364zm2.727-3.273H7.091v-1.364h9.818v1.364zm0-3.273H7.091V9.273h9.818v1.363zM14.727 6h6l-6-6v6z"/></g><text x="44" y="32" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Docs</text><rect x="82" y="19" width="20" height="12" rx="6" fill="#1a73e8"/><circle cx="95" cy="25" r="4.5" fill="#fff"/></g>
+<g transform="translate(28 184)"><rect width="112" height="54" rx="10" fill="#ffffff" stroke="#e0e3e7"/><g transform="translate(12 15) scale(1) " fill="#0F9D58"><path d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></g><text x="44" y="32" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Sheets</text><rect x="82" y="19" width="20" height="12" rx="6" fill="#1a73e8"/><circle cx="95" cy="25" r="4.5" fill="#fff"/></g>
+<g transform="translate(164 184)"><rect width="112" height="54" rx="10" fill="#ffffff" stroke="#e0e3e7"/><g transform="translate(12 15) scale(1) " fill="#00897B"><path d="M5.53 2.13 0 7.75h5.53zm.398 0v5.62h7.608v3.65l5.47-4.45c-.014-1.22.031-2.25-.025-3.46-.148-1.09-1.287-1.47-2.236-1.36zM23.1 4.32c-.802.295-1.358.995-2.047 1.49-2.506 2.05-4.982 4.12-7.468 6.19 3.025 2.59 6.04 5.18 9.065 7.76 1.218.671 1.428-.814 1.328-1.64v-13a.828.828 0 0 0-.877-.825zM.038 8.15v7.7h5.53v-7.7zm13.577 8.1H6.008v5.62c3.864-.006 7.737.011 11.58-.009 1.02-.07 1.618-1.12 1.468-2.07v-2.51l-5.47-4.68v3.65zm-13.577 0c.02 1.44-.041 2.88.033 4.31.162.948 1.158 1.43 2.047 1.31h3.464v-5.62z"/></g><text x="44" y="32" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Meet</text><rect x="82" y="19" width="20" height="12" rx="6" fill="#1a73e8"/><circle cx="95" cy="25" r="4.5" fill="#fff"/></g>
+<g transform="translate(300 184)"><rect width="112" height="54" rx="10" fill="#ffffff" stroke="#e0e3e7"/><g transform="translate(12 15) scale(1) " fill="#FF0033"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></g><text x="44" y="32" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">YouTube</text><rect x="82" y="19" width="20" height="12" rx="6" fill="#1a73e8"/><circle cx="95" cy="25" r="4.5" fill="#fff"/></g>
+<text x="28" y="258" font-family="Arial,sans-serif" font-size="10" fill="#5f6368">48 Google services  ·  88 individual AI controls</text>
 </svg>
