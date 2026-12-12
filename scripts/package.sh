@@ -34,4 +34,7 @@ if grep -E "(^|/)(tests|scripts|node_modules|\.github)/|^README\.md$" "$ARCHIVE_
   exit 1
 fi
 
+node "$ROOT_DIR/scripts/write-checksum.js" "$ARCHIVE" "$OUTPUT_DIR/SHA256SUMS.txt"
+
 echo "Created and verified: $ARCHIVE"
+echo "SHA-256 recorded in: $OUTPUT_DIR/SHA256SUMS.txt"
