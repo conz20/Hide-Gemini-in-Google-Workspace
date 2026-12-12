@@ -84,7 +84,7 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 - [x] Editable source exists for the 440×280 small promotional image.
 - [x] The workflow contains a step to render the promotional image as PNG.
 - [x] The Chrome job captures two genuine 1280×800 screenshots of the full settings UI. The first shows the vertical service list; the second shows expanded feature groups and their switches.
-- [ ] The Chrome job also captures an actual 360×600 toolbar-popup preview for review. This is an additional preview, not a Chrome Web Store listing screenshot.
+- [x] The Chrome job captures an actual 360×600 toolbar-popup preview for review. It was generated and visually inspected in PR #10 run #598. This additional preview is not a Chrome Web Store listing screenshot.
 - [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #588, artifact ID `16603545456`).
 - [x] Visually inspect both 1280×800 settings screenshots and the 440×280 promotional PNG from run #588; they show the redesigned vertical lists and real Google product marks and match the packaged settings interface. Uploading them to the Chrome Web Store dashboard remains an owner step.
 - [x] Check the prepared listing draft against the verified 1.4.0 package; it accurately describes the 48 services, 88 feature switches, local processing and browser-test limits. Reconfirm the final dashboard preview against the uploaded ZIP before submission.
