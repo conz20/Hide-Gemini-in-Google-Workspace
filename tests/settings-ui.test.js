@@ -111,15 +111,15 @@ test("product dropdowns start expanded and remain keyboard-operable", () => {
 test("every service and the shared row has exactly one icon or an explicit fallback label", () => {
   function readObjectKeys(name) {
     const start = script.indexOf("const " + name + " = {");
-    const end = script.indexOf("\\n};", start);
+    const end = script.indexOf("\n};", start);
     assert.ok(start >= 0 && end > start, name + " must be defined.");
-    return [...script.slice(start, end).matchAll(/^\\s*([A-Za-z][A-Za-z0-9]*):\\s*"/gm)].map((match) => match[1]);
+    return [...script.slice(start, end).matchAll(/^\s*([A-Za-z][A-Za-z0-9]*):\s*"/gm)].map((match) => match[1]);
   }
   const iconIds = readObjectKeys("SERVICE_ICON_FILES");
   const fallbackIds = readObjectKeys("SERVICE_FALLBACK_LABELS");
   const listStart = script.indexOf("const SERVICE_LIST = [");
-  const listEnd = script.indexOf("\\n];", listStart);
-  const serviceIds = [...script.slice(listStart, listEnd).matchAll(/^\\s*\\["([A-Za-z][A-Za-z0-9]*)",/gm)].map((match) => match[1]);
+  const listEnd = script.indexOf("\n];", listStart);
+  const serviceIds = [...script.slice(listStart, listEnd).matchAll(/^\s*\["([A-Za-z][A-Za-z0-9]*)",/gm)].map((match) => match[1]);
   const allIds = ["shared", ...serviceIds];
   assert.equal(serviceIds.length, 48);
   assert.equal(iconIds.length, 30, "29 service rows plus shared controls have verified product artwork.");

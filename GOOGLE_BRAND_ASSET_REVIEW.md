@@ -2,9 +2,11 @@
 
 ## Current implementation
 
-The current interface uses **49 original neutral text monogram badges**: one for each of the 48 service rows and one for the shared Workspace controls. The badges are generated locally from short, unique letter pairs. They are generic interface markers, not Google product logos and not copies of third-party product artwork.
+The current feature branch replaces the initials-only service boxes with locally bundled product artwork for **29 of the 48 service rows**, plus the shared Workspace controls. The other **19 rows** retain neutral fallback badges because no verifiable service-specific image was found for those individual Labs experiments and specialist services. The existing names, order, switches and saved settings are unchanged.
 
-The previous 26 Simple Icons SVGs have been removed from the source tree and release package by the neutral-monogram update. No third-party service-logo artwork is currently bundled, and the service rows make no remote image requests. Product names and all 48 service switches remain unchanged.
+The local artwork is copied into the extension package; the popup does not request images from Google or any third-party host. Most images come from the MIT-licensed icon library [glincker/thesvg](https://github.com/glincker/thesvg), with the Google Developers and Google G assets from the CC0 [gilbarbara/logos](https://github.com/gilbarbara/logos) collection. Full licence texts and a per-service source map are included in the repository.
+
+The project owner confirmed in chat on **12 December 2026** that written permission for the intended use of Google marks has been obtained. The approval document itself has not been supplied to this repository or independently reviewed here; the owner must retain it and ensure it covers this publicly distributed extension.
 
 Google announced a refreshed Workspace product-icon identity on **26 May 2026**. The update covered Gmail, Calendar, Chat, Meet, Drive, Docs, Slides, Sheets, Vids, Keep, Forms, Voice, Sites and Tasks. The previous extension artwork predated that refresh and did not reproduce that official 2026 icon set.
 
@@ -15,7 +17,7 @@ Google announced a refreshed Workspace product-icon identity on **26 May 2026**.
 3. The [Google Brand Resource Center](https://about.google/brand-resource-center/products-and-services/) directs people to the relevant product guidance. Google's [brand-use guidance](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/) says product icons should be used only when necessary and in context, with the extension's own identity remaining clear.
 4. For third-party product-icon use, Google's [Partner Marketing Hub guidance](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/) says to create an account, access the current assets and request permission through its approval form. Google's [product-compatibility guidance](https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/) recommends plain-text references in most cases and says product icons should only be used when needed to identify compatible products.
 
-This extension lists supported services by name. An earlier build displayed third-party product imagery beside its switches; the current interface instead uses original text-only monogram badges. Do not assume that a publicly visible logo, an internal-communications download, a favicon, a screenshot, or a community icon pack is a substitute for Google's approved product assets and permission process.
+This extension lists supported services by name and now displays locally bundled product artwork for the 29 rows with a matching source image. The previous neutral fallback remains only where no exact service icon could be verified. Publicly visible logos, internal-communications downloads, favicons and community icon packs do not by themselves prove that Google has approved their use; the project owner has separately stated that written permission exists for this extension.
 
 ## Required asset process if official Google artwork is reconsidered
 
@@ -34,7 +36,7 @@ The owner can start from the [Partner Marketing Hub](https://partnermarketinghub
 
 Earlier 1.4.0 development packages included 26 community-sourced SVG files from [Simple Icons](https://github.com/simple-icons/simple-icons). Although that artwork was CC0, it was not Google-provided, was not the refreshed May 2026 icon set, and was not approval for this extension's use. PR #20 removes those files from the repository and the release-package builder.
 
-The current code and release notes describe the text-only monogram fallback accurately. No Google product logos or third-party service-logo files are included in the current source or package.
+The current code and release notes describe a mixed icon implementation accurately: 29 service rows plus the shared Workspace section use matching local product artwork; the remaining 19 service rows retain neutral fallback labels. The assets and their upstream licence notices are included in the source and release package.
 
 ## Sources
 
@@ -53,7 +55,7 @@ Google's non-partner guidance allows accurate plain-text references in appropria
 
 For this extension, any request must describe the actual intended use: a standalone, publicly distributed browser extension that displays product marks beside service-specific hide/show controls, with screenshots and a downloadable extension package. Approval for another context, such as internal communications, would not automatically cover this use.
 
-Until the project owner receives written approval for this exact use and approved asset files, keep the current text-only monogram fallback. Do not copy icons from product pages, favicons, screenshots, search results or third-party image collections and treat them as authorised assets.
+The project owner has stated that approval for this extension's intended Google mark use has been obtained. Keep that written approval with the release records. Any future icon addition must still use the correct product's mark, preserve the asset as supplied, and include any required licence notices. Do not treat a random screenshot or an unrelated product mark as a substitute for a product-specific icon.
 
 If Google does not grant access or permission, the compliant fallback is to use accurate product names as text with original, neutral interface symbols that do not imitate Google's marks, distinctive shapes, colour treatment or typography.
 

@@ -11,10 +11,12 @@ ARCHIVE_CONTENTS_FILE="$OUTPUT_DIR/archive-contents.txt"
 command -v zip >/dev/null 2>&1 || { echo "The zip command is required." >&2; exit 1; }
 command -v unzip >/dev/null 2>&1 || { echo "The unzip command is required." >&2; exit 1; }
 rm -rf "$OUTPUT_DIR"
-mkdir -p "$STAGE_DIR/src" "$STAGE_DIR/icons"
+mkdir -p "$STAGE_DIR/src" "$STAGE_DIR/icons" "$STAGE_DIR/assets/service-icons" "$STAGE_DIR/THIRD_PARTY_NOTICES"
 
 cp "$ROOT_DIR/manifest.json" "$ROOT_DIR/popup.html" "$ROOT_DIR/popup.css" "$ROOT_DIR/popup.js" "$ROOT_DIR/options.html" "$ROOT_DIR/options.css" "$STAGE_DIR/"
 cp "$ROOT_DIR/src/storage.js" "$ROOT_DIR/src/gemini-matcher.js" "$ROOT_DIR/src/content.js" "$ROOT_DIR/src/hide-gemini.css" "$STAGE_DIR/src/"
+cp -R "$ROOT_DIR/assets/service-icons/." "$STAGE_DIR/assets/service-icons/"
+cp "$ROOT_DIR/THIRD_PARTY_NOTICES/THESVG-MIT-LICENSE.txt" "$ROOT_DIR/THIRD_PARTY_NOTICES/GILBARBARA-LOGOS-CC0.txt" "$STAGE_DIR/THIRD_PARTY_NOTICES/"
 for icon in icon-16.png icon-32.png icon-48.png icon-128.png; do
   source_icon="$ROOT_DIR/icons/$icon"
   test -s "$source_icon" || { echo "Required extension icon is missing or empty: icons/$icon" >&2; exit 1; }
