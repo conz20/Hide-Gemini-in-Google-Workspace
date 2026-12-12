@@ -174,3 +174,22 @@ test("service categories preserve all 48 services exactly once and keep the shar
   assert.match(script, /const categorizedServiceIds = SERVICE_CATEGORIES\.flatMap/);
   assert.match(script, /assert|throw/);
 });
+
+
+test("the seven display categories contain every existing service exactly once", () => {
+  const serviceStart = script.indexOf("const SERVICE_LIST = [");
+  const serviceEnd = script.indexOf("\\n];", serviceStart);
+  const serviceBlock = script.slice(serviceStart, serviceEnd);
+  const serviceIds = [...serviceBlock.matchAll(/^\\s*\\["([A-Za-z][A-Za-z0-9]*)",/gm)].map((match) => match[1]);
+
+  const categoryStart = script.indexOf("const SERVICE_CATEGORIES = [");
+  const categoryEnd = script.indexOf("\\n];", categoryStart);
+  const categoryBlock = script.slice(categoryStart, categoryEnd);
+  const categoryIds = [...categoryBlock.matchAll(/services:\\s*\\[([^\\]]*)\\]/g)]
+    .flatMap((match) => [...match[1].matchAll(/"([^"]+)"/g)].map((item) => item[1]));
+
+  assert.equal(serviceIds.length, 48);
+  assert.equal(categoryIds.length, 48);
+  assert.equal(new Set(categoryIds).size, 48);
+  assert.deepEqual([...categoryIds].sort(), [...serviceIds].sort());
+});
