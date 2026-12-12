@@ -97,6 +97,14 @@ test("the 19 PNG service mappings resolve to 10 distinct site and app icon files
   }
 });
 
+test("Google Flow uses its specific app icon before the shared site favicon", () => {
+  const source = fs.readFileSync(faviconFetchScript, "utf8");
+  const flowIcon = source.indexOf("Google Flow Beta app icon from Apple TestFlight");
+  const s2Favicon = source.indexOf("Google's S2 favicon service");
+  assert.ok(flowIcon >= 0 && s2Favicon > flowIcon,
+    "The Flow app icon must be tried before the generic Flow site favicon.");
+});
+
 test("site and app image downloads reject non-square or out-of-range PNGs", () => {
   const source = fs.readFileSync(faviconFetchScript, "utf8");
   assert.match(source, /width !== height/, "Every downloaded site/app image must be square.");
