@@ -43,6 +43,7 @@ jobs:
           node --check tests/gemini-matcher.test.js
           node --check tests/manifest.test.js
           node --check tests/browser-extension.test.js
+          node --check tests/content-performance.test.js
           node --check tests/settings-ui.test.js
           node --check tests/vivaldi-extension.test.js
           node --check scripts/write-checksum.js
