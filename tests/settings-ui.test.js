@@ -12,17 +12,20 @@ const options = fs.readFileSync(path.join(root, "options.html"), "utf8");
 const popupStyles = fs.readFileSync(path.join(root, "popup.css"), "utf8");
 const optionsStyles = fs.readFileSync(path.join(root, "options.css"), "utf8");
 
-test("service rows use original neutral monograms instead of third-party product artwork", () => {
-  assert.match(script, /const SERVICE_MONOGRAMS = \{/);
-  assert.match(script, /function makeServiceMonogram\(id\)/);
-  assert.match(script, /icon\.className = "service-monogram"/);
-  assert.match(script, /icon\.textContent = SERVICE_MONOGRAMS\[id\]/);
-  assert.match(script, /copy\.append\(makeServiceMonogram\(id\)\)/);
-  assert.doesNotMatch(script, /SERVICE_ICONS|assets\/service-icons|\.svg/);
-  assert.match(popupStyles, /\.service-monogram/);
-  assert.doesNotMatch(popupStyles, /\.service-icon/);
-  assert.equal(fs.existsSync(path.join(root, "assets", "service-icons")), false,
-    "Third-party service artwork must not remain in the repository.");
+test("service rows use locally bundled product icons with a neutral fallback for unmatched services", () => {
+  assert.match(script, /const SERVICE_ICON_FILES = \{/);
+  assert.match(script, /const SERVICE_FALLBACK_LABELS = \{/);
+  assert.match(script, /function makeServiceIcon\(id\)/);
+  assert.match(script, /icon\.className = "service-icon"/);
+  assert.match(script, /icon\.src = "assets\/service-icons\/" \+ file/);
+  assert.match(script, /fallback\.className = "service-icon-fallback"/);
+  assert.match(script, /copy\.append\(makeServiceIcon\(id\)\)/);
+  assert.match(popupStyles, /\.service-icon\{/);
+  assert.match(popupStyles, /\.service-icon-fallback\{/);
+  assert.equal(fs.existsSync(path.join(root, "assets", "service-icons")), true,
+    "Verified local product icons must be bundled with the extension.");
+  assert.doesNotMatch(script, /https?:\/\//,
+    "Popup icons must not be loaded from remote image hosts.");
 });
 
 test("toolbar popup stays compact and vertically scrollable", () => {
@@ -105,21 +108,25 @@ test("product dropdowns start expanded and remain keyboard-operable", () => {
   assert.match(script, /dropdown\.addEventListener\("click"/);
 });
 
-test("every product and shared service group has its own unique monogram", () => {
-  const start = script.indexOf("const SERVICE_MONOGRAMS = {");
-  const end = script.indexOf("\n};", start);
-  assert.ok(start >= 0 && end > start);
-  const entries = [...script.slice(start, end).matchAll(/^\s*([A-Za-z][A-Za-z0-9]*):\s*"([A-Z0-9]{2,3})",?$/gm)];
-  const keys = entries.map((match) => match[1]);
-  const values = entries.map((match) => match[2]);
-  assert.equal(entries.length, 49, "48 services plus the shared controls need monograms.");
-  assert.equal(new Set(keys).size, 49, "Every service must have exactly one monogram.");
-  assert.equal(new Set(values).size, 49, "Monograms must remain distinct.");
+test("every service and the shared row has exactly one icon or an explicit fallback label", () => {
+  function readObjectKeys(name) {
+    const start = script.indexOf("const " + name + " = {");
+    const end = script.indexOf("\n};", start);
+    assert.ok(start >= 0 && end > start, name + " must be defined.");
+    return [...script.slice(start, end).matchAll(/^\s*([A-Za-z][A-Za-z0-9]*):\s*"/gm)].map((match) => match[1]);
+  }
+  const iconIds = readObjectKeys("SERVICE_ICON_FILES");
+  const fallbackIds = readObjectKeys("SERVICE_FALLBACK_LABELS");
   const listStart = script.indexOf("const SERVICE_LIST = [");
   const listEnd = script.indexOf("\n];", listStart);
   const serviceIds = [...script.slice(listStart, listEnd).matchAll(/^\s*\["([A-Za-z][A-Za-z0-9]*)",/gm)].map((match) => match[1]);
+  const allIds = ["shared", ...serviceIds];
   assert.equal(serviceIds.length, 48);
-  assert.deepEqual([...keys].sort(), ["shared", ...serviceIds].sort());
+  assert.equal(iconIds.length, 30, "29 service rows plus shared controls have verified product artwork.");
+  assert.equal(fallbackIds.length, 19, "Only services without a verified matching mark use the neutral fallback.");
+  assert.equal(new Set([...iconIds, ...fallbackIds]).size, 49,
+    "A service must not be missing a visual marker or mapped twice.");
+  assert.deepEqual([...iconIds, ...fallbackIds].sort(), [...allIds].sort());
 });
 
 test("the master Hide all switch includes every service and every individual feature", () => {

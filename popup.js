@@ -288,41 +288,45 @@ if (categorizedServiceIds.length !== SERVICE_LIST.length || new Set(categorizedS
 
 const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
 // Original neutral text badges; these are interface identifiers, not product logos.
-const SERVICE_MONOGRAMS = {
-  shared: "AI",
-  search: "SR",
+const SERVICE_ICON_FILES = {
+  shared: "google-workspace.svg",
+  search: "google.svg",
+  gmail: "gmail-2026.svg",
+  drive: "drive-2026.svg",
+  docs: "docs-2026.svg",
+  sheets: "sheets-2026.svg",
+  slides: "slides-2026.svg",
+  calendar: "calendar-2026.svg",
+  meet: "meet-2026.svg",
+  chat: "chat-2026.svg",
+  keep: "keep-2026.svg",
+  sites: "sites-2026.svg",
+  forms: "forms-2026.svg",
+  youtube: "youtube.svg",
+  youtubeStudio: "youtube-studio.svg",
+  maps: "maps.svg",
+  photos: "photos.svg",
+  ads: "ads.svg",
+  cloud: "cloud.svg",
+  developers: "google-developers.svg",
+  analytics: "analytics.svg",
+  vids: "vids-2026.svg",
+  geminiApp: "gemini.svg",
+  notebooklmApp: "notebooklm.svg",
+  aiStudioApp: "ai-studio.svg",
+  julesApp: "jules.svg",
+  firebaseStudioApp: "firebase-studio.svg",
+  voice: "voice-2026.svg",
+  workspaceStudio: "google-workspace.svg",
+  colab: "colab.svg"
+};
+
+const SERVICE_FALLBACK_LABELS = {
   shopping: "SP",
-  gmail: "GM",
-  drive: "DR",
-  docs: "DC",
-  sheets: "SH",
-  slides: "SD",
-  calendar: "CA",
-  meet: "MT",
-  chat: "CT",
-  keep: "KP",
-  sites: "ST",
-  forms: "FR",
-  youtube: "YT",
-  youtubeStudio: "YS",
-  maps: "MP",
-  photos: "PH",
-  ads: "AD",
-  cloud: "CL",
-  developers: "DV",
-  analytics: "AN",
-  vids: "VD",
-  geminiApp: "GA",
-  notebooklmApp: "NB",
-  aiStudioApp: "AS",
   labsApp: "LB",
   pomelliApp: "PM",
   stitchApp: "SI",
   opalApp: "OP",
-  julesApp: "JU",
-  firebaseStudioApp: "FB",
-  voice: "VO",
-  workspaceStudio: "WS",
   flowApp: "FL",
   flowMusicApp: "FU",
   projectGenieApp: "PG",
@@ -336,16 +340,29 @@ const SERVICE_MONOGRAMS = {
   puttyApp: "PT",
   labsScienceApp: "LS",
   stitchLoopApp: "SL",
-  colab: "CB",
   ccApp: "CC"
 };
 
-function makeServiceMonogram(id) {
-  const icon = document.createElement("span");
-  icon.className = "service-monogram";
-  icon.textContent = SERVICE_MONOGRAMS[id] || "•";
-  icon.setAttribute("aria-hidden", "true");
-  return icon;
+function makeServiceIcon(id) {
+  const file = SERVICE_ICON_FILES[id];
+  if (file) {
+    const icon = document.createElement("img");
+    icon.className = "service-icon";
+    icon.src = "assets/service-icons/" + file;
+    icon.alt = "";
+    icon.width = 24;
+    icon.height = 24;
+    icon.decoding = "async";
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("draggable", "false");
+    return icon;
+  }
+
+  const fallback = document.createElement("span");
+  fallback.className = "service-icon-fallback";
+  fallback.textContent = SERVICE_FALLBACK_LABELS[id] || "•";
+  fallback.setAttribute("aria-hidden", "true");
+  return fallback;
 }
 
 const serviceIds = SERVICE_LIST.map(([id]) => id);
@@ -555,7 +572,7 @@ function renderProductGroup(id, label, description, featureIdsForProduct, isShar
   serviceRow.className = "service product-service";
   const copy = document.createElement("div");
   copy.className = "feature-copy";
-  copy.append(makeServiceMonogram(id));
+  copy.append(makeServiceIcon(id));
   const textCopy = document.createElement("div");
   const name = document.createElement("strong");
   name.className = "product-name";
