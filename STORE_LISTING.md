@@ -12,9 +12,9 @@
 
 **Language:** English
 
-**Support URL:** https://github.com/conz20/Hide-Gemini-in-Google-Workspace/issues
+**Support URL:** https://github.com/conz20/Hide-Gemini-in-Google-Workspace/blob/main/SUPPORT.md
 
-**Public-link release blocker:** This repository is private. The support URL above and the draft privacy-policy URL below are not publicly accessible to Chrome Web Store customers or reviewers. Replace both with public URLs before submission. Update the privacy-policy link in `popup.html` and `options.html` to the same public policy URL; do not publish the private source repository merely to expose these pages.
+**Public-link release blocker:** This repository is private. This support URL and the draft privacy-policy URL below must be publicly accessible to Chrome Web Store customers and reviewers before submission. Replace both with public URLs before submission. Update the privacy-policy link in `popup.html` and `options.html` to the same public policy URL; do not publish the private source repository merely to expose these pages.
 
 **Detailed description:**
 
