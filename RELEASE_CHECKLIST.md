@@ -22,6 +22,7 @@ The 1.4.0 implementation is being prepared in [draft pull request #5](https://gi
 - [ ] Merge PR #5 only after its final review and required status checks pass.
 - [ ] Run `npm test` successfully.
 - [ ] Run `npm run package` successfully and verify the ZIP contents.
+- [x] The workflow creates one release ZIP and SHA-256 sidecar, then shares the same verified artifact with all six browser jobs.
 - [ ] Confirm the exact ZIP tested by the browser matrix is the ZIP intended for store submission.
 - [ ] Save the package SHA-256 and retain the final package as a release artifact.
 - [ ] Confirm the manifest and package both report version `1.4.0`; do not create a release tag before the package is verified.
