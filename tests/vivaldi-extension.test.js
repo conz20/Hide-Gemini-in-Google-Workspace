@@ -5,7 +5,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { spawn } = require("node:child_process");
+const { spawn, execFileSync } = require("node:child_process");
+const https = require("node:https");
 
 function extensionIdFromUnpackedPath(extensionPath) {
   const hash = require("node:crypto").createHash("sha256").update(extensionPath).digest("hex").slice(0, 32);
@@ -34,6 +35,31 @@ const flowFixture = `<!doctype html><html lang="en"><head><title>Google Flow Mus
   <button id="normal-play">Play</button></main>
 </body></html>`;
 
+function startFixtureServer(userDataDir) {
+  const keyPath = path.join(userDataDir, "fixture-key.pem");
+  const certPath = path.join(userDataDir, "fixture-cert.pem");
+  execFileSync("openssl", [
+    "req", "-x509", "-newkey", "rsa:2048", "-nodes",
+    "-keyout", keyPath, "-out", certPath,
+    "-subj", "/CN=mail.google.com",
+    "-addext", "subjectAltName=DNS:mail.google.com,DNS:flowmusic.app",
+    "-days", "1"
+  ], { stdio: "ignore" });
+  const server = https.createServer({
+    key: fs.readFileSync(keyPath),
+    cert: fs.readFileSync(certPath)
+  }, (request, response) => {
+    const host = String(request.headers.host || "").split(":")[0];
+    const body = host === "mail.google.com" ? gmailFixture : host === "flowmusic.app" ? flowFixture : "";
+    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    response.end(body);
+  });
+  return new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", () => resolve({ server, port: server.address().port }));
+  });
+}
+
 function withTimeout(promise, label, milliseconds) {
   let timer;
   return Promise.race([
@@ -52,40 +78,12 @@ async function waitForHidden(page, selector) {
   assert.equal(await page.$eval(selector, (element) => getComputedStyle(element).display), "none", selector);
 }
 
-async function installFixture(page, url, html) {
-  const client = await page.target().createCDPSession();
-  const requestHandler = async (event) => {
-    try {
-      if (event.request.url.startsWith(url)) {
-        await client.send("Fetch.fulfillRequest", {
-          requestId: event.requestId,
-          responseCode: 200,
-          responseHeaders: [{ name: "Content-Type", value: "text/html; charset=utf-8" }],
-          body: Buffer.from(html).toString("base64")
-        });
-      } else {
-        await client.send("Fetch.continueRequest", { requestId: event.requestId });
-      }
-    } catch (error) {
-      console.warn("Could not fulfil Vivaldi fixture request:", error.message);
-      await client.send("Fetch.continueRequest", { requestId: event.requestId }).catch(() => {});
-    }
-  };
-  try {
-    client.on("Fetch.requestPaused", requestHandler);
-    await client.send("Fetch.enable", {
-      patterns: [{ urlPattern: url + "*", requestStage: "Request" }]
-    });
-    await withTimeout(
-      page.goto(url, { waitUntil: "domcontentloaded", timeout: 15000 }),
-      "Vivaldi fixture navigation " + url,
-      20000
-    );
-  } finally {
-    client.off("Fetch.requestPaused", requestHandler);
-    await client.send("Fetch.disable").catch(() => {});
-    await client.detach().catch(() => {});
-  }
+async function installFixture(page, hostname, port) {
+  await withTimeout(
+    page.goto("https://" + hostname + ":" + port + "/", { waitUntil: "domcontentloaded", timeout: 15000 }),
+    "Vivaldi local HTTPS fixture " + hostname,
+    20000
+  );
 }
 
 test("loads the packaged extension in Vivaldi and checks its service and feature controls", {
@@ -98,26 +96,34 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
   const executablePath = process.env.BROWSER_EXECUTABLE_PATH;
   assert.ok(executablePath && fs.existsSync(executablePath), "Vivaldi executable path is required.");
 
-  const browserProcess = spawn(executablePath, [
-    "--user-data-dir=" + userDataDir,
-    "--no-sandbox",
-    "--disable-dev-shm-usage",
-    "--no-first-run",
-    "--no-default-browser-check",
-    "--remote-debugging-port=0",
-    "--remote-allow-origins=*",
-    "--disable-extensions-except=" + extensionPath,
-    "--load-extension=" + extensionPath,
-    "about:blank"
-  ], { stdio: ["ignore", "ignore", "pipe"], env: process.env, detached: true });
-
+  let browserProcess;
   let browser;
+  let fixtureServer;
+  let fixturePort;
   let stderr = "";
-  browserProcess.stderr.on("data", (chunk) => {
-    if (stderr.length < 5000) stderr += chunk.toString();
-  });
 
   try {
+    const fixture = await startFixtureServer(userDataDir);
+    fixtureServer = fixture.server;
+    fixturePort = fixture.port;
+    browserProcess = spawn(executablePath, [
+      "--user-data-dir=" + userDataDir,
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--remote-debugging-port=0",
+      "--remote-allow-origins=*",
+      "--ignore-certificate-errors",
+      "--host-resolver-rules=MAP mail.google.com 127.0.0.1,MAP flowmusic.app 127.0.0.1",
+      "--disable-extensions-except=" + extensionPath,
+      "--load-extension=" + extensionPath,
+      "about:blank"
+    ], { stdio: ["ignore", "ignore", "pipe"], env: process.env, detached: true });
+    browserProcess.stderr.on("data", (chunk) => {
+      if (stderr.length < 5000) stderr += chunk.toString();
+    });
+
     const portFile = path.join(userDataDir, "DevToolsActivePort");
     for (let attempt = 0; attempt < 80 && !fs.existsSync(portFile); attempt += 1) {
       if (browserProcess.exitCode !== null) break;
@@ -163,7 +169,7 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
 
     console.log("[vivaldi-test] opening Gmail fixture");
     const gmail = await withTimeout(browser.newPage(), "Vivaldi Gmail tab", 15000);
-    await installFixture(gmail, "https://mail.google.com/", gmailFixture);
+    await installFixture(gmail, "mail.google.com", fixturePort);
     for (const selector of ["#help-me-write", "#icon-ai", "#aria-labelled-ai", "#ai-overview", "#generic-ai-overview", "#short-ai-overview", "#ai-inbox-suggestions"]) {
       await waitForHidden(gmail, selector);
     }
@@ -204,7 +210,7 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
 
     console.log("[vivaldi-test] opening Flow Music fixture");
     const flowMusic = await withTimeout(browser.newPage(), "Vivaldi Flow Music tab", 15000);
-    await installFixture(flowMusic, "https://flowmusic.app/", flowFixture);
+    await installFixture(flowMusic, "flowmusic.app", fixturePort);
     await flowMusic.waitForFunction(() => document.documentElement.getAttribute("data-hide-google-ai-page") === "true");
     assert.equal(await flowMusic.$eval("#flow-app", (element) => getComputedStyle(element).visibility), "hidden");
     await popup.click("#service-flowMusicApp");
@@ -250,10 +256,14 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     console.log("[vivaldi-test] popup, Gmail, Flow Music and options page checks passed.");
   } finally {
     if (browser) await browser.disconnect().catch(() => {});
-    if (browserProcess.pid) {
+    if (browserProcess && browserProcess.pid) {
       try { process.kill(-browserProcess.pid, "SIGTERM"); } catch {}
       await new Promise((resolve) => setTimeout(resolve, 500));
       try { process.kill(-browserProcess.pid, "SIGKILL"); } catch {}
+    }
+    if (fixtureServer) {
+      fixtureServer.closeAllConnections?.();
+      await new Promise((resolve) => fixtureServer.close(resolve));
     }
     try {
       fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
