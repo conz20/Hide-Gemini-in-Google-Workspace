@@ -139,7 +139,7 @@ test("the favicon build script creates all 10 host PNGs without contacting the n
     assert.equal(result.status, 0, result.stderr);
     const requests = fs.readFileSync(curlLog, "utf8");
     assert.match(requests, /https:\/\/stitch\.withgoogle\.com\/favicon\.ico/);
-    assert.match(requests, /https:\/\/flow\.google\/favicon\.ico/);
+    assert.match(requests, /https:\/\/www\.gstatic\.com\/aitestkitchen\/website\/flow\/favicon\/flow_favicon_b\.png/);
     const pngFiles = fs.readdirSync(outputDir).filter((name) => name.endsWith(".png"));
     const hosts = [...new Set(Object.values(faviconConfig.serviceFavicons))];
     assert.equal(pngFiles.length, 10);
