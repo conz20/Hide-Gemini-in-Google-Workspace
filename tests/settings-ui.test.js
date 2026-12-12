@@ -182,6 +182,8 @@ test("everyday services appear before specialist Google tools in a clear user-fa
   ]);
   assert.ok(categoryBlock.includes('services: ["gmail", "calendar", "drive", "docs", "sheets", "slides"'));
   assert.ok(categoryBlock.includes('services: ["cloud", "developers", "aiStudioApp", "firebaseStudioApp", "colab"]'));
+  assert.ok(categoryBlock.includes('services: ["geminiApp", "notebooklmApp"]'));
+  assert.ok(categoryBlock.includes('services: ["labsApp", "pomelliApp"'));
 });
 
 
