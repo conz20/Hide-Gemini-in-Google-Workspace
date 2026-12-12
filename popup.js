@@ -269,11 +269,7 @@ function syncControlsFromSettings() {
   }
 }
 function applyStoredSettings(saved) {
-  const fallback = defaults();
-  const stored = saved && typeof saved === "object" ? saved : {};
-  settings = Object.assign(fallback, stored);
-  settings.features = Object.assign(fallback.features, stored.features || {});
-  settings.services = Object.assign(fallback.services, stored.services || {});
+  settings = globalThis.HideGeminiStorage.mergeSettings(saved, defaults());
 }
 function render() {
   master.checked = allHidden();
