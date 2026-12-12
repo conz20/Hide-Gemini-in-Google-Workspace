@@ -247,14 +247,3 @@ This is a standalone repository: [conz20/Hide-Gemini-in-Google-Workspace](https:
 
 The extension is free to use, but this repository has not been assigned an open-source software licence. Free use does not grant general rights to copy, modify or redistribute the source code. See [LICENSING.md](LICENSING.md) for the current status.
 
-<div align="right">
-<details>
-<summary>More</summary>
-
-- [Contributing](CONTRIBUTING.md)
-- [Security](SECURITY.md)
-- [Licensing](LICENSING.md)
-- [Code of Conduct](CODE_OF_CONDUCT.md)
-
-</details>
-</div>
