@@ -42,3 +42,23 @@ test("writes a SHA-256 sidecar for the exact release archive", () => {
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
 });
+
+
+test("all browser jobs consume the one checksum-verified release artifact", () => {
+  const workflow = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "validate.yml"), "utf8");
+  const validateStart = workflow.indexOf("  validate:");
+  const matrixStart = workflow.indexOf("  browser-matrix:");
+  assert.ok(validateStart >= 0 && matrixStart > validateStart, "Validation and browser-matrix jobs must exist.");
+
+  const validateJob = workflow.slice(validateStart, matrixStart);
+  const browserMatrix = workflow.slice(matrixStart);
+  assert.match(validateJob, /npm run package/);
+  assert.match(validateJob, /dist\/\*\.zip/);
+  assert.match(validateJob, /dist\/SHA256SUMS\.txt/);
+  assert.match(validateJob, /retention-days: 90/);
+
+  assert.match(browserMatrix, /needs: validate/);
+  assert.match(browserMatrix, /actions\/download-artifact@v\d+/);
+  assert.match(browserMatrix, /sha256sum --check SHA256SUMS\.txt/);
+  assert.doesNotMatch(browserMatrix, /npm run package/, "Browser jobs must not rebuild different ZIPs.");
+});
