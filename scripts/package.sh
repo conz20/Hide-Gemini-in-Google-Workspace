@@ -21,7 +21,17 @@ for icon in icon-16.png icon-32.png icon-48.png icon-128.png; do
   cp "$source_icon" "$STAGE_DIR/icons/$icon"
 done
 
-(cd "$STAGE_DIR" && zip -q -r "$ARCHIVE" .)
+# Normalise timestamps and archive entry order so repeat builds from the same
+# inputs produce a stable ZIP layout. Keep the ZIP timestamp timezone fixed.
+export TZ=UTC
+find "$STAGE_DIR" -type f -exec touch -t 200001010000 {} +
+(
+  cd "$STAGE_DIR"
+  find . -type f -print |
+    sed 's#^\./##' |
+    LC_ALL=C sort |
+    zip -X -q "$ARCHIVE" -@
+)
 unzip -tq "$ARCHIVE"
 unzip -Z1 "$ARCHIVE" > "$ARCHIVE_CONTENTS_FILE"
 
