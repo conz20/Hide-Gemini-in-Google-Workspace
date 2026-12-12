@@ -138,7 +138,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "false");
     await groupToggles.first().click();
     assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "true");
-    assert.equal(await popup.locator("#services input[id^=\"feature-\"]").count(), 88);
+    assert.equal(await popup.locator("#services input[id^=\"feature-\"]").count(), 89);
 
     await context.route("https://mail.google.com/**", (route) => route.fulfill({
       status: 200,
@@ -334,7 +334,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     await optionsPage.waitForLoadState("domcontentloaded");
     assert.ok(optionsPage.url().endsWith("/options.html"));
     assert.equal(await optionsPage.locator("#services input[id^=service-]").count(), 48);
-    assert.equal(await optionsPage.locator("#services input[id^=feature-]").count(), 88);
+    assert.equal(await optionsPage.locator("#services input[id^=feature-]").count(), 89);
     const fullSettingsDescriptions = await optionsPage.locator("#services .product-service small").evaluateAll((elements) =>
       elements.map((element) => getComputedStyle(element).display)
     );
