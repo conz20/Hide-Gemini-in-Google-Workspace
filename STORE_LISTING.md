@@ -14,7 +14,7 @@
 
 **Support URL:** https://github.com/conz20/Hide-Gemini-in-Google-Workspace/blob/main/SUPPORT.md
 
-**Public-link release blocker:** This repository is private. This support URL and the draft privacy-policy URL below must be publicly accessible to Chrome Web Store customers and reviewers before submission. Replace both with public URLs before submission. Update the privacy-policy link in `popup.html` and `options.html` to the same public policy URL; do not publish the private source repository merely to expose these pages.
+**Public-link release blocker:** These GitHub support and privacy links are accessible to Chrome Web Store customers and reviewers only if this repository is public. The owner has approved either repository visibility. If this repository remains private, replace both URLs with separate public HTTPS pages. Keep the dashboard privacy URL and both in-product privacy links consistent, and verify every public URL in a signed-out browser before submission.
 
 **Detailed description:**
 
@@ -41,7 +41,7 @@ The extension has no background service worker, does not load remote code and do
 
 https://github.com/conz20/Hide-Gemini-in-Google-Workspace/blob/main/PRIVACY.md
 
-**Not a submission URL yet:** this link currently points to a private repository and must be replaced with the public privacy policy URL in the developer dashboard and both in-product notices.
+**Not a submission URL yet:** this GitHub link is customer-accessible only if the repository is public. If it remains private, use a separate public HTTPS privacy policy URL in the developer dashboard and both in-product notices.
 
 ## Chrome Web Store Privacy practices dashboard
 
