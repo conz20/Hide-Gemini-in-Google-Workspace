@@ -202,13 +202,84 @@ const SERVICE_LIST = [
 
 // Presentation groups only; original service keys and saved preferences stay unchanged.
 const SERVICE_CATEGORIES = [
-  { id: "workspace", label: "Google Workspace", description: "Everyday work, communication and collaboration.", services: ["gmail", "drive", "docs", "sheets", "slides", "calendar", "meet", "chat", "keep", "sites", "forms", "vids", "workspaceStudio", "voice"] },
-  { id: "search", label: "Search and shopping", description: "Search results, AI answers and shopping assistance.", services: ["search", "shopping"] },
-  { id: "media", label: "Video and media", description: "YouTube, creator tools and media features.", services: ["youtube", "youtubeStudio"] },
-  { id: "maps", label: "Maps and photos", description: "Places, navigation and personal media.", services: ["maps", "photos"] },
-  { id: "business", label: "Business, analytics and development", description: "Advertising, cloud, developer tools and data analysis.", services: ["ads", "cloud", "developers", "analytics", "colab"] },
-  { id: "ai-apps", label: "Google AI apps", description: "Standalone AI destinations and tools.", services: ["geminiApp", "notebooklmApp", "aiStudioApp", "labsApp", "firebaseStudioApp"] },
-  { id: "labs", label: "Labs and experiments", description: "Experimental creative, research and agent tools.", services: ["pomelliApp", "stitchApp", "opalApp", "julesApp", "flowApp", "flowMusicApp", "projectGenieApp", "staxApp", "learnYourWayApp", "vantageApp", "pillowfortApp", "tabletopApp", "discoApp", "playgroundApp", "puttyApp", "stitchLoopApp", "labsScienceApp", "ccApp"] }
+  {
+    id: "search-shopping",
+    label: "Search and shopping",
+    description: "Google Search results, AI answers and shopping.",
+    services: ["search", "shopping"]
+  },
+  {
+    id: "gmail",
+    label: "Gmail",
+    description: "Email, writing assistance and inbox features.",
+    services: ["gmail"]
+  },
+  {
+    id: "youtube",
+    label: "YouTube",
+    description: "Watching videos and YouTube AI features.",
+    services: ["youtube"]
+  },
+  {
+    id: "creator-tools",
+    label: "Creator tools",
+    description: "YouTube Studio and tools for managing a channel.",
+    services: ["youtubeStudio"]
+  },
+  {
+    id: "maps",
+    label: "Maps",
+    description: "Google Maps search, navigation and assistance.",
+    services: ["maps"]
+  },
+  {
+    id: "photos",
+    label: "Photos",
+    description: "Google Photos search, editing and creation.",
+    services: ["photos"]
+  },
+  {
+    id: "workspace",
+    label: "Google Workspace",
+    description: "Documents, files, meetings, calendars and teamwork.",
+    services: ["calendar", "drive", "docs", "sheets", "slides", "meet", "chat", "forms", "keep", "sites", "vids", "voice", "workspaceStudio"]
+  },
+  {
+    id: "business",
+    label: "Business",
+    description: "Google business and advertising tools.",
+    services: ["ads"]
+  },
+  {
+    id: "analytics",
+    label: "Analytics",
+    description: "Website and product measurement.",
+    services: ["analytics"]
+  },
+  {
+    id: "developer-tools",
+    label: "Developer tools",
+    description: "Coding, AI development and data science tools.",
+    services: ["developers", "aiStudioApp", "firebaseStudioApp", "colab"]
+  },
+  {
+    id: "cloud",
+    label: "Cloud",
+    description: "Google Cloud services and AI assistance.",
+    services: ["cloud"]
+  },
+  {
+    id: "ai-apps",
+    label: "Google AI apps",
+    description: "Standalone AI destinations and research apps.",
+    services: ["geminiApp", "notebooklmApp"]
+  },
+  {
+    id: "labs",
+    label: "Labs and experiments",
+    description: "Experimental creative, learning, research and agent projects.",
+    services: ["labsApp", "pomelliApp", "stitchApp", "opalApp", "julesApp", "flowApp", "flowMusicApp", "projectGenieApp", "staxApp", "learnYourWayApp", "vantageApp", "pillowfortApp", "tabletopApp", "discoApp", "playgroundApp", "puttyApp", "labsScienceApp", "stitchLoopApp", "ccApp"]
+  }
 ];
 const categorizedServiceIds = SERVICE_CATEGORIES.flatMap((category) => category.services);
 if (categorizedServiceIds.length !== SERVICE_LIST.length || new Set(categorizedServiceIds).size !== SERVICE_LIST.length || SERVICE_LIST.some(([id]) => !categorizedServiceIds.includes(id))) {

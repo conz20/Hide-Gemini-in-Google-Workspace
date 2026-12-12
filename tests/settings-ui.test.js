@@ -163,21 +163,38 @@ test("service list is organised into clear product families with an explicit vis
   assert.match(script, /renderServiceCategory\(category\)/);
 });
 
-test("service categories preserve all 48 services exactly once and keep the shared controls separate", () => {
+test("service categories preserve all 48 services exactly once and keep shared controls separate", () => {
   assert.match(script, /const SERVICE_CATEGORIES = \[/);
-  assert.match(script, /id: "workspace"/);
-  assert.match(script, /id: "search"/);
-  assert.match(script, /id: "media"/);
-  assert.match(script, /id: "maps"/);
-  assert.match(script, /id: "business"/);
-  assert.match(script, /id: "ai-apps"/);
-  assert.match(script, /id: "labs"/);
+  for (const id of ["search-shopping", "gmail", "youtube", "creator-tools", "maps", "photos", "workspace", "business", "analytics", "developer-tools", "cloud", "ai-apps", "labs"]) {
+    assert.ok(script.includes(`id: "${id}"`), `Missing service category: ${id}`);
+  }
   assert.match(script, /const categorizedServiceIds = SERVICE_CATEGORIES\.flatMap/);
   assert.match(script, /assert|throw/);
 });
 
+test("everyday services appear before specialist Google tools in a clear user-facing order", () => {
+  const categoryStart = script.indexOf("const SERVICE_CATEGORIES = [");
+  const categoryEnd = script.indexOf("\n];", categoryStart);
+  const categoryBlock = script.slice(categoryStart, categoryEnd);
+  const categoryIds = [...categoryBlock.matchAll(/id: "([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(categoryIds, [
+    "search-shopping", "gmail", "youtube", "creator-tools", "maps", "photos",
+    "workspace", "business", "analytics", "developer-tools", "cloud", "ai-apps", "labs"
+  ]);
+  assert.ok(categoryBlock.includes('services: ["calendar", "drive", "docs", "sheets", "slides"'));
+  assert.ok(categoryBlock.includes('services: ["developers", "aiStudioApp", "firebaseStudioApp", "colab"]'));
+  assert.ok(categoryBlock.includes('services: ["cloud"]'));
+  assert.ok(categoryBlock.includes('services: ["youtubeStudio"]'));
+  assert.ok(categoryBlock.includes('services: ["maps"]'));
+  assert.ok(categoryBlock.includes('services: ["photos"]'));
+  assert.ok(categoryBlock.includes('services: ["ads"]'));
+  assert.ok(categoryBlock.includes('services: ["analytics"]'));
+  assert.ok(categoryBlock.includes('services: ["geminiApp", "notebooklmApp"]'));
+  assert.ok(categoryBlock.includes('services: ["labsApp", "pomelliApp"'));
+});
 
-test("the seven display categories contain every existing service exactly once", () => {
+
+test("the thirteen display categories contain every existing service exactly once", () => {
   const serviceStart = script.indexOf("const SERVICE_LIST = [");
   const serviceEnd = script.indexOf("\n];", serviceStart);
   const serviceBlock = script.slice(serviceStart, serviceEnd);
