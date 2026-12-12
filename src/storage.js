@@ -16,7 +16,20 @@
     return null;
   }
 
-  const api = Object.freeze({ getStorageArea });
+  function isRecord(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function mergeSettings(saved, defaults) {
+    const base = isRecord(defaults) ? defaults : {};
+    const stored = isRecord(saved) ? saved : {};
+    return Object.assign({}, base, stored, {
+      features: Object.assign({}, isRecord(base.features) ? base.features : {}, isRecord(stored.features) ? stored.features : {}),
+      services: Object.assign({}, isRecord(base.services) ? base.services : {}, isRecord(stored.services) ? stored.services : {})
+    });
+  }
+
+  const api = Object.freeze({ getStorageArea, mergeSettings });
   root.HideGeminiStorage = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(globalThis);
