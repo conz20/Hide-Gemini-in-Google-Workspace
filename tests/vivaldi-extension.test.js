@@ -153,6 +153,26 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     await gmail.waitForFunction(() => !document.querySelector("#dynamic-control").hasAttribute("data-hide-gemini-google-workspace"));
     assert.equal(await gmail.$eval("#dynamic-control", (element) => getComputedStyle(element).display !== "none"), true);
 
+    // A changed aria-labelledby target must refresh the referenced control.
+    await gmail.evaluate(() => {
+      const wrapper = document.createElement("div");
+      wrapper.id = "dynamic-label-wrapper";
+      const label = document.createElement("span");
+      label.id = "dynamic-ai-label";
+      label.textContent = "AI-powered writing helper";
+      const control = document.createElement("button");
+      control.id = "dynamic-labelled-control";
+      control.setAttribute("aria-labelledby", label.id);
+      wrapper.append(label, control);
+      document.body.append(wrapper);
+    });
+    await waitForHidden(gmail, "#dynamic-labelled-control");
+    await gmail.$eval("#dynamic-ai-label", (element) => {
+      element.textContent = "Save";
+    });
+    await gmail.waitForFunction(() => !document.querySelector("#dynamic-labelled-control").hasAttribute("data-hide-gemini-google-workspace"));
+    assert.equal(await gmail.$eval("#dynamic-labelled-control", (element) => getComputedStyle(element).display !== "none"), true);
+
     await popup.click("#feature-compose");
     await gmail.waitForFunction(() => !document.querySelector("#help-me-write").hasAttribute("data-hide-gemini-google-workspace"));
     await popup.click("#feature-compose");
