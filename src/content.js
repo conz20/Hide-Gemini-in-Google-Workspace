@@ -153,7 +153,7 @@
       settings = globalThis.HideGeminiStorage.mergeSettings(stored && stored.hideGeminiSettings, {
         globalGemini: true,
         services: {},
-        features: {}
+        features: { searchTryOn: true }
       });
       updatePageVisibility();
       scan(document.documentElement);
@@ -166,7 +166,7 @@
       settings = globalThis.HideGeminiStorage.mergeSettings(changes.hideGeminiSettings.newValue, {
         globalGemini: true,
         services: {},
-        features: {}
+        features: { searchTryOn: true }
       });
       updatePageVisibility();
       scan(document.documentElement);
