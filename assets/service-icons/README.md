@@ -50,4 +50,4 @@ No remote URLs are used by the popup for any icon. Adjacent service names remain
 
 ## Trademark and permission note
 
-The visual marks remain the property and/or trademarks of their respective owners. The project owner stated on 12 December 2026 that written permission for the extension's intended Google mark usage had been obtained. The approval document itself is not included in this repository, so the owner must retain it and ensure its scope covers public distribution of this extension.
+Google LLC owns or controls the relevant Google product marks, and YouTube marks are owned by Google LLC; the visual marks remain subject to their respective trademark rights. The project owner stated on 12 December 2026 that written permission for the extension's intended Google mark usage had been obtained. The approval document itself is not included in this repository, so the owner must retain it and ensure its scope covers public distribution of this extension.
