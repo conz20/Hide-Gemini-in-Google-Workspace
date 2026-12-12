@@ -5,7 +5,7 @@ header{flex:none}
 header h1{font-size:18px;line-height:1.25;margin:0 0 3px;font-weight:600}
 header p{font-size:12px;margin:0 0 8px;color:#5f6368}
 .privacy-notice{flex:none;margin:0 0 8px;padding:5px 8px;border-radius:6px;background:#f8f9fa;color:#5f6368;font-size:11px}
-.privacy-notice a{color:#1a73e8;text-decoration:none}
+.privacy-notice summary{cursor:pointer;color:#5f6368}.privacy-notice p{margin:6px 2px 2px;line-height:1.45}.privacy-notice a{color:#1a73e8;text-decoration:none}
 .master,.service{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .master{flex:none;padding:9px 10px;background:#f1f3f4;border-radius:8px}
 .master strong{font-size:13px}
