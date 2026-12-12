@@ -54,25 +54,36 @@ async function waitForHidden(page, selector) {
 
 async function installFixture(page, url, html) {
   const client = await page.target().createCDPSession();
-  await client.send("Page.enable");
-  let onFrameNavigated;
-  const mainFrameReady = new Promise((resolve) => {
-    onFrameNavigated = (event) => {
-      if (!event.frame.parentId) {
-        client.off("Page.frameNavigated", onFrameNavigated);
-        resolve(event.frame.id);
+  const requestHandler = async (event) => {
+    try {
+      if (event.request.url.startsWith(url)) {
+        await client.send("Fetch.fulfillRequest", {
+          requestId: event.requestId,
+          responseCode: 200,
+          responseHeaders: [{ name: "Content-Type", value: "text/html; charset=utf-8" }],
+          body: Buffer.from(html).toString("base64")
+        });
+      } else {
+        await client.send("Fetch.continueRequest", { requestId: event.requestId });
       }
-    };
-    client.on("Page.frameNavigated", onFrameNavigated);
-  });
+    } catch (error) {
+      console.warn("Could not fulfil Vivaldi fixture request:", error.message);
+      await client.send("Fetch.continueRequest", { requestId: event.requestId }).catch(() => {});
+    }
+  };
   try {
-    const navigation = await client.send("Page.navigate", { url });
-    const frameId = await withTimeout(mainFrameReady, "Vivaldi fixture origin " + url, 15000);
-    await client.send("Page.stopLoading").catch(() => {});
-    await client.send("Page.setDocumentContent", { frameId: navigation.frameId || frameId, html });
-    await page.waitForFunction(() => document.readyState !== "loading", { timeout: 5000 });
+    client.on("Fetch.requestPaused", requestHandler);
+    await client.send("Fetch.enable", {
+      patterns: [{ urlPattern: url + "*", requestStage: "Request" }]
+    });
+    await withTimeout(
+      page.goto(url, { waitUntil: "domcontentloaded", timeout: 15000 }),
+      "Vivaldi fixture navigation " + url,
+      20000
+    );
   } finally {
-    client.off("Page.frameNavigated", onFrameNavigated);
+    client.off("Fetch.requestPaused", requestHandler);
+    await client.send("Fetch.disable").catch(() => {});
     await client.detach().catch(() => {});
   }
 }
