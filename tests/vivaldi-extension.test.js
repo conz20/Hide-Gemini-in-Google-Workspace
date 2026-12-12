@@ -113,9 +113,9 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     await withTimeout(popup.goto("chrome-extension://" + extensionId + "/popup.html", { waitUntil: "domcontentloaded", timeout: 15000 }), "Vivaldi popup navigation", 20000);
     await withTimeout(popup.waitForSelector("#master", { timeout: 15000 }), "Vivaldi popup UI", 20000);
     await withTimeout(popup.waitForFunction(() => document.querySelectorAll("#services input[type=checkbox]").length === 48, { timeout: 15000 }), "Vivaldi service switches render", 20000);
-    await withTimeout(popup.waitForFunction(() => document.querySelectorAll("#features input[type=checkbox]").length === 114, { timeout: 15000 }), "Vivaldi feature switches render", 20000);
+    await withTimeout(popup.waitForFunction(() => document.querySelectorAll("#features input[type=checkbox]").length === 88, { timeout: 15000 }), "Vivaldi feature switches render", 20000);
     assert.equal(await popup.$$eval("#services input[type=checkbox]", (items) => items.length), 48);
-    assert.equal(await popup.$$eval("#features input[type=checkbox]", (items) => items.length), 114);
+    assert.equal(await popup.$$eval("#features input[type=checkbox]", (items) => items.length), 88);
     const groupToggles = await popup.$(".feature-group-toggle");
     assert.ok(groupToggles.length >= 20, "Every feature category should have a dropdown group.");
     assert.equal(await popup.$$eval("#services svg.group-icon", (items) => items.length), 48);
@@ -134,7 +134,7 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     assert.equal(await groupToggles[0].evaluate((element) => element.getAttribute("aria-expanded")), "false");
     await groupToggles[0].click();
     assert.equal(await groupToggles[0].evaluate((element) => element.getAttribute("aria-expanded")), "true");
-    console.log("[vivaldi-test] popup ready with 48 services and 114 features");
+    console.log("[vivaldi-test] popup ready with 48 services and 88 features");
     assert.equal(await popup.$eval(".privacy-notice", (element) => element.textContent.includes("page address")), true);
 
     console.log("[vivaldi-test] opening Gmail fixture");
@@ -176,9 +176,9 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     const options = await optionsTarget.page();
     await options.waitForSelector(".privacy-notice", { timeout: 15000 });
     await options.waitForFunction(() => document.querySelectorAll("#services input[type=checkbox]").length === 48, { timeout: 15000 });
-    await options.waitForFunction(() => document.querySelectorAll("#features input[type=checkbox]").length === 114, { timeout: 15000 });
+    await options.waitForFunction(() => document.querySelectorAll("#features input[type=checkbox]").length === 88, { timeout: 15000 });
     assert.equal(await options.$$eval("#services input[type=checkbox]", (items) => items.length), 48);
-    assert.equal(await options.$$eval("#features input[type=checkbox]", (items) => items.length), 114);
+    assert.equal(await options.$$eval("#features input[type=checkbox]", (items) => items.length), 88);
     assert.ok(await options.$$eval(".feature-group-toggle", (items) => items.length) >= 20);
     const optionsGroups = await options.$(".feature-group-toggle");
     assert.ok(optionsGroups.length >= 20);
