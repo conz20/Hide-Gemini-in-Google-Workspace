@@ -134,3 +134,15 @@ test("individual feature labels and descriptions stack as separate readable line
   assert.match(featureCopyRule[1], /gap:\s*[1-9]\d*px/, "A visible gap must separate the feature label and description.");
   assert.match(popupStyles, /\.product-options-content \.feature-copy small\{[^}]*line-height:/);
 });
+
+test("the extension uses its own accent palette instead of Google's brand blue", () => {
+  const styles = popupStyles + "\n" + optionsStyles;
+  assert.doesNotMatch(styles, /#(?:1a73e8|174ea6|f8fafd|eef3fb)\b/i,
+    "Do not reuse Google's familiar blue accents or blue-tinted surface pairing.");
+  assert.match(popupStyles, /:root\{[^}]*--accent:\s*#[0-9a-f]{6};[^}]*--accent-deep:\s*#[0-9a-f]{6};/i,
+    "The popup stylesheet must define the extension's own documented accent colours.");
+  assert.match(popupStyles, /background:\s*var\(--accent\)/,
+    "The switch state must use the extension accent token.");
+  assert.match(popupStyles, /color:\s*var\(--accent-deep\)/,
+    "Links and focus states must use the extension's darker accent token.");
+});
