@@ -19,7 +19,7 @@ Verified on **13 December 2026 (Australia/Sydney)**. The current implementation 
 
 - [ ] Perform real Google-page checks in all six target browsers, recording browser version, operating system and installation method. The automated matrix uses local synthetic page fixtures; it does not log into or test real Google accounts.
 - [ ] Confirm the written approval document covers the exact service marks, icons and public extension distribution. The repository records that the owner said approval exists, but the approval document has not been added to the repository or reviewed here.
-- [ ] Resolve the extension title, **Hide Gemini in Google Workspace**, under Google's Chrome Web Store Branding Guidelines. Obtain written permission for this exact title or have the owner choose a neutral title. Do not silently rename the extension.
+- [x] Set the extension title to **Workspace Service Controls**, a neutral name that does not contain Google trademarks.
 - [ ] Review Google trademark wording in the store listing. Apply the required ™ symbols, compatibility wording and trademark attribution wherever needed.
 - [ ] Open the privacy and support URLs in a signed-out browser and confirm they work.
 - [ ] In the developer account, confirm 2-Step Verification, current contact information and support details.
@@ -168,11 +168,11 @@ See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the officia
 
 ## Google trademark, extension title and product identity
 
-- [ ] Resolve the current extension title, **Hide Gemini in Google Workspace**, against Google's Chrome Web Store Branding Guidelines. Obtain written permission for the exact title, or have the owner choose a neutral name that does not incorporate Google trademarks. Do not silently rename the product.
-- [ ] If the name changes, update `manifest.json`, `STORE_LISTING.md`, README references, screenshots/promotional artwork and all title assertions together; rebuild and retest the package.
+- [x] Update `manifest.json`, `STORE_LISTING.md`, README, promotional artwork and the manifest title assertion to use **Workspace Service Controls**.
+- [ ] Rebuild the package and rerun the full test suite and six-browser matrix with the renamed extension before submission.
 - [ ] Review all Google trademark references in the store listing. Use accurate compatibility wording, apply ™ as required, and include Google's required trademark attribution. Verify each product mark's proper trademark name and attribution.
 - [x] Replace the familiar Google-like blue accents and blue-tinted panels with an original deep-teal and warm-neutral palette; keep Arial/system sans-serif rather than using a Google brand font. Google's guidance says not to use Google's brand colours or brand fonts.
 - [x] Review the current service-row treatment: product images and official-site/app identifiers appear only beside the matching service names; the extension retains its own teal/warm-neutral palette and independent layout. The final package screenshot review is recorded with PR #27's validation artifacts.
-- [ ] Re-run the full test suite, package checksum validation and six-browser matrix after any approved title, attribution or visual identity change.
+- [ ] Re-run the full test suite, package checksum validation and six-browser matrix after the neutral-name update and final listing wording changes.
 
-See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for source guidance and history. The current extension title still requires the trademark decision or written permission noted above. The teal and warm-neutral palette remain the extension's own visual identity; service images are used only for identification and must remain within the scope of the owner's written permission.
+See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for source guidance and history. The extension title is now neutral; separate permission for any third-party product marks remains an owner responsibility. The teal and warm-neutral palette remain the extension's own visual identity; service images are used only for identification and must remain within the scope of the owner's written permission.

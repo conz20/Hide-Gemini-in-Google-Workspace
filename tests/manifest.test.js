@@ -199,7 +199,7 @@ const supportedSearchDomains = [
 
 test("uses Manifest V3 and the expected extension identity", () => {
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.name, "Hide Gemini in Google Workspace");
+  assert.equal(manifest.name, "Workspace Service Controls");
   assert.equal(manifest.version, "1.4.0");
 });
 

@@ -81,16 +81,9 @@ Additional official guidance:
 
 A separate issue from product-icon approval must be resolved before submitting the listing.
 
-The current extension display name in `manifest.json` is **Hide Gemini in Google Workspace**, and the prepared Chrome Web Store listing draft in `STORE_LISTING.md` uses the same name. Google's Chrome Web Store Branding Guidelines state that Google trademarks or confusingly similar marks must not be used as an extension or developer name without written permission from Google. The same guidance sets rules for compatibility wording and trademark attribution.
+The extension display name in `manifest.json` and the prepared Chrome Web Store listing is now **Workspace Service Controls**. This neutral title does not include Google trademarks or confusingly similar wording, addressing the specific extension-title concern in Google's Chrome Web Store Branding Guidelines. The manifest short name is **Workspace Controls**.
 
-This repository does not currently contain written permission for the present extension title. Do not treat the current draft title as approved.
-
-Before submission, the project owner must choose one of these paths:
-
-1. Obtain written permission from Google covering the exact extension title **Hide Gemini in Google Workspace** and its Chrome Web Store listing; or
-2. Choose and approve a neutral extension name that does not incorporate Google trademarks, then update the manifest, store listing, README, screenshots and tests consistently.
-
-Do not silently rename the extension. The title is a product identity decision for the owner.
+The neutral title does not grant permission to reproduce third-party product marks, nor does it imply Google sponsorship or endorsement. The owner must retain and verify written permission for any Google product artwork used in the extension, or remove/replace any marks not covered by that permission. Continue to follow Google's compatibility wording and trademark-attribution requirements in the store listing.
 
 When the listing refers to supported Google products, follow Google's current Chrome Web Store wording requirements: describe the relationship accurately using terms such as **for**, **for use with**, or **compatible with**, apply the appropriate ™ symbol to the Google trademark, and include the required attribution line where the trademark is referenced. Google's example attribution is: “Google Maps is a trademark of Google LLC. Use of this trademark is subject to Google Permissions.” Confirm the correct trademark names and attribution wording for each mark before submission.
 
