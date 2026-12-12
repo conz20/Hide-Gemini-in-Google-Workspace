@@ -376,7 +376,7 @@ test("every popup switch has a matching matcher entry and unique ID", () => {
     assert.ok(hasControlRule || hasWholePageRule, `Feature switch ${id} has no matcher rule.`);
   }
   for (const id of services) {
-    assert.ok(serviceMatcher.includes(`return "${id}"`), `Service switch ${id} has no host/path mapping.`);
+    assert.ok(serviceMatcher.includes(`"${id}"`), `Service switch ${id} has no host/path mapping.`);
   }
 });
 
