@@ -15,7 +15,7 @@ Please include:
 - What you expected to happen and what happened instead.
 - Steps to reproduce the issue, using a harmless example where possible.
 
-Before reporting a problem, check that the relevant service and feature switches are turned on, then reload the affected Google page and try again.
+**On means hide. Off means show.** A feature is hidden only when both its Google service switch and its individual feature switch are on. If an AI control remains visible, check that both switches are on, then reload the page. If an ordinary control is hidden by mistake, turn off the matching feature switch; if needed, turn off that service's switch.
 
 ## Protect your information
 
