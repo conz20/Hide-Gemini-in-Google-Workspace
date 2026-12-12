@@ -85,24 +85,39 @@ test("all browser jobs consume the one checksum-verified release artifact", () =
   assert.doesNotMatch(browserMatrix, /npm run package/, "Browser jobs must not rebuild different ZIPs.");
 });
 
-test("release package includes local product images and their licence notices", () => {
+test("release package includes bundled product images and Google-served site favicons", () => {
   const script = fs.readFileSync(path.join(__dirname, "..", "scripts", "package.sh"), "utf8");
+  const fetchScript = fs.readFileSync(path.join(__dirname, "..", "scripts", "fetch-service-favicons.js"), "utf8");
+  const faviconConfig = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "assets", "service-icons", "favicons.json"), "utf8"));
   assert.match(script, /cp -R "\$ROOT_DIR\/assets\/service-icons\/\." "\$STAGE_DIR\/assets\/service-icons\/"/);
+  assert.match(script, /command -v curl/);
+  assert.match(script, /node "\$ROOT_DIR\/scripts\/fetch-service-favicons\.js" "\$STAGE_DIR\/assets\/service-icons"/);
+  assert.match(script, /site_icon/);
+  assert.match(script, /new Set\(Object\.values\(config\.serviceFavicons\)\)/);
+  assert.match(script, /assets\/service-icons\/\$\{site_icon\}/);
+  assert.equal(Object.keys(faviconConfig.serviceFavicons).length, 19);
+  assert.equal(new Set(Object.values(faviconConfig.serviceFavicons)).size, 10);
+  assert.match(fetchScript, /https:\/\/www\.google\.com\/s2\/favicons/);
+  assert.match(fetchScript, /searchParams\.set\("alt", "404"\)/);
+  assert.match(fetchScript, /searchParams\.set\("sz", "128"\)/);
+  assert.match(fetchScript, /favicon\.ico/);
+  assert.match(fetchScript, /apple-touch-icon\.png/);
+  assert.match(fetchScript, /convertToPng/);
+  assert.match(script, /apt-get install -y imagemagick librsvg2-bin/);
   assert.match(script, /THIRD_PARTY_NOTICES/);
   assert.match(script, /THESVG-MIT-LICENSE\.txt/);
   assert.match(script, /GILBARBARA-LOGOS-CC0\.txt/);
   assert.doesNotMatch(script, /https?:\/\//,
-    "Product images must be packaged locally rather than loaded from the network.");
+    "The extension package script stages images locally; the popup never fetches them at runtime.");
 });
 
 
-test("store promotional artwork uses the original neutral monograms and palette", () => {
+test("store promotional artwork references real local product images and the extension palette", () => {
   const promo = fs.readFileSync(path.join(__dirname, "..", "store-assets", "promo.svg"), "utf8");
-  for (const monogram of ["GM", "DR", "DC", "SH", "MT", "YT"]) {
-    assert.match(promo, new RegExp(">" + monogram + "<"), "Missing neutral service monogram: " + monogram);
+  for (const icon of ["gmail-2026.svg", "drive-2026.svg", "docs-2026.svg", "sheets-2026.svg", "meet-2026.svg", "youtube.svg"]) {
+    assert.ok(promo.includes('data-service-icon="' + icon + '"'), "Missing local product image: " + icon);
   }
   assert.match(promo, /#176b5b/);
-  assert.match(promo, /#e8f1ee/);
-  assert.doesNotMatch(promo, /#1a73e8|#ea4335|#4285f4|#0f9d58|#ff0033|<path\b|<polygon\b|<image\b/i,
-    "The promotional image must not contain Google-style product marks, brand blue, or remote images.");
+  assert.doesNotMatch(promo, />(?:GM|DR|DC|SH|MT|YT)</, "The promo must not use the old initials badges.");
+  assert.doesNotMatch(promo, /<image\b|\shref=/i, "The promo must not load remote images.");
 });

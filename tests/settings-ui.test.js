@@ -12,18 +12,17 @@ const options = fs.readFileSync(path.join(root, "options.html"), "utf8");
 const popupStyles = fs.readFileSync(path.join(root, "popup.css"), "utf8");
 const optionsStyles = fs.readFileSync(path.join(root, "options.css"), "utf8");
 
-test("service rows use locally bundled product icons with a neutral fallback for unmatched services", () => {
+test("all service rows use locally bundled product images with no text-badge fallback", () => {
   assert.match(script, /const SERVICE_ICON_FILES = \{/);
-  assert.match(script, /const SERVICE_FALLBACK_LABELS = \{/);
+  assert.doesNotMatch(script, /SERVICE_FALLBACK_LABELS|service-icon-fallback/);
   assert.match(script, /function makeServiceIcon\(id\)/);
   assert.match(script, /icon\.className = "service-icon"/);
   assert.match(script, /icon\.src = "assets\/service-icons\/" \+ file/);
-  assert.match(script, /fallback\.className = "service-icon-fallback"/);
   assert.match(script, /copy\.append\(makeServiceIcon\(id\)\)/);
   assert.match(popupStyles, /\.service-icon\{/);
-  assert.match(popupStyles, /\.service-icon-fallback\{/);
+  assert.doesNotMatch(popupStyles, /\.service-icon-fallback/);
   assert.equal(fs.existsSync(path.join(root, "assets", "service-icons")), true,
-    "Verified local product icons must be bundled with the extension.");
+    "Verified local product artwork must be bundled with the extension.");
   assert.doesNotMatch(script, /https?:\/\//,
     "Popup icons must not be loaded from remote image hosts.");
 });
@@ -108,25 +107,25 @@ test("product dropdowns start expanded and remain keyboard-operable", () => {
   assert.match(script, /dropdown\.addEventListener\("click"/);
 });
 
-test("every service and the shared row has exactly one icon or an explicit fallback label", () => {
-  function readObjectKeys(name) {
-    const start = script.indexOf("const " + name + " = {");
-    const end = script.indexOf("\n};", start);
-    assert.ok(start >= 0 && end > start, name + " must be defined.");
-    return [...script.slice(start, end).matchAll(/^\s*([A-Za-z][A-Za-z0-9]*):\s*"/gm)].map((match) => match[1]);
-  }
-  const iconIds = readObjectKeys("SERVICE_ICON_FILES");
-  const fallbackIds = readObjectKeys("SERVICE_FALLBACK_LABELS");
+test("all 48 services and shared Workspace controls have an image mapping", () => {
+  const start = script.indexOf("const SERVICE_ICON_FILES = {");
+  const end = script.indexOf("\n};", start);
+  assert.ok(start >= 0 && end > start, "Service icon map must be defined.");
+  const entries = [...script.slice(start, end).matchAll(/^\s*([A-Za-z][A-Za-z0-9]*):\s*"([^"]+)",?$/gm)]
+    .map((match) => ({ id: match[1], file: match[2] }));
   const listStart = script.indexOf("const SERVICE_LIST = [");
   const listEnd = script.indexOf("\n];", listStart);
-  const serviceIds = [...script.slice(listStart, listEnd).matchAll(/^\s*\["([A-Za-z][A-Za-z0-9]*)",/gm)].map((match) => match[1]);
+  const serviceIds = [...script.slice(listStart, listEnd).matchAll(/^\s*\["([A-Za-z][A-Za-z0-9]*)",/gm)]
+    .map((match) => match[1]);
   const allIds = ["shared", ...serviceIds];
   assert.equal(serviceIds.length, 48);
-  assert.equal(iconIds.length, 30, "29 service rows plus shared controls have verified product artwork.");
-  assert.equal(fallbackIds.length, 19, "Only services without a verified matching mark use the neutral fallback.");
-  assert.equal(new Set([...iconIds, ...fallbackIds]).size, 49,
-    "A service must not be missing a visual marker or mapped twice.");
-  assert.deepEqual([...iconIds, ...fallbackIds].sort(), [...allIds].sort());
+  assert.equal(entries.length, 49);
+  assert.equal(new Set(entries.map((entry) => entry.id)).size, 49);
+  assert.deepEqual(entries.map((entry) => entry.id).sort(), [...allIds].sort());
+  assert.equal(entries.filter((entry) => entry.file.endsWith(".svg")).length, 30);
+  assert.equal(entries.filter((entry) => entry.file.endsWith(".png")).length, 19);
+  assert.equal(new Set(entries.map((entry) => entry.file)).size, 39,
+    "The 19 site-favicon rows should reuse a shared file where services share a hostname.");
 });
 
 test("the master Hide all switch includes every service and every individual feature", () => {
