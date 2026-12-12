@@ -96,13 +96,14 @@ test("release package includes bundled product images and Google-served site fav
   assert.match(script, /new Set\(Object\.values\(config\.serviceFavicons\)\)/);
   assert.match(script, /assets\/service-icons\/\$\{site_icon\}/);
   assert.equal(Object.keys(faviconConfig.serviceFavicons).length, 19);
-  assert.equal(new Set(Object.values(faviconConfig.serviceFavicons)).size, 11);
+  assert.equal(new Set(Object.values(faviconConfig.serviceFavicons)).size, 10);
   assert.match(fetchScript, /https:\/\/www\.google\.com\/s2\/favicons/);
   assert.match(fetchScript, /searchParams\.set\("alt", "404"\)/);
   assert.match(fetchScript, /searchParams\.set\("sz", "128"\)/);
   assert.match(fetchScript, /favicon\.ico/);
   assert.match(fetchScript, /apple-touch-icon\.png/);
   assert.match(fetchScript, /convertToPng/);
+  assert.match(script, /apt-get install -y imagemagick librsvg2-bin/);
   assert.match(script, /THIRD_PARTY_NOTICES/);
   assert.match(script, /THESVG-MIT-LICENSE\.txt/);
   assert.match(script, /GILBARBARA-LOGOS-CC0\.txt/);

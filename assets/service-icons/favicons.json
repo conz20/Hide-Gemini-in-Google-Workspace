@@ -17,7 +17,7 @@
     "playgroundApp": "labs.google",
     "puttyApp": "labs.google",
     "labsScienceApp": "labs.google",
-    "stitchLoopApp": "stitch.google",
+    "stitchLoopApp": "stitch.withgoogle.com",
     "ccApp": "labs.google"
   },
   "note": "The hostname is intentional: Google serves one site favicon for a hostname and its subpaths. Labs experiments hosted on labs.google share the Labs site favicon."

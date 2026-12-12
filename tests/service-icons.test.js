@@ -59,7 +59,7 @@ test("the 19 PNG service mappings resolve to 10 distinct Google site favicons", 
   const uniqueHosts = [...new Set(Object.values(sources))];
   assert.equal(mappings.length, 19);
   assert.equal(Object.keys(sources).length, 19);
-  assert.equal(uniqueHosts.length, 11);
+  assert.equal(uniqueHosts.length, 10);
   assert.deepEqual(mappings.map((entry) => entry.id).sort(), Object.keys(sources).sort());
 
   for (const entry of mappings) {
@@ -70,6 +70,7 @@ test("the 19 PNG service mappings resolve to 10 distinct Google site favicons", 
 
   for (const [serviceId, expectedHost] of [
     ["labsApp", "labs.google"],
+    ["stitchApp", "stitch.withgoogle.com"],
     ["projectGenieApp", "labs.google"],
     ["pillowfortApp", "labs.google"],
     ["tabletopApp", "labs.google"],
@@ -77,7 +78,7 @@ test("the 19 PNG service mappings resolve to 10 distinct Google site favicons", 
     ["playgroundApp", "labs.google"],
     ["puttyApp", "labs.google"],
     ["labsScienceApp", "labs.google"],
-    ["stitchLoopApp", "stitch.google"],
+    ["stitchLoopApp", "stitch.withgoogle.com"],
     ["ccApp", "labs.google"],
   ]) {
     assert.equal(sources[serviceId], expectedHost);
@@ -100,7 +101,7 @@ test("the favicon build script creates all 10 host PNGs without contacting the n
     "const url = args.find((argument) => argument.startsWith('https://')) || '';",
     "if (outputIndex < 0 || !args[outputIndex + 1]) process.exit(2);",
     "if (process.env.FAVICON_CURL_LOG) fs.appendFileSync(process.env.FAVICON_CURL_LOG, url + '\\n');",
-    "if (url.includes('s2/favicons') && (url.includes('stitch.google') || url.includes('flow.google'))) process.exit(22);",
+    "if (url.includes('s2/favicons') && (url.includes('stitch.withgoogle.com') || url.includes('flow.google'))) process.exit(22);",
     "const png = Buffer.alloc(160);",
     "Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(png, 0);",
     "png.writeUInt32BE(16, 16);",
@@ -141,7 +142,7 @@ test("the favicon build script creates all 10 host PNGs without contacting the n
     assert.match(requests, /https:\/\/flow\.google\/favicon\.ico/);
     const pngFiles = fs.readdirSync(outputDir).filter((name) => name.endsWith(".png"));
     const hosts = [...new Set(Object.values(faviconConfig.serviceFavicons))];
-    assert.equal(pngFiles.length, 11);
+    assert.equal(pngFiles.length, 10);
     assert.deepEqual(
       pngFiles.sort(),
       hosts.map((host) => host.replace(/\./g, "-") + ".png").sort()

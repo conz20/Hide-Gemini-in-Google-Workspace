@@ -335,7 +335,7 @@ const SERVICE_ICON_FILES = {
   playgroundApp: "labs-google.png",
   puttyApp: "labs-google.png",
   labsScienceApp: "labs-google.png",
-  stitchLoopApp: "stitch-google.png",
+  stitchLoopApp: "stitch-withgoogle-com.png",
   colab: "colab.svg",
   ccApp: "labs-google.png"
 };

@@ -5,7 +5,7 @@
 All **48 service rows** and the shared Workspace controls now have local image markers:
 
 - **30 product SVG files** cover 29 individual service rows plus the shared Workspace section.
-- **19 service rows** use **11 distinct Google-hosted site favicons**. Rows sharing a website hostname share that hostname's favicon.
+- **19 service rows** use **10 distinct Google-hosted site favicons**. Rows sharing a website hostname share that hostname's favicon.
 - No text-monogram fallback is used in the popup or full settings page.
 - All images are bundled into the extension ZIP. The popup makes no network requests when opened.
 
@@ -26,7 +26,7 @@ Google announced a refreshed Workspace product-icon identity on **26 May 2026**.
 3. The [Google Brand Resource Center](https://about.google/brand-resource-center/products-and-services/) directs people to the relevant product guidance. Google's [brand-use guidance](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/) says product icons should be used only when necessary and in context, with the extension's own identity remaining clear.
 4. For third-party product-icon use, Google's [Partner Marketing Hub guidance](https://partnermarketinghub.withgoogle.com/brands/google/branding-guidelines/how-to-show-googles-brand/) says to create an account, access the current assets and request permission through its approval form. Google's [product-compatibility guidance](https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/) recommends plain-text references in most cases and says product icons should only be used when needed to identify compatible products.
 
-The extension displays local images beside all service names. The Labs experiments hosted under one hostname share that site's favicon in accordance with Google's one-favicon-per-host model. Site favicons are not presented as separately approved product logos. The project owner has separately stated that written permission for the intended Google mark use in this extension exists.
+The extension displays local images beside all service names. The Labs experiments hosted under one hostname share that site's favicon in accordance with Google's one-favicon-per-host model. Stitch Loop reuses Stitch's current site favicon because the legacy `stitch.google` host did not resolve during packaging. Site favicons are not presented as separately approved product logos. The project owner has separately stated that written permission for the intended Google mark use in this extension exists.
 
 ## Additional product-specific logos
 

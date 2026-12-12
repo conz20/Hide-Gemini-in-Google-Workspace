@@ -44,7 +44,7 @@ The popup uses locally bundled product images and site favicons so icons are ava
 
 ## Google-hosted site favicons for the remaining services
 
-The remaining 19 service rows use **11 distinct hostname favicons** from the official service websites. Rows on the same hostname deliberately share the same favicon; these are not 19 separate product-logo files.
+The remaining 19 service rows use **10 distinct hostname favicons** from the official service websites. Rows on the same hostname deliberately share the same favicon; these are not 19 separate product-logo files.
 
 | Extension service | Local image file | Official service hostname |
 |---|---|---|
@@ -65,12 +65,12 @@ The remaining 19 service rows use **11 distinct hostname favicons** from the off
 | Playground | `labs-google.png` | `labs.google` |
 | Play with Putty | `labs-google.png` | `labs.google` |
 | Google Labs Science tools | `labs-google.png` | `labs.google` |
-| Stitch Loop | `stitch-google.png` | `stitch.google` |
+| Stitch Loop | `stitch-withgoogle-com.png` | `stitch.withgoogle.com` |
 | CC family AI agent | `labs-google.png` | `labs.google` |
 
-Google's favicon guidance says one favicon applies to a hostname and its subpaths. That is why Project Genie, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Google Labs Science tools and CC use the Google Labs hostname favicon instead of a made-up or unrelated product logo. See [Google Search Central's favicon guidance](https://developers.google.com/search/docs/appearance/favicon-in-search).
+Google's favicon guidance says one favicon applies to a hostname and its subpaths. That is why Project Genie, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Google Labs Science tools and CC use the Google Labs hostname favicon. Stitch Loop reuses Stitch's current site favicon because the legacy `stitch.google` host did not resolve during packaging instead of a made-up or unrelated product logo. See [Google Search Central's favicon guidance](https://developers.google.com/search/docs/appearance/favicon-in-search).
 
-The package builder first checks Google's S2 site-favicon endpoint (`https://www.google.com/s2/favicons`) using the hostname map in `favicons.json` and `scripts/fetch-service-favicons.js`, requesting `sz=128` and `alt=404`. If that service has no indexed icon, the builder checks the service site's own `favicon.ico`, `favicon.png`, `apple-touch-icon.png` and `favicon.svg` paths. Non-PNG icons are converted to PNG when ImageMagick is available. If none of those official sources produces a usable image, the package build fails rather than accepting a generic globe placeholder. The S2 endpoint is not documented as a stable general-purpose developer API, so it is used only during packaging and is checked by CI.
+The package builder first checks Google's S2 site-favicon endpoint (`https://www.google.com/s2/favicons`) using the hostname map in `favicons.json` and `scripts/fetch-service-favicons.js`, requesting `sz=128` and `alt=404`. If that service has no indexed icon, the builder checks the service site's own `favicon.ico`, `favicon.png`, `apple-touch-icon.png` and `favicon.svg` paths. Non-PNG icons are converted to PNG using `rsvg-convert`, ImageMagick or `convert`; the GitHub-hosted package build installs ImageMagick and librsvg before downloading the site favicons. If none of those official sources produces a usable image, the package build fails rather than accepting a generic globe placeholder. The S2 endpoint is not documented as a stable general-purpose developer API, so it is used only during packaging and is checked by CI.
 
 The PNG favicons are bundled into the release ZIP. The popup and full settings page load only local `assets/service-icons/` files; they do not contact Google or any other image host when opened.
 
