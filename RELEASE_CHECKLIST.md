@@ -2,7 +2,7 @@
 
 **Release state: IMPLEMENTATION COMPLETE — OWNER SUBMISSION PENDING**
 
-The 1.4.0 implementation was merged into `main` through [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on 12 December 2026. All seven checks passed on the final PR head in [workflow run #566](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48923597525). The code is merged but has not been submitted to or published by the Chrome Web Store.
+The 1.4.0 implementation was merged into `main` through [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on 12 December 2026. All seven checks passed on the redesigned `main` build in [workflow run #588](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48942449541). The code is merged but has not been submitted to or published by the Chrome Web Store.
 
 ## Documentation and project policies
 
@@ -11,30 +11,30 @@ The 1.4.0 implementation was merged into `main` through [pull request #5](https:
 - [x] The licensing status is documented on both branches. No software licence has been selected, so the project is not described as open source and no licence terms have been invented.
 - [x] The contributor guide links to the Code of Conduct and licensing status.
 - [x] Checked relative links across the 12 Markdown files in the development branch; all 10 distinct local link targets resolve to repository files.
-- [x] Run `tests/documentation.test.js` as part of the complete `npm test` suite on the final PR head; it passed in run #566.
+- [x] Run `tests/documentation.test.js` as part of the complete `npm test` suite on the redesigned main build; it passed in run #588.
 
 ## Settings interface acceptance
 
 - [x] Both the toolbar popup and full settings page use the same renderer and saved preferences.
 - [x] Both open settings views listen for browser storage changes and update existing switches in place; the save callback does not rebuild the interface and discard focus.
 - [x] Chrome, Edge, Brave, Opera One and Opera GX confirmed live two-way popup/options synchronization and keyboard-focus retention. Vivaldi passed a popup/options-page smoke test with the expected controls; its synthetic page-fixture checks are not claimed.
-- [x] Each of the 48 Google service rows displays a locally rendered icon on the left, the service name beside it, and its switch on the right.
+- [x] Each of the 48 Google service rows displays a bundled, genuine Google product mark on the left, the service name beside it, and its switch on the right.
 - [x] Each individual AI feature group has an icon-led heading and a dropdown chevron.
 - [x] Group headings are real keyboard-accessible buttons with `aria-expanded` and `aria-controls`.
 - [x] Expanding and collapsing a group only hides or shows that group's own feature switches. It does not change saved feature preferences.
-- [x] The expanded feature layout remains responsive in the full settings page, and its collapsed state overrides the full-page grid display rule.
-- [x] Existing totals remain 48 service switches and 88 individual feature switches across 26 expandable feature groups.
-- [x] Unit/source-contract tests cover the icon renderer, dropdown structure, accessible attributes, grouped switch placement and full-page collapsed styling.
+- [x] The popup is fixed at 360×600 pixels and contains one independently scrollable vertical list. The full settings page is a normal-flowing, single-column page capped at 720 pixels wide; its footer no longer overlaps the list.
+- [x] Existing totals remain 48 service switches and 88 individual feature switches across 26 expandable feature groups. All 26 groups start collapsed.
+- [x] Unit/source-contract tests cover the local product-icon map, bundled icon files, popup size and scrollbar, dropdown structure, accessible attributes, grouped switch placement and full-page single-column styling.
 - [x] A source-contract test requires exactly 26 expandable feature groups, matching the 88 feature switches.
 - [x] Browser smoke tests cover the service icons and expand/collapse interaction in the supported-browser test flows.
-- [x] The complete test suite and all six browser jobs passed against the final PR head in run #566.
+- [x] The complete test suite and all six browser jobs passed on the redesigned main build in run #588.
 
 ## Code and package gates
 
 - [x] PR #5 was squash-merged into `main` after all seven final-head workflow jobs passed.
-- [x] Run `npm test` successfully: 101 tests, 99 passed, 0 failed and 2 browser E2E entries skipped by the unit-test command because they run separately in the browser jobs.
-- [x] Run the real package build successfully on the final PR head; the 1.4.0 ZIP was created and passed archive-integrity validation.
-- [x] The workflow creates one release ZIP and SHA-256 sidecar, then shares the same verified artifact with all six browser jobs.
+- [x] Run `npm test` successfully: 106 tests, 104 passed, 0 failed and 2 browser E2E entries skipped by the unit-test command because they run separately in the browser jobs.
+- [x] Run the real package build successfully on the redesigned main build; the 1.4.0 ZIP includes all 23 bundled product SVG marks and passed archive-integrity validation.
+- [x] The workflow creates one release ZIP and SHA-256 sidecar, then shares the same verified artifact, including all bundled product marks, with all six browser jobs.
 - [x] The package script normalises staged file timestamps, sorts archive paths and strips extra ZIP metadata before writing the archive.
 - [x] A regression test guards the deterministic ZIP command and the single-artifact/checksum workflow.
 - [x] Every GitHub-maintained `actions/*` dependency is pinned to a verified full commit SHA; the package workflow regression test rejects floating version tags.
@@ -44,8 +44,8 @@ The 1.4.0 implementation was merged into `main` through [pull request #5](https:
 - [x] The matcher leaves ordinary unlabelled `aside` content visible while retaining recognised AI sidebars; the complete 54-case matcher test file passed in an isolated harness.
 - [x] Parsed all 16 JavaScript source, test and build files from the current branch; no syntax errors were found.
 - [x] Parsed the manifest and package metadata: both report version `1.4.0`, the manifest declares only `storage`, contains no broad host permission or all-sites match, and its 1,536 HTTPS match patterns are unique.
-- [x] Run the expanded storage regression tests and complete suite on the final PR head; the complete suite passed in run #566.
-- [x] Confirm the exact ZIP tested by the browser matrix is the same verified 1.4.0 package artifact intended for owner review and store submission.
+- [x] Run the expanded storage regression tests and complete suite on the redesigned main build; the complete suite passed in run #588.
+- [x] Confirm the exact ZIP tested by the browser matrix is the same verified 1.4.0 package artifact intended for owner review and store submission; its packaged SVG product icons were checked in every browser.
 - [x] Verify `SHA256SUMS.txt` against the package locally and in all six browser jobs; retain the workflow artifacts for 90 days.
 - [x] Confirm the manifest and package both report version `1.4.0`; no public release tag has been created.
 
@@ -53,26 +53,24 @@ The 1.4.0 implementation was merged into `main` through [pull request #5](https:
 
 The automated matrix uses GitHub-hosted Ubuntu runners. It tests the packaged extension with local synthetic Google-page fixtures. Chrome automation uses Google's Chrome for Testing stable-engine build rather than the retail Chrome Web Store install flow.
 
-- [x] GitHub Actions validation job passed on the final PR head in run #566.
+- [x] GitHub Actions validation job passed on the redesigned main build in run #588.
 - [x] Google Chrome matrix job passed (Chrome for Testing stable-engine build).
 - [x] Microsoft Edge matrix job passed.
 - [x] Brave matrix job passed.
 - [x] Vivaldi popup/options-page compatibility smoke test passed. Page-fixture content-script checks are not claimed for Vivaldi.
 - [x] Opera One matrix job passed.
 - [x] Opera GX matrix job passed.
-- [x] The browser jobs recorded their browser executable/version information in their logs; see run #566.
+- [x] The browser jobs recorded their browser executable/version information in their logs; see run #588.
 - [ ] Perform real Google-page checks in all six target browsers, recording browser version, operating system and installation method.
 - [ ] After Chrome Web Store publication, separately test installation and updates from the live listing in retail Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
 
-**Current runner and CI status (12 December 2026):** The repository is public and uses the standard `ubuntu-latest` GitHub-hosted runner. No paid larger runners or self-hosted runners were used.
+**Current runner and CI status (12 December 2026):** The repository is public and uses standard `ubuntu-latest` GitHub-hosted runners. No paid larger runners or self-hosted runners were used.
 
-The final PR-head validation is [run #566](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48923597525), against commit `60808cfc9c0f058f2bd1cd527dbd63848ac98d26`. All seven jobs passed: source/tests/package validation, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The complete Node test suite reported 101 tests, 99 passed, 0 failed and 2 browser E2E entries skipped by the unit-test command because they ran in the browser jobs. The real 1.4.0 ZIP was built and verified; every browser job downloaded and checksum-verified that same artifact.
+The redesigned main build was validated in [run #588](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48942449541). All seven jobs passed: source/tests/package validation, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The complete Node test suite reported 106 tests, 104 passed, 0 failed and 2 skipped because browser checks run separately. The 1.4.0 ZIP contains the 23 local Google product SVG marks, passed ZIP integrity validation and was checksum-verified. All six browser jobs downloaded and tested the same package.
 
-The Chrome, Edge, Brave, Opera One and Opera GX jobs ran the full synthetic Google-page and live settings-sync checks. Vivaldi passed the popup/options-page UI smoke test, including the 48 service and 88 feature controls; no Vivaldi page-fixture test is claimed. The matrix uses GitHub-hosted Ubuntu and local synthetic pages; live Google-account checks and macOS/Windows testing remain manual release gates.
+Chrome, Edge, Brave, Opera One and Opera GX ran the synthetic Google-page hiding and live popup/options settings-sync checks. Vivaldi passed the popup/options-page compatibility smoke test with all 48 service and 88 feature controls. The matrix uses synthetic pages, not live Google accounts. Live Google-page checks and macOS/Windows testing remain separate manual checks.
 
-The PR merge commit is `03c6052c044d0525977cd5e613769cfe992abe11`. [Run #567](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48923937390) passed source validation, the complete tests and package creation on the merge commit. The subsequent documentation-only main-branch validation in [run #569](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48924235240) also passed; its browser matrix was skipped because the full six-browser matrix had already passed against the exact product changes in run #566.
-
-The package's SHA-256 is `50dfc5f166901725b46640b650a111a529d375d045e86b801321a3de6364f3fe`. The package artifact is ID `16594875558` and the Chrome Web Store listing-assets artifact is ID `16593344171`; both are retained for 90 days.
+The exact package SHA-256 is `e02d265a3c6f8d31f29b1c86aa520495f14ac00790d8c300e17db6b5d403a0ba`. The package artifact is ID `16602913019`; the redesigned Chrome Web Store listing-assets artifact is ID `16603545456`. Both are retained for 90 days.
 
 ### Runner recovery checks (no paid or self-hosted runner)
 
@@ -85,9 +83,9 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 - [x] The packaged extension contains the required 128×128 PNG icon.
 - [x] Editable source exists for the 440×280 small promotional image.
 - [x] The workflow contains a step to render the promotional image as PNG.
-- [x] The Chrome job captures two genuine 1280×800 settings-page screenshots from the actual extension UI. The updated capture includes the service icons and expandable feature headings.
-- [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #566, artifact ID `16593344171`).
-- [x] Visually inspect both 1280×800 settings screenshots and the 440×280 promotional PNG from run #566; their layout and content match the packaged settings interface. Uploading them to the Chrome Web Store dashboard remains an owner step.
+- [x] The Chrome job captures two genuine 1280×800 screenshots of the actual extension UI. The first shows the vertical service list with bundled Google product marks; the second shows expanded feature groups and their switches.
+- [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #588, artifact ID `16603545456`).
+- [x] Visually inspect both 1280×800 settings screenshots and the 440×280 promotional PNG from run #588; they show the redesigned vertical lists and real Google product marks and match the packaged settings interface. Uploading them to the Chrome Web Store dashboard remains an owner step.
 - [x] Check the prepared listing draft against the verified 1.4.0 package; it accurately describes the 48 services, 88 feature switches, local processing and browser-test limits. Reconfirm the final dashboard preview against the uploaded ZIP before submission.
 
 ## Privacy and customer support links
