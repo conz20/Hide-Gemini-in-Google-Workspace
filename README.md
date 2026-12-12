@@ -8,8 +8,8 @@ This repository is completely independent. Its source code, issues, version hist
 
 ## Current status — 13 December 2026
 
-- **Version:** `1.4.0`, merged into `main`. The latest name/listing/package commit is `31daa1bf0cb52745e40d999ba6be88c185507bff`.
-- **Latest main validation:** [GitHub Actions run #770](https://github.com/conz20/AI-Feature-Hider/actions/runs/48988090520) completed successfully after the repository rename and title update. All seven jobs passed: source/tests/package build, Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX.
+- **Version:** `1.4.0`, merged into `main`. The latest release-documentation commit is `88e1f20b7536139f11f99aa4006a884b81a8f7ca`.
+- **Latest main validation:** [GitHub Actions run #777](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990729428) completed successfully on the current `main` commit. All seven jobs passed: source/tests/package build, Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX.
 - **Service images:** all 48 service rows plus the shared Workspace row have image mappings. The 49 mappings use 39 unique local image files: 29 SVGs and 10 PNGs. Labs experiments on the same hostname share that site's favicon. The extension loads local files only at runtime.
 - **Permissions:** the packaged manifest requests only `storage`; it has no broad host permission. Its content-script match patterns are restricted to the supported HTTPS service hosts and routes.
 - **Current candidate validation:** PR #30 passed all seven jobs in [GitHub Actions run #772](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990224159). The Node suite reported 125 tests: 123 passed, 0 failed and 2 skipped.
