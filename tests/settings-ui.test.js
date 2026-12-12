@@ -105,7 +105,7 @@ test("every interim service icon referenced by the service map is bundled locall
   }
 });
 
-test("all 26 individual feature groups open expanded by default", () => {
+test("all individual product option dropdowns are expanded by default", () => {
   assert.match(script, /const collapsedGroups = new Set\(\)/);
   assert.match(script, /heading\.setAttribute\("aria-expanded", String\(!collapsedGroups\.has\(groupId\)\)\)/);
   assert.match(script, /content\.hidden = collapsedGroups\.has\(groupId\)/);
