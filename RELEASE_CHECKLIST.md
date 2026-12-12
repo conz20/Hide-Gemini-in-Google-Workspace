@@ -92,6 +92,7 @@ Official guidance: [GitHub Actions billing and usage](https://docs.github.com/en
 **Policy references checked 12 December 2026:** Google's [1 July 2026 policy update](https://developer.chrome.com/blog/cws-policy-updates-2026?hl=en) states that all data practices must be prominently disclosed, data use must be strictly necessary for the disclosed single purpose, and later data-practice changes must be disclosed. Enforcement began 1 August 2026. Recheck the current [Developer Program Policies](https://developer.chrome.com/docs/webstore/program-policies/policies) and [Troubleshooting guidance](https://developer.chrome.com/docs/webstore/troubleshooting) at submission.
 - [ ] Publish the privacy policy at a public, customer-accessible HTTPS URL.
 - [x] Prepare `SUPPORT.md` with customer help, safe bug-reporting instructions and a direct GitHub Issues link; its public accessibility still requires verification.
+- [x] Add a structured GitHub Bug report form that asks for useful reproduction details and requires confirmation that private information has been removed.
 - [ ] Replace the private-repository privacy URL in the developer dashboard and in both `popup.html` and `options.html` with the final public policy URL.
 - [ ] Verify that the `SUPPORT.md` URL in the listing is publicly accessible in a signed-out browser, or replace it with another public support URL.
 - [ ] Open both public URLs in a signed-out browser to verify that customers and reviewers can access them.
