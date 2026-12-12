@@ -23,7 +23,7 @@ test("normalises release ZIP timestamps and sorts archive entries", () => {
   assert.match(script, /export TZ=UTC/);
   assert.match(script, /touch -t 200001010000/);
   assert.match(script, /LC_ALL=C sort/);
-  assert.match(script, /zip -X -q "\\$ARCHIVE" -@/);
+  assert.match(script, /zip -X -q "\$ARCHIVE" -@/);
   assert.doesNotMatch(script, /zip -q -r/, "The package must not depend on filesystem traversal order.");
 });
 
