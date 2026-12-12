@@ -65,6 +65,13 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       throw new Error("Extension popup did not load. url=" + popup.url() + " body=" + state, { cause: error });
     }
     console.log("[browser-test] popup-ready");
+    // Wait for asynchronous settings rendering before measuring the popup's scroll area.
+    await popup.waitForFunction(() => {
+      const scroll = document.querySelector(".settings-scroll");
+      return document.querySelectorAll("#services input[type=checkbox]").length === 48 &&
+        document.querySelectorAll("#features input[type=checkbox]").length === 88 &&
+        scroll && scroll.scrollHeight > scroll.clientHeight;
+    }, null, { timeout: 15000 });
     const popupLayout = await popup.evaluate(() => {
       const scroll = document.querySelector(".settings-scroll");
       return {
@@ -84,12 +91,6 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.ok(popupDescriptions.length > 0, "Service and feature descriptions should remain available in the page markup.");
     assert.ok(popupDescriptions.every((display) => display === "none"), "The compact toolbar popup must hide description blocks instead of expanding each row.");
 
-    await popup.waitForFunction(() =>
-      document.querySelectorAll("#services input[type=checkbox]").length === 48 &&
-      document.querySelectorAll("#features input[type=checkbox]").length === 88,
-      null,
-      { timeout: 15000 }
-    );
     const serviceIconState = await popup.locator("#services .service-icon").evaluateAll((icons) => ({
       uniqueMarks: new Set(icons.map((icon) => new URL(icon.src).pathname)).size,
       allLoaded: icons.every((icon) => icon.complete && icon.naturalWidth > 0),
