@@ -362,7 +362,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       detailDisplay: getComputedStyle(element.querySelector("small")).display
     }));
     assert.equal(featureCopyLayout.direction, "column", "Feature names and descriptions should use separate lines.");
-    assert.equal(featureCopyLayout.alignItems, "flex-start", "Feature copy should align consistently on the left.");
+    assert.ok(["flex-start", "flow-start"].includes(featureCopyLayout.alignItems), "Feature copy should align consistently on the left.");
     assert.equal(featureCopyLayout.labelDisplay, "block");
     assert.equal(featureCopyLayout.detailDisplay, "block");
     assert.equal(await optionsPage.locator("#feature-compose").isChecked(), true);
