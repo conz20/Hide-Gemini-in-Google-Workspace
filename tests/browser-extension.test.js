@@ -101,7 +101,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(serviceIconState.allLocal, true, "Service marks must be local assets, not remote images.");
     assert.equal(await popup.evaluate(() => chrome.runtime.id), extensionId);
     assert.equal(await popup.locator("#services input[id^=\"service-\"]").count(), 48);
-    assert.equal(await popup.locator("#services .product-service img.service-icon").count(), 48, "Every Google product or service should have its own local icon.");
+    assert.equal(await popup.locator("#services .product-service img.service-icon").count(), 49, "Every Google product or service should have its own local icon.");
     const popupFeatureIds = await popup.locator("#services input[id^=\"feature-\"]").evaluateAll((elements) =>
       elements.map((element) => element.id)
     );
@@ -338,7 +338,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     const fullSettingsDescriptions = await optionsPage.locator("#services .product-service small").evaluateAll((elements) =>
       elements.map((element) => getComputedStyle(element).display)
     );
-    assert.equal(fullSettingsDescriptions.length, 48, "The full settings page should retain service descriptions.");
+    assert.equal(fullSettingsDescriptions.length, 49, "The full settings page should retain service descriptions.");
     assert.ok(fullSettingsDescriptions.every((display) => display !== "none"), "Service descriptions should remain visible on the full settings page.");
     assert.equal(await optionsPage.locator("#feature-compose").isChecked(), true);
 
