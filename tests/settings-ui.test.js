@@ -39,23 +39,18 @@ test("the toolbar popup uses a standard compact size and a single vertical scrol
 });
 
 
-test("individual feature groups are accessible collapsible dropdowns with icons and labels", () => {
-  assert.match(script, /headingElement = document\.createElement\("h3"\)/);
-  assert.match(script, /heading\.type = "button"/);
-  assert.match(script, /heading\.className = "feature-group-toggle"/);
-  assert.match(script, /heading\.setAttribute\("aria-expanded"/);
-  assert.match(script, /heading\.setAttribute\("aria-controls"/);
+test("each Google product has a labelled Hide all switch and its own accessible individual-options dropdown", () => {
+  assert.match(script, /function renderProductGroup\(/);
+  assert.match(script, /masterLabel\.textContent = "Hide all"/);
+  assert.match(script, /className = "product-options-toggle"/);
+  assert.match(script, /dropdown\.setAttribute\("aria-expanded"/);
+  assert.match(script, /dropdown\.setAttribute\("aria-controls"/);
   assert.match(script, /content\.setAttribute\("role", "group"\)/);
-  assert.match(script, /content\.setAttribute\("aria-labelledby", heading\.id\)/);
-  assert.match(script, /heading\.append\(makeServiceIcon\(groupIcon\)\)/);
-  assert.match(script, /content\.hidden = collapsedGroups\.has\(groupId\)/);
-  assert.match(script, /heading\.addEventListener\("click"/);
-  assert.match(script, /content\.hidden = willCollapse/);
-  assert.match(script, /content\.append\(row\)/);
-  assert.match(script, /collapsedGroups\.add\(groupId\)/);
-  assert.match(script, /collapsedGroups\.delete\(groupId\)/);
-  assert.match(popupStyles, /\.feature-group-toggle\[aria-expanded="true"\]/);
-  assert.match(popupStyles, /\.feature-group-content\[hidden\]/);
+  assert.match(script, /content\.setAttribute\("aria-labelledby", dropdown\.id\)/);
+  assert.match(script, /renderFeatureRows\(content, featureIdsForProduct\)/);
+  assert.match(script, /dropdown\.addEventListener\("click"/);
+  assert.match(popupStyles, /\.product-options-content\[hidden\]/);
+  assert.match(popupStyles, /\.product-options-toggle\[aria-expanded="true"\]/);
 });
 
 test("popup and full settings page share the same group renderer and stylesheet", () => {
@@ -66,20 +61,20 @@ test("popup and full settings page share the same group renderer and stylesheet"
   assert.match(options, /src="popup\.js"/);
   assert.match(optionsStyles, /#services,#features\{[^}]*display:flex[^}]*flex-direction:column/s);
   assert.doesNotMatch(optionsStyles, /grid-template-columns/);
-  assert.ok(optionsStyles.includes(".feature-group-content[hidden]{display:none}"), "The options list must honour the collapsed state.");
+  assert.ok(optionsStyles.includes(".product-options-content[hidden]{display:none}"), "The product options list must honour the collapsed state.");
 });
 
-test("feature dropdowns contain their own switches instead of inserting rows at the outer list level", () => {
-  const groupStart = script.indexOf("for (const [groupName, items] of GROUPS)");
-  const groupEnd = script.indexOf("\n}\nfunction save()", groupStart);
-  assert.ok(groupStart >= 0 && groupEnd > groupStart, "Feature group renderer must exist.");
-  const renderer = script.slice(groupStart, groupEnd);
-  assert.match(renderer, /list\.append\(group\)/);
-  assert.match(renderer, /content\.append\(row\)/);
-  assert.doesNotMatch(renderer, /list\.append\(row\)/);
+test("product dropdowns contain feature switches directly under their matching service", () => {
+  assert.match(script, /const SERVICE_FEATURE_IDS = \{/);
+  assert.match(script, /search: \["overview", "aimode", "searchPersonal"\]/);
+  assert.match(script, /shopping: \["shoppingTryOn"\]/);
+  assert.match(script, /gmail: \["compose", "gmailInbox", "gmailVoice", "gmailSchedule"\]/);
+  assert.match(script, /drive: \["drivechip", "drivemenu", "driveOverview", "driveAudio", "driveCatchup", "driveOrganize"\]/);
+  assert.match(script, /serviceList\.append\(group\)/);
+  assert.match(script, /group\.append\(dropdown, content\)/);
 });
 
-test("defines exactly 26 expandable feature groups", () => {
+test("retains all 26 source groups as feature definitions", () => {
   const groupsStart = script.indexOf("const GROUPS = [");
   const groupsEnd = script.indexOf("\n\nconst KEY", groupsStart);
   assert.ok(groupsStart >= 0 && groupsEnd > groupsStart, "Feature groups must be declared.");
@@ -114,6 +109,17 @@ test("all 26 individual feature groups open expanded by default", () => {
   assert.match(script, /const collapsedGroups = new Set\(\)/);
   assert.match(script, /heading\.setAttribute\("aria-expanded", String\(!collapsedGroups\.has\(groupId\)\)\)/);
   assert.match(script, /content\.hidden = collapsedGroups\.has\(groupId\)/);
+});
+
+
+test("all 88 feature switches belong to exactly one product or shared-controls dropdown", () => {
+  const definitions = script.slice(script.indexOf("const GROUPS = ["), script.indexOf("\\n\\nconst KEY"));
+  const featureIds = [...definitions.matchAll(/^\\s+\\["([A-Za-z][A-Za-z0-9]+)",\\s+"/gm)].map((match) => match[1]);
+  const mapping = script.slice(script.indexOf("const SERVICE_FEATURE_IDS = {"), script.indexOf("\\n};", script.indexOf("const SERVICE_FEATURE_IDS = {")));
+  const assignedIds = [...mapping.matchAll(/"([A-Za-z][A-Za-z0-9]+)"/g)].map((match) => match[1]);
+  assert.equal(featureIds.length, 88);
+  assert.equal(assignedIds.length, 88);
+  assert.deepEqual([...assignedIds].sort(), [...featureIds].sort());
 });
 
 test("full settings page is a normal flowing document, not a fixed-height popup", () => {
