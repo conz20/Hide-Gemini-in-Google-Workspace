@@ -85,10 +85,8 @@ test("all browser jobs consume the one checksum-verified release artifact", () =
   assert.doesNotMatch(browserMatrix, /npm run package/, "Browser jobs must not rebuild different ZIPs.");
 });
 
-test("release package includes every bundled Google product icon used by the UI", () => {
+test("release package no longer includes third-party Google service artwork", () => {
   const script = fs.readFileSync(path.join(__dirname, "..", "scripts", "package.sh"), "utf8");
-  assert.match(script, /assets\/service-icons/);
-  assert.match(script, /\.svg/);
-  assert.match(script, /assets\/service-icons\/google\.svg/);
-  assert.match(script, /assets\/service-icons\/gmail\.svg/);
+  assert.doesNotMatch(script, /assets\/service-icons/,
+    "The extension ZIP must not bundle community-sourced product marks.");
 });
