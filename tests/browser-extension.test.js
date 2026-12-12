@@ -78,6 +78,8 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(popupLayout.height, 600, "Toolbar popup should stay within the standard compact height.");
     assert.equal(popupLayout.overflowY, "auto", "The settings list should scroll vertically.");
     assert.equal(popupLayout.scrollable, true, "The settings list should contain its own scrollbar.");
+    assert.equal(await popup.locator(".service small").count(), 0, "The toolbar popup should show a clean one-line service list, not oversized description blocks.");
+    assert.ok(await popup.locator("#services .service-icon").evaluateAll((icons) => new Set(icons.map((icon) => new URL(icon.src).pathname)).size >= 15), "The list should use recognisable bundled Google product marks.");
 
     await popup.waitForFunction(() =>
       document.querySelectorAll("#services input[type=checkbox]").length === 48 &&
