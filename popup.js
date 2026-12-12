@@ -260,10 +260,17 @@ function syncControlsFromSettings() {
     const input = document.getElementById("service-" + id);
     if (!input) continue;
     const productFeatureIds = SERVICE_FEATURE_IDS[id] || [];
-    const allProductFeaturesHidden = productFeatureIds.every((featureId) => settings.features[featureId] !== false);
-    const serviceEnabled = settings.services[id] !== false;
-    input.checked = serviceEnabled && allProductFeaturesHidden;
-    input.indeterminate = serviceEnabled && !allProductFeaturesHidden;
+    if (productFeatureIds.length) {
+      const allProductFeaturesHidden = productFeatureIds.every((featureId) => settings.features[featureId] !== false);
+      const someProductFeaturesHidden = productFeatureIds.some((featureId) => settings.features[featureId] !== false);
+      const someProductFeaturesShown = productFeatureIds.some((featureId) => settings.features[featureId] === false);
+      const serviceEnabled = settings.services[id] !== false;
+      input.checked = serviceEnabled && allProductFeaturesHidden;
+      input.indeterminate = serviceEnabled && someProductFeaturesHidden && someProductFeaturesShown;
+    } else {
+      input.checked = settings.services[id] !== false;
+      input.indeterminate = false;
+    }
   }
   for (const id of featureIds) {
     const input = document.getElementById("feature-" + id);
@@ -272,6 +279,19 @@ function syncControlsFromSettings() {
 }
 function applyStoredSettings(saved) {
   settings = globalThis.HideGeminiStorage.mergeSettings(saved, defaults());
+  let migrated = false;
+  for (const id of serviceIds) {
+    const productFeatureIds = SERVICE_FEATURE_IDS[id] || [];
+    if (productFeatureIds.length && saved && saved.services && saved.services[id] === false) {
+      // The old product-level switch disabled the whole service. Move that
+      // preference into its individual options so those options can now work
+      // independently beneath the new Hide all switch.
+      for (const featureId of productFeatureIds) settings.features[featureId] = false;
+      settings.services[id] = true;
+      migrated = true;
+    }
+  }
+  return migrated;
 }
 
 const SERVICE_FEATURE_IDS = {
@@ -345,7 +365,7 @@ function makeSwitch(id, checked, accessibleLabel, onChange) {
   return { wrap, input };
 }
 
-function renderFeatureRows(container, ids) {
+function renderFeatureRows(container, ids, serviceId = null) {
   for (const id of ids) {
     const item = FEATURE_ITEMS.get(id);
     if (!item) continue;
@@ -362,6 +382,7 @@ function renderFeatureRows(container, ids) {
     copy.append(name, detail);
     const toggle = makeSwitch("feature-" + id, settings.features[id] !== false, "Hide " + label, (checked) => {
       settings.features[id] = checked;
+      if (serviceId) settings.services[serviceId] = true;
       save();
     });
     row.append(copy, toggle.wrap);
@@ -396,24 +417,26 @@ function renderProductGroup(id, label, description, featureIdsForProduct, isShar
   const toggleId = isShared ? "shared-hide-all" : "service-" + id;
   masterLabel.htmlFor = toggleId;
   const allProductFeaturesHidden = featureIdsForProduct.every((featureId) => settings.features[featureId] !== false);
-  const serviceEnabled = isShared ? true : settings.services[id] !== false;
+  const someProductFeaturesHidden = featureIdsForProduct.some((featureId) => settings.features[featureId] !== false);
+  const someProductFeaturesShown = featureIdsForProduct.some((featureId) => settings.features[featureId] === false);
+  const serviceEnabled = isShared || settings.services[id] !== false;
   const masterToggle = makeSwitch(
     toggleId,
-    isShared ? allProductFeaturesHidden : serviceEnabled && allProductFeaturesHidden,
+    featureIdsForProduct.length
+      ? serviceEnabled && allProductFeaturesHidden
+      : serviceEnabled,
     "Hide all AI features in " + label,
     (checked) => {
-      if (isShared) {
+      if (featureIdsForProduct.length) {
+        if (!isShared) settings.services[id] = true;
         for (const featureId of featureIdsForProduct) settings.features[featureId] = checked;
-      } else if (checked) {
-        settings.services[id] = true;
-        for (const featureId of featureIdsForProduct) settings.features[featureId] = true;
       } else {
-        settings.services[id] = false;
+        settings.services[id] = checked;
       }
       save();
     }
   );
-  if (!isShared) masterToggle.input.indeterminate = serviceEnabled && !allProductFeaturesHidden;
+  if (!isShared && featureIdsForProduct.length) masterToggle.input.indeterminate = serviceEnabled && someProductFeaturesHidden && someProductFeaturesShown;
   masterControl.append(masterLabel, masterToggle.wrap);
   serviceRow.append(copy, masterControl);
   group.append(serviceRow);
@@ -444,7 +467,7 @@ function renderProductGroup(id, label, description, featureIdsForProduct, isShar
   content.setAttribute("aria-labelledby", dropdown.id);
   content.hidden = collapsedProducts.has(id);
   if (featureIdsForProduct.length) {
-    renderFeatureRows(content, featureIdsForProduct);
+    renderFeatureRows(content, featureIdsForProduct, isShared ? null : id);
   } else {
     const empty = document.createElement("p");
     empty.className = "no-product-options";
@@ -494,14 +517,17 @@ function save() {
 }
 master.addEventListener("change", () => {
   for (const id of featureIds) settings.features[id] = master.checked;
-  for (const id of serviceIds) settings.services[id] = master.checked;
+  for (const id of serviceIds) {
+    settings.services[id] = (SERVICE_FEATURE_IDS[id] || []).length ? true : master.checked;
+  }
   save();
 });
 if (storageSelection && chrome.storage && chrome.storage.onChanged) {
   chrome.storage.onChanged.addListener((changes, areaName) => {
     if (areaName !== storageSelection.name || !changes[KEY]) return;
-    applyStoredSettings(changes[KEY].newValue || {});
+    const migrated = applyStoredSettings(changes[KEY].newValue || {});
     syncControlsFromSettings();
+    if (migrated) save();
   });
 }
 if (!storageSelection) {
@@ -513,8 +539,9 @@ if (!storageSelection) {
       status.textContent = "Could not load settings.";
       return;
     }
-    applyStoredSettings(stored[KEY] || {});
+    const migrated = applyStoredSettings(stored[KEY] || {});
     status.textContent = "";
     render();
+    if (migrated) save();
   });
 }
