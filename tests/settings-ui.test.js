@@ -60,7 +60,7 @@ test("popup and full settings page share the same group renderer and stylesheet"
   assert.match(options, /src="popup\.js"/);
   assert.match(optionsStyles, /#services,#features\{[^}]*display:flex[^}]*flex-direction:column/s);
   assert.doesNotMatch(optionsStyles, /grid-template-columns/);
-  assert.match(optionsStyles, /\\.feature-group-content\\[hidden\\]\\{display:none\\}/, "The options list must honour the collapsed state.");
+  assert.ok(optionsStyles.includes(".feature-group-content[hidden]{display:none}"), "The options list must honour the collapsed state.");
 });
 
 test("feature dropdowns contain their own switches instead of inserting rows at the outer list level", () => {
