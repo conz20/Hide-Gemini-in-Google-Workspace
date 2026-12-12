@@ -27,7 +27,7 @@ test("all service image mappings cover 49 service rows and the shared Workspace 
   assert.equal(mappings.length, 49);
   assert.equal(new Set(mappings.map((entry) => entry.id)).size, 49,
     "Every service must have exactly one image mapping.");
-  assert.equal(new Set(mappings.map((entry) => entry.file)).size, 41,
+  assert.equal(new Set(mappings.map((entry) => entry.file)).size, 40,
     "The 19 site-favicon rows reuse a shared file where services share a hostname.");
   assert.equal(mappings.filter((entry) => entry.file.endsWith(".svg")).length, 30);
   assert.equal(mappings.filter((entry) => entry.file.endsWith(".png")).length, 19);
