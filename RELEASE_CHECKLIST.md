@@ -12,7 +12,7 @@ The 1.4.0 implementation is being prepared in [draft pull request #5](https://gi
 - [x] Group headings are real keyboard-accessible buttons with `aria-expanded` and `aria-controls`.
 - [x] Expanding and collapsing a group only hides or shows that group's own feature switches. It does not change saved feature preferences.
 - [x] The expanded feature layout remains responsive in the full settings page, and its collapsed state overrides the full-page grid display rule.
-- [x] Existing totals remain 48 service switches and 88 individual feature switches.
+- [x] Existing totals remain 48 service switches and 88 individual feature switches across 26 expandable feature groups.
 - [x] Unit/source-contract tests cover the icon renderer, dropdown structure, accessible attributes, grouped switch placement and full-page collapsed styling.
 - [x] Browser smoke tests cover the service icons and expand/collapse interaction in the supported-browser test flows.
 - [ ] Run the complete test suite and six-browser matrix successfully against the final PR head.
