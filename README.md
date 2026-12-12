@@ -1,4 +1,4 @@
-# Hide Gemini in Google Workspace
+# Workspace Service Controls
 
 A free Manifest V3 browser extension that hides Google’s visible AI controls and AI-generated interface panels. The 1.4.0 implementation is merged into `main` and is prepared for one Google Chrome Web Store listing and six desktop Chromium browsers: Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX. Other browser families are reserved for separate future extension projects.
 
