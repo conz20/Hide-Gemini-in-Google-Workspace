@@ -4,7 +4,7 @@ Hide Gemini in Google Workspace is a standalone browser extension. This page exp
 
 ## Get help
 
-Open a support request in the [GitHub Issues page](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/issues).
+Open a support request in the [GitHub Issues page](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/issues), then choose the **Bug report** form. It asks for the extension and browser versions, steps to reproduce and confirmation that private information has been removed.
 
 Please include:
 
