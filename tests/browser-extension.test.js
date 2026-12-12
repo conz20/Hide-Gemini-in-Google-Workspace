@@ -73,7 +73,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     );
     assert.equal(
       popupFeatureIds.length,
-      88,
+      114,
       "Unexpected popup feature controls: " + JSON.stringify(popupFeatureIds)
     );
     const groupToggles = popup.locator(".feature-group-toggle");
@@ -94,7 +94,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "false");
     await groupToggles.first().click();
     assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "true");
-    assert.equal(await popup.locator("#features input[type=checkbox]").count(), 88);
+    assert.equal(await popup.locator("#features input[type=checkbox]").count(), 114);
 
     await context.route("https://mail.google.com/**", (route) => route.fulfill({
       status: 200,
@@ -261,7 +261,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     await optionsPage.waitForLoadState("domcontentloaded");
     assert.ok(optionsPage.url().endsWith("/options.html"));
     assert.equal(await optionsPage.locator("#services input[type=checkbox]").count(), 48);
-    assert.equal(await optionsPage.locator("#features input[type=checkbox]").count(), 88);
+    assert.equal(await optionsPage.locator("#features input[type=checkbox]").count(), 114);
     assert.equal(await optionsPage.locator("#feature-compose").isChecked(), true);
     assert.equal(await optionsPage.locator(".privacy-notice").count(), 1);
     const optionsGroupToggles = optionsPage.locator(".feature-group-toggle");
