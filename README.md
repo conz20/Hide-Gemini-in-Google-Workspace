@@ -11,7 +11,7 @@ This repository is completely independent. Its source code, issues, version hist
 - Development version: `1.4.0` in the development branch's manifest and package metadata. This is not a public release.
 - All pending 1.4.0 implementation work is in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on `feature/in-popup-ai-toggles`; `main` has not been changed.
 - The branch includes the full settings page, 48 Google service switches, 88 individual AI feature switches, the icon-led service rows and collapsible icon-led feature groups.
-- GitHub Actions is configured for JavaScript syntax checks, unit tests, one hash-verified release ZIP and a six-browser matrix that downloads and tests that same ZIP. While the PR is a draft, validation jobs are deliberately skipped before runner allocation. The most recently checked draft run had both validation and browser-matrix jobs skipped before runner allocation. This is deliberate draft protection, not validation of the extension. The last run that attempted runner allocation was [run #424](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48900698868); all seven jobs stopped before any step ran, and GitHub's job records do not reveal the exact reason no runner was assigned. A skipped run is neither a test failure nor a passing result. Automated validation remains unverified until GitHub-hosted runners execute successfully on the final PR head. Check the live [Actions workflow history](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/workflows/validate.yml) for current status. All seven `actions/*` workflow references are pinned to verified full commit SHAs, and a package regression test rejects floating version tags.
+- GitHub Actions is configured for JavaScript syntax checks, unit tests, one hash-verified release ZIP and a six-browser matrix that downloads and tests that same ZIP. While the PR is a draft, validation jobs are deliberately skipped before runner allocation. The latest checked draft run is [run #523](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48918370158); both validation and browser-matrix jobs were deliberately skipped before runner allocation because this pull request is still a draft. This is draft protection, not validation of the extension. The last run that attempted runner allocation was [run #424](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48900698868); all seven jobs stopped before any step ran, and GitHub's job records do not reveal the exact reason no runner was assigned. A skipped run is neither a test failure nor a passing result. Automated validation remains unverified until GitHub-hosted runners execute successfully on the final PR head. Check the live [Actions workflow history](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/workflows/validate.yml) for current status. All seven `actions/*` workflow references are pinned to verified full commit SHAs, and a package regression test rejects floating version tags.
 - Focused source verification on 12 December 2026 used an isolated JavaScript harness against the branch's actual files: 83 checks passed, none failed, and one package integration test that launches a real Node child process to verify an on-disk SHA-256 sidecar was not run in that harness. The 16 manifest checks include regressions for the detailed privacy disclosure and strict single-purpose data use. A separate two-view storage simulation passed 7/7 checks for the 48/88 control counts, bidirectional updates, retained focus and master-switch partial state. A further isolated Node test run passed **2/2** focused content-script lookup checks, including deduplicated ancestor IDs and one combined ARIA-reference selector. The new Playwright and Vivaldi dynamic-label browser regressions have been added but have not run. These results are not a full `npm test` run and do not verify the real release package build or six-browser matrix.
 - The matrix uses local synthetic Google-page fixtures. It does not prove live Google-page coverage or installation from a published Chrome Web Store listing. Real-page checks and post-publication store-install checks remain outstanding.
 - See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for every remaining release gate.
@@ -240,3 +240,19 @@ The extension has not been submitted to the Chrome Web Store. A store listing or
 ## Project independence
 
 This is a standalone repository: [conz20/Hide-Gemini-in-Google-Workspace](https://github.com/conz20/Hide-Gemini-in-Google-Workspace). Its source, code, issues, branches, pull requests, release history, documentation, validation and maintenance remain here.
+
+## Licensing status
+
+The extension is free to use, but this repository has not been assigned an open-source software licence. Free use does not grant general rights to copy, modify or redistribute the source code. See [LICENSING.md](LICENSING.md) for the current status.
+
+<div align="right">
+<details>
+<summary>More</summary>
+
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [Licensing](LICENSING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+
+</details>
+</div>
