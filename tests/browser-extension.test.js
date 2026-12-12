@@ -100,9 +100,9 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(serviceIconState.allLoaded, true, "Every service mark must load from its bundled SVG asset.");
     assert.equal(serviceIconState.allLocal, true, "Service marks must be local assets, not remote images.");
     assert.equal(await popup.evaluate(() => chrome.runtime.id), extensionId);
-    assert.equal(await popup.locator("#services input[type=checkbox]").count(), 48);
-    assert.equal(await popup.locator("#services img.service-icon").count(), 48, "Every Google service should have its own local icon.");
-    const popupFeatureIds = await popup.locator("#features input[type=checkbox]").evaluateAll((elements) =>
+    assert.equal(await popup.locator("#services input[id^=\"service-\"]").count(), 48);
+    assert.equal(await popup.locator("#services .product-service img.service-icon").count(), 48, "Every Google product or service should have its own local icon.");
+    const popupFeatureIds = await popup.locator("#services input[id^=\"feature-\"]").evaluateAll((elements) =>
       elements.map((element) => element.id)
     );
     assert.equal(
@@ -110,9 +110,9 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       88,
       "Unexpected popup feature controls: " + JSON.stringify(popupFeatureIds)
     );
-    const groupToggles = popup.locator(".feature-group-toggle");
-    assert.equal(await groupToggles.count(), 26, "All 26 feature categories should have a labelled dropdown group.");
-    assert.equal(await groupToggles.first().locator("img.service-icon").count(), 1);
+    const groupToggles = popup.locator(".product-options-toggle");
+    assert.equal(await groupToggles.count(), 49, "The shared controls and all 48 products/services should have their own dropdown.");
+    assert.equal(await popup.locator("#product-shared .service-icon").count(), 1);
     assert.ok(await groupToggles.first().getAttribute("aria-controls"));
     const firstPopupGroup = groupToggles.first();
     const firstPopupGroupId = await firstPopupGroup.getAttribute("id");
@@ -126,8 +126,8 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       return heading.getAttribute("aria-expanded") === "true" && content && !content.hidden;
     }));
     assert.equal(initialPopupGroups, true, "All individual AI feature toggles must be visible under their group headings.");
-    const initiallyVisibleFeatureSwitches = await popup.locator("#features input[type=checkbox]").evaluateAll((inputs) =>
-      inputs.length === 88 && inputs.every((input) => !input.closest(".feature-group-content").hidden)
+    const initiallyVisibleFeatureSwitches = await popup.locator("#services input[id^=\"feature-\"]").evaluateAll((inputs) =>
+      inputs.length === 88 && inputs.every((input) => !input.closest(".product-options-content").hidden)
     );
     assert.equal(initiallyVisibleFeatureSwitches, true, "All 88 feature switches must be inside visible expanded groups.");
     await firstPopupGroup.press("Enter");
@@ -138,7 +138,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "false");
     await groupToggles.first().click();
     assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "true");
-    assert.equal(await popup.locator("#features input[type=checkbox]").count(), 88);
+    assert.equal(await popup.locator("#services input[id^=\"feature-\"]").count(), 88);
 
     await context.route("https://mail.google.com/**", (route) => route.fulfill({
       status: 200,
@@ -357,9 +357,9 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     await popup.locator("#service-gmail").check();
     await optionsPage.waitForFunction(() => document.querySelector("#service-gmail")?.checked === true);
     assert.equal(await optionsPage.locator(".privacy-notice").count(), 1);
-    const optionsGroupToggles = optionsPage.locator(".feature-group-toggle");
-    assert.equal(await optionsGroupToggles.count(), 26);
-    assert.equal(await optionsPage.locator("#services img.service-icon").count(), 48);
+    const optionsGroupToggles = optionsPage.locator(".product-options-toggle");
+    assert.equal(await optionsGroupToggles.count(), 49);
+    assert.equal(await optionsPage.locator("#services .product-service img.service-icon").count(), 48);
     const firstOptionsGroup = optionsGroupToggles.first();
     const firstOptionsContentId = await firstOptionsGroup.getAttribute("aria-controls");
     assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "true", "The full settings page should also start with its feature groups expanded.");
