@@ -393,6 +393,16 @@ test("prominently explains local page-data processing in the popup and full sett
   }
 });
 
+test("privacy documents disclose locally inspected labelled and hidden interface text", () => {
+  const root = join(__dirname, "..");
+  for (const filename of ["PRIVACY.md", "STORE_LISTING.md"]) {
+    const content = readFileSync(join(root, filename), "utf8").toLowerCase();
+    assert.ok(content.includes("accessibility-labelled elements"), filename + " must describe labelled interface elements");
+    assert.ok(content.includes("collapsed or currently hidden"), filename + " must disclose potentially hidden candidate text");
+    assert.ok(content.includes("does not perform a general-purpose scan"), filename + " must define the limits of interface-text processing");
+  }
+});
+
 test("discloses the official Google Flow Music host outside google domains", () => {
   const root = join(__dirname, "..");
   const privacy = readFileSync(join(root, "PRIVACY.md"), "utf8");
