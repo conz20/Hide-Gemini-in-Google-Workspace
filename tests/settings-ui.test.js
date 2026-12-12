@@ -108,9 +108,9 @@ test("every product icon referenced by the service map is bundled locally", () =
 });
 
 test("all individual feature switches start expanded beneath their group headings", () => {
-  assert.match(script, /const collapsedGroups = new Set\\(\\)/);
-  assert.match(script, /heading\\.setAttribute\\("aria-expanded", String\\(!collapsedGroups\\.has\\(groupId\\)\\)\\)/);
-  assert.match(script, /content\\.hidden = collapsedGroups\\.has\\(groupId\\)/);
+  assert.match(script, /const collapsedGroups = new Set\(\)/);
+  assert.match(script, /heading\.setAttribute\("aria-expanded", String\(!collapsedGroups\.has\(groupId\)\)\)/);
+  assert.match(script, /content\.hidden = collapsedGroups\.has\(groupId\)/);
 });
 
 test("full settings page is a normal flowing document, not a fixed-height popup", () => {
