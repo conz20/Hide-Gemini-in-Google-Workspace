@@ -65,6 +65,20 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       throw new Error("Extension popup did not load. url=" + popup.url() + " body=" + state, { cause: error });
     }
     console.log("[browser-test] popup-ready");
+    const popupLayout = await popup.evaluate(() => {
+      const scroll = document.querySelector(".settings-scroll");
+      return {
+        width: Math.round(document.body.getBoundingClientRect().width),
+        height: Math.round(document.body.getBoundingClientRect().height),
+        overflowY: getComputedStyle(scroll).overflowY,
+        scrollable: scroll.scrollHeight > scroll.clientHeight
+      };
+    });
+    assert.equal(popupLayout.width, 360, "Toolbar popup should use a standard compact width.");
+    assert.equal(popupLayout.height, 600, "Toolbar popup should stay within the standard compact height.");
+    assert.equal(popupLayout.overflowY, "auto", "The settings list should scroll vertically.");
+    assert.equal(popupLayout.scrollable, true, "The settings list should contain its own scrollbar.");
+
     await popup.waitForFunction(() =>
       document.querySelectorAll("#services input[type=checkbox]").length === 48 &&
       document.querySelectorAll("#features input[type=checkbox]").length === 88,

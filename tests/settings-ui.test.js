@@ -90,3 +90,21 @@ test("open popup and settings views keep their switches in sync without rebuildi
   assert.ok(saveStart >= 0 && saveEnd > saveStart, "Settings save callback must exist.");
   assert.doesNotMatch(script.slice(saveStart, saveEnd), /\brender\(\)/, "Saving a switch must not rebuild the complete settings UI and discard keyboard focus.");
 });
+
+test("every product icon referenced by the service map is bundled locally", () => {
+  const mapStart = script.indexOf("const SERVICE_ICONS = {");
+  const mapEnd = script.indexOf("\n};", mapStart);
+  assert.ok(mapStart >= 0 && mapEnd > mapStart, "The product icon map must exist.");
+  const slugs = [...new Set([...script.slice(mapStart, mapEnd).matchAll(/:\s*"([a-z0-9-]+)"/g)].map((match) => match[1]))];
+  assert.ok(slugs.length >= 20, "The interface should use a broad set of real product marks.");
+  for (const slug of slugs) {
+    const icon = fs.readFileSync(path.join(root, "assets", "service-icons", slug + ".svg"), "utf8");
+    assert.match(icon, /<svg[^>]*viewBox=/, slug + " must be a valid bundled SVG icon.");
+    assert.match(icon, /<title>[^<]+<\/title>/, slug + " must identify its product mark.");
+  }
+});
+
+test("feature groups start collapsed so the compact popup opens as a readable list", () => {
+  assert.match(script, /const collapsedGroups = new Set\(GROUPS\.map\(/);
+  assert.match(script, /content\.hidden = collapsedGroups\.has\(groupId\)/);
+});
