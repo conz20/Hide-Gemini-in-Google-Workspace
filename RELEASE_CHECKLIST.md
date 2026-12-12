@@ -71,6 +71,10 @@ The workflow is now configured to skip both CI jobs while this pull request rema
 
 ### Runner recovery checks (no paid or self-hosted runner)
 
+GitHub's current billing documentation says standard GitHub-hosted runners are free and unlimited for public repositories, while private-repository jobs draw from the account's included compute usage. See [GitHub's billing and usage guidance](https://docs.github.com/en/actions/concepts/billing-and-usage) and [workflow runner selection rules](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#choosing-github-hosted-runners).
+
+A no-cost alternative to waiting for the private-repository allowance to reset is to make this repository public and keep using the existing standard `ubuntu-latest` runners. Public visibility exposes the full repository history, source, branches, pull requests, issues and attachments to everyone, so check that no private information is present before changing visibility. Do not use larger runners; GitHub says those remain chargeable even for public repositories. The current repository is still private, and no visibility change has been made.
+
 Before another workflow run, check the account and repository settings rather than repeatedly retrying:
 
 1. Open [run #424](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48900698868) and inspect the failed-job summary for GitHub's exact rejection annotation. The job API confirms no runner and no steps, but does not expose the reason.
