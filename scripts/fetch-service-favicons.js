@@ -128,6 +128,10 @@ async function fetchOne(hostname) {
         return url.toString();
       })()
     },
+    ...(hostname === "flow.google" ? [{
+      label: "Google-hosted Flow favicon asset",
+      url: "https://www.gstatic.com/aitestkitchen/website/flow/favicon/flow_favicon_b.png"
+    }] : []),
     { label: "the site's favicon.ico", url: "https://" + hostname + "/favicon.ico" },
     { label: "the site's favicon.png", url: "https://" + hostname + "/favicon.png" },
     { label: "the site's apple-touch-icon.png", url: "https://" + hostname + "/apple-touch-icon.png" },
