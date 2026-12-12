@@ -550,7 +550,7 @@ test("does not treat an ordinary unlabelled sidebar as an AI panel", () => {
   const search = on("www.google.com", "/search");
   const ordinaryAside = makeElement({
     tagName: "ASIDE",
-    textContent: "A sidebar article discussing Gemini and AI history."
+    textContent: "A sidebar article discussing Gemini assistant research and AI summaries as an ordinary topic."
   });
   assert.equal(matcher.shouldHideElement(ordinaryAside, search), false);
 
