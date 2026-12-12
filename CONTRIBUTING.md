@@ -9,7 +9,7 @@ Thank you for helping improve Hide Gemini in Google Workspace.
 - The only planned extension-store listing is the Google Chrome Web Store. Firefox, Safari, Arc, standalone Chromium builds and other non-Chromium browsers are outside the 1.4.0 scope and would need separate projects, packages and testing.
 - Do not describe a browser or feature as supported or verified until it has been tested in that browser and the result recorded. A browser's ability to install Chrome Web Store extensions is not proof of compatibility.
 - The toolbar popup is for quick controls. The full-size `options.html` page is the dedicated settings page. Both must use the same saved preferences and stay in sync when a setting changes.
-- Keep the master **Hide all AI** control, the 48 Google service/app switches and the 114 individual feature switches aligned across the interface, matcher and tests. **On means hide; off means show.** Turning a service off reveals its AI controls without erasing individual feature preferences.
+- Keep the master **Hide all AI** control, the 48 Google service/app switches and the 88 individual feature switches aligned across the interface, matcher and tests. **On means hide; off means show.** Turning a service off reveals its AI controls without erasing individual feature preferences.
 - Preserve ordinary Google actions, including normal Search, Write, Reply, Save and Create controls, Calendar meeting titles, invitations and RSVP actions.
 
 ## Before making a change
