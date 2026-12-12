@@ -1,0 +1,87 @@
+name: Bug report
+description: Report a problem with Hide Gemini in Google Workspace.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not include passwords, verification codes, Google account identifiers, email or document content, chat messages, calendar details, private files, access tokens or other personal information. Do not attach screenshots containing private Google account content. Use made-up test text when a reproduction example is needed.
+  - type: input
+    id: extension_version
+    attributes:
+      label: Extension version
+      description: Find this on the browser's extensions page.
+      placeholder: "1.4.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      description: Select the browser where the problem occurred.
+      options:
+        - Google Chrome
+        - Microsoft Edge
+        - Brave
+        - Vivaldi
+        - Opera One
+        - Opera GX
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser_version
+    attributes:
+      label: Browser version
+      description: Include the exact version number shown in the browser's About page.
+      placeholder: "For example, 140.0.0.0"
+    validations:
+      required: true
+  - type: input
+    id: operating_system
+    attributes:
+      label: Operating system and version
+      placeholder: "For example, Windows 11, macOS 16, or Ubuntu 26.04"
+    validations:
+      required: true
+  - type: input
+    id: google_service
+    attributes:
+      label: Google service or page
+      description: Name the affected service and, if useful, its host/path. Do not include query strings or account details.
+      placeholder: "For example, Gmail or docs.google.com/document"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+      placeholder: Describe the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      placeholder: Describe what happened and any visible error message. Remove personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction_steps
+    attributes:
+      label: Steps to reproduce
+      description: Use a test page or made-up content. Do not include private account information.
+      placeholder: |
+        1. Open the supported Google page.
+        2. Open the extension.
+        3. Change the relevant switch.
+        4. Describe the result.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy_confirmation
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have removed passwords, account details, private Google content, tokens and other personal information from this report.
+          required: true
