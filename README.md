@@ -196,3 +196,19 @@ The aim is to publish the extension as one free Chrome Web Store listing. Store 
 ## Project independence
 
 This is a standalone repository: [conz20/Hide-Gemini-in-Google-Workspace](https://github.com/conz20/Hide-Gemini-in-Google-Workspace). Its code, issues, pull requests, version history, releases, validation, documentation, and maintenance stay here. See [PROJECT_BOUNDARIES.md](PROJECT_BOUNDARIES.md).
+
+## Licensing status
+
+The extension is free to use, but this repository has not been assigned an open-source software licence. Free use does not grant general rights to copy, modify or redistribute the source code. See [LICENSING.md](LICENSING.md) for the current status.
+
+<div align="right">
+<details>
+<summary>More</summary>
+
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [Licensing](LICENSING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+
+</details>
+</div>
