@@ -356,8 +356,28 @@ test("every popup switch has a matching matcher entry and unique ID", () => {
   assert.equal(new Set(features).size, features.length, "Feature IDs must be unique");
   assert.equal(services.length, 48);
   assert.equal(new Set(services).size, services.length, "Service IDs must be unique");
-  for (const id of features) assert.ok(matcher.includes(`"${id}"`), `Matcher is missing feature ${id}`);
-  for (const id of services) assert.ok(matcher.includes(`"${id}"`), `Matcher is missing service ${id}`);
+
+  const featureMatcherStart = matcher.indexOf("function featureFor(");
+  const featureMatcherEnd = matcher.indexOf("function featureEnabled(", featureMatcherStart);
+  const pageMatcherStart = matcher.indexOf("function shouldHidePage(");
+  const pageMatcherEnd = matcher.indexOf("const api =", pageMatcherStart);
+  const serviceMatcherStart = matcher.indexOf("function serviceFor(");
+  const serviceMatcherEnd = matcher.indexOf("function patternsForService(", serviceMatcherStart);
+  assert.ok(featureMatcherStart >= 0 && featureMatcherEnd > featureMatcherStart, "Feature matcher must exist.");
+  assert.ok(pageMatcherStart >= 0 && pageMatcherEnd > pageMatcherStart, "Whole-page matcher must exist.");
+  assert.ok(serviceMatcherStart >= 0 && serviceMatcherEnd > serviceMatcherStart, "Service matcher must exist.");
+
+  const featureMatcher = matcher.slice(featureMatcherStart, featureMatcherEnd);
+  const pageMatcher = matcher.slice(pageMatcherStart, pageMatcherEnd);
+  const serviceMatcher = matcher.slice(serviceMatcherStart, serviceMatcherEnd);
+  for (const id of features) {
+    const hasControlRule = featureMatcher.includes(`return "${id}"`);
+    const hasWholePageRule = pageMatcher.includes(`${id}: "${id}"`);
+    assert.ok(hasControlRule || hasWholePageRule, `Feature switch ${id} has no matcher rule.`);
+  }
+  for (const id of services) {
+    assert.ok(serviceMatcher.includes(`return "${id}"`), `Service switch ${id} has no host/path mapping.`);
+  }
 });
 
 
