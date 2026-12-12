@@ -207,7 +207,7 @@ Run the automated checks:
 npm test
 ```
 
-The GitHub Actions workflow checks JavaScript syntax, runs the unit tests, packages the extension, and launches the exact ZIP separately in Google's official Chrome for Testing build and the current Linux vendor builds of Edge, Brave, Vivaldi, Opera One and Opera GX. Each browser test checks the popup, options page and service/feature switches against local synthetic fixtures. The Chrome job also creates two genuine 1280×800 settings screenshots and renders the required 440×280 Chrome Web Store promotional image. These assets are uploaded together as the `chrome-web-store-listing-assets` artifact. The tests do not sign in to Google, inspect live Google pages or verify installation from the published store listing. See [TESTING.md](TESTING.md).
+The GitHub Actions validation job checks JavaScript syntax, runs the unit tests, builds one release ZIP and writes its SHA-256 sidecar. All six browser jobs download that same artifact, verify its checksum and test the exact same ZIP in Google's official Chrome for Testing build and the current Linux vendor builds of Edge, Brave, Vivaldi, Opera One and Opera GX. Each browser test checks the popup, options page and service/feature switches against local synthetic fixtures. The Chrome job also creates two genuine 1280×800 settings screenshots and renders the required 440×280 Chrome Web Store promotional image. These assets are uploaded together as the `chrome-web-store-listing-assets` artifact. The tests do not sign in to Google, inspect live Google pages or verify installation from the published store listing. See [TESTING.md](TESTING.md).
 
 ## Important limitations
 
