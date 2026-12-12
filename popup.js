@@ -198,45 +198,60 @@ const SERVICE_LIST = [
 
 
 const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
-const collapsedGroups = new Set();
+const collapsedGroups = new Set(GROUPS.map(([name]) => "feature-group-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")));
 
-function makeGroupIcon(label) {
-  const initials = label.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
-  const palette = ["#4285f4", "#ea4335", "#34a853", "#fbbc04", "#673ab7", "#00897b", "#e37400"];
-  const color = palette[Array.from(label).reduce((sum, character) => sum + character.charCodeAt(0), 0) % palette.length];
-  const symbols = [
-    [/search/i, "⌕"], [/shopping/i, "▣"], [/gmail/i, "✉"], [/drive/i, "△"],
-    [/docs/i, "▤"], [/sheets/i, "▦"], [/slides/i, "▧"], [/meet/i, "◉"],
-    [/chat/i, "▱"], [/keep/i, "✦"], [/forms/i, "☷"], [/youtube/i, "▶"],
-    [/maps/i, "⌖"], [/photos/i, "✿"], [/calendar/i, "▦"], [/ads/i, "◈"],
-    [/cloud/i, "☁"], [/developer/i, "‹›"], [/analytics/i, "▥"], [/vids/i, "▣"],
-    [/voice/i, "☎"], [/studio/i, "⚙"], [/labs/i, "✧"], [/colab/i, "▧"],
-    [/flow/i, "◉"], [/genie/i, "✧"], [/shared/i, "✦"], [/standalone/i, "◎"]
-  ];
-  const symbol = symbols.find(([pattern]) => pattern.test(label))?.[1] || initials;
-  const namespace = "http://www.w3.org/2000/svg";
-  const icon = document.createElementNS(namespace, "svg");
-  icon.classList.add("group-icon");
-  icon.setAttribute("viewBox", "0 0 40 40");
+const SERVICE_ICONS = {
+  search: "google", shopping: "google", gmail: "gmail", drive: "googledrive",
+  docs: "googledocs", sheets: "googlesheets", slides: "googleslides",
+  calendar: "googlecalendar", meet: "googlemeet", chat: "googlechat",
+  keep: "googlekeep", sites: "google", forms: "googleforms", youtube: "youtube",
+  youtubeStudio: "youtubestudio", maps: "googlemaps", photos: "googlephotos",
+  ads: "googleads", cloud: "googlecloud", developers: "google",
+  analytics: "googleanalytics", vids: "google", geminiApp: "googlegemini",
+  notebooklmApp: "google", aiStudioApp: "google", labsApp: "google",
+  pomelliApp: "google", stitchApp: "google", opalApp: "google", julesApp: "google",
+  firebaseStudioApp: "google", voice: "google", workspaceStudio: "google",
+  flowApp: "google", flowMusicApp: "google", projectGenieApp: "google",
+  staxApp: "google", learnYourWayApp: "google", vantageApp: "google",
+  pillowfortApp: "google", tabletopApp: "google", discoApp: "google",
+  playgroundApp: "google", puttyApp: "google", labsScienceApp: "google",
+  stitchLoopApp: "google", colab: "googlecolab", ccApp: "google"
+};
+
+function makeServiceIcon(id) {
+  const icon = document.createElement("img");
+  icon.className = "service-icon";
+  icon.src = chrome.runtime.getURL("assets/service-icons/" + (SERVICE_ICONS[id] || "google") + ".svg");
+  icon.alt = "";
   icon.setAttribute("aria-hidden", "true");
-  icon.setAttribute("focusable", "false");
-  const background = document.createElementNS(namespace, "rect");
-  background.setAttribute("width", "40");
-  background.setAttribute("height", "40");
-  background.setAttribute("rx", "11");
-  background.setAttribute("fill", color);
-  const initialsText = document.createElementNS(namespace, "text");
-  initialsText.setAttribute("x", "20");
-  initialsText.setAttribute("y", "25");
-  initialsText.setAttribute("text-anchor", "middle");
-  initialsText.setAttribute("font-family", "Arial, sans-serif");
-  initialsText.setAttribute("font-size", symbol === initials ? "14" : "22");
-  initialsText.setAttribute("font-weight", "700");
-  initialsText.setAttribute("fill", "#fff");
-  initialsText.textContent = symbol;
-  icon.append(background, initialsText);
   return icon;
 }
+
+function groupIconId(label) {
+  const name = label.toLowerCase();
+  if (name.includes("search")) return "search";
+  if (name.includes("gmail")) return "gmail";
+  if (name.includes("drive")) return "drive";
+  if (name.includes("docs")) return "docs";
+  if (name.includes("sheets")) return "sheets";
+  if (name.includes("slides")) return "slides";
+  if (name.includes("meet")) return "meet";
+  if (name.includes("chat")) return "chat";
+  if (name.includes("keep")) return "keep";
+  if (name.includes("forms")) return "forms";
+  if (name.includes("youtube")) return "youtube";
+  if (name.includes("maps")) return "maps";
+  if (name.includes("photos")) return "photos";
+  if (name.includes("calendar")) return "calendar";
+  if (name.includes("ads")) return "ads";
+  if (name.includes("cloud")) return "cloud";
+  if (name.includes("analytics")) return "analytics";
+  if (name.includes("vids")) return "vids";
+  if (name.includes("colab")) return "colab";
+  if (name.includes("gemini")) return "geminiApp";
+  return "google";
+}
+
 const serviceIds = SERVICE_LIST.map(([id]) => id);
 const defaults = () => ({ features: Object.fromEntries(featureIds.map((id) => [id, true])), services: Object.fromEntries(serviceIds.map((id) => [id, true])) });
 const master = document.getElementById("master");
@@ -287,7 +302,7 @@ function render() {
     detail.textContent = description;
     const textCopy = document.createElement("div");
     textCopy.append(name, detail);
-    copy.append(makeGroupIcon(label), textCopy);
+    copy.append(makeServiceIcon(id), textCopy);
     const wrap = document.createElement("label");
     wrap.className = "switch";
     const input = document.createElement("input");
@@ -320,7 +335,8 @@ function render() {
     heading.className = "feature-group-toggle";
     heading.setAttribute("aria-expanded", String(!collapsedGroups.has(groupId)));
     heading.setAttribute("aria-controls", groupId + "-content");
-    heading.append(makeGroupIcon(groupName));
+    const groupIcon = groupIconId(groupName);
+    heading.append(makeServiceIcon(groupIcon));
     const headingText = document.createElement("span");
     headingText.className = "feature-group-title";
     headingText.textContent = groupName;

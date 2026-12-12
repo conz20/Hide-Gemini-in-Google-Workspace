@@ -92,14 +92,15 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     const firstPopupContent = popup.locator("#" + await firstPopupGroup.getAttribute("aria-controls"));
     assert.equal(await firstPopupContent.getAttribute("role"), "group");
     assert.equal(await firstPopupContent.getAttribute("aria-labelledby"), firstPopupGroupId);
+    assert.equal(await firstPopupGroup.getAttribute("aria-expanded"), "false", "Feature groups start collapsed in the compact popup.");
     await firstPopupGroup.press("Enter");
-    assert.equal(await firstPopupGroup.getAttribute("aria-expanded"), "false");
-    await firstPopupGroup.press("Space");
     assert.equal(await firstPopupGroup.getAttribute("aria-expanded"), "true");
-    await groupToggles.first().click();
-    assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "false");
+    await firstPopupGroup.press("Space");
+    assert.equal(await firstPopupGroup.getAttribute("aria-expanded"), "false");
     await groupToggles.first().click();
     assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "true");
+    await groupToggles.first().click();
+    assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "false");
     assert.equal(await popup.locator("#features input[type=checkbox]").count(), 88);
 
     await context.route("https://mail.google.com/**", (route) => route.fulfill({
@@ -317,12 +318,13 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(await optionsPage.locator("#services svg.group-icon").count(), 48);
     const firstOptionsGroup = optionsGroupToggles.first();
     const firstOptionsContentId = await firstOptionsGroup.getAttribute("aria-controls");
-    await firstOptionsGroup.click();
     assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "false");
-    assert.equal(await optionsPage.locator("#" + firstOptionsContentId).isVisible(), false);
     await firstOptionsGroup.click();
     assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "true");
     assert.equal(await optionsPage.locator("#" + firstOptionsContentId).isVisible(), true);
+    await firstOptionsGroup.click();
+    assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "false");
+    assert.equal(await optionsPage.locator("#" + firstOptionsContentId).isVisible(), false);
 
     if (process.env.CAPTURE_STORE_SCREENSHOTS === "1") {
       const screenshotDir = process.env.STORE_SCREENSHOT_DIR || path.join(extensionPath, "dist", "store-screenshots");
