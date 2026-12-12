@@ -54,14 +54,20 @@ async function waitForHidden(page, selector) {
 
 async function installFixture(page, url, html) {
   await page.setRequestInterception(true);
-  page.on("request", (request) => {
-    if (request.url().startsWith(url)) {
-      request.respond({ status: 200, contentType: "text/html", body: html }).catch(() => {});
-    } else {
-      request.continue().catch(() => {});
-    }
+  page.on("request", async (request) => {
+    try {
+      if (request.isNavigationRequest() && request.frame() === page.mainFrame() && request.url().startsWith(url)) {
+        await request.respond({ status: 200, headers: { "content-type": "text/html; charset=utf-8" }, body: html });
+      } else {
+        await request.continue();
+      }
+    } catch {}
   });
-  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 15000 });
+  await withTimeout(
+    page.goto(url, { waitUntil: "domcontentloaded", timeout: 15000 }),
+    "Vivaldi fixture navigation " + url,
+    20000
+  );
 }
 
 test("loads the packaged extension in Vivaldi and checks its service and feature controls", {
