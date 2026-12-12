@@ -123,7 +123,7 @@ test("loads the packaged extension in Vivaldi and verifies popup and options con
     // Vivaldi smoke coverage verifies that its popup and full settings page render correctly.
     assert.equal(await options.$(".product-options-toggle").then((items) => items.length), 49);
     const optionsGroups = await options.$(".product-options-toggle");
-    assert.equal(optionsGroups.length, 26);
+    assert.equal(optionsGroups.length, 49);
     const firstOptionsContentId = await optionsGroups[0].evaluate((element) => element.getAttribute("aria-controls"));
     assert.equal(await optionsGroups[0].evaluate((element) => element.getAttribute("aria-expanded")), "true");
     assert.equal(await options.$eval("#" + firstOptionsContentId, (element) => getComputedStyle(element).display !== "none"), true);
