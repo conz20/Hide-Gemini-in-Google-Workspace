@@ -174,7 +174,7 @@ test("service categories preserve all 48 services exactly once and keep shared c
 
 test("everyday services appear before specialist Google tools in a clear user-facing order", () => {
   const categoryStart = script.indexOf("const SERVICE_CATEGORIES = [");
-  const categoryEnd = script.indexOf("\\n];", categoryStart);
+  const categoryEnd = script.indexOf("\n];", categoryStart);
   const categoryBlock = script.slice(categoryStart, categoryEnd);
   const categoryIds = [...categoryBlock.matchAll(/id: "([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(categoryIds, [
@@ -185,7 +185,7 @@ test("everyday services appear before specialist Google tools in a clear user-fa
 });
 
 
-test("the seven display categories contain every existing service exactly once", () => {
+test("the eight display categories contain every existing service exactly once", () => {
   const serviceStart = script.indexOf("const SERVICE_LIST = [");
   const serviceEnd = script.indexOf("\n];", serviceStart);
   const serviceBlock = script.slice(serviceStart, serviceEnd);
