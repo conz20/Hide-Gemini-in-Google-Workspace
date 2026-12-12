@@ -29,6 +29,7 @@ The 1.4.0 implementation is being prepared in [draft pull request #5](https://gi
 - [x] The package script normalises staged file timestamps, sorts archive paths and strips extra ZIP metadata before writing the archive.
 - [x] A regression test guards the deterministic ZIP command and the single-artifact/checksum workflow.
 - [x] Every GitHub-maintained `actions/*` dependency is pinned to a verified full commit SHA; the package workflow regression test rejects floating version tags.
+- [x] Dynamic `aria-labelledby` / `aria-describedby` changes resolve only matching ID references through one deduplicated selector; the focused source-contract regression test passes (1/1).
 - [ ] Confirm the exact ZIP tested by the browser matrix is the ZIP intended for store submission.
 - [ ] Verify the generated `SHA256SUMS.txt` against the package and retain the final 90-day workflow artifact.
 - [ ] Confirm the manifest and package both report version `1.4.0`; do not create a release tag before the package is verified.
