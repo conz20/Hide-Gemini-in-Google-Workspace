@@ -1,6 +1,6 @@
 # Bundled Google product artwork
 
-The popup uses local SVG artwork so icons are available offline and the extension makes no image requests.
+The popup uses locally bundled product images and site favicons so icons are available offline and the extension makes no image requests.
 
 ## Sources
 

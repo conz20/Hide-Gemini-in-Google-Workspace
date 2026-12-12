@@ -27,7 +27,7 @@ test("all service image mappings cover 49 service rows and the shared Workspace 
   assert.equal(mappings.length, 49);
   assert.equal(new Set(mappings.map((entry) => entry.id)).size, 49,
     "Every service must have exactly one image mapping.");
-  assert.equal(new Set(mappings.map((entry) => entry.file)).size, 40,
+  assert.equal(new Set(mappings.map((entry) => entry.file)).size, 41,
     "The 19 site-favicon rows reuse a shared file where services share a hostname.");
   assert.equal(mappings.filter((entry) => entry.file.endsWith(".svg")).length, 30);
   assert.equal(mappings.filter((entry) => entry.file.endsWith(".png")).length, 19);
@@ -77,9 +77,8 @@ test("the 19 PNG service mappings resolve to 10 distinct Google site favicons", 
     ["playgroundApp", "labs.google"],
     ["puttyApp", "labs.google"],
     ["labsScienceApp", "labs.google"],
-    ["stitchLoopApp", "labs.google"],
+    ["stitchLoopApp", "stitch.google"],
     ["ccApp", "labs.google"],
-    ["stitchLoopApp", "stitch.google"]
   ]) {
     assert.equal(sources[serviceId], expectedHost);
   }

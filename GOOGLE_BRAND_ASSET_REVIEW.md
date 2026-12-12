@@ -45,7 +45,7 @@ The owner can start from the [Partner Marketing Hub](https://partnermarketinghub
 
 Earlier 1.4.0 development packages included 26 community-sourced SVG files from [Simple Icons](https://github.com/simple-icons/simple-icons). Although that artwork was CC0, it was not Google-provided, was not the refreshed May 2026 icon set, and was not approval for this extension's use. PR #20 removes those files from the repository and the release-package builder.
 
-The current code and release notes describe the complete image implementation: 29 service rows plus the shared Workspace section use matching product SVGs, and the remaining 19 service rows use 10 Google-hosted site favicons. The Labs sub-products share the Labs hostname favicon; no monogram fallback remains. The assets, source map and upstream licence notices are included in the source and release package.
+The current code and release notes describe the complete image implementation: 29 service rows plus the shared Workspace section use matching product SVGs, and the remaining 19 service rows use 11 Google-hosted site favicons. The Labs sub-products share the Labs hostname favicon; no monogram fallback remains. The assets, source map and upstream licence notices are included in the source and release package.
 
 ## Sources
 

@@ -125,7 +125,7 @@ test("all 48 services and shared Workspace controls have an image mapping", () =
   assert.equal(entries.filter((entry) => entry.file.endsWith(".svg")).length, 30);
   assert.equal(entries.filter((entry) => entry.file.endsWith(".png")).length, 19);
   assert.equal(new Set(entries.map((entry) => entry.file)).size, 41,
-    "The 19 site-favicon rows should reuse their 10 hostname icons where the site is shared.");
+    "The 19 site-favicon rows should reuse a shared file where services share a hostname.");
 });
 
 test("the master Hide all switch includes every service and every individual feature", () => {
