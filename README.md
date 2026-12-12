@@ -15,6 +15,7 @@ This repository is completely independent. Its source code, issues, version hist
 - Earlier isolated harness results are historical and are superseded by the complete repository tests, real 1.4.0 package build and browser validation in run #566.
 - The exact package downloaded from run #566 was independently verified: `hide-gemini-in-google-workspace-1.4.0.zip` passed ZIP integrity and its SHA-256 matched `50dfc5f166901725b46640b650a111a529d375d045e86b801321a3de6364f3fe`. The packaged manifest reports version `1.4.0`, declares only the `storage` API permission and contains 1,536 unique HTTPS content-script match patterns.
 - The browser matrix uses local synthetic Google-page fixtures, not live Google accounts. Chrome, Edge, Brave, Opera One and Opera GX ran the full page-level hiding and live-settings checks. Vivaldi's automated job verifies that its popup and full settings page load and expose the expected controls; it does not claim the page-fixture tests. Real Google-page checks and post-publication store-install checks remain outstanding.
+- The repository is public, and `PRIVACY.md` and `SUPPORT.md` are hosted as public GitHub HTTPS pages. The two settings screenshots and 440×280 promotional image have been visually reviewed. The owner still needs to confirm the URLs in a signed-out browser and complete the Chrome Web Store dashboard and submission.
 - See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for every remaining release gate.
 
 ## Toolbar popup, full settings page, 48 service switches and 88 feature switches
