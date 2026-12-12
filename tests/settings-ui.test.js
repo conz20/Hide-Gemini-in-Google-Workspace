@@ -45,7 +45,7 @@ test("each product has a visible Hide all label and an accessible individual-opt
   assert.match(script, /dropdown\.setAttribute\("aria-controls"/);
   assert.match(script, /content\.setAttribute\("role", "group"\)/);
   assert.match(script, /content\.setAttribute\("aria-labelledby", dropdown\.id\)/);
-  assert.match(script, /renderFeatureRows\(content, featureIdsForProduct\)/);
+  assert.match(script, /renderFeatureRows\\(content, featureIdsForProduct, isShared \\? null : id\\)/);
   assert.match(script, /dropdown\.addEventListener\("click"/);
   assert.match(popupStyles, /\.product-options-toggle\[aria-expanded="true"\]/);
   assert.match(popupStyles, /\.product-options-content\[hidden\]/);
@@ -79,11 +79,11 @@ test("all 89 existing feature switches are assigned exactly once to a product or
   assert.deepEqual([...assignedIds].sort(), [...featureIds].sort());
 });
 
-test("retains the 26 existing feature definitions without losing controls", () => {
+test("retains all 27 feature definitions without losing controls", () => {
   const start = script.indexOf("const GROUPS = [");
   const end = script.indexOf("\n\nconst KEY", start);
   const names = script.slice(start, end).match(/^  \["[^"]+", \[/gm) || [];
-  assert.equal(names.length, 26);
+  assert.equal(names.length, 27);
 });
 
 test("the popup and full settings page share the same product renderer and settings storage", () => {
