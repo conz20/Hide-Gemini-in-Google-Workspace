@@ -108,3 +108,7 @@ test("feature groups start collapsed so the compact popup opens as a readable li
   assert.match(script, /const collapsedGroups = new Set\(GROUPS\.map\(/);
   assert.match(script, /content\.hidden = collapsedGroups\.has\(groupId\)/);
 });
+
+test("full settings page is a normal flowing document, not a fixed-height popup", () => {
+  assert.match(optionsStyles, /main\{[^}]*height:auto;[^}]*display:block;/);
+});

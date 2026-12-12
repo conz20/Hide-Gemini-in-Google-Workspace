@@ -84,3 +84,11 @@ test("all browser jobs consume the one checksum-verified release artifact", () =
   assert.match(browserMatrix, /sha256sum --check SHA256SUMS\.txt/);
   assert.doesNotMatch(browserMatrix, /npm run package/, "Browser jobs must not rebuild different ZIPs.");
 });
+
+test("release package includes every bundled Google product icon used by the UI", () => {
+  const script = fs.readFileSync(path.join(__dirname, "..", "scripts", "package.sh"), "utf8");
+  assert.match(script, /assets\/service-icons/);
+  assert.match(script, /\.svg/);
+  assert.match(script, /assets\/service-icons\/google\.svg/);
+  assert.match(script, /assets\/service-icons\/gmail\.svg/);
+});
