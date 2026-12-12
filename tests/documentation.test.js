@@ -15,7 +15,7 @@ test("README does not restore the removed More navigation dropdown", () => {
 });
 
 test("README does not repeat core document links in a More dropdown list", () => {
-  const readmeLines = read("README.md").split("\\n");
+  const readmeLines = read("README.md").split(String.fromCharCode(10));
   for (const label of ["Contributing", "Security", "Licensing", "Code of Conduct"]) {
     assert.equal(readmeLines.some((line) => line.startsWith("- [" + label + "](")), false);
   }
