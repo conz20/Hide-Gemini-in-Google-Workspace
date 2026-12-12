@@ -4,6 +4,13 @@
 
 The 1.4.0 implementation is being prepared in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5). The release remains a draft until the checks below are completed. Do not publish or describe it as released before the Chrome Web Store approves and publishes it.
 
+## Documentation and project policies
+
+- [x] README has a right-aligned **More** dropdown at the end of the page, with links in this order: Contributing, Security, Licensing, Code of Conduct.
+- [x] The Code of Conduct is present on `main` and the 1.4.0 development branch.
+- [x] The licensing status is documented on both branches. No software licence has been selected, so the project is not described as open source and no licence terms have been invented.
+- [x] The contributor guide links to the Code of Conduct and licensing status.
+
 ## Settings interface acceptance
 
 - [x] Both the toolbar popup and full settings page use the same renderer and saved preferences.
@@ -53,7 +60,7 @@ The automated matrix uses GitHub-hosted Ubuntu runners. It tests the packaged ex
 
 The account Usage page supplied on 12 December 2026 shows Actions compute at **$12.00 used / $12.00 included**, with included-usage limits resetting in 20 days. That confirms the included allowance shown in the account page has been consumed; however, the job records do not prove that quota exhaustion is the precise runner-allocation rejection reason. Do not raise a spending limit, enable paid overages, add a paid/self-hosted runner or repeatedly rerun the workflow while the included allowance is exhausted. Recheck the account after the displayed reset and use GitHub Support if runner allocation still fails.
 
-While the PR remains a draft, subsequent pull-request runs are deliberately skipped before runner allocation. Draft-edit runs are deliberately skipped before runner allocation so routine edits do not consume the Actions allowance. A skipped run is neither a test failure nor a passing result. Run #424 remains the last attempt to allocate runners; its job records do not reveal the exact reason no runner was assigned. See the [live Actions workflow history](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/workflows/validate.yml) for the current run and head SHA.
+The latest checked draft run is [run #523](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48918370158). Both jobs were deliberately skipped before runner allocation because PR #5 remains a draft. A skipped run is neither a test failure nor a passing result. Run #424 remains the last attempt to allocate runners; its job records do not reveal the exact reason no runner was assigned. See the [live Actions workflow history](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/workflows/validate.yml) for the current run and head SHA.
 
 The workflow is now configured to skip both CI jobs while this pull request remains a draft. It will run source validation and the six-browser matrix when the PR is marked ready for review, or when deliberately started with workflow dispatch. A push to `main` runs source validation and packaging, not a duplicate six-browser matrix. This reduces unnecessary Actions usage during draft editing while preserving the required final release checks.
 
