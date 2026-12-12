@@ -79,11 +79,11 @@ test("loads the packaged extension in Vivaldi and verifies popup and options con
       document.querySelectorAll('#services input[id^="feature-"]').length === 89 &&
       document.querySelectorAll(".product-options-toggle").length === 49,
       { timeout: 15000 }), "Vivaldi product switches and dropdowns render", 20000);
-    assert.equal(await popup.$eval('#services input[id^="service-"]', (items) => items.length), 48);
-    assert.equal(await popup.$eval('#services input[id^="feature-"]', (items) => items.length), 89);
-    const groupToggles = await popup.$(".product-options-toggle");
+    assert.equal(await popup.$$eval('#services input[id^="service-"]', (items) => items.length), 48);
+    assert.equal(await popup.$$eval('#services input[id^="feature-"]', (items) => items.length), 89);
+    const groupToggles = await popup.$$(".product-options-toggle");
     assert.equal(groupToggles.length, 49, "Vivaldi should display every product dropdown and the shared Workspace group.");
-    assert.equal(await popup.$eval("#services .product-service img.service-icon", (items) => items.length), 49);
+    assert.equal(await popup.$$eval("#services .product-service img.service-icon", (items) => items.length), 49);
     const firstPopupGroup = groupToggles[0];
     const firstPopupGroupId = await firstPopupGroup.evaluate((element) => element.id);
     const firstPopupContentId = await firstPopupGroup.evaluate((element) => element.getAttribute("aria-controls"));
