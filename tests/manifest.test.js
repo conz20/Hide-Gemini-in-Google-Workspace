@@ -387,7 +387,8 @@ test("prominently explains local page-data processing in the popup and full sett
     const html = readFileSync(join(__dirname, "..", filename), "utf8");
     assert.ok(html.includes('class="privacy-notice"'), filename + " must show the privacy notice");
     assert.ok(html.toLowerCase().includes("page address"), filename + " must disclose page-address processing");
-    assert.ok(html.toLowerCase().includes("visible ai-related interface text"), filename + " must disclose interface-text processing");
+    assert.ok(html.toLowerCase().includes("labelled interface text"), filename + " must disclose interface-text processing");
+    assert.ok(html.toLowerCase().includes("currently hidden labelled elements"), filename + " must disclose that some candidate text may be hidden");
     assert.ok(html.includes('href="' + policyUrl + '"'), filename + " must link to the privacy policy");
   }
 });
