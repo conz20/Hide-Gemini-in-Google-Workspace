@@ -125,7 +125,7 @@ test("the favicon build script creates all 10 host PNGs without contacting the n
     "Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(png, 0);",
     "png.writeUInt32BE(16, 16);",
     "png.writeUInt32BE(16, 20);",
-    "else fs.writeFileSync(args[outputIndex + 1], png);"
+    "fs.writeFileSync(args[outputIndex + 1], png);"
   ].join("\n");
   const mockMagick = path.join(fakeBin, "magick");
   const mockMagickSource = [
