@@ -220,8 +220,8 @@ test("the thirteen display categories contain every existing service exactly onc
 
 
 test("uses the neutral Workspace Controls name in both settings views", () => {
-  assert.match(popup, /<title>Workspace Controls — Quick settings<\\/title>/);
-  assert.match(options, /<title>Workspace Controls — Full settings<\\/title>/);
-  assert.match(popup, /<h1>Workspace Controls<\\/h1>/);
-  assert.match(options, /<h1>Workspace Controls<\\/h1>/);
+  assert.ok(popup.includes("<title>Workspace Controls — Quick settings</title>"));
+  assert.ok(options.includes("<title>Workspace Controls — Full settings</title>"));
+  assert.ok(popup.includes("<h1>Workspace Controls</h1>"));
+  assert.ok(options.includes("<h1>Workspace Controls</h1>"));
 });
