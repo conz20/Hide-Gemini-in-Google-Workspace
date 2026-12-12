@@ -78,8 +78,11 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(popupLayout.height, 600, "Toolbar popup should stay within the standard compact height.");
     assert.equal(popupLayout.overflowY, "auto", "The settings list should scroll vertically.");
     assert.equal(popupLayout.scrollable, true, "The settings list should contain its own scrollbar.");
-    assert.equal(await popup.locator(".service small").count(), 0, "The toolbar popup should show a clean one-line service list, not oversized description blocks.");
-    assert.ok(await popup.locator("#services .service-icon").evaluateAll((icons) => new Set(icons.map((icon) => new URL(icon.src).pathname)).size >= 15), "The list should use recognisable bundled Google product marks.");
+    const popupDescriptions = await popup.locator(".service small").evaluateAll((elements) =>
+      elements.map((element) => getComputedStyle(element).display)
+    );
+    assert.ok(popupDescriptions.length > 0, "Service and feature descriptions should remain available in the page markup.");
+    assert.ok(popupDescriptions.every((display) => display === "none"), "The compact toolbar popup must hide description blocks instead of expanding each row.");
 
     await popup.waitForFunction(() =>
       document.querySelectorAll("#services input[type=checkbox]").length === 48 &&
@@ -87,6 +90,14 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       null,
       { timeout: 15000 }
     );
+    const serviceIconState = await popup.locator("#services .service-icon").evaluateAll((icons) => ({
+      uniqueMarks: new Set(icons.map((icon) => new URL(icon.src).pathname)).size,
+      allLoaded: icons.every((icon) => icon.complete && icon.naturalWidth > 0),
+      allLocal: icons.every((icon) => new URL(icon.src).protocol === "chrome-extension:")
+    }));
+    assert.ok(serviceIconState.uniqueMarks >= 20, "The service list should use a broad range of real bundled Google product marks.");
+    assert.equal(serviceIconState.allLoaded, true, "Every service mark must load from its bundled SVG asset.");
+    assert.equal(serviceIconState.allLocal, true, "Service marks must be local assets, not remote images.");
     assert.equal(await popup.evaluate(() => chrome.runtime.id), extensionId);
     assert.equal(await popup.locator("#services input[type=checkbox]").count(), 48);
     assert.equal(await popup.locator("#services img.service-icon").count(), 48, "Every Google service should have its own local icon.");
@@ -314,6 +325,11 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.ok(optionsPage.url().endsWith("/options.html"));
     assert.equal(await optionsPage.locator("#services input[type=checkbox]").count(), 48);
     assert.equal(await optionsPage.locator("#features input[type=checkbox]").count(), 88);
+    const fullSettingsDescriptions = await optionsPage.locator("#services .service small").evaluateAll((elements) =>
+      elements.map((element) => getComputedStyle(element).display)
+    );
+    assert.equal(fullSettingsDescriptions.length, 48, "The full settings page should retain service descriptions.");
+    assert.ok(fullSettingsDescriptions.every((display) => display !== "none"), "Service descriptions should remain visible on the full settings page.");
     assert.equal(await optionsPage.locator("#feature-compose").isChecked(), true);
 
     // Both settings views remain open. A change in either view must update
@@ -347,6 +363,15 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     if (process.env.CAPTURE_STORE_SCREENSHOTS === "1") {
       const screenshotDir = process.env.STORE_SCREENSHOT_DIR || path.join(extensionPath, "dist", "store-screenshots");
       fs.mkdirSync(screenshotDir, { recursive: true });
+      await popup.setViewportSize({ width: 360, height: 600 });
+      await popup.evaluate(() => {
+        const list = document.querySelector(".settings-scroll");
+        if (list) list.scrollTop = 0;
+      });
+      await popup.screenshot({
+        path: path.join(screenshotDir, "toolbar-popup-preview-360x600.png"),
+        fullPage: false
+      });
       await optionsPage.setViewportSize({ width: 1280, height: 800 });
       await optionsPage.evaluate(() => window.scrollTo(0, 0));
       await optionsPage.screenshot({
@@ -361,6 +386,11 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         path: path.join(screenshotDir, "settings-features-1280x800.png"),
         fullPage: false
       });
+      const popupPng = fs.readFileSync(path.join(screenshotDir, "toolbar-popup-preview-360x600.png"));
+      assert.equal(popupPng.toString("hex", 0, 8), "89504e470d0a1a0a", "Toolbar popup preview must be a PNG");
+      assert.equal(popupPng.readUInt32BE(16), 360, "Toolbar popup preview width");
+      assert.equal(popupPng.readUInt32BE(20), 600, "Toolbar popup preview height");
+      assert.ok(popupPng.length > 5000, "Toolbar popup preview must contain the rendered extension UI");
       for (const filename of ["settings-services-1280x800.png", "settings-features-1280x800.png"]) {
         const png = fs.readFileSync(path.join(screenshotDir, filename));
         assert.equal(png.toString("hex", 0, 8), "89504e470d0a1a0a", filename + " must be a PNG");
