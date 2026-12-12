@@ -90,3 +90,14 @@ test("release package no longer includes third-party Google service artwork", ()
   assert.doesNotMatch(script, /assets\/service-icons/,
     "The extension ZIP must not bundle community-sourced product marks.");
 });
+
+test("store promotional artwork uses the original neutral monograms and palette", () => {
+  const promo = fs.readFileSync(path.join(__dirname, "..", "store-assets", "promo.svg"), "utf8");
+  for (const monogram of ["GM", "DR", "DC", "SH", "MT", "YT"]) {
+    assert.match(promo, new RegExp(">" + monogram + "<"), "Missing neutral service monogram: " + monogram);
+  }
+  assert.match(promo, /#176b5b/);
+  assert.match(promo, /#e8f1ee/);
+  assert.doesNotMatch(promo, /#1a73e8|#ea4335|#4285f4|#0f9d58|#ff0033|<path\b|<polygon\b|<image\b/i,
+    "The promotional image must not contain Google-style product marks, brand blue, or remote images.");
+});
