@@ -38,6 +38,8 @@ The 1.4.0 implementation is being prepared in [draft pull request #5](https://gi
 - [x] A regression test guards the deterministic ZIP command and the single-artifact/checksum workflow.
 - [x] Every GitHub-maintained `actions/*` dependency is pinned to a verified full commit SHA; the package workflow regression test rejects floating version tags.
 - [x] Dynamic `aria-labelledby` / `aria-describedby` changes resolve only matching ID references through one deduplicated selector; the focused source-contract and simulation tests pass (2/2).
+- [x] Saved-settings merging now safely handles missing or malformed top-level settings and null/array feature or service maps; regression tests cover defaults, partial preferences and preservation of valid values.
+- [ ] Run the expanded storage regression tests and complete suite on the final PR head.
 - [ ] Confirm the exact ZIP tested by the browser matrix is the ZIP intended for store submission.
 - [ ] Verify the generated `SHA256SUMS.txt` against the package and retain the final 90-day workflow artifact.
 - [ ] Confirm the manifest and package both report version `1.4.0`; do not create a release tag before the package is verified.
