@@ -18,6 +18,9 @@ test("Google service rows use bundled genuine Google product logos", () => {
   assert.match(script, /assets\/service-icons\//);
   assert.match(script, /copy\.append\(makeServiceIcon\(id\), textCopy\)/);
   assert.doesNotMatch(script, /function makeGroupIcon\(label\)/, "Generated letter and symbol tiles are not product logos.");
+  assert.match(script, /notebooklmApp:\s*"notebooklm"/, "NotebookLM should use its own product mark.");
+  assert.match(script, /julesApp:\s*"googlejules"/, "Jules should use its own product mark.");
+  assert.match(script, /firebaseStudioApp:\s*"firebase"/, "Firebase Studio should use the Firebase product mark.");
   assert.match(popupStyles, /\.service-icon/);
   assert.doesNotMatch(script, /(?:image|icon)\.src\s*=\s*["']https?:/i, "Icons must be bundled locally, not loaded from a remote server.");
 });
