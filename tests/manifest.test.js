@@ -387,7 +387,7 @@ test("every popup switch has a matching matcher entry and unique ID", () => {
 
 
 test("prominently explains local page-data processing in the popup and full settings page", () => {
-  const policyUrl = "https://github.com/conz20/Hide-Gemini-in-Google-Workspace/blob/main/PRIVACY.md";
+  const policyUrl = "https://github.com/conz20/AI-Feature-Hider/blob/main/PRIVACY.md";
   for (const filename of ["popup.html", "options.html"]) {
     const html = readFileSync(join(__dirname, "..", filename), "utf8");
     assert.ok(html.includes('class="privacy-notice"'), filename + " must show the privacy notice");
