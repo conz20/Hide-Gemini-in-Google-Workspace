@@ -27,7 +27,7 @@ test("all service image mappings cover 49 service rows and the shared Workspace 
   assert.equal(mappings.length, 49);
   assert.equal(new Set(mappings.map((entry) => entry.id)).size, 49,
     "Every service must have exactly one image mapping.");
-  assert.equal(new Set(mappings.map((entry) => entry.file)).size, 40,
+  assert.equal(new Set(mappings.map((entry) => entry.file)).size, 39,
     "The 19 site-favicon rows reuse a shared file where services share a hostname.");
   assert.equal(mappings.filter((entry) => entry.file.endsWith(".svg")).length, 30);
   assert.equal(mappings.filter((entry) => entry.file.endsWith(".png")).length, 19);
@@ -138,7 +138,7 @@ test("the favicon build script creates all 10 host PNGs without contacting the n
 
     assert.equal(result.status, 0, result.stderr);
     const requests = fs.readFileSync(curlLog, "utf8");
-    assert.match(requests, /https:\/\/stitch\.google\/favicon\.ico/);
+    assert.match(requests, /https:\/\/stitch\.withgoogle\.com\/favicon\.ico/);
     assert.match(requests, /https:\/\/flow\.google\/favicon\.ico/);
     const pngFiles = fs.readdirSync(outputDir).filter((name) => name.endsWith(".png"));
     const hosts = [...new Set(Object.values(faviconConfig.serviceFavicons))];
