@@ -1,12 +1,18 @@
 # Chrome Web Store listing draft
 
-> **Owner review required before submission:** the proposed listing title is `AI Feature Hider for Google Workspace™`. The extension's own product name is `AI Feature Hider`; “for Google Workspace™” is a compatibility reference, not a claim that Google made, approved or sponsors the extension. This wording follows Google's published Chrome Web Store compatibility-reference guidance, but it is not Google's approval or a guarantee against a trademark objection. The owner must retain and verify written permission for all bundled Google product artwork. Rebuild and validate the package and listing images after this change, then complete the owner-only store checks. See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+> **Owner review required before submission:** the proposed listing title is `AI Feature Hider for Google Workspace™`. The extension's own product name is `AI Feature Hider`; “for Google Workspace™” is a compatibility reference, not a claim that Google made, approved or sponsors the extension. This wording follows Google's published Chrome Web Store compatibility-reference guidance, but it is not Google's approval or a guarantee against a trademark objection. The owner must retain and verify written permission for all bundled Google product artwork. The current candidate package and listing images have been rebuilt and passed all seven automated jobs in run #774; complete the owner-only store checks before submission. See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
-**Status:** the 1.4.0 source implementation is merged into `main`. The updated title and package naming are being prepared on PR #29; the previous candidate package and screenshots are superseded and must not be submitted. The Chrome Web Store listing has not been submitted or approved. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the remaining account-owner steps.
+**Status:** the 1.4.0 source implementation and AI Feature Hider identity are merged into `main`. PR #30 contains the final repository-link and release-documentation cleanup. Its candidate passed all seven jobs in run #774; the ZIP and listing images have been downloaded and checked. The Chrome Web Store listing has not been submitted or approved. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the remaining account-owner steps.
 
-## Previous candidate files — superseded
+## Candidate release files — PR #30 validation, run #774, 13 December 2026
 
-The earlier Workspace Service Controls package and listing screenshots were built before the AI Feature Hider title was selected. They are not release files for this listing and must not be submitted. PR #29 must produce a fresh `ai-feature-hider-1.4.0.zip`, checksum and updated listing images, followed by the full test suite and six-browser validation.
+- Candidate commit: `d29cfeb255175b3554ec46df55e05b9a8673509e`.
+- GitHub Actions run #774: all seven jobs passed; 125 Node test entries (123 passed, 0 failed, 2 skipped).
+- Package artifact: [#16623745567](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990224159/artifacts/16623642021).
+- Inner ZIP: `ai-feature-hider-1.4.0.zip`.
+- SHA-256: `a82d0d1c72998a5a17b350c616f64b5871ad7e6a399e3d6120e0a10bc2b00a2f` (verified against `SHA256SUMS.txt`).
+- Store images: [artifact #16623261422](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990224159/artifacts/16622898179); includes the required 440×280 promo PNG, two 1280×800 settings screenshots and two 360×600 popup previews.
+- This is the PR-validated candidate package with the renamed privacy links. The Chrome Web Store listing remains a draft. No submission or approval is claimed.
 
 ## Listing information
 
@@ -18,7 +24,7 @@ The earlier Workspace Service Controls package and listing screenshots were buil
 
 **Language:** English
 
-**Support URL:** https://github.com/conz20/Hide-Gemini-in-Google-Workspace/blob/main/SUPPORT.md
+**Support URL:** https://github.com/conz20/AI-Feature-Hider/blob/main/SUPPORT.md
 
 **Public-link status:** GitHub confirms this repository is public. The privacy policy, support guide and Issues page are hosted here as public HTTPS pages. The owner should still open the exact links in a signed-out browser before submission. Keep the dashboard privacy URL and both in-product privacy links consistent.
 
@@ -49,7 +55,7 @@ The extension has no background service worker, does not load remote code and do
 
 ## Privacy policy URL
 
-https://github.com/conz20/Hide-Gemini-in-Google-Workspace/blob/main/PRIVACY.md
+https://github.com/conz20/AI-Feature-Hider/blob/main/PRIVACY.md
 
 **Pre-submission check:** The repository is public and this file is present on `main`. The owner must still confirm the exact URL in a signed-out browser and enter this same URL in the developer dashboard and in-product privacy notices.
 

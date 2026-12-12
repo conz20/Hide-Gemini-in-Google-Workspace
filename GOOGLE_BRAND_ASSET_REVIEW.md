@@ -110,7 +110,7 @@ The exact 1.4.0 ZIP produced by post-merge workflow run #662 was downloaded and 
 
 There are 48 product/service controls, so some rows used a shared/general symbol or reused an available mapped asset. The 26 files were community-sourced interim artwork, not approved Google 2026 product icons; none remain in the current source tree or package.
 
-The checked inner ZIP SHA-256 from run #662 is `425664b1fde8eda128714847929841974eba3a868d0f0a1926330a8df876a4f5`. The workflow package artifact is [#16607512866](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48952642925/artifacts/16607512866).
+The checked inner ZIP SHA-256 from run #662 is `425664b1fde8eda128714847929841974eba3a868d0f0a1926330a8df876a4f5`. The workflow package artifact is [#16607512866](https://github.com/conz20/AI-Feature-Hider/actions/runs/48952642925/artifacts/16607512866).
 
 
 ## Historical package before the neutral-monogram update (PR #18, run #669)
@@ -118,13 +118,13 @@ The checked inner ZIP SHA-256 from run #662 is `425664b1fde8eda12871484792984197
 The final 1.4.0 package produced by PR #18 validation run #669 was downloaded and inspected after the original palette correction. Its inner ZIP hash matched the workflow's `SHA256SUMS.txt` sidecar. That package predates PR #20:
 
 - SHA-256: `8a7eb7daabd2d9ead3c3adccfeafb38adf002843cdc57999e8228304ec66d8a4`
-- Package artifact: [#16607848988](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48954256982/artifacts/16607848988)
-- Listing assets: [#16608057219](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48954256982/artifacts/16608057219)
+- Package artifact: [#16607848988](https://github.com/conz20/AI-Feature-Hider/actions/runs/48954256982/artifacts/16607848988)
+- Listing assets: [#16608057219](https://github.com/conz20/AI-Feature-Hider/actions/runs/48954256982/artifacts/16608057219)
 
 That historical ZIP contained 26 bundled SVG files under `assets/service-icons/`; the neutral-monogram update removes them from the current package. The package manifest was version `1.4.0` and requested only the `storage` API permission. Its CSS used the original deep-teal/warm-neutral accent palette; the previous Google-like blue and blue-tinted panel values were absent.
 
 ## Current neutral-monogram candidate package (PR #20, run #676)
 
-The final PR #20 source commit was validated by [run #676](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48957607962), with all seven jobs passing and 111 Node test entries (109 passed, 0 failed, 2 skipped). The 1.4.0 ZIP is [artifact #16609507893](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48957607962/artifacts/16609507893); its SHA-256 sidecar matches `175e77c78d009d334c14cfa31e16fdcd676b4e0ed2bd382a8f4496cb847ce5b5`. The package contains **zero SVG files** and retains only the `storage` API permission. The corresponding Chrome Web Store screenshots and updated monogram promotional image are in [listing-assets artifact #16609553154](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48957607962/artifacts/16609553154). PR #20 was merged into `main` on 12 December 2026 (merge commit `2f3ef74655cecdef88b7add0200c7c090518e9c3`). The package hash and artifact details above refer to the exact pre-merge candidate commit, which is the code merged into `main`.
+The final PR #20 source commit was validated by [run #676](https://github.com/conz20/AI-Feature-Hider/actions/runs/48957607962), with all seven jobs passing and 111 Node test entries (109 passed, 0 failed, 2 skipped). The 1.4.0 ZIP is [artifact #16609507893](https://github.com/conz20/AI-Feature-Hider/actions/runs/48957607962/artifacts/16609507893); its SHA-256 sidecar matches `175e77c78d009d334c14cfa31e16fdcd676b4e0ed2bd382a8f4496cb847ce5b5`. The package contains **zero SVG files** and retains only the `storage` API permission. The corresponding Chrome Web Store screenshots and updated monogram promotional image are in [listing-assets artifact #16609553154](https://github.com/conz20/AI-Feature-Hider/actions/runs/48957607962/artifacts/16609553154). PR #20 was merged into `main` on 12 December 2026 (merge commit `2f3ef74655cecdef88b7add0200c7c090518e9c3`). The package hash and artifact details above refer to the exact pre-merge candidate commit, which is the code merged into `main`.
 
 Run #669 passed all seven jobs, including Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The final Node suite reported 110 entries: 108 passed, 0 failed and 2 skipped. The screenshots were regenerated from the real extension interface and visually reviewed.

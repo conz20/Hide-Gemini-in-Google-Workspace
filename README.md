@@ -8,12 +8,13 @@ This repository is completely independent. Its source code, issues, version hist
 
 ## Current status — 13 December 2026
 
-- **Version:** `1.4.0`, merged into `main`. The merge commit is `e862e8f5cd4154f07290c8f4d43d4c3339a10a18`.
-- **Latest main validation:** [GitHub Actions run #752](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332) completed successfully. All seven jobs passed: source/tests/package build, Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX.
+- **Version:** `1.4.0`, merged into `main`. The latest name/listing/package commit is `31daa1bf0cb52745e40d999ba6be88c185507bff`.
+- **Latest main validation:** [GitHub Actions run #770](https://github.com/conz20/AI-Feature-Hider/actions/runs/48988090520) completed successfully after the repository rename and title update. All seven jobs passed: source/tests/package build, Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX.
 - **Service images:** all 48 service rows plus the shared Workspace row have image mappings. The 49 mappings use 39 unique local image files: 29 SVGs and 10 PNGs. Labs experiments on the same hostname share that site's favicon. The extension loads local files only at runtime.
 - **Permissions:** the packaged manifest requests only `storage`; it has no broad host permission. Its content-script match patterns are restricted to the supported HTTPS service hosts and routes.
-- **Earlier package and artwork:** artifacts from the pre-rename build are historical only. They do not contain the final AI Feature Hider title and must not be submitted.
-- **Current candidate:** PR #29 updates the extension name, store listing, settings headings and package filename. Its updated package and screenshots still need a fresh complete CI run.
+- **Current candidate validation:** PR #30 passed all seven jobs in [GitHub Actions run #772](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990224159). The Node suite reported 125 tests: 123 passed, 0 failed and 2 skipped.
+- **Candidate package:** [Actions artifact #16623745567](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990224159/artifacts/16623642021). Inner ZIP: `ai-feature-hider-1.4.0.zip`; SHA-256: `a82d0d1c72998a5a17b350c616f64b5871ad7e6a399e3d6120e0a10bc2b00a2f` (verified against its checksum file).
+- **Candidate store images:** [Actions artifact #16623261422](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990224159/artifacts/16622898179) contains the 440×280 promotional image, two 1280×800 settings screenshots and two 360×600 popup previews. All five PNG dimensions were checked.
 - **Not yet published:** the Chrome Web Store listing has not been submitted or approved, and no public GitHub release tag has been created. The browser matrix uses automated local page fixtures; it is not a substitute for real Google-page checks or post-publication installation tests.
 - **Owner release gates:** retain written permission for any third-party product marks used (or remove marks not covered), confirm the privacy/support links while signed out, complete the developer-dashboard privacy and distribution declarations, and submit the listing. See [STORE_LISTING.md](STORE_LISTING.md), [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
@@ -244,7 +245,7 @@ Before the one Chrome Web Store listing is submitted, all of the following must 
 The extension has not been submitted to the Chrome Web Store. A store listing or approval is not claimed until Google has reviewed and approved it. See STORE_LISTING.md for the prepared listing copy and outstanding dashboard items.
 ## Project independence
 
-This is a standalone repository: [conz20/Hide-Gemini-in-Google-Workspace](https://github.com/conz20/Hide-Gemini-in-Google-Workspace). Its source, code, issues, branches, pull requests, release history, documentation, validation and maintenance remain here.
+This is a standalone repository: [conz20/AI-Feature-Hider](https://github.com/conz20/AI-Feature-Hider). Its source, code, issues, branches, pull requests, release history, documentation, validation and maintenance remain here.
 
 ## Licensing status
 
