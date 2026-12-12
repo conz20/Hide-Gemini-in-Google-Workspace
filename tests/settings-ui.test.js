@@ -12,15 +12,26 @@ const options = fs.readFileSync(path.join(root, "options.html"), "utf8");
 const popupStyles = fs.readFileSync(path.join(root, "popup.css"), "utf8");
 const optionsStyles = fs.readFileSync(path.join(root, "options.css"), "utf8");
 
-test("Google service rows show a self-contained icon beside the service name", () => {
-  assert.match(script, /function makeGroupIcon\(label\)/);
-  assert.match(script, /label\.split\(\/\\s\+\/\)/, "Icon initials must split names on whitespace.");
-  assert.match(script, /document\.createElementNS\(namespace, "svg"\)/);
-  assert.match(script, /icon\.classList\.add\("group-icon"\)/);
-  assert.match(script, /copy\.append\(makeGroupIcon\(label\), textCopy\)/);
-  assert.match(popupStyles, /\.group-icon/);
-  assert.doesNotMatch(script, /(?:image|icon)\.src\s*=\s*["\']https?:/i, "Settings icons must not request remote image assets.");
+test("Google service rows use bundled genuine Google product logos", () => {
+  assert.match(script, /const SERVICE_ICONS = \{/);
+  assert.match(script, /function makeServiceIcon\(id\)/);
+  assert.match(script, /assets\/service-icons\//);
+  assert.match(script, /copy\.append\(makeServiceIcon\(id\), textCopy\)/);
+  assert.doesNotMatch(script, /function makeGroupIcon\(label\)/, "Generated letter and symbol tiles are not product logos.");
+  assert.match(popupStyles, /\.service-icon/);
+  assert.doesNotMatch(script, /(?:image|icon)\.src\s*=\s*["']https?:/i, "Icons must be bundled locally, not loaded from a remote server.");
 });
+
+test("the toolbar popup uses a standard compact size and a single vertical scrolling list", () => {
+  assert.match(popupStyles, /width:\s*360px/);
+  assert.match(popupStyles, /height:\s*600px/);
+  assert.match(popupStyles, /\.settings-scroll[^}]*overflow-y:\s*auto/s);
+  assert.match(popupStyles, /\.settings-scroll[^}]*min-height:\s*0/s);
+  assert.match(popup, /class="settings-scroll"/);
+  assert.doesNotMatch(popupStyles, /grid-template-columns/);
+  assert.match(popupStyles, /\.feature-group-content\[hidden\]/);
+});
+
 
 test("individual feature groups are accessible collapsible dropdowns with icons and labels", () => {
   assert.match(script, /headingElement = document\.createElement\("h3"\)/);
@@ -30,7 +41,7 @@ test("individual feature groups are accessible collapsible dropdowns with icons 
   assert.match(script, /heading\.setAttribute\("aria-controls"/);
   assert.match(script, /content\.setAttribute\("role", "group"\)/);
   assert.match(script, /content\.setAttribute\("aria-labelledby", heading\.id\)/);
-  assert.match(script, /heading\.append\(makeGroupIcon\(groupName\)\)/);
+  assert.match(script, /heading\.append\(makeServiceIcon\(groupIconId\)\)/);
   assert.match(script, /content\.hidden = collapsedGroups\.has\(groupId\)/);
   assert.match(script, /heading\.addEventListener\("click"/);
   assert.match(script, /content\.hidden = willCollapse/);
@@ -47,8 +58,8 @@ test("popup and full settings page share the same group renderer and stylesheet"
   assert.match(options, /href="popup\.css"/);
   assert.match(options, /href="options\.css"/);
   assert.match(options, /src="popup\.js"/);
-  assert.match(optionsStyles, /#features>\.feature-group\{grid-column:1\/-1\}/);
-  assert.match(optionsStyles, /#features \.feature-group-content/);
+  assert.match(optionsStyles, /#services,#features\{[^}]*display:flex[^}]*flex-direction:column/s);
+  assert.doesNotMatch(optionsStyles, /grid-template-columns/);
   assert.match(optionsStyles, /#features \.feature-group-content\[hidden\]\{display:none\}/, "The options grid must honour the collapsed state.");
 });
 
