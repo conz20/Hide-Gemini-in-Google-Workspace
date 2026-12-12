@@ -35,3 +35,59 @@ test("reports unavailable storage safely", () => {
   assert.equal(getStorageArea(undefined), null);
   assert.equal(getStorageArea({ storage: {} }), null);
 });
+
+test("merges partial saved settings with defaults without mutating the defaults", () => {
+  const defaults = {
+    globalGemini: true,
+    features: { compose: true, overview: true },
+    services: { gmail: true, search: true }
+  };
+  const result = mergeSettings({
+    features: { compose: false },
+    services: { gmail: false },
+    customPreference: "preserved"
+  }, defaults);
+
+  assert.deepEqual(result, {
+    globalGemini: true,
+    features: { compose: false, overview: true },
+    services: { gmail: false, search: true },
+    customPreference: "preserved"
+  });
+  assert.deepEqual(defaults, {
+    globalGemini: true,
+    features: { compose: true, overview: true },
+    services: { gmail: true, search: true }
+  });
+});
+
+test("recovers safely when saved feature or service maps are null", () => {
+  const defaults = {
+    globalGemini: true,
+    features: { compose: true },
+    services: { gmail: true }
+  };
+
+  assert.deepEqual(mergeSettings({ features: null, services: null }, defaults), defaults);
+});
+
+test("ignores malformed array values for feature and service maps", () => {
+  const defaults = {
+    features: { compose: true },
+    services: { gmail: true }
+  };
+
+  assert.deepEqual(mergeSettings({ features: ["compose"], services: ["gmail"] }, defaults), defaults);
+});
+
+test("uses defaults when the saved settings value is not a plain object", () => {
+  const defaults = {
+    globalGemini: true,
+    features: { compose: true },
+    services: { gmail: true }
+  };
+
+  assert.deepEqual(mergeSettings(null, defaults), defaults);
+  assert.deepEqual(mergeSettings(["invalid"], defaults), defaults);
+});
+
