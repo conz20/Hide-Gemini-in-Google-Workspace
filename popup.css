@@ -16,7 +16,7 @@ header p{font-size:12px;margin:0 0 8px;color:#5f6368}
 .settings-scroll::-webkit-scrollbar-thumb{background:#c1c7cd;border-radius:8px}
 .settings-scroll::-webkit-scrollbar-track{background:transparent}
 .section-heading{font-size:12px;font-weight:600;margin:9px 0 2px;padding:0 2px;color:#5f6368}
-#services,#features{display:flex;flex-direction:column;gap:0;margin:0}
+#services{display:flex;flex-direction:column;gap:0;margin:0}
 .service{min-height:42px;padding:5px 4px;border-bottom:1px solid #edf0f2}
 .feature-copy{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 .feature-copy>div{min-width:0}
