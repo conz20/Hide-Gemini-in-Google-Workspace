@@ -16,14 +16,14 @@ Verified on **13 December 2026 (Australia/Sydney)**. The current implementation 
 - [x] The current run #770 store image artifact [#16622144841](https://github.com/conz20/AI-Feature-Hider/actions/runs/48988090520/artifacts/16622144841) contains the 440×280 promotional PNG and four extension screenshots.
 - [x] README and release notes record the final merged state and exact package checksum.
 
-## Latest release-candidate verification — PR #30
+## Latest release-candidate verification — PR #30 (run #774)
 
-- [x] PR #30 candidate commit `94cd9f60b4f3ed380b92d9b54e827548aaa717ee` passed [GitHub Actions run #772](https://github.com/conz20/AI-Feature-Hider/actions/runs/48989958618). All seven jobs passed: source/tests/package build plus Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
+- [x] PR #30 candidate commit `d29cfeb255175b3554ec46df55e05b9a8673509e` passed [GitHub Actions run #774](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990224159). All seven jobs passed: source/tests/package build plus Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
 - [x] The Node test suite reported 125 entries: 123 passed, 0 failed and 2 skipped.
-- [x] Package artifact [#16623745567](https://github.com/conz20/AI-Feature-Hider/actions/runs/48989958618/artifacts/16623745567) downloaded. Inner ZIP: `ai-feature-hider-1.4.0.zip`.
-- [x] SHA-256 verified against the artifact sidecar: `e405bdcbb9f2de48045cb5aa29096ef1def2b62fa214136864713e0bffedefbf`.
+- [x] Package artifact [#16623642021](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990224159/artifacts/16623642021) downloaded. Inner ZIP: `ai-feature-hider-1.4.0.zip`.
+- [x] SHA-256 verified against the artifact sidecar: `a82d0d1c72998a5a17b350c616f64b5871ad7e6a399e3d6120e0a10bc2b00a2f`.
 - [x] Updated privacy-policy links inside both packaged settings views point to `https://github.com/conz20/AI-Feature-Hider/blob/main/PRIVACY.md`.
-- [x] Store image artifact [#16623261422](https://github.com/conz20/AI-Feature-Hider/actions/runs/48989958618/artifacts/16623261422) downloaded. The promo is 440×280; both settings screenshots are 1280×800; both popup previews are 360×600.
+- [x] Store image artifact [#16622898179](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990224159/artifacts/16622898179) downloaded. The promo is 440×280; both settings screenshots are 1280×800; both popup previews are 360×600.
 
 ## Still required before Chrome Web Store submission
 
