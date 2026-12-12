@@ -201,7 +201,8 @@ const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
 // Keep every feature group open on first load so all individual switches are immediately visible.
 const collapsedGroups = new Set();
 
-// Interim community-sourced Simple Icons artwork; not Google-approved 2026 Workspace product assets.\n// See GOOGLE_BRAND_ASSET_REVIEW.md before replacing these files with approved artwork.\nconst SERVICE_ICONS = {
+// Interim community-sourced Simple Icons artwork; not Google-approved 2026 Workspace product assets.
+// See GOOGLE_BRAND_ASSET_REVIEW.md before replacing these files with approved artwork.\nconst SERVICE_ICONS = {
   search: "google", shopping: "google", gmail: "gmail", drive: "googledrive",
   docs: "googledocs", sheets: "googlesheets", slides: "googleslides",
   calendar: "googlecalendar", meet: "googlemeet", chat: "googlechat",
