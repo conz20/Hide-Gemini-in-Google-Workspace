@@ -1,6 +1,6 @@
 # Chrome Web Store listing draft
 
-**Status:** listing copy prepared; not submitted. The 1.4.0 package is still under development review. Store approval has not been obtained. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the current release gates.
+**Status:** the 1.4.0 source implementation is merged into `main`, and the verified package and listing assets are ready for owner submission. The Chrome Web Store listing has not been submitted or approved. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the remaining account-owner steps.
 
 ## Listing information
 
@@ -14,7 +14,7 @@
 
 **Support URL:** https://github.com/conz20/Hide-Gemini-in-Google-Workspace/blob/main/SUPPORT.md
 
-**Public-link status:** The repository is now public, so these GitHub HTTPS pages are intended to be customer-accessible. Before submission, open both links in a signed-out browser and confirm that the complete pages load without authentication. Keep the dashboard privacy URL and both in-product privacy links consistent.
+**Public-link status:** GitHub confirms this repository is public. The privacy policy, support guide and Issues page are hosted here as public HTTPS pages. The owner should still open the exact links in a signed-out browser before submission. Keep the dashboard privacy URL and both in-product privacy links consistent.
 
 **Detailed description:**
 
@@ -41,7 +41,7 @@ The extension has no background service worker, does not load remote code and do
 
 https://github.com/conz20/Hide-Gemini-in-Google-Workspace/blob/main/PRIVACY.md
 
-**Pre-submission check:** The repository is public, but the owner must still verify this exact URL in a signed-out browser and confirm that it loads without authentication. Use this same URL in the developer dashboard and in-product privacy notices.
+**Pre-submission check:** The repository is public and this file is present on `main`. The owner must still confirm the exact URL in a signed-out browser and enter this same URL in the developer dashboard and in-product privacy notices.
 
 ## Chrome Web Store Privacy practices dashboard
 

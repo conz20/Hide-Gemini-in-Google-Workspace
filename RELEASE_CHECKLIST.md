@@ -70,7 +70,7 @@ The final PR-head validation is [run #566](https://github.com/conz20/Hide-Gemini
 
 The Chrome, Edge, Brave, Opera One and Opera GX jobs ran the full synthetic Google-page and live settings-sync checks. Vivaldi passed the popup/options-page UI smoke test, including the 48 service and 88 feature controls; no Vivaldi page-fixture test is claimed. The matrix uses GitHub-hosted Ubuntu and local synthetic pages; live Google-account checks and macOS/Windows testing remain manual release gates.
 
-The merged `main` commit is `03c6052c044d0525977cd5e613769cfe992abe11`. [Run #567](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48923937390) passed source validation, the complete tests and package creation on `main`; the browser matrix was skipped for that push event because it had already passed on the exact PR head in run #566.
+The PR merge commit is `03c6052c044d0525977cd5e613769cfe992abe11`. [Run #567](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48923937390) passed source validation, the complete tests and package creation on the merge commit. The subsequent documentation-only main-branch validation in [run #569](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48924235240) also passed; its browser matrix was skipped because the full six-browser matrix had already passed against the exact product changes in run #566.
 
 The package's SHA-256 is `50dfc5f166901725b46640b650a111a529d375d045e86b801321a3de6364f3fe`. The package artifact is ID `16594875558` and the Chrome Web Store listing-assets artifact is ID `16593344171`; both are retained for 90 days.
 
@@ -87,8 +87,8 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 - [x] The workflow contains a step to render the promotional image as PNG.
 - [x] The Chrome job captures two genuine 1280×800 settings-page screenshots from the actual extension UI. The updated capture includes the service icons and expandable feature headings.
 - [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #566, artifact ID `16593344171`).
-- [ ] Inspect the screenshots and rendered promotional PNG; upload the accepted assets to the Chrome Web Store dashboard.
-- [ ] Check the final listing text against the submitted package and avoid implying that any untested browser is verified.
+- [x] Visually inspect both 1280×800 settings screenshots and the 440×280 promotional PNG from run #566; their layout and content match the packaged settings interface. Uploading them to the Chrome Web Store dashboard remains an owner step.
+- [x] Check the prepared listing draft against the verified 1.4.0 package; it accurately describes the 48 services, 88 feature switches, local processing and browser-test limits. Reconfirm the final dashboard preview against the uploaded ZIP before submission.
 
 ## Privacy and customer support links
 
@@ -96,19 +96,19 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 - [x] The in-product notices in the popup and full settings page describe the same local page-address and website-content processing, including candidate text in collapsed or currently hidden labelled elements.
 - [x] The privacy policy describes the data used, the single purpose, local processing, browser-managed settings storage and non-sharing.
 - [x] The privacy policy explicitly states adherence to the Chrome Web Store User Data Policy, including its Limited Use requirements.
-- [ ] Recheck the final package against Google's 1 July 2026 policy update: every data practice must be prominently disclosed, and each data use must be strictly necessary for the disclosed single purpose.
-- [ ] Confirm the extension uses page host/path and candidate interface text only to hide the named AI controls/panels; do not add collection or use for unrelated purposes.
+- [x] Review the final package, in-product notices, privacy policy and listing draft against Google's 1 July 2026 policy update: the accessed page address and candidate interface text are disclosed and limited to the single purpose of hiding selected controls and panels. The developer dashboard declarations still require owner completion.
+- [x] Review the content script and matcher: page hostname/path and candidate interface text are used to identify matching controls/panels for hiding; no unrelated collection or use was found.
 - [ ] Confirm that any future change to data handling is prominently disclosed to users before the new practice begins.
-- [ ] Confirm the extension does not bypass AI-service safety guardrails, usage restrictions or other protective measures; it must only hide the selected visible controls and panels.
+- [x] Review the content script and privacy/listing disclosures: the extension changes the visibility of selected controls and panels only. It does not disable underlying AI, change account settings, or bypass AI safety guardrails or service restrictions.
 **Policy references checked 12 December 2026:** Google's [1 July 2026 policy update](https://developer.chrome.com/blog/cws-policy-updates-2026?hl=en) states that all data practices must be prominently disclosed, data use must be strictly necessary for the disclosed single purpose, and later data-practice changes must be disclosed. Enforcement began 1 August 2026. Recheck the current [Developer Program Policies](https://developer.chrome.com/docs/webstore/program-policies/policies) and [Troubleshooting guidance](https://developer.chrome.com/docs/webstore/troubleshooting) at submission.
-- [ ] Publish the privacy policy at a public, customer-accessible HTTPS URL.
-- [x] Prepare `SUPPORT.md` with customer help, safe bug-reporting instructions and a direct GitHub Issues link; its public accessibility still requires verification.
+- [x] Host `PRIVACY.md` at the public HTTPS GitHub URL: https://github.com/conz20/Hide-Gemini-in-Google-Workspace/blob/main/PRIVACY.md. Signed-out browser verification remains an owner check.
+- [x] Host `SUPPORT.md` and the GitHub Issues page in the confirmed-public repository; the support guide includes customer help and safe bug-reporting instructions.
 - [x] Add a structured GitHub Bug report form that asks for useful reproduction details and requires confirmation that private information has been removed.
-- [x] The popup and options page link to the public `main/PRIVACY.md` URL. The account owner must enter that same public URL in the Chrome Web Store developer dashboard.
-- [ ] Verify that the `SUPPORT.md` URL in the listing is publicly accessible in a signed-out browser, or replace it with another public support URL.
-- [ ] Open both public URLs in a signed-out browser to verify that customers and reviewers can access them.
+- [x] The popup and options page link to the public `main/PRIVACY.md` URL.
+- [ ] The account owner must enter that exact URL in the Chrome Web Store developer dashboard.
+- [ ] Open the privacy and support URLs in a signed-out browser to confirm that customers and reviewers can access them.
 
-**Important:** GitHub file and Issues URLs in this repository are public only when the repository is public. The owner has approved either repository visibility. Use this repository's `PRIVACY.md`, `SUPPORT.md` and Issues page if it is made public; otherwise provide separate public HTTPS pages. Do not submit until the exact URLs open in a signed-out browser.
+**Important:** GitHub confirms the repository is public, so the `PRIVACY.md`, `SUPPORT.md` and Issues pages are intended to be publicly accessible. This environment could not perform an unauthenticated browser check. The owner should verify the exact links before submission.
 
 ## Chrome Web Store account and submission
 
