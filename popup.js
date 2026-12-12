@@ -102,7 +102,7 @@ const GROUPS = [
     ["geminiApp", "Hide the Gemini app", "Replace gemini.google.com with a simple hidden-page notice."],
     ["notebooklmApp", "Hide Gemini Notebook", "Replace notebooklm.google.com with a simple hidden-page notice for Gemini Notebook (formerly NotebookLM)."],
     ["aiStudioApp", "Hide Google AI Studio", "Replace aistudio.google.com with a simple hidden-page notice."],
-    ["firebaseStudioApp", "Hide Firebase Studio (legacy)", "Hide the browser-based AI development environment, which is scheduled to shut down in March 2027."],
+    ["firebaseStudioApp", "Hide Firebase Studio (legacy)", "Hide the legacy AI development environment. New workspace creation and signup are disabled; existing owner workspaces remain available until March 22, 2027."],
     ["labsApp", "Hide Google Labs experiments", "Hide the Google Labs experiments page."]
   ]],
   ["Google Vids", [
@@ -114,7 +114,7 @@ const GROUPS = [
     ["pomelliApp", "Hide Pomelli", "Hide Google's AI marketing and promotional content creator."],
     ["stitchApp", "Hide Stitch", "Hide Google's AI interface and prototype design tool."],
     ["opalApp", "Hide Opal", "Hide Google's AI mini-app and agent workflow builder."],
-    ["julesApp", "Hide Jules (legacy app)", "Hide Google's AI coding agent site. Google has announced it will wind down on December 31, 2026."]
+    ["julesApp", "Hide Jules (legacy, read-only)", "Hide Google's legacy AI coding agent site. Jules has been read-only since November 11, 2026 and is scheduled to wind down on December 31, 2026."]
   ]],
   ["Google Voice and Workspace Studio", [
     ["voiceNotes", "Google Voice AI call notes", "Hide Take notes for me, AI call notes and AI transcription."],
@@ -175,8 +175,8 @@ const SERVICE_LIST = [
   ["pomelliApp", "Pomelli", "Hide or show Pomelli."],
   ["stitchApp", "Stitch", "Hide or show Stitch."],
   ["opalApp", "Opal", "Hide or show Opal."],
-  ["julesApp", "Jules (legacy)", "Hide or show Jules while the legacy service winds down."],
-  ["firebaseStudioApp", "Firebase Studio (legacy)", "Hide or show Firebase Studio until its scheduled March 2027 shutdown."],
+  ["julesApp", "Jules (legacy, read-only)", "Hide or show Google's read-only legacy coding agent before its December 31, 2026 wind-down."],
+  ["firebaseStudioApp", "Firebase Studio (legacy)", "Hide or show existing owner workspaces before the March 22, 2027 shutdown. New workspaces and signups are disabled."],
   ["voice", "Google Voice", "Control AI call features in Google Voice."],
   ["workspaceStudio", "Workspace Studio", "Control Gemini-powered workflow automation."],
   ["flowApp", "Google Flow", "Hide or show Google Flow."],
