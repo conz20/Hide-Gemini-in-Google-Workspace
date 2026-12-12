@@ -119,15 +119,24 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     const firstPopupContent = popup.locator("#" + await firstPopupGroup.getAttribute("aria-controls"));
     assert.equal(await firstPopupContent.getAttribute("role"), "group");
     assert.equal(await firstPopupContent.getAttribute("aria-labelledby"), firstPopupGroupId);
-    assert.equal(await firstPopupGroup.getAttribute("aria-expanded"), "false", "Feature groups start collapsed in the compact popup.");
+    assert.equal(await firstPopupGroup.getAttribute("aria-expanded"), "true", "Every feature group should be expanded when the compact popup opens.");
+    const initialPopupGroups = await groupToggles.evaluateAll((headings) => headings.every((heading) => {
+      const content = document.getElementById(heading.getAttribute("aria-controls"));
+      return heading.getAttribute("aria-expanded") === "true" && content && !content.hidden;
+    }));
+    assert.equal(initialPopupGroups, true, "All individual AI feature toggles must be visible under their group headings.");
+    const initiallyVisibleFeatureSwitches = await popup.locator("#features input[type=checkbox]").evaluateAll((inputs) =>
+      inputs.length === 88 && inputs.every((input) => !input.closest(".feature-group-content").hidden)
+    );
+    assert.equal(initiallyVisibleFeatureSwitches, true, "All 88 feature switches must be inside visible expanded groups.");
     await firstPopupGroup.press("Enter");
-    assert.equal(await firstPopupGroup.getAttribute("aria-expanded"), "true");
-    await firstPopupGroup.press("Space");
     assert.equal(await firstPopupGroup.getAttribute("aria-expanded"), "false");
-    await groupToggles.first().click();
-    assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "true");
+    await firstPopupGroup.press("Space");
+    assert.equal(await firstPopupGroup.getAttribute("aria-expanded"), "true");
     await groupToggles.first().click();
     assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "false");
+    await groupToggles.first().click();
+    assert.equal(await groupToggles.first().getAttribute("aria-expanded"), "true");
     assert.equal(await popup.locator("#features input[type=checkbox]").count(), 88);
 
     await context.route("https://mail.google.com/**", (route) => route.fulfill({
@@ -352,13 +361,14 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(await optionsPage.locator("#services img.service-icon").count(), 48);
     const firstOptionsGroup = optionsGroupToggles.first();
     const firstOptionsContentId = await firstOptionsGroup.getAttribute("aria-controls");
-    assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "false");
-    await firstOptionsGroup.click();
-    assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "true");
+    assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "true", "The full settings page should also start with its feature groups expanded.");
     assert.equal(await optionsPage.locator("#" + firstOptionsContentId).isVisible(), true);
     await firstOptionsGroup.click();
     assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "false");
     assert.equal(await optionsPage.locator("#" + firstOptionsContentId).isVisible(), false);
+    await firstOptionsGroup.click();
+    assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "true");
+    assert.equal(await optionsPage.locator("#" + firstOptionsContentId).isVisible(), true);
 
     if (process.env.CAPTURE_STORE_SCREENSHOTS === "1") {
       const screenshotDir = process.env.STORE_SCREENSHOT_DIR || path.join(extensionPath, "dist", "store-screenshots");
@@ -379,9 +389,6 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         fullPage: false
       });
       await optionsPage.locator("#features").evaluate((element) => element.scrollIntoView({ block: "start" }));
-      const screenshotGroups = optionsPage.locator(".feature-group-toggle");
-      await screenshotGroups.nth(0).click();
-      await screenshotGroups.nth(1).click();
       await optionsPage.screenshot({
         path: path.join(screenshotDir, "settings-features-1280x800.png"),
         fullPage: false
