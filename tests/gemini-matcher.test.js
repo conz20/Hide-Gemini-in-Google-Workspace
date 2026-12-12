@@ -183,7 +183,7 @@ test("turning off a service also leaves its Gemini-labelled controls visible", (
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Ask Gemini" }), on("mail.google.com"), { services: { gmail: false } }), false);
 });
 
-test("the 12 named feature switches independently control their matching controls", () => {
+test("representative named feature switches independently control their matching controls", () => {
   const cases = [
     ["panel", "Gemini side panel", on("docs.google.com", "/document/d/x/edit"), {}],
     ["askbutton", "Ask Gemini", on("docs.google.com", "/document/d/x/edit"), {}],
