@@ -1,6 +1,6 @@
 # 1.4.0 release readiness checklist
 
-**Release state: NOT READY FOR SUBMISSION**
+**Release state: IMPLEMENTATION COMPLETE — OWNER SUBMISSION PENDING**
 
 The 1.4.0 implementation was merged into `main` through [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on 12 December 2026. All seven checks passed on the final PR head in [workflow run #566](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48923597525). The code is merged but has not been submitted to or published by the Chrome Web Store.
 
