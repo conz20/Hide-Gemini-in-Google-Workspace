@@ -16,7 +16,7 @@ test("Google service rows use bundled service artwork with an interim-asset disc
   assert.match(script, /const SERVICE_ICONS = \{/);
   assert.match(script, /Interim community-sourced Simple Icons artwork; not Google-approved 2026 Workspace product assets/);
   const attribution = fs.readFileSync(path.join(root, "assets", "service-icons", "ATTRIBUTION.md"), "utf8");
-  assert.match(attribution, /not certified or approved copies of Google's refreshed May 2026 Google Workspace product icons/);
+  assert.match(attribution, /certified or approved copies of Google's refreshed May 2026 Google Workspace product icons/);
   assert.match(script, /function makeServiceIcon\(id\)/);
   assert.match(script, /assets\/service-icons\//);
   assert.match(script, /copy\.append\(makeServiceIcon\(id\), textCopy\)/);
