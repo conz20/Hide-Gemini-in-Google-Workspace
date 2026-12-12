@@ -1,17 +1,17 @@
 # Chrome Web Store listing draft
 
-> **Owner review required before submission:** the proposed listing title is `AI Feature Hider for Google Workspace™`. The extension's own product name is `AI Feature Hider`; “for Google Workspace™” is a compatibility reference, not a claim that Google made, approved or sponsors the extension. This wording follows Google's published Chrome Web Store compatibility-reference guidance, but it is not Google's approval or a guarantee against a trademark objection. The owner must retain and verify written permission for all bundled Google product artwork. Rebuild and validate the package and listing images after this change, then complete the owner-only store checks. See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+> **Owner review required before submission:** the proposed listing title is `AI Feature Hider for Google Workspace™`. The extension's own product name is `AI Feature Hider`; “for Google Workspace™” is a compatibility reference, not a claim that Google made, approved or sponsors the extension. This wording follows Google's published Chrome Web Store compatibility-reference guidance, but it is not Google's approval or a guarantee against a trademark objection. The owner must retain and verify written permission for all bundled Google product artwork. The current candidate package and listing images have been rebuilt and passed all seven automated jobs in run #774; complete the owner-only store checks before submission. See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
-**Status:** the 1.4.0 source implementation and AI Feature Hider identity are merged into `main`. The latest privacy-link and release-documentation updates are in PR #30, whose candidate package passed all seven jobs in run #772. The candidate ZIP and listing images have been downloaded and checked. The Chrome Web Store listing has not been submitted or approved. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the remaining account-owner steps.
+**Status:** the 1.4.0 source implementation and AI Feature Hider identity are merged into `main`. PR #30 contains the final repository-link and release-documentation cleanup. Its candidate passed all seven jobs in run #774; the ZIP and listing images have been downloaded and checked. The Chrome Web Store listing has not been submitted or approved. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the remaining account-owner steps.
 
-## Candidate release files — PR #30 validation, 13 December 2026
+## Candidate release files — PR #30 validation, run #774, 13 December 2026
 
-- Candidate commit: `94cd9f60b4f3ed380b92d9b54e827548aaa717ee`.
-- GitHub Actions run #772: all seven jobs passed; 125 Node test entries (123 passed, 0 failed, 2 skipped).
-- Package artifact: [#16623745567](https://github.com/conz20/AI-Feature-Hider/actions/runs/48989958618/artifacts/16623745567).
+- Candidate commit: `d29cfeb255175b3554ec46df55e05b9a8673509e`.
+- GitHub Actions run #774: all seven jobs passed; 125 Node test entries (123 passed, 0 failed, 2 skipped).
+- Package artifact: [#16623745567](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990224159/artifacts/16623642021).
 - Inner ZIP: `ai-feature-hider-1.4.0.zip`.
-- SHA-256: `e405bdcbb9f2de48045cb5aa29096ef1def2b62fa214136864713e0bffedefbf` (verified against `SHA256SUMS.txt`).
-- Store images: [artifact #16623261422](https://github.com/conz20/AI-Feature-Hider/actions/runs/48989958618/artifacts/16623261422); includes the required 440×280 promo PNG, two 1280×800 settings screenshots and two 360×600 popup previews.
+- SHA-256: `a82d0d1c72998a5a17b350c616f64b5871ad7e6a399e3d6120e0a10bc2b00a2f` (verified against `SHA256SUMS.txt`).
+- Store images: [artifact #16623261422](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990224159/artifacts/16622898179); includes the required 440×280 promo PNG, two 1280×800 settings screenshots and two 360×600 popup previews.
 - This is the PR-validated candidate package with the renamed privacy links. The Chrome Web Store listing remains a draft. No submission or approval is claimed.
 
 ## Listing information
