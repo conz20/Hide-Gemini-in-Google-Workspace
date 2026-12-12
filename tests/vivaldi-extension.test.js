@@ -117,7 +117,7 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     assert.equal(await popup.$$eval("#services input[type=checkbox]", (items) => items.length), 48);
     assert.equal(await popup.$$eval("#features input[type=checkbox]", (items) => items.length), 88);
     const groupToggles = await popup.$(".feature-group-toggle");
-    assert.ok(groupToggles.length >= 20, "Every feature category should have a dropdown group.");
+    assert.equal(groupToggles.length, 26, "Vivaldi should display all 26 feature groups.");
     assert.equal(await popup.$$eval("#services svg.group-icon", (items) => items.length), 48);
     assert.equal(await popup.$eval(".feature-group-toggle svg.group-icon", (items) => items.length), groupToggles.length);
     const firstPopupGroup = groupToggles[0];
@@ -192,9 +192,9 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     assert.equal(await popup.evaluate(() => document.activeElement?.id), "service-gmail");
     await popup.click("#service-gmail");
     await options.waitForFunction(() => document.querySelector("#service-gmail")?.checked === true);
-    assert.ok(await options.$$eval(".feature-group-toggle", (items) => items.length) >= 20);
+    assert.equal(await options.$eval(".feature-group-toggle", (items) => items.length), 26);
     const optionsGroups = await options.$(".feature-group-toggle");
-    assert.ok(optionsGroups.length >= 20);
+    assert.equal(optionsGroups.length, 26);
     const firstOptionsContentId = await optionsGroups[0].evaluate((element) => element.getAttribute("aria-controls"));
     await optionsGroups[0].click();
     assert.equal(await optionsGroups[0].evaluate((element) => element.getAttribute("aria-expanded")), "false");
