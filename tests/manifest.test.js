@@ -388,6 +388,8 @@ test("prominently explains local page-data processing in the popup and full sett
     assert.ok(html.includes('class="privacy-notice"'), filename + " must show the privacy notice");
     assert.ok(html.toLowerCase().includes("page address"), filename + " must disclose page-address processing");
     assert.ok(html.toLowerCase().includes("labelled interface text"), filename + " must disclose interface-text processing");
+    assert.ok(html.toLowerCase().includes("hostname and path, not query strings"), filename + " must explain the exact page-address fields used");
+    assert.ok(html.toLowerCase().includes("only to identify and hide matching ai controls and panels"), filename + " must tie local processing to the single purpose");
     assert.ok(html.toLowerCase().includes("currently hidden labelled elements"), filename + " must disclose that some candidate text may be hidden");
     assert.ok(html.includes('href="' + policyUrl + '"'), filename + " must link to the privacy policy");
   }
