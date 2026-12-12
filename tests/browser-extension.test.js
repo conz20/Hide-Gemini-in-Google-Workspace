@@ -359,7 +359,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(await optionsPage.locator(".privacy-notice").count(), 1);
     const optionsGroupToggles = optionsPage.locator(".product-options-toggle");
     assert.equal(await optionsGroupToggles.count(), 49);
-    assert.equal(await optionsPage.locator("#services .product-service img.service-icon").count(), 48);
+    assert.equal(await optionsPage.locator("#services .product-service img.service-icon").count(), 49);
     const firstOptionsGroup = optionsGroupToggles.first();
     const firstOptionsContentId = await firstOptionsGroup.getAttribute("aria-controls");
     assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "true", "The full settings page should also start with its feature groups expanded.");
