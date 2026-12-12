@@ -126,18 +126,20 @@
 
   function addLabelledCandidates(node, roots) {
     let current = node && node.nodeType === Node.ELEMENT_NODE ? node : node && node.parentElement;
+    const referencedIds = new Set();
     while (current) {
-      if (current.id) {
-        document.querySelectorAll("[aria-labelledby], [aria-describedby]").forEach((candidate) => {
-          const references = (
-            (candidate.getAttribute("aria-labelledby") || "") + " " +
-            (candidate.getAttribute("aria-describedby") || "")
-          ).split(/\s+/);
-          if (references.includes(current.id)) roots.add(candidate);
-        });
-      }
+      if (current.id) referencedIds.add(current.id);
       current = current.parentElement;
     }
+
+    if (referencedIds.size === 0) return;
+    const selectors = [];
+    for (const id of referencedIds) {
+      const escapedId = globalThis.CSS.escape(id);
+      selectors.push(`[aria-labelledby~=${escapedId}]`);
+      selectors.push(`[aria-describedby~=${escapedId}]`);
+    }
+    document.querySelectorAll(selectors.join(", ")).forEach((candidate) => roots.add(candidate));
   }
 
   function loadSettings() {
