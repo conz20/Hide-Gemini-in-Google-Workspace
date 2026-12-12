@@ -24,7 +24,7 @@
 - Added keyboard-accessible dropdown headings for every individual AI feature group in the popup and full settings page. An earlier development build used community-sourced SVG service icons; PR #20 removed those assets. Later artwork work replaced the placeholders with the locally bundled product/site imagery documented in `GOOGLE_BRAND_ASSET_REVIEW.md`.
 - Added automated browser checks for bundled service-image loading, dropdown expand/collapse behaviour and unchanged service/feature switch counts, including the separate Vivaldi test.
 
-- Added a dedicated full-size options page that shares the same 48 service and 88 feature switches as the toolbar popup.
+- Added a dedicated full-size options page that shares the same 48 service and 89 feature switches as the toolbar popup.
 - Kept already-open popup and full settings views synchronised through browser storage change events; update checkbox states in place so changing settings does not discard keyboard focus.
 - Reduced dynamic accessibility-label lookups to a single targeted, deduplicated selector for changed element IDs instead of rescanning every labelled element; added source-contract and browser regression coverage.
 - Added source-contract and six-browser interaction checks for two-way settings synchronisation and focus retention.
