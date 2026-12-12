@@ -18,6 +18,9 @@ test("Google service rows use bundled genuine Google product logos", () => {
   assert.match(script, /assets\/service-icons\//);
   assert.match(script, /copy\.append\(makeServiceIcon\(id\), textCopy\)/);
   assert.doesNotMatch(script, /function makeGroupIcon\(label\)/, "Generated letter and symbol tiles are not product logos.");
+  assert.match(script, /notebooklmApp:\s*"notebooklm"/, "NotebookLM should use its own product mark.");
+  assert.match(script, /julesApp:\s*"googlejules"/, "Jules should use its own product mark.");
+  assert.match(script, /firebaseStudioApp:\s*"firebase"/, "Firebase Studio should use the Firebase product mark.");
   assert.match(popupStyles, /\.service-icon/);
   assert.doesNotMatch(script, /(?:image|icon)\.src\s*=\s*["']https?:/i, "Icons must be bundled locally, not loaded from a remote server.");
 });
@@ -111,4 +114,13 @@ test("feature groups start collapsed so the compact popup opens as a readable li
 
 test("full settings page is a normal flowing document, not a fixed-height popup", () => {
   assert.match(optionsStyles, /main\{[^}]*height:auto;[^}]*display:block;/);
+});
+
+
+test("toolbar popup keeps service rows compact while retaining the full descriptions on the settings page", () => {
+  assert.match(popup, /<body class="popup-view">/);
+  assert.match(popupStyles, /body\.popup-view \.feature-copy small\{display:none\}/);
+  assert.match(popupStyles, /\.service\{[^}]*min-height:42px/s);
+  assert.match(options, /<body class="options-view">/);
+  assert.doesNotMatch(optionsStyles, /body\.options-view \.feature-copy small\{display:none\}/);
 });

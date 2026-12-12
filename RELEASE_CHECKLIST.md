@@ -6,7 +6,7 @@ The 1.4.0 implementation was merged into `main` through [pull request #5](https:
 
 ## Documentation and project policies
 
-- [x] README has a right-aligned **More** dropdown at the end of the page, with links in this order: Contributing, Security, Licensing, Code of Conduct.
+- [x] README intentionally has no right-aligned **More** navigation dropdown. Core contributor, security, licensing and conduct guidance remains in its own root-level documents.
 - [x] The Code of Conduct is present on `main` and the 1.4.0 development branch.
 - [x] The licensing status is documented on both branches. No software licence has been selected, so the project is not described as open source and no licence terms have been invented.
 - [x] The contributor guide links to the Code of Conduct and licensing status.
@@ -18,7 +18,7 @@ The 1.4.0 implementation was merged into `main` through [pull request #5](https:
 - [x] Both the toolbar popup and full settings page use the same renderer and saved preferences.
 - [x] Both open settings views listen for browser storage changes and update existing switches in place; the save callback does not rebuild the interface and discard focus.
 - [x] Chrome, Edge, Brave, Opera One and Opera GX confirmed live two-way popup/options synchronization and keyboard-focus retention. Vivaldi passed a popup/options-page smoke test with the expected controls; its synthetic page-fixture checks are not claimed.
-- [x] Each of the 48 Google service rows displays a bundled, genuine Google product mark on the left, the service name beside it, and its switch on the right.
+- [x] All 48 Google service rows display bundled local SVG artwork beside their names and switches. A distinct verified product mark is used where available; the general Google mark is used where a service or experiment has no separate verified mark.
 - [x] Each individual AI feature group has an icon-led heading and a dropdown chevron.
 - [x] Group headings are real keyboard-accessible buttons with `aria-expanded` and `aria-controls`.
 - [x] Expanding and collapsing a group only hides or shows that group's own feature switches. It does not change saved feature preferences.
@@ -83,7 +83,8 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 - [x] The packaged extension contains the required 128×128 PNG icon.
 - [x] Editable source exists for the 440×280 small promotional image.
 - [x] The workflow contains a step to render the promotional image as PNG.
-- [x] The Chrome job captures two genuine 1280×800 screenshots of the actual extension UI. The first shows the vertical service list with bundled Google product marks; the second shows expanded feature groups and their switches.
+- [x] The Chrome job captures two genuine 1280×800 screenshots of the full settings UI. The first shows the vertical service list; the second shows expanded feature groups and their switches.
+- [x] The Chrome job captures an actual 360×600 toolbar-popup preview for review. It was generated and visually inspected in PR #10 run #598. This additional preview is not a Chrome Web Store listing screenshot.
 - [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #588, artifact ID `16603545456`).
 - [x] Visually inspect both 1280×800 settings screenshots and the 440×280 promotional PNG from run #588; they show the redesigned vertical lists and real Google product marks and match the packaged settings interface. Uploading them to the Chrome Web Store dashboard remains an owner step.
 - [x] Check the prepared listing draft against the verified 1.4.0 package; it accurately describes the 48 services, 88 feature switches, local processing and browser-test limits. Reconfirm the final dashboard preview against the uploaded ZIP before submission.
