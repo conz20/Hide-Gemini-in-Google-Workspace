@@ -242,35 +242,46 @@ const storageSelection = globalThis.HideGeminiStorage
   : null;
 let settings = defaults();
 
+function groupHideState(ids, serviceEnabled = true) {
+  if (!ids.length) return serviceEnabled;
+  if (!serviceEnabled) return false;
+  const hiddenCount = ids.filter((id) => settings.features[id] !== false).length;
+  if (hiddenCount === ids.length) return true;
+  if (hiddenCount === 0) return false;
+  return null;
+}
+function productHideState(id) {
+  return groupHideState(SERVICE_FEATURE_IDS[id] || [], settings.services[id] !== false);
+}
+function globalHideStates() {
+  return [
+    groupHideState(SERVICE_FEATURE_IDS.shared || []),
+    ...serviceIds.map((id) => productHideState(id))
+  ];
+}
 function allHidden() {
-  return featureIds.every((id) => settings.features[id] !== false) && serviceIds.every((id) => settings.services[id] !== false);
+  return globalHideStates().every((state) => state === true);
+}
+function globalPartiallyHidden() {
+  const states = globalHideStates();
+  return !states.every((state) => state === true) &&
+    states.some((state) => state === null || state === true);
 }
 function syncControlsFromSettings() {
   master.checked = allHidden();
-  master.indeterminate = !allHidden() && (featureIds.some((id) => settings.features[id] !== false) || serviceIds.some((id) => settings.services[id] !== false));
+  master.indeterminate = globalPartiallyHidden();
   const sharedInput = document.getElementById("shared-hide-all");
   if (sharedInput) {
-    const sharedIds = SERVICE_FEATURE_IDS.shared;
-    const allSharedHidden = sharedIds.every((id) => settings.features[id] !== false);
-    const someSharedHidden = sharedIds.some((id) => settings.features[id] !== false);
-    sharedInput.checked = allSharedHidden;
-    sharedInput.indeterminate = someSharedHidden && !allSharedHidden;
+    const sharedState = groupHideState(SERVICE_FEATURE_IDS.shared || []);
+    sharedInput.checked = sharedState === true;
+    sharedInput.indeterminate = sharedState === null;
   }
   for (const id of serviceIds) {
     const input = document.getElementById("service-" + id);
     if (!input) continue;
-    const productFeatureIds = SERVICE_FEATURE_IDS[id] || [];
-    if (productFeatureIds.length) {
-      const allProductFeaturesHidden = productFeatureIds.every((featureId) => settings.features[featureId] !== false);
-      const someProductFeaturesHidden = productFeatureIds.some((featureId) => settings.features[featureId] !== false);
-      const someProductFeaturesShown = productFeatureIds.some((featureId) => settings.features[featureId] === false);
-      const serviceEnabled = settings.services[id] !== false;
-      input.checked = serviceEnabled && allProductFeaturesHidden;
-      input.indeterminate = serviceEnabled && someProductFeaturesHidden && someProductFeaturesShown;
-    } else {
-      input.checked = settings.services[id] !== false;
-      input.indeterminate = false;
-    }
+    const productState = productHideState(id);
+    input.checked = productState === true;
+    input.indeterminate = productState === null;
   }
   for (const id of featureIds) {
     const input = document.getElementById("feature-" + id);
@@ -416,15 +427,12 @@ function renderProductGroup(id, label, description, featureIdsForProduct, isShar
   masterLabel.textContent = "Hide all";
   const toggleId = isShared ? "shared-hide-all" : "service-" + id;
   masterLabel.htmlFor = toggleId;
-  const allProductFeaturesHidden = featureIdsForProduct.every((featureId) => settings.features[featureId] !== false);
-  const someProductFeaturesHidden = featureIdsForProduct.some((featureId) => settings.features[featureId] !== false);
-  const someProductFeaturesShown = featureIdsForProduct.some((featureId) => settings.features[featureId] === false);
-  const serviceEnabled = isShared || settings.services[id] !== false;
+  const productState = isShared
+    ? groupHideState(featureIdsForProduct)
+    : productHideState(id);
   const masterToggle = makeSwitch(
     toggleId,
-    featureIdsForProduct.length
-      ? serviceEnabled && allProductFeaturesHidden
-      : serviceEnabled,
+    productState === true,
     "Hide all AI features in " + label,
     (checked) => {
       if (featureIdsForProduct.length) {
@@ -436,7 +444,7 @@ function renderProductGroup(id, label, description, featureIdsForProduct, isShar
       save();
     }
   );
-  if (!isShared && featureIdsForProduct.length) masterToggle.input.indeterminate = serviceEnabled && someProductFeaturesHidden && someProductFeaturesShown;
+  masterToggle.input.indeterminate = productState === null;
   masterControl.append(masterLabel, masterToggle.wrap);
   serviceRow.append(copy, masterControl);
   group.append(serviceRow);
@@ -487,7 +495,7 @@ function renderProductGroup(id, label, description, featureIdsForProduct, isShar
 
 function render() {
   master.checked = allHidden();
-  master.indeterminate = !allHidden() && (featureIds.some((id) => settings.features[id] !== false) || serviceIds.some((id) => settings.services[id] !== false));
+  master.indeterminate = globalPartiallyHidden();
   serviceList.replaceChildren();
 
   renderProductGroup(
