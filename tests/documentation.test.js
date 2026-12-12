@@ -8,18 +8,17 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
 
-test("README ends with a right-aligned More dropdown", () => {
+test("README does not restore the removed More navigation dropdown", () => {
   const readme = read("README.md");
-  assert.match(readme, /<div align="right">\s*<details>\s*<summary>More<\/summary>/);
-  assert.ok(readme.trimEnd().endsWith("</div>"), "The More dropdown must be the final README element.");
+  assert.doesNotMatch(readme, /<div align="right">\\s*<details>\\s*<summary>More<\\/summary>/);
+  assert.doesNotMatch(readme, /<summary>More<\\/summary>/);
 });
 
-test("README lists the core repository documents in the requested order", () => {
+test("README does not repeat core document links in a More dropdown list", () => {
   const readme = read("README.md");
-  const labels = ["Contributing", "Security", "Licensing", "Code of Conduct"];
-  const positions = labels.map((label) => readme.lastIndexOf("- [" + label + "]"));
-  assert.ok(positions.every((position) => position >= 0), "Every core document must be linked from the More dropdown.");
-  assert.deepEqual([...positions].sort((a, b) => a - b), positions, "The document links must appear in the agreed order.");
+  for (const label of ["Contributing", "Security", "Licensing", "Code of Conduct"]) {
+    assert.doesNotMatch(readme, new RegExp("^- \\[" + label + "\\]\\(", "m"));
+  }
 });
 
 test("linked contributor, security, licensing and conduct documents exist", () => {
