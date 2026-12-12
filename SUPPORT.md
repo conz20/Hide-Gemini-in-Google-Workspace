@@ -1,10 +1,10 @@
 # Support
 
-Hide Gemini in Google Workspace is a standalone browser extension. This page explains how to get help and report a problem.
+AI Feature Hider is a standalone browser extension. This page explains how to get help and report a problem.
 
 ## Get help
 
-Open a support request in the [GitHub Issues page](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/issues), then choose the **Bug report** form. It asks for the extension and browser versions, steps to reproduce and confirmation that private information has been removed.
+Open a support request in the [GitHub Issues page](https://github.com/conz20/AI-Feature-Hider/issues), then choose the **Bug report** form. It asks for the extension and browser versions, steps to reproduce and confirmation that private information has been removed.
 
 Please include:
 
