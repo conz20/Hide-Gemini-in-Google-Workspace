@@ -9,7 +9,7 @@ Verified on **13 December 2026 (Australia/Sydney)**. The current implementation 
 - [x] PR #26 merged: refreshed Gemini, Google AI Studio and Gemini Notebook artwork with explicit colours.
 - [x] PR #27 merged: local images for all 48 service rows and the shared Workspace row, plus corrected Flow artwork and Chrome Web Store promo.
 - [x] GitHub Actions [run #752](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332) completed successfully. All seven jobs passed: source/tests/package build, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
-- [x] Main package artifact [#16621040780](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332/artifacts/16621040780) downloaded and checked. Inner ZIP: `hide-gemini-in-google-workspace-1.4.0.zip`. SHA-256: `aa088857dbcbe6da6226fae19e75a8d799ed77281fa25f3ffe8f3e5e2f3d1ae2`.
+- [x] Main package artifact [#16621040780](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332/artifacts/16621040780) downloaded and checked. Inner ZIP: `workspace-service-controls-1.4.0.zip`. SHA-256: `aa088857dbcbe6da6226fae19e75a8d799ed77281fa25f3ffe8f3e5e2f3d1ae2`.
 - [x] Package integrity verified. All 49 image mappings resolve to 39 unique local image files (29 SVGs and 10 PNGs). No remote image requests are made by the extension at runtime.
 - [x] Manifest checked: only the `storage` API permission is declared; no broad host permission is declared.
 - [x] Store image artifact [#16620699032](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332/artifacts/16620699032) generated and checked. It contains the 440×280 promotional PNG and four screenshots, including 1280×800 settings screenshots.
