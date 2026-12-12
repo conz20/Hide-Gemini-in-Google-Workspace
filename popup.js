@@ -13,6 +13,9 @@ const GROUPS = [
     ["searchPersonal", "Personal Intelligence", "Hide Search features that connect personal apps to AI Mode."],
     ["searchTryOn", "AI virtual try-on", "Hide AI-generated clothing try-on on Google Search."]
   ]],
+  ["Google Shopping", [
+    ["shoppingTryOn", "AI virtual try-on", "Hide AI-generated clothing try-on in Google Shopping."]
+  ]],
   ["Gmail", [
     ["compose", "Help me write and AI replies", "Hide writing, proofreading, suggested replies and AI editing."],
     ["gmailInbox", "AI Inbox and summaries", "Hide AI Inbox, Suggested to-dos, Topics to catch up on, Bundled for you, priority tasks and email summaries."],
