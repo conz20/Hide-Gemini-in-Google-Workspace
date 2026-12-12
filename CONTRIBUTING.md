@@ -63,7 +63,12 @@ node --check tests/storage.test.js
 node --check tests/gemini-matcher.test.js
 node --check tests/manifest.test.js
 node --check tests/browser-extension.test.js
+node --check tests/content-performance.test.js
+node --check tests/settings-ui.test.js
+node --check tests/vivaldi-extension.test.js
+node --check scripts/write-checksum.js
 bash -n scripts/package.sh
+bash -n scripts/install-ci-browser.sh
 ```
 
 GitHub Actions runs the automated checks, package verification and a six-browser compatibility matrix on GitHub-hosted Ubuntu runners. The matrix uses Google's official Chrome for Testing stable-engine build plus current vendor packages for Edge, Brave, Vivaldi, Opera One and Opera GX. It unpacks the exact release ZIP and runs the extension smoke test separately in each browser. The workflow uses Node.js 26. These automated checks do not prove compatibility with every live Google interface or installation from the published Chrome Web Store listing.
