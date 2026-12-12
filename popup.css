@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{--accent:#176b5b;--accent-deep:#14564b}
+:root{--accent:#176b5b;--accent-deep:#14564b;}
 body{margin:0;width:360px;min-width:320px;height:600px;max-height:600px;overflow:hidden;color:#202124;background:#fff;font:13px/1.4 Arial,sans-serif}
 main{height:600px;display:flex;flex-direction:column;padding:12px 14px 10px;min-height:0}
 header{flex:none}
