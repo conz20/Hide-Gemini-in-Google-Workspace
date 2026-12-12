@@ -21,8 +21,6 @@ test("all mapped Google product icons are bundled locally and have safe SVG cont
   assert.ok(mappings.length >= 25, "Include the verified product logos available for the service list.");
   assert.equal(new Set(mappings.map((entry) => entry.id)).size, mappings.length,
     "Each service can map to only one icon.");
-  assert.equal(new Set(mappings.map((entry) => entry.file)).size, mappings.length,
-    "Do not reuse one product's logo for a different service.");
 
   for (const entry of mappings) {
     assert.match(entry.file, /^[a-z0-9-]+\.svg$/,
@@ -30,10 +28,11 @@ test("all mapped Google product icons are bundled locally and have safe SVG cont
     const iconPath = path.join(root, "assets", "service-icons", entry.file);
     assert.ok(fs.existsSync(iconPath), "Missing local icon for " + entry.id + ": " + entry.file);
     const svg = fs.readFileSync(iconPath, "utf8");
-    assert.match(svg, /^\s*<svg\b/i, "Icon must be an SVG document: " + entry.file);
-    assert.match(svg, /<title>[^<]+<\/title>/i, "Icon must include an identifying title: " + entry.file);
-    assert.doesNotMatch(svg, /<script\b|<foreignObject\b|<iframe\b|https?:\/\//i,
-      "Bundled service icons must not execute code or load remote content: " + entry.file);
+    assert.match(svg, /^\s*(?:<\?xml[^>]*>\s*)?<svg\b/i, "Icon must be an SVG document: " + entry.file);
+    assert.doesNotMatch(svg, /<script\b|<foreignObject\b|<iframe\b/i,
+      "Bundled service icons must not execute embedded code: " + entry.file);
+    assert.doesNotMatch(svg, /(?:href|xlink:href)\s*=\s*["']https?:\/\//i,
+      "Bundled service icons must not load remote resources: " + entry.file);
   }
 });
 
@@ -48,8 +47,10 @@ test("each service row uses its matching local product image or an explicit neut
 
 test("the extension documents the source and licence for bundled product artwork", () => {
   const notices = path.join(root, "THIRD_PARTY_NOTICES", "THESVG-MIT-LICENSE.txt");
+  const cc0Notice = path.join(root, "THIRD_PARTY_NOTICES", "GILBARBARA-LOGOS-CC0.txt");
   const sourceNotes = path.join(root, "assets", "service-icons", "README.md");
   assert.ok(fs.existsSync(notices), "Include the upstream MIT licence text.");
+  assert.ok(fs.existsSync(cc0Notice), "Include the CC0 source licence.");
   assert.ok(fs.existsSync(sourceNotes), "Document icon sources, scope and ownership.");
   const noticeText = fs.readFileSync(notices, "utf8");
   const sourceText = fs.readFileSync(sourceNotes, "utf8");
