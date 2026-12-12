@@ -95,7 +95,7 @@ test("the popup and full settings page share the same product renderer and setti
   assert.match(script, /chrome\.storage\.onChanged\.addListener/);
   assert.match(script, /function syncControlsFromSettings\(\)/);
   assert.match(script, /areaName !== storageSelection\.name/);
-  assert.ok(optionsStyles.includes(".product-options-content[hidden]{display:none}"));
+  assert.ok(popupStyles.includes(".product-options-content[hidden]{display:none}"));
   assert.match(optionsStyles, /main\{[^}]*height:auto;[^}]*display:block;/);
 });
 
