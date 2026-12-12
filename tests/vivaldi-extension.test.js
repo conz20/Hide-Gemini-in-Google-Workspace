@@ -122,7 +122,7 @@ test("loads the packaged extension in Vivaldi and verifies popup and options con
       document.querySelectorAll(".product-options-toggle").length === 49,
       { timeout: 15000 });
     assert.equal(await options.$$eval('#services input[id^="service-"]', (items) => items.length), 48);
-    assert.equal(await options.$eval('#services input[id^="feature-"]', (items) => items.length), 89);
+    assert.equal(await options.$$eval('#services input[id^="feature-"]', (items) => items.length), 89);
     await options.waitForFunction(() => {
       const images = [...document.querySelectorAll("#services img.service-icon")];
       return images.length === 49 && images.every((image) => image.complete && image.naturalWidth > 0);
