@@ -316,7 +316,10 @@ test("popup is one scrollable page with service-level and feature-level switches
   const styles = readFileSync(join(__dirname, "..", "popup.css"), "utf8");
   assert.match(popup, /id="master"/);
   assert.match(popup, /id="services"/);
-  assert.match(popup, /id="features"/);
+  assert.doesNotMatch(popup, /id="features"/);
+  assert.ok(script.includes("const SERVICE_FEATURE_IDS"));
+  assert.ok(script.includes("function renderProductGroup"));
+  assert.ok(script.includes('masterLabel.textContent = "Hide all"'));
   assert.ok(styles.includes("overflow-y:auto"));
   assert.ok(script.includes("HideGeminiStorage.getStorageArea"));
   assert.ok(script.includes("Google Search"));
@@ -331,7 +334,8 @@ test("popup is one scrollable page with service-level and feature-level switches
   const options = readFileSync(join(__dirname, "..", "options.html"), "utf8");
   assert.match(options, /id="master"/);
   assert.match(options, /id="services"/);
-  assert.match(options, /id="features"/);
+  assert.doesNotMatch(options, /id="features"/);
+  assert.ok(options.includes("Google products and individual AI features"));
   assert.ok(options.includes('src="src/storage.js"'));
 });
 test("popup includes the expanded feature settings for Google Workspace and Labs", () => {
