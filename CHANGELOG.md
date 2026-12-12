@@ -30,7 +30,8 @@
 - Documented Firebase Studio's shutdown date of March 22, 2027; existing workspaces only remain available until then.
 - Documented the browser-level AI controls that must be switched off separately in Chrome Settings; a normal extension cannot change Chrome's own toolbar or on-device AI settings.
 - Documented that Ask Photos is currently unavailable on the web, so its native mobile feature cannot be hidden by this desktop extension.
-- Added Jules as a legacy AI app target. Google has announced its wind-down for December 31, 2026.
+- Added Jules as a legacy AI app target. Google made Jules read-only on November 11, 2026 and announced its wind-down for December 31, 2026.
+- Updated the settings labels for Jules and Firebase Studio to show their actual remaining access windows and shutdown dates.
 - Preserved ordinary Calendar invitation titles and RSVP actions while targeting explicitly labelled Calendar AI controls.
 - Expanded accessible-name detection to follow `aria-labelledby` and `aria-describedby` references and to recognise additional Google tooltip attributes and dynamic attribute changes.
 - Added best-effort detection for common heading-led AI answer cards in plain sections, articles and small generic `div` containers even when Google omits a standard ARIA role or labelled region.
