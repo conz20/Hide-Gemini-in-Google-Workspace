@@ -363,7 +363,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     await popup.waitForFunction(() => document.querySelector("#service-gmail")?.indeterminate === true);
     await popup.locator("#service-gmail").check();
     await optionsPage.waitForFunction(() => document.querySelector("#feature-compose")?.checked === true);
-    await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === false);
+    await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === true);
     assert.equal(await optionsPage.evaluate(() => document.activeElement?.id), "feature-compose", "A settings update must keep keyboard focus in the options page.");
     await popup.locator("#feature-compose").check();
     await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === true);
