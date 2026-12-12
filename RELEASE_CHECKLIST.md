@@ -4,6 +4,8 @@
 
 The 1.4.0 implementation was merged into `main` through [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on 12 December 2026. All seven checks passed on the redesigned `main` build in [workflow run #662](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48952642925). The code is merged but has not been submitted to or published by the Chrome Web Store.
 
+The final original-palette correction was merged through [PR #18](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/18). The exact PR source commit passed [validation run #669](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48954256982) before merge: all 7 jobs passed, including all six browser targets; `npm test` reported 110 entries, 108 passed, 0 failed and 2 skipped.
+
 ## Documentation and project policies
 
 - [x] README intentionally has no right-aligned **More** navigation dropdown. Core contributor, security, licensing and conduct guidance remains in its own root-level documents.
@@ -72,7 +74,7 @@ The redesigned main build was validated in [run #662](https://github.com/conz20/
 
 Chrome, Edge, Brave, Opera One and Opera GX ran the synthetic Google-page hiding and live popup/options settings-sync checks. Vivaldi passed the popup/options-page compatibility smoke test with all 48 product/service and 89 feature controls. The matrix uses synthetic pages, not live Google accounts. Live Google-page checks and macOS/Windows testing remain separate manual checks.
 
-The latest rebuilt package is artifact ID `16607512866`, and the redesigned Chrome Web Store listing-assets artifact is ID `16606759717`. Both were produced by post-merge run #662 and are retained for 90 days. The package artifact includes the ZIP and its SHA-256 sidecar. The downloaded inner 1.4.0 ZIP was independently checked against the sidecar; its SHA-256 is `425664b1fde8eda128714847929841974eba3a868d0f0a1926330a8df876a4f5`.
+The latest rebuilt package is artifact ID `16607848988`, and its regenerated Chrome Web Store listing-assets artifact is ID `16608057219`. Both were produced by PR validation run #669 and are retained for 90 days. The package artifact includes the ZIP and its SHA-256 sidecar. The downloaded inner 1.4.0 ZIP was independently checked against the sidecar; its SHA-256 is `8a7eb7daabd2d9ead3c3adccfeafb38adf002843cdc57999e8228304ec66d8a4`. The package includes the original deep-teal and warm-neutral palette.
 
 ### Runner recovery checks (no paid or self-hosted runner)
 
@@ -87,7 +89,7 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 - [x] The workflow contains a step to render the promotional image as PNG.
 - [x] The Chrome job captures two 360×600 popup previews (service list and expanded individual feature groups) and two 1280×800 screenshots of the full settings UI.
 - [x] The Chrome job captures an actual 360×600 toolbar-popup preview for review. It was generated and visually inspected in PR #10 run #598. This additional preview is not a Chrome Web Store listing screenshot.
-- [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #662, artifact ID `16606759717`).
+- [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #669, artifact ID `16608057219`).
 - [x] Visually inspect the generated popup and full-settings screenshots and the 440×280 promotional PNG from the successful PR validation run; they show the real extension interface and current interim service artwork. Uploading accepted listing screenshots to the Chrome Web Store dashboard remains an owner step.
 - [x] Check the prepared listing draft against the verified 1.4.0 package; it accurately describes the 48 products/services, 89 individual feature switches, local processing and browser-test limits. Reconfirm the final dashboard preview against the uploaded ZIP before submission.
 
