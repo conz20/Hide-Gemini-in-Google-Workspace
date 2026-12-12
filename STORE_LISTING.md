@@ -1,6 +1,6 @@
 # Chrome Web Store listing draft
 
-> **Owner review required before submission:** the current draft title is `Hide Gemini in Google Workspace`. Google's Chrome Web Store Branding Guidelines restrict using Google trademarks in an extension name without written permission. The title is not represented as approved. Before submission, obtain written permission for this exact title or have the owner choose a neutral name. Also review all Google trademark wording/attribution and the extension's colours and visual identity against Google's current guidance. See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+> **Owner review required before submission:** the current draft title is `Workspace Service Controls`. Google's Chrome Web Store Branding Guidelines restrict using Google trademarks in an extension name without written permission. The title is not represented as approved. Before submission, obtain written permission for this exact title or have the owner choose a neutral name. Also review all Google trademark wording/attribution and the extension's colours and visual identity against Google's current guidance. See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
 **Status:** the 1.4.0 source implementation is merged into `main`, and the verified package and listing assets are ready for owner submission. The Chrome Web Store listing has not been submitted or approved. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the remaining account-owner steps.
 
@@ -16,7 +16,7 @@
 
 ## Listing information
 
-**Name:** Hide Gemini in Google Workspace
+**Name:** Workspace Service Controls
 
 **Short description:** Hide visible Google AI controls and labelled AI panels across supported Google services, including Google Flow Music.
 
@@ -30,17 +30,17 @@
 
 **Detailed description:**
 
-Hide Gemini in Google Workspace helps you hide visible AI buttons, side panels, prompts and clearly labelled AI sections across supported Google services.
+Workspace Service Controls helps you hide visible AI buttons, side panels, prompts and clearly labelled AI sections across supported services.
 
 Use the compact 360×600-pixel toolbar popup for quick changes or open the full settings page for all controls. Both settings views use a single vertical list with clear separators and compact service rows. The popup has its own scrollbar and hides longer service descriptions, which remain available in the full settings page. All individual-options dropdowns start expanded by default, so you can see the switches directly underneath each product. Each dropdown can still be collapsed to shorten the list. Feature names and explanations are displayed on separate lines in the full settings page; the compact toolbar popup hides the longer explanations. Hide all supported AI features, switch off hiding for a whole Google service, or control individual features separately. **On means hide. Off means show.** Changes apply to supported pages that are already open, including controls added after a page loads.
 
 **Privacy and local processing:** On supported Google pages and Google Flow Music, the extension checks the current page address (hostname and path) and labelled interface text locally in your browser. This includes accessible names and descriptions, titles, tooltips, text inside interactive controls, and DOM text within accessibility-labelled elements or recognised AI-panel candidates. Some candidate text may be inside collapsed or currently hidden interface elements. The extension does not perform a general-purpose scan of ordinary page paragraphs or whole document bodies. This page-data processing is strictly necessary to identify and hide the supported AI controls and panels, and is not used for unrelated purposes. It does not save page content or send page addresses or page text to the developer or an extension server. Your settings are stored by your browser using sync storage when available, or local extension storage otherwise. By choosing to install this extension after reviewing this disclosure, you consent to this limited local processing for the single purpose described above. Do not install it if you do not agree. See the linked privacy policy for the full explanation.
 
-The extension does not disable Google's underlying AI services, change Google account settings, bypass AI safety guardrails or service restrictions, or prevent invisible AI processing that happens on Google's servers. It only changes the visibility of matching controls and panels in your browser. Hide Gemini in Google Workspace is an independent project and is not affiliated with Google.
+The extension does not disable Google's underlying AI services, change Google account settings, bypass AI safety guardrails or service restrictions, or prevent invisible AI processing that happens on Google's servers. It only changes the visibility of matching controls and panels in your browser. Workspace Service Controls is an independent project and is not affiliated with Google.
 
 ## Single purpose
 
-Hide recognisable AI controls and selected AI panels on the supported Google websites, so people can choose which visible AI entry points remain on screen.
+Hide recognisable AI controls and selected AI panels on supported websites, so people can choose which visible AI entry points remain on screen.
 
 ## Permission explanations
 
