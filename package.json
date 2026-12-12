@@ -1,8 +1,8 @@
 {
-  "name": "hide-gemini-in-google-workspace",
+  "name": "workspace-service-controls",
   "version": "1.4.0",
   "private": true,
-  "description": "A privacy-focused browser extension that hides Gemini and selected AI controls across Google services.",
+  "description": "A privacy-focused browser extension for controlling the visibility of AI controls across supported websites.",
   "scripts": {
     "test": "node --test",
     "package": "bash scripts/package.sh"
