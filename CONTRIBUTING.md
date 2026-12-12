@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping improve Hide Gemini in Google Workspace.
+Thank you for helping improve AI Feature Hider.
 
 Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before participating. The project's current [licensing status](LICENSING.md) is also documented; no open-source licence has been selected.
 
@@ -11,7 +11,7 @@ Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before participating. The 
 - The only planned extension-store listing is the Google Chrome Web Store. Firefox, Safari, Arc, standalone Chromium builds and other non-Chromium browsers are outside the 1.4.0 scope and would need separate projects, packages and testing.
 - Do not describe a browser or feature as supported or verified until it has been tested in that browser and the result recorded. A browser's ability to install Chrome Web Store extensions is not proof of compatibility.
 - The toolbar popup is for quick controls. The full-size `options.html` page is the dedicated settings page. Both must use the same saved preferences and stay in sync when a setting changes.
-- Keep the master **Hide all AI** control, the 48 Google service/app switches and the 88 individual feature switches aligned across the interface, matcher and tests. **On means hide; off means show.** Turning a service off reveals its AI controls without erasing individual feature preferences.
+- Keep the master **Hide all AI** control, the 48 Google service/app switches and the 89 individual feature switches aligned across the interface, matcher and tests. **On means hide; off means show.** Turning a service off reveals its AI controls without erasing individual feature preferences.
 - Preserve ordinary Google actions, including normal Search, Write, Reply, Save and Create controls, Calendar meeting titles, invitations and RSVP actions.
 
 ## Before making a change
@@ -32,7 +32,7 @@ The extension processes the current supported page's hostname and path and visib
 
 ## Versioning and releases
 
-The `1.4.0` version in the development branch is not a public release. It remains under review in draft [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5); it has not been submitted to the Chrome Web Store or approved by Google.
+The current `1.4.0` implementation is merged into `main` and passed all seven automated validation jobs in GitHub Actions run #770. It is not yet a public Chrome Web Store release and has not been approved by Google. Live Google-page testing and owner dashboard submission remain outstanding.
 
 Do not change the version or describe the extension as published unless the source, manifest, package metadata, changelog, README, store listing and release package have been reviewed and updated together. Do not claim store approval before it is granted.
 
