@@ -68,8 +68,8 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     // Wait for asynchronous settings rendering before measuring the popup's scroll area.
     await popup.waitForFunction(() => {
       const scroll = document.querySelector(".settings-scroll");
-      return document.querySelectorAll("#services input[type=checkbox]").length === 48 &&
-        document.querySelectorAll("#features input[type=checkbox]").length === 88 &&
+      return document.querySelectorAll("#services input[id^=service-]").length === 48 &&
+        document.querySelectorAll("#services input[id^=feature-]").length === 88 &&
         scroll && scroll.scrollHeight > scroll.clientHeight;
     }, null, { timeout: 15000 });
     const popupLayout = await popup.evaluate(() => {
@@ -333,9 +333,9 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.ok(optionsPage, "Open full settings did not open the extension options page.");
     await optionsPage.waitForLoadState("domcontentloaded");
     assert.ok(optionsPage.url().endsWith("/options.html"));
-    assert.equal(await optionsPage.locator("#services input[type=checkbox]").count(), 48);
-    assert.equal(await optionsPage.locator("#features input[type=checkbox]").count(), 88);
-    const fullSettingsDescriptions = await optionsPage.locator("#services .service small").evaluateAll((elements) =>
+    assert.equal(await optionsPage.locator("#services input[id^=service-]").count(), 48);
+    assert.equal(await optionsPage.locator("#services input[id^=feature-]").count(), 88);
+    const fullSettingsDescriptions = await optionsPage.locator("#services .product-service small").evaluateAll((elements) =>
       elements.map((element) => getComputedStyle(element).display)
     );
     assert.equal(fullSettingsDescriptions.length, 48, "The full settings page should retain service descriptions.");
@@ -383,7 +383,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         path: path.join(screenshotDir, "toolbar-popup-preview-360x600.png"),
         fullPage: false
       });
-      await popup.locator("#features").evaluate((element) => element.scrollIntoView({ block: "start" }));
+      await popup.locator("#product-gmail").evaluate((element) => element.scrollIntoView({ block: "start" }));
       await popup.screenshot({
         path: path.join(screenshotDir, "toolbar-popup-features-360x600.png"),
         fullPage: false
@@ -394,7 +394,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         path: path.join(screenshotDir, "settings-services-1280x800.png"),
         fullPage: false
       });
-      await optionsPage.locator("#features").evaluate((element) => element.scrollIntoView({ block: "start" }));
+      await optionsPage.locator("#product-gmail").evaluate((element) => element.scrollIntoView({ block: "start" }));
       await optionsPage.screenshot({
         path: path.join(screenshotDir, "settings-features-1280x800.png"),
         fullPage: false
