@@ -102,3 +102,16 @@ The exact 1.4.0 ZIP produced by post-merge workflow run #662 was downloaded and 
 There are 48 product/service controls, so some rows use a shared/general symbol or reuse an available mapped asset; 26 is the number of packaged SVG files, not the number of distinct official Google marks. All 26 remain community-sourced interim artwork and are not approved Google 2026 product icons.
 
 The checked inner ZIP SHA-256 from run #662 is `425664b1fde8eda128714847929841974eba3a868d0f0a1926330a8df876a4f5`. The workflow package artifact is [#16607512866](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48952642925/artifacts/16607512866).
+
+
+## Latest verified package and palette (PR #18, run #669)
+
+The final 1.4.0 package produced by PR #18 validation run #669 was downloaded and inspected after the original palette correction. Its inner ZIP hash matches the workflow's `SHA256SUMS.txt` sidecar:
+
+- SHA-256: `8a7eb7daabd2d9ead3c3adccfeafb38adf002843cdc57999e8228304ec66d8a4`
+- Package artifact: [#16607848988](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48954256982/artifacts/16607848988)
+- Listing assets: [#16608057219](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48954256982/artifacts/16608057219)
+
+The ZIP still contains 26 bundled SVG files under `assets/service-icons/`. They remain community-sourced interim artwork, not official or Google-approved current product icons. The package manifest remains version `1.4.0` and requests only the `storage` API permission. Its CSS now uses the original deep-teal/warm-neutral accent palette; the previous Google-like blue and blue-tinted panel values are absent.
+
+Run #669 passed all seven jobs, including Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The final Node suite reported 110 entries: 108 passed, 0 failed and 2 skipped. The screenshots were regenerated from the real extension interface and visually reviewed.
