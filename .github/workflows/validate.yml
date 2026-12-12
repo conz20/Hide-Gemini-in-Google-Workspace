@@ -68,11 +68,11 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-  # The six-browser matrix runs only for review-ready PRs or an intentional manual run.
-  # It is not repeated for main pushes after the PR has already passed.
+  # Run the six-browser matrix for review-ready PRs, main pushes and intentional manual runs.
+  # This keeps post-merge UI and packaging changes covered by the same browser checks.
   browser-matrix:
     needs: validate
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.draft == false)
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.draft == false)
     name: ${{ matrix.browser.name }} extension compatibility
     runs-on: ubuntu-latest
     timeout-minutes: 25

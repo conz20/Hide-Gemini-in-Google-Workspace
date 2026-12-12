@@ -350,6 +350,9 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         fullPage: false
       });
       await optionsPage.locator("#features").evaluate((element) => element.scrollIntoView({ block: "start" }));
+      const screenshotGroups = optionsPage.locator(".feature-group-toggle");
+      await screenshotGroups.nth(0).click();
+      await screenshotGroups.nth(1).click();
       await optionsPage.screenshot({
         path: path.join(screenshotDir, "settings-features-1280x800.png"),
         fullPage: false
