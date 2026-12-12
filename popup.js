@@ -11,7 +11,7 @@ const GROUPS = [
     ["overview", "AI Overviews and AI answers", "Hide AI-generated answer panels in Search."],
     ["aimode", "AI Mode", "Hide AI Mode tabs, buttons and entry points."],
     ["searchPersonal", "Personal Intelligence", "Hide Search features that connect personal apps to AI Mode."],
-    ["shoppingTryOn", "AI virtual try-on", "Hide AI-generated clothing try-on on Google Search and Shopping."]
+    ["searchTryOn", "AI virtual try-on", "Hide AI-generated clothing try-on on Google Search."]
   ]],
   ["Gmail", [
     ["compose", "Help me write and AI replies", "Hide writing, proofreading, suggested replies and AI editing."],
@@ -276,7 +276,7 @@ function applyStoredSettings(saved) {
 
 const SERVICE_FEATURE_IDS = {
   shared: ["panel", "askbutton", "otherAI", "workspaceAgent"],
-  search: ["overview", "aimode", "searchPersonal"],
+  search: ["overview", "aimode", "searchPersonal", "searchTryOn"],
   shopping: ["shoppingTryOn"],
   gmail: ["compose", "gmailInbox", "gmailVoice", "gmailSchedule"],
   drive: ["drivechip", "drivemenu", "driveOverview", "driveAudio", "driveCatchup", "driveOrganize"],
