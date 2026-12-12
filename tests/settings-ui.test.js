@@ -41,7 +41,7 @@ test("individual feature groups are accessible collapsible dropdowns with icons 
   assert.match(script, /heading\.setAttribute\("aria-controls"/);
   assert.match(script, /content\.setAttribute\("role", "group"\)/);
   assert.match(script, /content\.setAttribute\("aria-labelledby", heading\.id\)/);
-  assert.match(script, /heading\.append\(makeServiceIcon\(groupIconId\)\)/);
+  assert.match(script, /heading\.append\(makeServiceIcon\(groupIcon\)\)/);
   assert.match(script, /content\.hidden = collapsedGroups\.has\(groupId\)/);
   assert.match(script, /heading\.addEventListener\("click"/);
   assert.match(script, /content\.hidden = willCollapse/);
@@ -60,7 +60,7 @@ test("popup and full settings page share the same group renderer and stylesheet"
   assert.match(options, /src="popup\.js"/);
   assert.match(optionsStyles, /#services,#features\{[^}]*display:flex[^}]*flex-direction:column/s);
   assert.doesNotMatch(optionsStyles, /grid-template-columns/);
-  assert.match(optionsStyles, /\.feature-group-content\\[hidden\\]\\{display:none\\}/, "The options grid must honour the collapsed state.");
+  assert.match(optionsStyles, /\\.feature-group-content\\[hidden\\]\\{display:none\\}/, "The options list must honour the collapsed state.");
 });
 
 test("feature dropdowns contain their own switches instead of inserting rows at the outer list level", () => {
