@@ -1,0 +1,24 @@
+{
+  "serviceFavicons": {
+    "shopping": "shopping.google.com",
+    "labsApp": "labs.google",
+    "pomelliApp": "labs.google.com",
+    "stitchApp": "stitch.withgoogle.com",
+    "opalApp": "opal.google",
+    "flowApp": "flow.google",
+    "flowMusicApp": "flowmusic.app",
+    "projectGenieApp": "labs.google",
+    "staxApp": "stax.withgoogle.com",
+    "learnYourWayApp": "learnyourway.withgoogle.com",
+    "vantageApp": "research.google.com",
+    "pillowfortApp": "labs.google",
+    "tabletopApp": "labs.google",
+    "discoApp": "labs.google",
+    "playgroundApp": "labs.google",
+    "puttyApp": "labs.google",
+    "labsScienceApp": "labs.google",
+    "stitchLoopApp": "labs.google",
+    "ccApp": "labs.google"
+  },
+  "note": "The hostname is intentional: Google serves one site favicon for a hostname and its subpaths. Labs experiments hosted on labs.google share the Labs site favicon."
+}

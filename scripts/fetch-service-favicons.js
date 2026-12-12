@@ -1,0 +1,150 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawn } = require("node:child_process");
+
+const root = path.join(__dirname, "..");
+const configPath = path.join(root, "assets", "service-icons", "favicons.json");
+const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
+const destination = process.argv[2];
+
+if (!destination) {
+  throw new Error("Usage: node scripts/fetch-service-favicons.js <output-directory>");
+}
+
+const serviceSources = Object.entries(config.serviceFavicons || {});
+if (serviceSources.length !== 19) {
+  throw new Error("Expected 19 service favicon mappings; found " + serviceSources.length + ".");
+}
+
+const hosts = [...new Set(serviceSources.map(([, hostname]) => hostname))];
+if (hosts.length !== 10) {
+  throw new Error("Expected 10 distinct Google service hostnames; found " + hosts.length + ".");
+}
+
+const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+fs.mkdirSync(destination, { recursive: true });
+
+function filenameForHost(hostname) {
+  return hostname.replace(/\./g, "-") + ".png";
+}
+
+function validatePng(filePath, hostname) {
+  const bytes = fs.readFileSync(filePath);
+  if (bytes.length < 128 || !bytes.subarray(0, 8).equals(pngSignature)) {
+    throw new Error("Google did not return a valid PNG favicon for " + hostname + ".");
+  }
+
+  const width = bytes.readUInt32BE(16);
+  const height = bytes.readUInt32BE(20);
+  if (width < 16 || height < 16 || width > 1024 || height > 1024) {
+    throw new Error(
+      "The favicon for " + hostname + " has unsuitable dimensions: " + width + "x" + height + "."
+    );
+  }
+
+  return { bytes: bytes.length, width, height };
+}
+
+function fetchOne(hostname) {
+  return new Promise((resolve, reject) => {
+    if (!/^[a-z0-9.-]+$/.test(hostname)) {
+      reject(new Error("Invalid hostname in favicon map: " + hostname));
+      return;
+    }
+
+    const url = new URL("https://www.google.com/s2/favicons");
+    url.searchParams.set("domain_url", "https://" + hostname + "/");
+    url.searchParams.set("alt", "404");
+    url.searchParams.set("sz", "128");
+
+    const filePath = path.join(destination, filenameForHost(hostname));
+    const temporaryPath = filePath + ".tmp";
+    fs.rmSync(temporaryPath, { force: true });
+
+    const args = [
+      "--fail",
+      "--location",
+      "--silent",
+      "--show-error",
+      "--retry", "1",
+      "--retry-delay", "1",
+      "--max-time", "15",
+      "--max-redirs", "5",
+      url.toString(),
+      "--output", temporaryPath
+    ];
+
+    const child = spawn("curl", args, { stdio: ["ignore", "ignore", "pipe"] });
+    let errorOutput = "";
+
+    child.stderr.setEncoding("utf8");
+    child.stderr.on("data", (chunk) => { errorOutput += chunk; });
+    child.on("error", (error) => {
+      fs.rmSync(temporaryPath, { force: true });
+      reject(new Error("Unable to start curl for " + hostname + ": " + error.message));
+    });
+    child.on("close", (code, signal) => {
+      if (code !== 0) {
+        fs.rmSync(temporaryPath, { force: true });
+        reject(new Error(
+          "Could not retrieve a Google-served favicon for " + hostname +
+          "; curl exited " + (code === null ? signal : code) +
+          ". " + errorOutput.trim()
+        ));
+        return;
+      }
+
+      try {
+        const info = validatePng(temporaryPath, hostname);
+        fs.renameSync(temporaryPath, filePath);
+        process.stdout.write(
+          "Fetched favicon for " + hostname + " (" +
+          info.width + "x" + info.height + ", " + info.bytes + " bytes).\n"
+        );
+        resolve(filePath);
+      } catch (error) {
+        fs.rmSync(temporaryPath, { force: true });
+        reject(error);
+      }
+    });
+  });
+}
+
+async function run() {
+  const failures = [];
+  let nextIndex = 0;
+  const workerCount = Math.min(4, hosts.length);
+
+  async function worker() {
+    while (nextIndex < hosts.length) {
+      const index = nextIndex++;
+      try {
+        await fetchOne(hosts[index]);
+      } catch (error) {
+        failures.push(error);
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: workerCount }, () => worker()));
+
+  if (failures.length) {
+    throw new Error(
+      "Could not prepare all 10 Google site favicons:\n" +
+      failures.map((error) => "- " + error.message).join("\n")
+    );
+  }
+
+  const pngFiles = fs.readdirSync(destination).filter((name) => name.endsWith(".png"));
+  if (pngFiles.length !== hosts.length) {
+    throw new Error("Expected 10 unique PNG favicons; found " + pngFiles.length + ".");
+  }
+  process.stdout.write("Prepared all " + pngFiles.length + " unique Google site favicons.\n");
+}
+
+run().catch((error) => {
+  process.stderr.write(error.stack + "\n");
+  process.exitCode = 1;
+});

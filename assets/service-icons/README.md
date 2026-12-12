@@ -42,11 +42,37 @@ The popup uses local SVG artwork so icons are available offline and the extensio
 | Workspace Studio | `google-workspace.svg` | parent Workspace identity |
 | Google Colab | `colab.svg` | `colab-google` |
 
-## Services without a verified individual mark
+## Google-hosted site favicons for the remaining services
 
-The remaining service rows retain their original neutral monogram fallback. This avoids displaying a different Google product's logo as though it belonged to a Labs experiment or other service. These rows are Google Shopping, Pomelli, Stitch, Opal, Google Labs, Google Flow, Google Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Google Labs Science tools, Stitch Loop and the CC family agent.
+The remaining 19 service rows use **10 distinct hostname favicons** from the official service websites. Rows on the same hostname deliberately share the same favicon; these are not 19 separate product-logo files.
 
-No remote URLs are used by the popup for any icon. Adjacent service names remain the accessible labels; the images are decorative and hidden from assistive technology.
+| Extension service | Local image file | Official service hostname |
+|---|---|---|
+| Google Shopping | `shopping-google-com.png` | `shopping.google.com` |
+| Google Labs | `labs-google.png` | `labs.google` |
+| Pomelli | `labs-google-com.png` | `labs.google.com` |
+| Stitch | `stitch-withgoogle-com.png` | `stitch.withgoogle.com` |
+| Opal | `opal-google.png` | `opal.google` |
+| Google Flow | `flow-google.png` | `flow.google` |
+| Google Flow Music | `flowmusic-app.png` | `flowmusic.app` |
+| Project Genie | `labs-google.png` | `labs.google` |
+| Stax | `stax-withgoogle-com.png` | `stax.withgoogle.com` |
+| Learn Your Way | `learnyourway-withgoogle-com.png` | `learnyourway.withgoogle.com` |
+| Vantage | `research-google-com.png` | `research.google.com` |
+| Pillowfort | `labs-google.png` | `labs.google` |
+| Tabletop | `labs-google.png` | `labs.google` |
+| Disco | `labs-google.png` | `labs.google` |
+| Playground | `labs-google.png` | `labs.google` |
+| Play with Putty | `labs-google.png` | `labs.google` |
+| Google Labs Science tools | `labs-google.png` | `labs.google` |
+| Stitch Loop | `labs-google.png` | `labs.google` |
+| CC family AI agent | `labs-google.png` | `labs.google` |
+
+Google's favicon guidance says one favicon applies to a hostname and its subpaths. That is why Project Genie, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Google Labs Science tools, Stitch Loop and CC use the Google Labs hostname favicon instead of a made-up or unrelated product logo. See [Google Search Central's favicon guidance](https://developers.google.com/search/docs/appearance/favicon-in-search).
+
+The package builder obtains these files from Google's S2 site-favicon endpoint using the hostname map in `favicons.json` and `scripts/fetch-service-favicons.js`. It requests `sz=128` and `alt=404`; if Google cannot return a real site favicon, the package build fails rather than accepting a generic globe placeholder. This S2 endpoint is not documented as a stable general-purpose developer API, so it is used only during packaging and is checked by CI.
+
+The PNG favicons are bundled into the release ZIP. The popup and full settings page load only local `assets/service-icons/` files; they do not contact Google or any other image host when opened.
 
 ## Trademark and permission note
 
