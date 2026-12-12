@@ -18,6 +18,16 @@ test("package verification checks a saved archive listing without grep -q pipeli
 });
 
 
+test("normalises release ZIP timestamps and sorts archive entries", () => {
+  const script = fs.readFileSync(path.join(__dirname, "..", "scripts", "package.sh"), "utf8");
+  assert.match(script, /export TZ=UTC/);
+  assert.match(script, /touch -t 200001010000/);
+  assert.match(script, /LC_ALL=C sort/);
+  assert.match(script, /zip -X -q "\\$ARCHIVE" -@/);
+  assert.doesNotMatch(script, /zip -q -r/, "The package must not depend on filesystem traversal order.");
+});
+
+
 test("writes a SHA-256 sidecar for the exact release archive", () => {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "hide-gemini-checksum-"));
   const archivePath = path.join(tempDir, "hide-gemini-in-google-workspace-1.4.0.zip");
