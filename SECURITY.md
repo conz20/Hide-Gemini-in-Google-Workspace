@@ -2,7 +2,7 @@
 
 ## Supported code and release status
 
-The default `main` branch is the repository's current default-branch build (version `0.1.0`). The expanded `1.4.0` implementation is development work on `feature/in-popup-ai-toggles` in draft [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5). It is not a public release, has not been submitted to the Chrome Web Store and has not been approved by Google.
+The default `main` branch contains the current `1.4.0` implementation and the AI Feature Hider identity. The exact main commit `31daa1bf0cb52745e40d999ba6be88c185507bff` passed all seven GitHub Actions jobs in run #770. The extension is not yet published in the Chrome Web Store, and it has not been approved by Google. Live Google-page checks and owner dashboard submission steps remain outstanding.
 
 When reporting a security issue, identify the affected version or commit and branch where possible. Draft builds, older copies and unofficial modified builds are not released versions and may not receive fixes.
 
@@ -26,7 +26,7 @@ Please give the maintainer a reasonable opportunity to assess and address a repo
 
 ## Security design of the 1.4.0 development branch
 
-The following describes the current `1.4.0` development implementation. It must be checked against the exact release candidate before publication.
+The following describes the current `1.4.0` implementation on `main`, as validated by GitHub Actions run #770. Live Google-page checks and the final owner-reviewed store upload remain separate.
 
 - The extension uses Chromium Manifest V3.
 - The only declared browser API permission is `storage`. The manifest does not declare a separate `host_permissions` list or request `<all_urls>`.
@@ -36,7 +36,7 @@ The following describes the current `1.4.0` development implementation. It must 
 - The content script reads the current supported page's hostname and path and candidate interface DOM information, such as accessible names, labels, titles, tooltips, interactive-control text and text within accessibility-labelled elements or recognised AI-panel candidates. Some candidate text may be in collapsed or currently hidden interface elements. The matcher examines this information locally to decide what to hide; it does not save page content or send page addresses or page content to an extension-operated server.
 - The popup and full settings page store only service and individual-feature on/off preferences under the extension's settings key.
 - The storage adapter uses browser-managed sync storage when it is available and falls back to local extension storage when it is not. Browser-managed sync may synchronise preferences according to the user's browser sync settings. Local fallback preferences remain in that browser profile.
-- The GitHub Actions validation workflow is configured for GitHub-hosted Ubuntu runners with read-only repository contents permission. Once runner execution is available, it performs syntax checks, automated tests, package creation/verification and separate smoke tests of the exact packaged ZIP in Google's official Chrome for Testing build on the Stable channel and current vendor builds of Edge, Brave, Vivaldi, Opera One and Opera GX. The browser tests use local synthetic fixtures and do not access live Google account content. These are build-time checks, not extension runtime services. The 1.4.0 draft PR has not yet completed a successful GitHub-hosted validation run; see `RELEASE_CHECKLIST.md` for the current status.
+- The GitHub Actions validation workflow is configured for GitHub-hosted Ubuntu runners with read-only repository contents permission. Once runner execution is available, it performs syntax checks, automated tests, package creation/verification and separate smoke tests of the exact packaged ZIP in Google's official Chrome for Testing build on the Stable channel and current vendor builds of Edge, Brave, Vivaldi, Opera One and Opera GX. The browser tests use local synthetic fixtures and do not access live Google account content. These are build-time checks, not extension runtime services. The post-merge run #770 completed successfully across source/tests/package validation and all six automated browser jobs. Those tests use synthetic page fixtures, not live Google accounts; see `RELEASE_CHECKLIST.md` for remaining checks.
 
 The separate [privacy policy](PRIVACY.md) describes the information processed in the browser and the settings stored by the extension. Keep this policy, the privacy policy, the manifest and the actual release package consistent whenever permissions, website access, storage, data handling or network behaviour changes.
 
