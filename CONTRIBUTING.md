@@ -2,6 +2,8 @@
 
 Thank you for helping improve Hide Gemini in Google Workspace.
 
+Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before participating. The project's current [licensing status](LICENSING.md) is also documented; no open-source licence has been selected.
+
 ## Project boundaries
 
 - Keep all code, documentation, tests, issues and releases for this extension in this repository.
