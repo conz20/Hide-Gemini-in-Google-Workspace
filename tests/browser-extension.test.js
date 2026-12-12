@@ -206,6 +206,34 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     });
     assert.equal(await dynamicControl.isVisible(), true);
 
+    // A changing element referenced by aria-labelledby must refresh its control
+    // without a whole-document label scan or a stale hidden state.
+    await gmail.evaluate(() => {
+      const wrapper = document.createElement("div");
+      wrapper.id = "dynamic-label-wrapper";
+      const label = document.createElement("span");
+      label.id = "dynamic-ai-label";
+      label.textContent = "AI-powered writing helper";
+      const control = document.createElement("button");
+      control.id = "dynamic-labelled-control";
+      control.setAttribute("aria-labelledby", label.id);
+      wrapper.append(label, control);
+      document.body.append(wrapper);
+    });
+    await gmail.waitForFunction(() => {
+      const element = document.querySelector("#dynamic-labelled-control");
+      return element && element.getAttribute("data-hide-gemini-google-workspace") === "true";
+    });
+    assert.equal(await gmail.locator("#dynamic-labelled-control").isVisible(), false);
+    await gmail.locator("#dynamic-ai-label").evaluate((element) => {
+      element.textContent = "Save";
+    });
+    await gmail.waitForFunction(() => {
+      const element = document.querySelector("#dynamic-labelled-control");
+      return element && !element.hasAttribute("data-hide-gemini-google-workspace");
+    });
+    assert.equal(await gmail.locator("#dynamic-labelled-control").isVisible(), true);
+
     await popup.locator("#feature-compose").uncheck();
     await gmail.waitForFunction(() => {
       const control = document.querySelector("#help-me-write");
