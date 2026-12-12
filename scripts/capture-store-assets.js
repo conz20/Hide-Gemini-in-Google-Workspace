@@ -69,7 +69,7 @@ async function main() {
     });
     const page = await context.newPage();
     await page.setContent(svg, { waitUntil: "load" });
-    await page.locator("svg").waitFor({ state: "visible" });
+    await page.locator('svg[viewBox="0 0 440 280"]').waitFor({ state: "visible" });
     const bytes = await page.screenshot({ path: output, type: "png", fullPage: false });
     assert.equal(bytes.toString("hex", 0, 8), "89504e470d0a1a0a", "Promotional image must be a PNG.");
     assert.equal(bytes.readUInt32BE(16), 440, "Promotional image width must be 440 pixels.");
