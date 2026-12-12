@@ -354,6 +354,17 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     );
     assert.equal(fullSettingsDescriptions.length, 49, "The full settings page should retain service descriptions.");
     assert.ok(fullSettingsDescriptions.every((display) => display !== "none"), "Service descriptions should remain visible on the full settings page.");
+
+    const featureCopyLayout = await optionsPage.locator(".product-options-content .feature-copy").first().evaluate((element) => ({
+      direction: getComputedStyle(element).flexDirection,
+      alignItems: getComputedStyle(element).alignItems,
+      labelDisplay: getComputedStyle(element.querySelector("label")).display,
+      detailDisplay: getComputedStyle(element.querySelector("small")).display
+    }));
+    assert.equal(featureCopyLayout.direction, "column", "Feature names and descriptions should use separate lines.");
+    assert.equal(featureCopyLayout.alignItems, "flex-start", "Feature copy should align consistently on the left.");
+    assert.equal(featureCopyLayout.labelDisplay, "block");
+    assert.equal(featureCopyLayout.detailDisplay, "block");
     assert.equal(await optionsPage.locator("#feature-compose").isChecked(), true);
 
     // Both settings views remain open. A change in either view must update
