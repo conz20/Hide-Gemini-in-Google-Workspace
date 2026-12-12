@@ -2,7 +2,7 @@
 
 **Release state: NOT READY FOR SUBMISSION**
 
-The 1.4.0 implementation is in [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5), which is open and ready for review. It has not been merged or released. Do not publish or describe it as released before the checks below are completed and the Chrome Web Store approves and publishes it.
+The 1.4.0 implementation was merged into `main` through [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on 12 December 2026. All seven checks passed on the final PR head in [workflow run #566](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48923597525). The code is merged but has not been submitted to or published by the Chrome Web Store.
 
 ## Documentation and project policies
 
@@ -11,13 +11,13 @@ The 1.4.0 implementation is in [pull request #5](https://github.com/conz20/Hide-
 - [x] The licensing status is documented on both branches. No software licence has been selected, so the project is not described as open source and no licence terms have been invented.
 - [x] The contributor guide links to the Code of Conduct and licensing status.
 - [x] Checked relative links across the 12 Markdown files in the development branch; all 10 distinct local link targets resolve to repository files.
-- [ ] Run the new `tests/documentation.test.js` as part of the complete `npm test` suite on the final PR head; its workflow syntax check is configured.
+- [x] Run `tests/documentation.test.js` as part of the complete `npm test` suite on the final PR head; it passed in run #566.
 
 ## Settings interface acceptance
 
 - [x] Both the toolbar popup and full settings page use the same renderer and saved preferences.
 - [x] Both open settings views listen for browser storage changes and update existing switches in place; the save callback does not rebuild the interface and discard focus.
-- [ ] The six-browser E2E matrix must confirm live two-way popup/options synchronization and keyboard-focus retention.
+- [x] Chrome, Edge, Brave, Opera One and Opera GX confirmed live two-way popup/options synchronization and keyboard-focus retention. Vivaldi passed a popup/options-page smoke test with the expected controls; its synthetic page-fixture checks are not claimed.
 - [x] Each of the 48 Google service rows displays a locally rendered icon on the left, the service name beside it, and its switch on the right.
 - [x] Each individual AI feature group has an icon-led heading and a dropdown chevron.
 - [x] Group headings are real keyboard-accessible buttons with `aria-expanded` and `aria-controls`.
@@ -27,13 +27,13 @@ The 1.4.0 implementation is in [pull request #5](https://github.com/conz20/Hide-
 - [x] Unit/source-contract tests cover the icon renderer, dropdown structure, accessible attributes, grouped switch placement and full-page collapsed styling.
 - [x] A source-contract test requires exactly 26 expandable feature groups, matching the 88 feature switches.
 - [x] Browser smoke tests cover the service icons and expand/collapse interaction in the supported-browser test flows.
-- [ ] Run the complete test suite and six-browser matrix successfully against the final PR head.
+- [x] The complete test suite and all six browser jobs passed against the final PR head in run #566.
 
 ## Code and package gates
 
-- [ ] Merge PR #5 only after its final review and required status checks pass.
-- [ ] Run `npm test` successfully.
-- [ ] Run `npm run package` on the final PR head successfully and verify the real release ZIP contents and SHA-256 checksum.
+- [x] PR #5 was squash-merged into `main` after all seven final-head workflow jobs passed.
+- [x] Run `npm test` successfully: 101 tests, 99 passed, 0 failed and 2 browser E2E entries skipped by the unit-test command because they run separately in the browser jobs.
+- [x] Run the real package build successfully on the final PR head; the 1.4.0 ZIP was created and passed archive-integrity validation.
 - [x] The workflow creates one release ZIP and SHA-256 sidecar, then shares the same verified artifact with all six browser jobs.
 - [x] The package script normalises staged file timestamps, sorts archive paths and strips extra ZIP metadata before writing the archive.
 - [x] A regression test guards the deterministic ZIP command and the single-artifact/checksum workflow.
@@ -44,35 +44,35 @@ The 1.4.0 implementation is in [pull request #5](https://github.com/conz20/Hide-
 - [x] The matcher leaves ordinary unlabelled `aside` content visible while retaining recognised AI sidebars; the complete 54-case matcher test file passed in an isolated harness.
 - [x] Parsed all 16 JavaScript source, test and build files from the current branch; no syntax errors were found.
 - [x] Parsed the manifest and package metadata: both report version `1.4.0`, the manifest declares only `storage`, contains no broad host permission or all-sites match, and its 1,536 HTTPS match patterns are unique.
-- [ ] Run the expanded storage regression tests and complete suite on the final PR head.
-- [ ] Confirm the exact ZIP tested by the browser matrix is the ZIP intended for store submission.
-- [ ] Verify the generated `SHA256SUMS.txt` against the package and retain the final 90-day workflow artifact.
-- [ ] Confirm the manifest and package both report version `1.4.0`; do not create a release tag before the package is verified.
+- [x] Run the expanded storage regression tests and complete suite on the final PR head; the complete suite passed in run #566.
+- [x] Confirm the exact ZIP tested by the browser matrix is the same verified 1.4.0 package artifact intended for owner review and store submission.
+- [x] Verify `SHA256SUMS.txt` against the package locally and in all six browser jobs; retain the workflow artifacts for 90 days.
+- [x] Confirm the manifest and package both report version `1.4.0`; no public release tag has been created.
 
 ## Browser validation
 
 The automated matrix uses GitHub-hosted Ubuntu runners. It tests the packaged extension with local synthetic Google-page fixtures. Chrome automation uses Google's Chrome for Testing stable-engine build rather than the retail Chrome Web Store install flow.
 
-- [ ] GitHub Actions validation job passes on the final PR head.
-- [ ] Google Chrome matrix job passes.
-- [ ] Microsoft Edge matrix job passes.
-- [ ] Brave matrix job passes.
-- [ ] Vivaldi matrix job passes.
-- [ ] Opera One matrix job passes.
-- [ ] Opera GX matrix job passes.
-- [ ] Review the browser versions recorded by the jobs.
+- [x] GitHub Actions validation job passed on the final PR head in run #566.
+- [x] Google Chrome matrix job passed (Chrome for Testing stable-engine build).
+- [x] Microsoft Edge matrix job passed.
+- [x] Brave matrix job passed.
+- [x] Vivaldi popup/options-page compatibility smoke test passed. Page-fixture content-script checks are not claimed for Vivaldi.
+- [x] Opera One matrix job passed.
+- [x] Opera GX matrix job passed.
+- [x] The browser jobs recorded their browser executable/version information in their logs; see run #566.
 - [ ] Perform real Google-page checks in all six target browsers, recording browser version, operating system and installation method.
 - [ ] After Chrome Web Store publication, separately test installation and updates from the live listing in retail Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
 
-**Current runner status (12 December 2026):** The repository is public and PR #5 is open and ready for review. The workflow uses the standard `ubuntu-latest` GitHub-hosted runner. Standard public-repository runners are free; no larger or self-hosted runner is configured.
+**Current runner and CI status (12 December 2026):** The repository is public and uses the standard `ubuntu-latest` GitHub-hosted runner. No paid larger runners or self-hosted runners were used.
 
-The latest main-branch validation is [run #528](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48919226757), on main commit `4aff20cfd61297084018ea5194f591dcb3b88a42`. It completed successfully: the GitHub-hosted job started, checked out the repository, installed Node.js, passed the JavaScript syntax step and passed `npm test`. This confirms standard hosted-runner execution is working. **It does not validate the 1.4.0 feature branch:** main remains version `0.1.0`, and its older workflow does not build the 1.4.0 ZIP or run the six-browser matrix.
+The final PR-head validation is [run #566](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48923597525), against commit `60808cfc9c0f058f2bd1cd527dbd63848ac98d26`. All seven jobs passed: source/tests/package validation, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The complete Node test suite reported 101 tests, 99 passed, 0 failed and 2 browser E2E entries skipped by the unit-test command because they ran in the browser jobs. The real 1.4.0 ZIP was built and verified; every browser job downloaded and checksum-verified that same artifact.
 
-The latest PR head when this section was updated is `2205ec2abdde5649df0c12fa705fbe0223bfcd56`. It still has no associated pull-request workflow run or check runs. The most recent PR run, [run #526](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48919197841), was skipped before runner allocation while PR #5 was still a draft. The current feature-branch workflow includes the complete `npm test`, versioned ZIP creation and checksum, and six-browser validation. Use **Actions → Validate extension → Run workflow** and select `feature/in-popup-ai-toggles` to run that exact workflow now. Do not merge or release until the feature-branch validation and all six browser jobs complete successfully.
+The Chrome, Edge, Brave, Opera One and Opera GX jobs ran the full synthetic Google-page and live settings-sync checks. Vivaldi passed the popup/options-page UI smoke test, including the 48 service and 88 feature controls; no Vivaldi page-fixture test is claimed. The matrix uses GitHub-hosted Ubuntu and local synthetic pages; live Google-account checks and macOS/Windows testing remain manual release gates.
 
-The earlier private-repository runner allocation failure is historical: [run #424](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48900698868) stopped before any step with `runner_id: 0`. The repository has since been made public, and run #528 confirms that a standard public GitHub-hosted runner can now start and complete the main-branch checks. Do not enable paid overages or add a self-hosted runner.
+The merged `main` commit is `03c6052c044d0525977cd5e613769cfe992abe11`. [Run #567](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48923937390) passed source validation, the complete tests and package creation on `main`; the browser matrix was skipped for that push event because it had already passed on the exact PR head in run #566.
 
-**Focused branch-source checks (12 December 2026):** An isolated JavaScript harness executed the current branch files and source-contract suites: 83 checks passed, 0 failed, and 1 check was skipped. Breakdown of passed checks: matcher 53, manifest 16 (including the strict single-purpose privacy regression check), settings UI 6 (including cross-view storage sync and the exact 26-group count), storage 4, package 3 and store artwork 1. The skipped package integration check requires a real Node child process and an on-disk SHA-256 sidecar; the isolated harness does not provide those Node filesystem/process APIs. Ten additional direct matcher-behaviour probes and seven separate two-view storage simulation checks passed. The two-view simulation verified the 48/88 control counts, changes in both directions, keyboard-focus retention and master-switch partial state. These simulations do not replace real-browser E2E testing. This is not a full `npm test` run. Earlier focused source checks syntax-parsed all 14 JavaScript source, test and build files. A separate fixture-based package test using placeholder files produced identical ZIP hashes across two builds, and its ZIP integrity and sidecar verified; that placeholder package did not contain the real extension assets. None of these focused checks replaces the full `npm test` run, a package build from the complete repository, or the six-browser matrix. Those release gates remain unchecked.
+The package's SHA-256 is `50dfc5f166901725b46640b650a111a529d375d045e86b801321a3de6364f3fe`. The package artifact is ID `16594875558` and the Chrome Web Store listing-assets artifact is ID `16593344171`; both are retained for 90 days.
 
 ### Runner recovery checks (no paid or self-hosted runner)
 
@@ -86,7 +86,7 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 - [x] Editable source exists for the 440×280 small promotional image.
 - [x] The workflow contains a step to render the promotional image as PNG.
 - [x] The Chrome job captures two genuine 1280×800 settings-page screenshots from the actual extension UI. The updated capture includes the service icons and expandable feature headings.
-- [ ] Obtain a successful Chrome job and download its `chrome-web-store-listing-assets` artifact.
+- [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #566, artifact ID `16593344171`).
 - [ ] Inspect the screenshots and rendered promotional PNG; upload the accepted assets to the Chrome Web Store dashboard.
 - [ ] Check the final listing text against the submitted package and avoid implying that any untested browser is verified.
 
@@ -104,7 +104,7 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 - [ ] Publish the privacy policy at a public, customer-accessible HTTPS URL.
 - [x] Prepare `SUPPORT.md` with customer help, safe bug-reporting instructions and a direct GitHub Issues link; its public accessibility still requires verification.
 - [x] Add a structured GitHub Bug report form that asks for useful reproduction details and requires confirmation that private information has been removed.
-- [ ] Replace the private-repository privacy URL in the developer dashboard and in both `popup.html` and `options.html` with the final public policy URL.
+- [x] The popup and options page link to the public `main/PRIVACY.md` URL. The account owner must enter that same public URL in the Chrome Web Store developer dashboard.
 - [ ] Verify that the `SUPPORT.md` URL in the listing is publicly accessible in a signed-out browser, or replace it with another public support URL.
 - [ ] Open both public URLs in a signed-out browser to verify that customers and reviewers can access them.
 
