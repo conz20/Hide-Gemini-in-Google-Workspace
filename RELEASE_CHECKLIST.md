@@ -88,9 +88,9 @@ Official guidance: [GitHub Actions billing and usage](https://docs.github.com/en
 - [ ] Confirm the extension does not bypass AI-service safety guardrails, usage restrictions or other protective measures; it must only hide the selected visible controls and panels.
 **Policy references checked 12 December 2026:** Google's [1 July 2026 policy update](https://developer.chrome.com/blog/cws-policy-updates-2026?hl=en) states that all data practices must be prominently disclosed, data use must be strictly necessary for the disclosed single purpose, and later data-practice changes must be disclosed. Enforcement began 1 August 2026. Recheck the current [Developer Program Policies](https://developer.chrome.com/docs/webstore/program-policies/policies) and [Troubleshooting guidance](https://developer.chrome.com/docs/webstore/troubleshooting) at submission.
 - [ ] Publish the privacy policy at a public, customer-accessible HTTPS URL.
-- [ ] Publish or select a public customer-support URL.
+- [x] Prepare `SUPPORT.md` with customer help, safe bug-reporting instructions and a direct GitHub Issues link; its public accessibility still requires verification.
 - [ ] Replace the private-repository privacy URL in the developer dashboard and in both `popup.html` and `options.html` with the final public policy URL.
-- [ ] Replace the private-repository support URL in the listing draft with the final public support URL.
+- [ ] Verify that the `SUPPORT.md` URL in the listing is publicly accessible in a signed-out browser, or replace it with another public support URL.
 - [ ] Open both public URLs in a signed-out browser to verify that customers and reviewers can access them.
 
 **Important:** this source repository is private. The current links to `PRIVACY.md` and the repository Issues page are not public customer links. Do not make this source repository public just to expose those pages. A separate public policy/support location must be chosen and approved by the owner.
