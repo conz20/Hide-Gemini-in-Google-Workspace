@@ -74,14 +74,16 @@ test("loads the packaged extension in Vivaldi and verifies popup and options con
     const popup = await withTimeout(browser.newPage(), "Vivaldi new popup tab", 15000);
     await withTimeout(popup.goto("chrome-extension://" + extensionId + "/popup.html", { waitUntil: "domcontentloaded", timeout: 15000 }), "Vivaldi popup navigation", 20000);
     await withTimeout(popup.waitForSelector("#master", { timeout: 15000 }), "Vivaldi popup UI", 20000);
-    await withTimeout(popup.waitForFunction(() => document.querySelectorAll("#services input[type=checkbox]").length === 48, { timeout: 15000 }), "Vivaldi service switches render", 20000);
-    await withTimeout(popup.waitForFunction(() => document.querySelectorAll("#features input[type=checkbox]").length === 88, { timeout: 15000 }), "Vivaldi feature switches render", 20000);
-    assert.equal(await popup.$$eval("#services input[type=checkbox]", (items) => items.length), 48);
-    assert.equal(await popup.$$eval("#features input[type=checkbox]", (items) => items.length), 88);
-    const groupToggles = await popup.$$(".feature-group-toggle");
-    assert.equal(groupToggles.length, 26, "Vivaldi should display all 26 feature groups.");
-    assert.equal(await popup.$$eval("#services img.service-icon", (items) => items.length), 48);
-    assert.equal(await popup.$$eval(".feature-group-toggle img.service-icon", (items) => items.length), groupToggles.length);
+    await withTimeout(popup.waitForFunction(() =>
+      document.querySelectorAll('#services input[id^="service-"]').length === 48 &&
+      document.querySelectorAll('#services input[id^="feature-"]').length === 89 &&
+      document.querySelectorAll(".product-options-toggle").length === 49,
+      { timeout: 15000 }), "Vivaldi product switches and dropdowns render", 20000);
+    assert.equal(await popup.$eval('#services input[id^="service-"]', (items) => items.length), 48);
+    assert.equal(await popup.$eval('#services input[id^="feature-"]', (items) => items.length), 89);
+    const groupToggles = await popup.$(".product-options-toggle");
+    assert.equal(groupToggles.length, 49, "Vivaldi should display every product dropdown and the shared Workspace group.");
+    assert.equal(await popup.$eval("#services .product-service img.service-icon", (items) => items.length), 49);
     const firstPopupGroup = groupToggles[0];
     const firstPopupGroupId = await firstPopupGroup.evaluate((element) => element.id);
     const firstPopupContentId = await firstPopupGroup.evaluate((element) => element.getAttribute("aria-controls"));
@@ -89,11 +91,11 @@ test("loads the packaged extension in Vivaldi and verifies popup and options con
     assert.equal(await popup.$eval("#" + firstPopupContentId, (element) => element.getAttribute("role")), "group");
     assert.equal(await popup.$eval("#" + firstPopupContentId, (element) => element.getAttribute("aria-labelledby")), firstPopupGroupId);
     assert.equal(await firstPopupGroup.evaluate((element) => element.getAttribute("aria-expanded")), "true");
-    const allPopupGroupsExpanded = await popup.$$eval(".feature-group-toggle", (headings) => headings.every((heading) => {
+    const allPopupGroupsExpanded = await popup.$eval(".product-options-toggle", (headings) => headings.every((heading) => {
       const content = document.getElementById(heading.getAttribute("aria-controls"));
       return heading.getAttribute("aria-expanded") === "true" && content && !content.hidden;
     }));
-    assert.equal(allPopupGroupsExpanded, true, "All 26 groups should expose their individual switches in Vivaldi.");
+    assert.equal(allPopupGroupsExpanded, true, "All 49 product dropdowns should expose their individual switches in Vivaldi.");
     await firstPopupGroup.press("Enter");
     assert.equal(await firstPopupGroup.evaluate((element) => element.getAttribute("aria-expanded")), "false");
     await firstPopupGroup.press("Space");
@@ -102,22 +104,25 @@ test("loads the packaged extension in Vivaldi and verifies popup and options con
     assert.equal(await groupToggles[0].evaluate((element) => element.getAttribute("aria-expanded")), "false");
     await groupToggles[0].click();
     assert.equal(await groupToggles[0].evaluate((element) => element.getAttribute("aria-expanded")), "true");
-    console.log("[vivaldi-test] popup ready with 48 services and 88 features");
+    console.log("[vivaldi-test] popup ready with 48 products/services and 89 individual feature switches");
     assert.equal(await popup.$eval(".privacy-notice", (element) => element.textContent.includes("page address")), true);
 
     console.log("[vivaldi-test] opening full settings page");
     const options = await browser.newPage();
     await options.goto("chrome-extension://" + extensionId + "/options.html", { waitUntil: "domcontentloaded", timeout: 15000 });
     await options.waitForSelector(".privacy-notice", { timeout: 15000 });
-    await options.waitForFunction(() => document.querySelectorAll("#services input[type=checkbox]").length === 48, { timeout: 15000 });
-    await options.waitForFunction(() => document.querySelectorAll("#features input[type=checkbox]").length === 88, { timeout: 15000 });
-    assert.equal(await options.$$eval("#services input[type=checkbox]", (items) => items.length), 48);
-    assert.equal(await options.$$eval("#features input[type=checkbox]", (items) => items.length), 88);
+    await options.waitForFunction(() =>
+      document.querySelectorAll('#services input[id^="service-"]').length === 48 &&
+      document.querySelectorAll('#services input[id^="feature-"]').length === 89 &&
+      document.querySelectorAll(".product-options-toggle").length === 49,
+      { timeout: 15000 });
+    assert.equal(await options.$eval('#services input[id^="service-"]', (items) => items.length), 48);
+    assert.equal(await options.$eval('#services input[id^="feature-"]', (items) => items.length), 89);
 
     // Live cross-view settings sync is exercised in the other five browser E2E jobs.
     // Vivaldi smoke coverage verifies that its popup and full settings page render correctly.
-    assert.equal(await options.$$eval(".feature-group-toggle", (items) => items.length), 26);
-    const optionsGroups = await options.$$(".feature-group-toggle");
+    assert.equal(await options.$(".product-options-toggle").then((items) => items.length), 49);
+    const optionsGroups = await options.$(".product-options-toggle");
     assert.equal(optionsGroups.length, 26);
     const firstOptionsContentId = await optionsGroups[0].evaluate((element) => element.getAttribute("aria-controls"));
     assert.equal(await optionsGroups[0].evaluate((element) => element.getAttribute("aria-expanded")), "true");
