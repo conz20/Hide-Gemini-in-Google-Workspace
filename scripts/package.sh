@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VERSION="$(node -p "require(\"$ROOT_DIR/manifest.json\").version")"
 OUTPUT_DIR="$ROOT_DIR/dist"
 STAGE_DIR="$OUTPUT_DIR/extension"
-ARCHIVE="$OUTPUT_DIR/workspace-service-controls-$VERSION.zip"
+ARCHIVE="$OUTPUT_DIR/ai-feature-hider-$VERSION.zip"
 ARCHIVE_CONTENTS_FILE="$OUTPUT_DIR/archive-contents.txt"
 
 command -v zip >/dev/null 2>&1 || { echo "The zip command is required." >&2; exit 1; }
