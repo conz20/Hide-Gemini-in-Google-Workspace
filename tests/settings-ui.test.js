@@ -217,3 +217,11 @@ test("the thirteen display categories contain every existing service exactly onc
   assert.equal(new Set(categoryIds).size, 48);
   assert.deepEqual([...categoryIds].sort(), [...serviceIds].sort());
 });
+
+
+test("uses the neutral Workspace Controls name in both settings views", () => {
+  assert.match(popup, /<title>Workspace Controls — Quick settings<\\/title>/);
+  assert.match(options, /<title>Workspace Controls — Full settings<\\/title>/);
+  assert.match(popup, /<h1>Workspace Controls<\\/h1>/);
+  assert.match(options, /<h1>Workspace Controls<\\/h1>/);
+});
