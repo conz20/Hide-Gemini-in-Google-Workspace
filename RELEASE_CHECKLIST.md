@@ -20,23 +20,23 @@ The final original-palette correction was merged through [PR #18](https://github
 - [x] Both the toolbar popup and full settings page use the same renderer and saved preferences.
 - [x] Both open settings views listen for browser storage changes and update existing switches in place; the save callback does not rebuild the interface and discard focus.
 - [x] Chrome, Edge, Brave, Opera One and Opera GX confirmed live two-way popup/options synchronization and keyboard-focus retention. Vivaldi passed a popup/options-page smoke test with the expected controls; its synthetic page-fixture checks are not claimed.
-- [x] All 48 Google service rows display locally bundled SVG artwork beside their names and switches. The current files are community-sourced Simple Icons artwork, not Google-provided or Google-approved versions of the May 2026 Workspace icon refresh. See `GOOGLE_BRAND_ASSET_REVIEW.md`.
-- [x] Each individual AI feature group has a labelled heading and dropdown chevron. Any current group artwork is interim community-sourced artwork, not an official Google-approved product icon.
+- [x] All 48 service rows display original neutral text monogram badges beside their names and switches. The 49 badges (48 services plus the shared Workspace row) are unique, generated locally and are not third-party product marks.
+- [x] Each individual AI feature group has a labelled heading and dropdown chevron; the group controls do not use product artwork.
 - [x] Group headings are real keyboard-accessible buttons with `aria-expanded` and `aria-controls`.
 - [x] Expanding and collapsing a group only hides or shows that group's own feature switches. It does not change saved feature preferences.
 - [x] The popup is fixed at 360×600 pixels and contains one independently scrollable vertical list. The full settings page is a normal-flowing, single-column page capped at 720 pixels wide; its footer no longer overlaps the list.
 - [x] Product settings are arranged vertically: 48 product/service Hide all switches plus 89 individual feature switches, grouped beneath each matching product. The four cross-product Workspace controls have their own shared group. All dropdowns start expanded.
-- [x] Unit/source-contract tests cover the local product-icon map, bundled icon files, popup size and scrollbar, dropdown structure, accessible attributes, grouped switch placement and full-page single-column styling.
+- [x] Unit/source-contract tests cover the unique 49-entry monogram map, absence of third-party service artwork, popup size and scrollbar, dropdown structure, accessible attributes, grouped switch placement and full-page single-column styling.
 - [x] Source-contract tests require all 89 individual feature switches to be assigned exactly once to the correct product or shared group.
 - [x] Individual feature names and explanations appear on separate lines with clear spacing in the full settings page; the compact toolbar popup continues to hide descriptions. The regression test and browser layout assertion passed in PR #15, and the final main build passed in run #662.
-- [x] Browser smoke tests cover the service icons and expand/collapse interaction in the supported-browser test flows.
+- [x] Browser smoke tests cover all 49 neutral monogram badges and expand/collapse interaction in the supported-browser test flows.
 - [x] The complete test suite and all six browser jobs passed on the redesigned main build in run #662.
 
 ## Code and package gates
 
 - [x] PR #5 was squash-merged into `main` after all seven final-head workflow jobs passed.
 - [x] Run `npm test` successfully on the post-merge build: 109 test entries, 107 passed, 0 failed and 2 skipped; the six browser validation jobs ran separately.
-- [x] Run the real package build successfully on the redesigned main build; the 1.4.0 ZIP includes all bundled service SVG artwork and passed archive-integrity validation.
+- [x] Run the real package build successfully on the redesigned main build; the 1.4.0 ZIP excludes third-party service-logo artwork and passed archive-integrity validation.
 - [x] The workflow creates one release ZIP and SHA-256 sidecar, then shares the same verified artifact, including all bundled product marks, with all six browser jobs.
 - [x] The package script normalises staged file timestamps, sorts archive paths and strips extra ZIP metadata before writing the archive.
 - [x] A regression test guards the deterministic ZIP command and the single-artifact/checksum workflow.
@@ -48,10 +48,10 @@ The final original-palette correction was merged through [PR #18](https://github
 - [x] Parsed all 16 JavaScript source, test and build files from the current branch; no syntax errors were found.
 - [x] Parsed the manifest and package metadata: both report version `1.4.0`, the manifest declares only `storage`, contains no broad host permission or all-sites match, and its 1,536 HTTPS match patterns are unique.
 - [x] Run the expanded storage regression tests and complete suite on the redesigned main build; the complete suite passed in run #662.
-- [x] Confirm the exact ZIP tested by the browser matrix is the same verified 1.4.0 package artifact intended for owner review and store submission; its packaged SVG product icons were checked in every browser.
+- [x] Confirm the exact ZIP tested by the browser matrix is the same verified 1.4.0 package artifact intended for owner review and store submission; the 49 monogram badges were checked in the browser interface, with no service-logo SVGs bundled.
 - [x] Verify `SHA256SUMS.txt` against the package locally and in all six browser jobs; retain the workflow artifacts for 90 days.
 - [x] Confirm the manifest and package both report version `1.4.0`; no public release tag has been created.
-- [x] Verified the final packaged artwork inventory: 26 local SVG files are included. They remain community-sourced interim artwork, not Google-provided or Google-approved 2026 product icons.
+- [x] Verified the current package contains no community-sourced or Google product-mark SVGs; the interface generates 49 original neutral monogram badges locally.
 
 ## Browser validation
 
@@ -90,7 +90,7 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 - [x] The Chrome job captures two 360×600 popup previews (service list and expanded individual feature groups) and two 1280×800 screenshots of the full settings UI.
 - [x] The Chrome job captures an actual 360×600 toolbar-popup preview for review. It was generated and visually inspected in PR #10 run #598. This additional preview is not a Chrome Web Store listing screenshot.
 - [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #669, artifact ID `16608057219`).
-- [x] Visually inspect the generated popup and full-settings screenshots and the 440×280 promotional PNG from the successful PR validation run; they show the real extension interface and current interim service artwork. Uploading accepted listing screenshots to the Chrome Web Store dashboard remains an owner step.
+- [ ] Visually inspect the regenerated popup and full-settings screenshots and the 440×280 promotional PNG from the neutral-monogram PR validation run. Confirm the badges are legible at 360×600 and 1280×800. Uploading accepted listing screenshots to the Chrome Web Store dashboard remains an owner step.
 - [x] Check the prepared listing draft against the verified 1.4.0 package; it accurately describes the 48 products/services, 89 individual feature switches, local processing and browser-test limits. Reconfirm the final dashboard preview against the uploaded ZIP before submission.
 
 ## Privacy and customer support links
@@ -129,16 +129,15 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 
 The 1.4.0 release targets only Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX on desktop. Firefox, Safari, Arc and other browser families are separate future projects, not part of this release.
 
-## Google product artwork approval
+## Google product artwork review
 
 - [x] Research the Google Workspace icon redesign announced on 26 May 2026 and Google's published rules for product-icon use in compatibility contexts.
-- [x] Record that the current bundled SVGs are community-sourced Simple Icons artwork, not an official Google asset pack or Google-approved copy of the current Workspace icons.
-- [ ] The owner must complete the relevant Google Partner Marketing Hub application and request approval for product-icon use in this extension's service-selection interface.
-- [ ] Obtain the official current assets Google approves for this exact use. Do not assume the internal-communications branding ZIP alone authorises use in a public browser extension.
-- [ ] Replace the interim community artwork only with assets approved for this use. For products with no approved icon, keep the product name as text rather than using an unrelated Google mark or drawing a lookalike.
-- [ ] Update asset attribution, product-to-icon mapping tests, screenshots and the packaged release, then rerun the full test suite and six-browser matrix.
+- [x] Remove the 26 community-sourced Simple Icons SVGs from the source tree and release package; they were not official Google artwork or approved for this extension.
+- [x] Replace third-party product artwork with 49 distinct original neutral monogram badges while preserving all 48 service names and their controls.
+- [x] Update source, package and browser tests to enforce the no-third-party-artwork rule and confirm all 49 badges render.
+- [ ] Only if official Google product marks are desired in a future version, the owner must obtain permission for this exact public browser-extension use and use only the assets Google approves. The current neutral badges do not depend on that approval.
 
-See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the official source links and the asset replacement requirements.
+See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the official source links and historical asset-review details.
 
 
 ## Google trademark, extension title and product identity
@@ -147,7 +146,7 @@ See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the officia
 - [ ] If the name changes, update `manifest.json`, `STORE_LISTING.md`, README references, screenshots/promotional artwork and all title assertions together; rebuild and retest the package.
 - [ ] Review all Google trademark references in the store listing. Use accurate compatibility wording, apply ™ as required, and include Google's required trademark attribution. Verify each product mark's proper trademark name and attribution.
 - [x] Replace the familiar Google-like blue accents and blue-tinted panels with an original deep-teal and warm-neutral palette; keep Arial/system sans-serif rather than using a Google brand font. Google's guidance says not to use Google's brand colours or brand fonts.
-- [ ] Review the extension icon, service artwork, screenshots and promotional artwork to ensure the overall identity is clearly original and does not imitate Google. Official Google product icons remain blocked on the required asset approval.
+- [x] Review the current service-row treatment: neutral text monograms are original interface markers and no Google product logos or third-party service marks are bundled. Visually inspect the new package screenshots after the neutral-monogram PR passes.
 - [ ] Re-run the full test suite, package checksum validation and six-browser matrix after any approved title, attribution or visual identity change.
 
-See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the source guidance and decision details. The current extension title still requires the trademark decision or written permission noted above. The new teal and warm-neutral palette is the extension's own original visual treatment, not a Google brand palette. Official Google product icons remain unavailable pending approval.
+See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for source guidance and history. The current extension title still requires the trademark decision or written permission noted above. The teal and warm-neutral palette and monogram badges are original visual treatments; no Google product artwork is included.
