@@ -401,6 +401,12 @@ test("privacy documents disclose locally inspected labelled and hidden interface
     assert.ok(content.includes("collapsed or currently hidden"), filename + " must disclose potentially hidden candidate text");
     assert.ok(content.includes("does not perform a general-purpose scan"), filename + " must define the limits of interface-text processing");
   }
+
+  const listing = readFileSync(join(root, "STORE_LISTING.md"), "utf8").toLowerCase();
+  const websiteContentRow = listing.split("\n").find((line) => line.startsWith("| **website content** |"));
+  assert.ok(websiteContentRow, "Store privacy dashboard guidance must include the Website content category");
+  assert.ok(websiteContentRow.includes("accessibility-labelled elements"), "Website content category must describe labelled candidate elements");
+  assert.ok(websiteContentRow.includes("collapsed or currently hidden"), "Website content category must disclose hidden candidate text");
 });
 
 test("discloses the official Google Flow Music host outside google domains", () => {
