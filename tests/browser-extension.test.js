@@ -344,8 +344,11 @@ test("loads the extension in the selected Chromium-based browser and verifies li
 
     // Both settings views remain open. A change in either view must update
     // the other view from browser-managed storage without requiring a reload.
-    assert.equal(await optionsPage.locator("#feature-compose").isVisible(), true, "The Gmail feature switch should be visible without opening its group.");
+    assert.equal(await optionsPage.locator("#feature-compose").isVisible(), true, "The Gmail feature switch should be visible under Gmail without opening its group.");
     await optionsPage.locator("#feature-compose").uncheck();
+    await popup.waitForFunction(() => document.querySelector("#service-gmail")?.indeterminate === true);
+    await popup.locator("#service-gmail").check();
+    await optionsPage.waitForFunction(() => document.querySelector("#feature-compose")?.checked === true);
     await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === false);
     assert.equal(await optionsPage.evaluate(() => document.activeElement?.id), "feature-compose", "A settings update must keep keyboard focus in the options page.");
     await optionsPage.locator("#feature-compose").check();
