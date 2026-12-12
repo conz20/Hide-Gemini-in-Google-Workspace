@@ -2,9 +2,9 @@
 
 ## 1.4.0 - Expanded Google AI controls and settings
 
-- Replaced the 26 community-sourced Simple Icons service SVGs with 49 original neutral text monogram badges (48 service rows plus the shared Workspace group). All badges are distinct and generated locally; service names, product switches and the 89 individual feature controls are unchanged.
-- Removed the third-party service artwork from the repository and package builder. Updated Chrome and Vivaldi browser checks to validate monogram rendering rather than logo image files.
-- Updated the Chrome Web Store promotional image to use the same neutral monograms and deep-teal palette. Final PR #20 validation run #676 passed all seven jobs; `npm test` reported 111 entries (109 passed, 0 failed, 2 skipped), and the final 1.4.0 package matched SHA-256 `175e77c78d009d334c14cfa31e16fdcd676b4e0ed2bd382a8f4496cb847ce5b5`.
+- Added local service-identification artwork for all 48 service rows plus the shared Workspace row. The 49 mappings resolve to 39 unique local image files (29 SVGs and 10 PNGs); the package loads these local assets at runtime.
+- Removed the 26 community-sourced Simple Icons assets from the earlier development build. The current artwork set combines the project's separately licensed SVG resources with the Google product/site imagery recorded in `GOOGLE_BRAND_ASSET_REVIEW.md`; the package and browser tests validate local image packaging and loading.
+- Updated the Chrome Web Store promotional image and genuine settings screenshots for the final AI Feature Hider identity while retaining the original deep-teal and warm-neutral palette. Post-merge GitHub Actions run #770 passed all seven jobs. The current `ai-feature-hider-1.4.0.zip` SHA-256 is `65c1a730ae8c37fac507b97f485af2328445c2de55fe628bc88bb88af2c9acc1`.
 
 - Finalised the toolbar popup as a 360×600-pixel, vertically scrollable product-by-product settings list, shared with the full settings page.
 - Added 48 individual product/service **Hide all** controls and 89 individual AI feature switches under their matching products; the four shared Workspace controls have their own group.
@@ -21,8 +21,8 @@
 - Added storage regression tests for partial preferences, malformed maps, defaults preservation and unknown saved fields.
 - Narrowed AI-panel detection so an ordinary unlabelled `aside` is not treated as an AI panel; recognised heading-led and accessibility-labelled AI sidebars remain supported. The focused matcher tests cover all three cases.
 
-- Added keyboard-accessible dropdown headings for every individual AI feature group in the popup and full settings page. An earlier development build used local community-sourced SVG service icons; PR #20 later removed that third-party artwork and replaced it with original neutral monogram badges.
-- Added automated browser checks for monogram badges, dropdown expand/collapse behaviour and unchanged service/feature switch counts, including the separate Vivaldi test.
+- Added keyboard-accessible dropdown headings for every individual AI feature group in the popup and full settings page. An earlier development build used community-sourced SVG service icons; PR #20 removed those assets. Later artwork work replaced the placeholders with the locally bundled product/site imagery documented in `GOOGLE_BRAND_ASSET_REVIEW.md`.
+- Added automated browser checks for bundled service-image loading, dropdown expand/collapse behaviour and unchanged service/feature switch counts, including the separate Vivaldi test.
 
 - Added a dedicated full-size options page that shares the same 48 service and 88 feature switches as the toolbar popup.
 - Kept already-open popup and full settings views synchronised through browser storage change events; update checkbox states in place so changing settings does not discard keyboard focus.
@@ -39,7 +39,7 @@
 - Added a browser storage adapter that uses sync storage when supported and falls back to local extension storage when sync is unavailable.
 - Removed Arc from the intended desktop Chromium browser targets; automated vendor-browser checks are separate from live Google-page and post-publication store-install verification.
 
-- Expanded the popup from the original 12 controls to 88 individually configurable feature switches grouped by Google product.
+- Expanded the popup from the original 12 controls to 89 individually configurable feature switches grouped by Google product.
 - Added 48 independent Google service switches, a master **Hide all AI** switch, and an **Other clearly labelled AI controls** catch-all switch.
 - Added Google Shopping's AI virtual try-on on Search and Shopping pages, plus Firebase Studio as a legacy browser-based AI development environment.
 - Added a separate shared switch for the new Gemini agent and specialised minis across Gmail, Chat, Drive, Docs, Sheets and Slides.
@@ -74,7 +74,7 @@
 - Documented the limitation that an extension cannot alter Chrome's native toolbar or internal Settings UI.
 - Expanded automated tests for new product features, independent switches, dedicated AI pages and ordinary actions.
 
-The 1.4.0 implementation is merged into `main` through PR #5, with the final product-by-product settings layout completed in PR #13, the feature-row readability correction merged in PR #15, the Google trademark release gates recorded in PR #16, and the original palette merged in PR #18. The earlier post-merge build passed all seven jobs in workflow run #662. The final palette source was tested in PR validation run #669: all seven jobs passed and `npm test` reported 110 entries, 108 passed, 0 failed and 2 skipped. The final verified ZIP and listing assets are available as run #669 workflow artifacts. The Chrome Web Store listing has not been submitted, approved or published. The current extension title remains subject to the separate trademark decision recorded in `GOOGLE_BRAND_ASSET_REVIEW.md`. The current interface uses original neutral monograms and does not bundle Google product artwork. No public release tag has been created.
+The 1.4.0 implementation is merged into `main`. The final product-by-product settings layout, readable feature rows, original palette, service imagery and AI Feature Hider title are included in the current main build. PR #29 was merged, and post-merge run #770 passed source/tests/package validation plus the six-browser matrix. The current store package and listing images are recorded in `RELEASE_CHECKLIST.md` and `STORE_LISTING.md`. The Chrome Web Store listing has not been submitted, approved or published. The proposed title uses the compatibility wording described in `GOOGLE_BRAND_ASSET_REVIEW.md`; this is not legal clearance, and the owner must separately verify written permission for bundled Google imagery. No public release tag has been created.
 
 ## 0.1.0 - Initial independent implementation
 
