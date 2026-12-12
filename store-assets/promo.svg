@@ -5,48 +5,42 @@
   <text x="28" y="65" font-family="Arial,sans-serif" font-size="12" fill="#5f6368">Keep the Google tools you use. Hide the AI controls you don't.</text>
   <g transform="translate(28 100)">
     <rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3dc"/>
-    <rect x="12" y="11" width="24" height="24" rx="7" fill="#e8f1ee" stroke="#c8d8d4"/>
-    <text x="24" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#14564b">GM</text>
+    <g data-service-icon="gmail-2026.svg" data-x="12" data-y="11" data-size="24"></g>
     <text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Gmail</text>
     <rect x="154" y="17" width="22" height="12" rx="6" fill="#176b5b"/>
     <circle cx="168" cy="23" r="4.5" fill="#fff"/>
   </g>
   <g transform="translate(224 100)">
     <rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3dc"/>
-    <rect x="12" y="11" width="24" height="24" rx="7" fill="#e8f1ee" stroke="#c8d8d4"/>
-    <text x="24" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#14564b">DR</text>
+    <g data-service-icon="drive-2026.svg" data-x="12" data-y="11" data-size="24"></g>
     <text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Google Drive</text>
     <rect x="154" y="17" width="22" height="12" rx="6" fill="#176b5b"/>
     <circle cx="168" cy="23" r="4.5" fill="#fff"/>
   </g>
   <g transform="translate(28 154)">
     <rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3dc"/>
-    <rect x="12" y="11" width="24" height="24" rx="7" fill="#e8f1ee" stroke="#c8d8d4"/>
-    <text x="24" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#14564b">DC</text>
+    <g data-service-icon="docs-2026.svg" data-x="12" data-y="11" data-size="24"></g>
     <text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Google Docs</text>
     <rect x="154" y="17" width="22" height="12" rx="6" fill="#176b5b"/>
     <circle cx="168" cy="23" r="4.5" fill="#fff"/>
   </g>
   <g transform="translate(224 154)">
     <rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3dc"/>
-    <rect x="12" y="11" width="24" height="24" rx="7" fill="#e8f1ee" stroke="#c8d8d4"/>
-    <text x="24" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#14564b">SH</text>
+    <g data-service-icon="sheets-2026.svg" data-x="12" data-y="11" data-size="24"></g>
     <text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Google Sheets</text>
     <rect x="154" y="17" width="22" height="12" rx="6" fill="#176b5b"/>
     <circle cx="168" cy="23" r="4.5" fill="#fff"/>
   </g>
   <g transform="translate(28 208)">
     <rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3dc"/>
-    <rect x="12" y="11" width="24" height="24" rx="7" fill="#e8f1ee" stroke="#c8d8d4"/>
-    <text x="24" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#14564b">MT</text>
+    <g data-service-icon="meet-2026.svg" data-x="12" data-y="11" data-size="24"></g>
     <text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">Google Meet</text>
     <rect x="154" y="17" width="22" height="12" rx="6" fill="#176b5b"/>
     <circle cx="168" cy="23" r="4.5" fill="#fff"/>
   </g>
   <g transform="translate(224 208)">
     <rect width="188" height="46" rx="9" fill="#fff" stroke="#e0e3dc"/>
-    <rect x="12" y="11" width="24" height="24" rx="7" fill="#e8f1ee" stroke="#c8d8d4"/>
-    <text x="24" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#14564b">YT</text>
+    <g data-service-icon="youtube.svg" data-x="12" data-y="11" data-size="24"></g>
     <text x="44" y="27" font-family="Arial,sans-serif" font-size="12" font-weight="600" fill="#202124">YouTube</text>
     <rect x="154" y="17" width="22" height="12" rx="6" fill="#176b5b"/>
     <circle cx="168" cy="23" r="4.5" fill="#fff"/>
