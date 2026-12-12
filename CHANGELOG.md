@@ -4,6 +4,7 @@
 
 - Replaced the 26 community-sourced Simple Icons service SVGs with 49 original neutral text monogram badges (48 service rows plus the shared Workspace group). All badges are distinct and generated locally; service names, product switches and the 89 individual feature controls are unchanged.
 - Removed the third-party service artwork from the repository and package builder. Updated Chrome and Vivaldi browser checks to validate monogram rendering rather than logo image files.
+- Updated the Chrome Web Store promotional image to use the same neutral monograms and deep-teal palette. Final PR #20 validation run #676 passed all seven jobs; `npm test` reported 111 entries (109 passed, 0 failed, 2 skipped), and the final 1.4.0 package matched SHA-256 `175e77c78d009d334c14cfa31e16fdcd676b4e0ed2bd382a8f4496cb847ce5b5`.
 
 - Finalised the toolbar popup as a 360×600-pixel, vertically scrollable product-by-product settings list, shared with the full settings page.
 - Added 48 individual product/service **Hide all** controls and 89 individual AI feature switches under their matching products; the four shared Workspace controls have their own group.
