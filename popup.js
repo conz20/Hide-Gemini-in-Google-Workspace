@@ -256,6 +256,25 @@ let settings = defaults();
 function allHidden() {
   return featureIds.every((id) => settings.features[id] !== false) && serviceIds.every((id) => settings.services[id] !== false);
 }
+function syncControlsFromSettings() {
+  master.checked = allHidden();
+  master.indeterminate = !allHidden() && (featureIds.some((id) => settings.features[id] !== false) || serviceIds.some((id) => settings.services[id] !== false));
+  for (const id of serviceIds) {
+    const input = document.getElementById("service-" + id);
+    if (input) input.checked = settings.services[id] !== false;
+  }
+  for (const id of featureIds) {
+    const input = document.getElementById("feature-" + id);
+    if (input) input.checked = settings.features[id] !== false;
+  }
+}
+function applyStoredSettings(saved) {
+  const fallback = defaults();
+  const stored = saved && typeof saved === "object" ? saved : {};
+  settings = Object.assign(fallback, stored);
+  settings.features = Object.assign(fallback.features, stored.features || {});
+  settings.services = Object.assign(fallback.services, stored.services || {});
+}
 function render() {
   master.checked = allHidden();
   master.indeterminate = !allHidden() && (featureIds.some((id) => settings.features[id] !== false) || serviceIds.some((id) => settings.services[id] !== false));
@@ -371,7 +390,7 @@ function save() {
     status.textContent = chrome.runtime && chrome.runtime.lastError
       ? "Could not save settings."
       : "Settings saved.";
-    render();
+    syncControlsFromSettings();
   });
 }
 master.addEventListener("change", () => {
@@ -379,6 +398,13 @@ master.addEventListener("change", () => {
   for (const id of serviceIds) settings.services[id] = master.checked;
   save();
 });
+if (storageSelection && chrome.storage && chrome.storage.onChanged) {
+  chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName !== storageSelection.name || !changes[KEY]) return;
+    applyStoredSettings(changes[KEY].newValue || {});
+    syncControlsFromSettings();
+  });
+}
 if (!storageSelection) {
   status.textContent = "Settings storage is unavailable.";
   render();
@@ -388,10 +414,7 @@ if (!storageSelection) {
       status.textContent = "Could not load settings.";
       return;
     }
-    const saved = stored[KEY] || {};
-    settings = Object.assign(defaults(), saved);
-    settings.features = Object.assign(defaults().features, saved.features || {});
-    settings.services = Object.assign(defaults().services, saved.services || {});
+    applyStoredSettings(stored[KEY] || {});
     status.textContent = "";
     render();
   });
