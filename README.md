@@ -244,7 +244,7 @@ Before the one Chrome Web Store listing is submitted, all of the following must 
 The extension has not been submitted to the Chrome Web Store. A store listing or approval is not claimed until Google has reviewed and approved it. See STORE_LISTING.md for the prepared listing copy and outstanding dashboard items.
 ## Project independence
 
-This is a standalone repository: [conz20/Hide-Gemini-in-Google-Workspace](https://github.com/conz20/AI-Feature-Hider). Its source, code, issues, branches, pull requests, release history, documentation, validation and maintenance remain here.
+This is a standalone repository: [conz20/AI-Feature-Hider](https://github.com/conz20/AI-Feature-Hider). Its source, code, issues, branches, pull requests, release history, documentation, validation and maintenance remain here.
 
 ## Licensing status
 
