@@ -178,7 +178,20 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     await options.waitForFunction(() => document.querySelectorAll("#services input[type=checkbox]").length === 48, { timeout: 15000 });
     await options.waitForFunction(() => document.querySelectorAll("#features input[type=checkbox]").length === 88, { timeout: 15000 });
     assert.equal(await options.$$eval("#services input[type=checkbox]", (items) => items.length), 48);
-    assert.equal(await options.$$eval("#features input[type=checkbox]", (items) => items.length), 88);
+    assert.equal(await options.$eval("#features input[type=checkbox]", (items) => items.length), 88);
+
+    // Verify live two-way settings sync and in-place updates in Vivaldi.
+    await options.click("#feature-compose");
+    await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === false);
+    assert.equal(await options.evaluate(() => document.activeElement?.id), "feature-compose");
+    await options.click("#feature-compose");
+    await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === true);
+
+    await popup.click("#service-gmail");
+    await options.waitForFunction(() => document.querySelector("#service-gmail")?.checked === false);
+    assert.equal(await popup.evaluate(() => document.activeElement?.id), "service-gmail");
+    await popup.click("#service-gmail");
+    await options.waitForFunction(() => document.querySelector("#service-gmail")?.checked === true);
     assert.ok(await options.$$eval(".feature-group-toggle", (items) => items.length) >= 20);
     const optionsGroups = await options.$(".feature-group-toggle");
     assert.ok(optionsGroups.length >= 20);
