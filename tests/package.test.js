@@ -1,0 +1,86 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const os = require("node:os");
+const crypto = require("node:crypto");
+const { spawnSync } = require("node:child_process");
+
+test("pins setup-node to the immutable stable v7.1.0 release", () => {
+  const workflow = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "validate.yml"), "utf8");
+  assert.match(
+    workflow,
+    /uses: actions\/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7\.1\.0/
+  );
+});
+
+
+test("package verification checks a saved archive listing without grep -q pipelines", () => {
+  const script = fs.readFileSync(path.join(__dirname, "..", "scripts", "package.sh"), "utf8");
+  assert.match(script, /unzip -Z1 "\$ARCHIVE" > "\$ARCHIVE_CONTENTS_FILE"/);
+  assert.match(script, /grep -Fx "\$required" "\$ARCHIVE_CONTENTS_FILE" >\/dev\/null/);
+  assert.match(script, /grep -E ".*" "\$ARCHIVE_CONTENTS_FILE" >\/dev\/null/);
+  assert.match(script, /node "\$ROOT_DIR\/scripts\/write-checksum\.js" "\$ARCHIVE" "\$OUTPUT_DIR\/SHA256SUMS\.txt"/);
+  assert.doesNotMatch(script, /unzip -Z1 "\$ARCHIVE"\s*\|/);
+});
+
+
+test("normalises release ZIP timestamps and sorts archive entries", () => {
+  const script = fs.readFileSync(path.join(__dirname, "..", "scripts", "package.sh"), "utf8");
+  assert.match(script, /export TZ=UTC/);
+  assert.match(script, /touch -t 200001010000/);
+  assert.match(script, /LC_ALL=C sort/);
+  assert.match(script, /zip -X -q "\$ARCHIVE" -@/);
+  assert.doesNotMatch(script, /zip -q -r/, "The package must not depend on filesystem traversal order.");
+});
+
+
+test("writes a SHA-256 sidecar for the exact release archive", () => {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "hide-gemini-checksum-"));
+  const archivePath = path.join(tempDir, "hide-gemini-in-google-workspace-1.4.0.zip");
+  const checksumPath = path.join(tempDir, "SHA256SUMS.txt");
+  const archiveBytes = Buffer.from("test release archive bytes", "utf8");
+
+  try {
+    fs.writeFileSync(archivePath, archiveBytes);
+    const result = spawnSync(process.execPath, [
+      path.join(__dirname, "..", "scripts", "write-checksum.js"),
+      archivePath,
+      checksumPath
+    ], { encoding: "utf8" });
+
+    assert.equal(result.status, 0, result.stderr);
+    const expectedHash = crypto.createHash("sha256").update(archiveBytes).digest("hex");
+    assert.equal(
+      fs.readFileSync(checksumPath, "utf8"),
+      expectedHash + "  " + path.basename(archivePath) + "\n"
+    );
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+});
+
+
+test("all browser jobs consume the one checksum-verified release artifact", () => {
+  const workflow = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "validate.yml"), "utf8");
+  const validateStart = workflow.indexOf("  validate:");
+  const matrixStart = workflow.indexOf("  browser-matrix:");
+  assert.ok(validateStart >= 0 && matrixStart > validateStart, "Validation and browser-matrix jobs must exist.");
+
+  const validateJob = workflow.slice(validateStart, matrixStart);
+  const browserMatrix = workflow.slice(matrixStart);
+  assert.match(validateJob, /npm run package/);
+  assert.match(validateJob, /dist\/\*\.zip/);
+  assert.match(validateJob, /dist\/SHA256SUMS\.txt/);
+  assert.match(validateJob, /retention-days: 90/);
+
+  assert.match(browserMatrix, /needs: validate/);
+  assert.match(browserMatrix, /actions\/download-artifact@[0-9a-f]{40}/);
+  const actionUses = [...workflow.matchAll(/^\s*uses:\s*actions\/[^@\s]+@([0-9a-f]{40})(?:\s+#\s+v[0-9.]+)?\s*$/gm)];
+  assert.ok(actionUses.length >= 4, "Every GitHub-maintained action must be pinned to a full commit SHA.");
+  assert.doesNotMatch(workflow, /^\s*uses:\s*actions\/[^@\s]+@v[0-9]/m, "Floating GitHub Actions version tags are not allowed.");
+  assert.match(browserMatrix, /sha256sum --check SHA256SUMS\.txt/);
+  assert.doesNotMatch(browserMatrix, /npm run package/, "Browser jobs must not rebuild different ZIPs.");
+});

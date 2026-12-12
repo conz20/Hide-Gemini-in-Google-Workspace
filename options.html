@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hide Gemini — Full settings</title>
+<link rel="stylesheet" href="popup.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Hide Google AI</h1>
+  <p>Choose which Google services and individual AI features stay hidden. Your choices are shared with the toolbar popup.</p>
+</header>
+<section class="privacy-notice" aria-label="Privacy notice">
+  <strong>Privacy:</strong> On supported Google pages and Google Flow Music, this extension checks the page address (hostname and path, not query strings) and labelled interface text locally, only to identify and hide matching AI controls and panels. This includes accessible names and descriptions, control text, titles, tooltips and text in recognised AI panels. Some text may be inside collapsed or currently hidden labelled elements. It does not save page content or send page addresses or page text to the developer. Settings use browser sync when available, otherwise local extension storage. <a href="https://github.com/conz20/Hide-Gemini-in-Google-Workspace/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Read the privacy policy</a>.
+</section>
+<section class="master">
+  <div><strong>Hide all AI</strong><small>Switch every supported Google service and AI feature on or off.</small></div>
+  <label class="switch"><input id="master" type="checkbox"><span aria-hidden="true"></span><span class="sr-only">Hide all</span></label>
+</section>
+<p id="status" role="status" aria-live="polite">Loading settings…</p>
+<h2 class="section-heading">Google services</h2>
+<section id="services" aria-label="Google services"></section>
+<h2 class="section-heading">Individual AI features</h2>
+<section id="features" aria-label="Individual AI features"></section>
+<footer>Your choices are stored by your browser. Sync is used where available; otherwise settings stay in this browser profile.</footer>
+</main>
+<script src="src/storage.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

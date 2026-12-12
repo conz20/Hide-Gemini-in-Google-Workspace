@@ -2,3 +2,21 @@
   display: none !important;
   visibility: hidden !important;
 }
+
+html[data-hide-google-ai-page="true"] body > * {
+  visibility: hidden !important;
+}
+html[data-hide-google-ai-page="true"] body::before {
+  content: "This Google AI app is hidden. Turn off its switch in the Hide Gemini popup to open it.";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  color: #202124;
+  background: #fff;
+  font: 16px/1.5 Arial, sans-serif;
+  text-align: center;
+  visibility: visible !important;
+}

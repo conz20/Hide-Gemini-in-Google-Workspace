@@ -4,32 +4,199 @@ on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft]
   workflow_dispatch:
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  # Draft PR editing should not consume the private-repository Actions allowance.
+  # Validate after the PR is marked ready, on main pushes, or by manual dispatch.
   validate:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     name: Validate source and tests
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Check out this repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 26
           package-manager-cache: false
 
       - name: Check JavaScript syntax
         run: |
+          node --check src/storage.js
           node --check src/gemini-matcher.js
           node --check src/content.js
+          node --check popup.js
+          node --check tests/storage.test.js
           node --check tests/gemini-matcher.test.js
           node --check tests/manifest.test.js
+          node --check tests/browser-extension.test.js
+          node --check tests/content-performance.test.js
+          node --check tests/settings-ui.test.js
+          node --check tests/vivaldi-extension.test.js
+          node --check tests/documentation.test.js
+          node --check scripts/write-checksum.js
+          node --check scripts/capture-store-assets.js
+          bash -n scripts/package.sh
+          bash -n scripts/install-ci-browser.sh
 
       - name: Run tests
         run: npm test
+
+      - name: Build Chrome Web Store package
+        run: npm run package
+
+      - name: Upload extension package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hide-gemini-chrome-web-store-package
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 90
+
+  # The six-browser matrix runs only for review-ready PRs or an intentional manual run.
+  # It is not repeated for main pushes after the PR has already passed.
+  browser-matrix:
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.draft == false)
+    name: ${{ matrix.browser.name }} extension compatibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser:
+          - id: chrome
+            name: Google Chrome
+            executable: google-chrome
+          - id: edge
+            name: Microsoft Edge
+            executable: microsoft-edge
+          - id: brave
+            name: Brave
+            executable: brave-browser
+          - id: vivaldi
+            name: Vivaldi
+            executable: vivaldi
+          - id: opera-one
+            name: Opera One
+            executable: opera
+          - id: opera-gx
+            name: Opera GX
+            executable: opera-gx
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      - name: Install browser prerequisites and vendor package
+        env:
+          BROWSER_ID: ${{ matrix.browser.id }}
+        run: bash scripts/install-ci-browser.sh "$BROWSER_ID"
+
+      - name: Download the single validated release package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: hide-gemini-chrome-web-store-package
+          path: dist
+
+      - name: Verify package checksum and unpack the exact tested ZIP
+        run: |
+          test -s dist/SHA256SUMS.txt
+          (cd dist && sha256sum --check SHA256SUMS.txt)
+          archive_count="$(find dist -maxdepth 1 -type f -name '*.zip' | wc -l)"
+          test "$archive_count" -eq 1
+          archive="$(find dist -maxdepth 1 -type f -name '*.zip' -print -quit)"
+          mkdir -p dist/unpacked
+          unzip -q "$archive" -d dist/unpacked
+
+      - name: Install pinned Playwright
+        if: matrix.browser.id != 'vivaldi'
+        run: npm install --no-save --no-package-lock playwright@1.66.0
+
+      - name: Install pinned Puppeteer for Vivaldi
+        if: matrix.browser.id == 'vivaldi'
+        run: npm install --no-save --no-package-lock puppeteer-core@26.1.0
+
+      - name: Install Chrome for Testing
+        if: matrix.browser.id == 'chrome'
+        run: |
+          readarray -t chrome_info < <(
+            curl --http1.1 -fsSL --retry 5 --retry-all-errors --retry-delay 2 \
+              https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json |
+            node -e 'let input=""; process.stdin.on("data", chunk => input += chunk); process.stdin.on("end", () => { const stable = JSON.parse(input).channels.Stable; const download = stable.downloads.chrome.find(item => item.platform === "linux64"); if (!download) process.exit(1); process.stdout.write(stable.version + "\n" + download.url); });'
+          )
+          chrome_version="${chrome_info[0]}"
+          chrome_url="${chrome_info[1]}"
+          curl --http1.1 -fsSL --retry 5 --retry-all-errors --retry-delay 2 "$chrome_url" -o /tmp/chrome-for-testing.zip
+          mkdir -p /opt/chrome-for-testing
+          unzip -q /tmp/chrome-for-testing.zip -d /opt/chrome-for-testing
+          executable_path="/opt/chrome-for-testing/chrome-linux64/chrome"
+          test -x "$executable_path"
+          echo "BROWSER_EXECUTABLE_PATH=$executable_path" >> "$GITHUB_ENV"
+          echo "BROWSER_LABEL=Google Chrome for Testing $chrome_version" >> "$GITHUB_ENV"
+          "$executable_path" --version
+
+      - name: Record browser executable and version
+        if: matrix.browser.id != 'chrome'
+        env:
+          BROWSER_EXECUTABLE: ${{ matrix.browser.executable }}
+          BROWSER_LABEL: ${{ matrix.browser.name }}
+        run: |
+          executable_path="$(command -v "$BROWSER_EXECUTABLE")"
+          test -x "$executable_path"
+          echo "BROWSER_EXECUTABLE_PATH=$executable_path" >> "$GITHUB_ENV"
+          echo "BROWSER_LABEL=$BROWSER_LABEL" >> "$GITHUB_ENV"
+          "$executable_path" --version
+
+      - name: Test the extension in the installed browser
+        if: matrix.browser.id != 'vivaldi'
+        env:
+          RUN_BROWSER_E2E: "1"
+          BROWSER_ID: ${{ matrix.browser.id }}
+          EXTENSION_PATH: dist/unpacked
+          BROWSER_HEADLESS: "0"
+          CAPTURE_STORE_SCREENSHOTS: ${{ matrix.browser.id == 'chrome' && '1' || '0' }}
+          STORE_SCREENSHOT_DIR: dist/store-screenshots
+        run: dbus-run-session -- xvfb-run -a node --test tests/browser-extension.test.js
+
+      - name: Test the extension in Vivaldi
+        if: matrix.browser.id == 'vivaldi'
+        env:
+          RUN_VIVALDI_E2E: "1"
+          EXTENSION_PATH: dist/unpacked
+        run: dbus-run-session -- xvfb-run -a node --test tests/vivaldi-extension.test.js
+
+      - name: Render the required Chrome Web Store promotional image
+        if: matrix.browser.id == 'chrome'
+        run: node scripts/capture-store-assets.js
+
+      - name: Upload Chrome Web Store listing assets
+        if: matrix.browser.id == 'chrome'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: chrome-web-store-listing-assets
+          path: |
+            dist/store-screenshots/*.png
+            dist/store-assets/*.png
+          if-no-files-found: error
+          retention-days: 90

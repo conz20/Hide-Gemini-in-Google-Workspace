@@ -1,0 +1,11 @@
+body{width:auto;min-width:320px;max-height:none;overflow-x:hidden;overflow-y:auto;background:#f8f9fa}main{max-width:1120px;margin:0 auto;padding:32px}header h1{font-size:28px;margin:0 0 6px}header p{max-width:760px;font-size:15px;margin:0 0 22px;color:#5f6368}.master{border:1px solid #dadce0;background:#fff;padding:16px 18px;border-radius:12px}#services,#features{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 18px;margin-top:10px}#services>h2,#features>h2{grid-column:1/-1;font-size:14px;margin:18px 0 6px;color:#5f6368;border-bottom:1px solid #dadce0;padding-bottom:6px}#services>.service,#features>.service{background:#fff;border:1px solid #e0e3e7;border-radius:9px;padding:12px 14px;margin-bottom:8px;min-height:62px}#status{margin:12px 0 4px}.section-heading{font-size:18px;margin:28px 0 8px}footer{padding:20px 0 12px;font-size:12px}@media(max-width:640px){main{padding:18px}#services,#features{grid-template-columns:1fr}}
+#features>.feature-group{grid-column:1/-1}
+.feature-group-toggle{min-height:58px}
+
+#features .feature-group-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 18px}
+#features .feature-group-content>.service{background:#fff;border:1px solid #e0e3e7;border-radius:9px;padding:12px 14px;margin-bottom:8px;min-height:62px}
+
+/* Override the expanded grid layout when an individual group is collapsed. */
+#features .feature-group-content[hidden]{display:none}
+
+#features .feature-group-heading{margin:0}

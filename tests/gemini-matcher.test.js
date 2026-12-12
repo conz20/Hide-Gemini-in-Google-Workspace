@@ -4,10 +4,18 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const matcher = require("../src/gemini-matcher.js");
 
-function makeElement({ tagName = "DIV", role = null, attributes = {}, textContent = "" } = {}) {
+function makeElement({ tagName = "DIV", role = null, attributes = {}, textContent = "", references = {}, heading = null } = {}) {
   return {
     tagName,
     textContent,
+    ownerDocument: {
+      getElementById(id) {
+        return Object.prototype.hasOwnProperty.call(references, id) ? references[id] : null;
+      }
+    },
+    querySelector() {
+      return heading;
+    },
     getAttribute(name) {
       if (name === "role" && role !== null) return role;
       return Object.prototype.hasOwnProperty.call(attributes, name) ? attributes[name] : null;
@@ -37,7 +45,7 @@ test("hides Google Search AI answer panels, tools, model picker, Labs link and p
 
 test("hides Gmail summaries, writing tools, replies, AI Inbox, Studio, Automate and clear upgrade offers", () => {
   const gmail = on("mail.google.com");
-  for (const label of ["Summarize this email", "Email summary", "Search summary", "Help me write", "Proofread", "Suggested replies", "Suggest a reply", "AI Inbox", "Automate", "Studio", "Upgrade", "Get more with Google Workspace", "Google Workspace upgrade offer"]) {
+  for (const label of ["Summarize this email", "Email summary", "Search summary", "Help me write", "Proofread", "Suggested replies", "Suggest a reply", "AI Inbox", "Automate", "Studio", "Get more with Google Workspace", "Google Workspace upgrade offer"]) {
     assert.equal(button(label, gmail), true, label);
   }
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "SECTION", role: "region", textContent: "AI Inbox\nPriority messages and topics to catch up on." }), gmail), true);
@@ -46,7 +54,7 @@ test("hides Gmail summaries, writing tools, replies, AI Inbox, Studio, Automate 
 
 test("hides Drive AI summaries, catch-up, audio overviews, AI search and upgrade offers", () => {
   const drive = on("drive.google.com");
-  for (const label of ["Summarize this file", "File summary", "Catch up", "Catch-up suggestions", "Audio overview", "Create audio overview", "AI search", "Search with AI", "Upgrade", "Get more with Google Workspace", "Google Workspace promotion"]) {
+  for (const label of ["Summarize this file", "File summary", "Catch up", "Catch-up suggestions", "Audio overview", "Create audio overview", "AI search", "Search with AI", "Get more with Google Workspace", "Google Workspace promotion"]) {
     assert.equal(button(label, drive), true, label);
   }
   assert.equal(matcher.shouldHideElement(makeElement({ role: "region", textContent: "Audio Overview\nGenerated from this file." }), drive), true);
@@ -111,14 +119,16 @@ test("hides Cloud Console code help and Google Developers AI summaries/code help
   }
 });
 
-test("does not hide generic AI, Ask, Search, Write or Reply controls", () => {
-  const generic = on("docs.google.com", "/document/d/abc/edit");
-  for (const label of ["AI", "AI tools", "Ask", "Search", "Write", "Reply", "Create", "Create table"]) {
-    assert.equal(button(label, generic), false, label);
+test("hides clearly labelled AI controls but preserves generic non-AI actions", () => {
+  const docs = on("docs.google.com", "/document/d/abc/edit");
+  for (const label of ["AI", "AI tools", "AI summary", "AI assisted writing", "Ask Gemini"]) {
+    assert.equal(button(label, docs), true, label);
+  }
+  for (const label of ["Ask", "Search", "Write", "Reply", "Create", "Create table", "Upgrade"]) {
+    assert.equal(button(label, docs), false, label);
   }
   assert.equal(button("Upgrade", on("example.com")), false);
-  assert.equal(button("Upgrade", generic), true);
-  assert.equal(button("AI tools", on("mail.google.com")), false);
+  assert.equal(button("AI tools", on("mail.google.com")), true);
   assert.equal(button("AI tools", on("www.google.com")), true);
 });
 
@@ -129,14 +139,14 @@ test("keeps Calendar invitations and their normal RSVP controls visible", () => 
   }
   assert.equal(matcher.shouldHideElement(makeElement({ tagName: "ARTICLE", textContent: "Gemini is mentioned in an ordinary meeting invitation." }), calendar), false);
   assert.equal(button("Gemini project invitation", calendar), false);
-  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", attributes: { "aria-label": "Ask Gemini" } }), calendar), false);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", attributes: { "aria-label": "Ask Gemini" } }), calendar), true);
 });
 
 test("does not apply Gmail, Drive, or Docs feature rules to Calendar or unrelated sites", () => {
   assert.equal(button("AI Inbox", on("calendar.google.com")), false);
   assert.equal(button("Audio overview", on("calendar.google.com")), false);
   assert.equal(button("Help me write", on("example.com")), false);
-  assert.equal(button("Ask AI", on("docs.google.com", "/document/d/abc/edit")), false);
+  assert.equal(button("Ask AI", on("docs.google.com", "/document/d/abc/edit")), true);
 });
 
 test("does not hide ordinary user content containing AI feature wording", () => {
@@ -154,3 +164,568 @@ test("matches labels case-insensitively and handles missing elements", () => {
 test("does not match longer unrelated words containing Gemini letters", () => {
   assert.equal(button("Geminified", on("mail.google.com")), false);
 });
+
+test("service switches independently control each supported Google service", () => {
+  const gmail = makeElement({ tagName: "BUTTON", textContent: "Help me write" });
+  const docs = makeElement({ tagName: "BUTTON", textContent: "Help me write" });
+  assert.equal(matcher.shouldHideElement(gmail, on("mail.google.com"), { services: { gmail: false } }), false);
+  assert.equal(matcher.shouldHideElement(docs, on("docs.google.com", "/document/d/x/edit"), { services: { docs: false } }), false);
+  assert.equal(matcher.shouldHideElement(gmail, on("mail.google.com"), { services: { gmail: true } }), true);
+  assert.equal(matcher.shouldHideElement(docs, on("docs.google.com", "/document/d/x/edit"), { services: { docs: true } }), true);
+});
+
+test("turning off the catch-all AI switch leaves named feature switches available", () => {
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "AI-powered helper" }), on("mail.google.com"), { features: { otherAI: false } }), false);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Help me write" }), on("mail.google.com"), { features: { otherAI: false, compose: true } }), true);
+});
+
+test("turning off a service also leaves its Gemini-labelled controls visible", () => {
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Ask Gemini" }), on("mail.google.com"), { services: { gmail: false } }), false);
+});
+
+test("representative named feature switches independently control their matching controls", () => {
+  const cases = [
+    ["panel", "Gemini side panel", on("docs.google.com", "/document/d/x/edit"), {}],
+    ["askbutton", "Ask Gemini", on("docs.google.com", "/document/d/x/edit"), {}],
+    ["bottombar", "Help me write", on("docs.google.com", "/document/d/x/edit"), {}],
+    ["refine", "Refine", on("docs.google.com", "/document/d/x/edit"), {}],
+    ["menus", "Gemini", on("docs.google.com", "/document/d/x/edit"), { role: "menuitem" }],
+    ["listen", "Listen to this tab", on("docs.google.com", "/document/d/x/edit"), {}],
+    ["sidetools", "Generate slides", on("docs.google.com", "/presentation/d/x/edit"), {}],
+    ["drivechip", "Ask Gemini", on("drive.google.com"), {}],
+    ["drivemenu", "Gemini", on("drive.google.com"), { role: "menuitem" }],
+    ["compose", "Help me write", on("mail.google.com"), {}],
+    ["overview", "AI Overview", on("www.google.com"), {}],
+    ["aimode", "AI Mode", on("www.google.com"), {}]
+  ];
+  for (const [feature, label, context, extra] of cases) {
+    const element = makeElement({ tagName: "BUTTON", textContent: label, ...extra });
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: true } }), true, feature + " enabled");
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: false } }), false, feature + " disabled");
+  }
+});
+
+
+test("hides Google Sheets AI functions, AI columns, Gemini fill and Canvas", () => {
+  const sheets = on("docs.google.com", "/spreadsheets/d/x/edit");
+  for (const label of ["AI function", "Insert AI column", "AI column", "Fill with Gemini", "Enhanced Smart Fill", "Canvas"]) {
+    assert.equal(button(label, sheets), true, label);
+  }
+});
+
+test("hides Google Meet speech translation and translated captions", () => {
+  const meet = on("meet.google.com");
+  for (const label of ["Speech translation", "Translate speech", "Translated captions", "Take notes for me"]) {
+    assert.equal(button(label, meet), true, label);
+  }
+});
+
+test("hides Gemini AI features in Chat, Keep and Forms", () => {
+  assert.equal(button("Summarize this conversation", on("chat.google.com")), true);
+  assert.equal(button("Create action items", on("chat.google.com")), true);
+  assert.equal(button("Talk to Keep", on("keep.google.com")), true);
+  assert.equal(button("Help me create a form", on("forms.google.com")), true);
+});
+
+test("hides Ask Maps, Gemini navigation, Ask Photos and AI photo creation", () => {
+  assert.equal(button("Ask Maps", on("maps.google.com")), true);
+  assert.equal(button("Navigate with Gemini", on("maps.google.com")), true);
+  assert.equal(button("Ask Photos", on("photos.google.com")), true);
+  assert.equal(button("Photo remix", on("photos.google.com")), true);
+  assert.equal(button("Photo to video", on("photos.google.com")), true);
+});
+
+test("hides newer Gmail and Drive AI features", () => {
+  assert.equal(button("Gmail Live", on("mail.google.com")), true);
+  assert.equal(button("Talk to your inbox", on("mail.google.com")), true);
+  assert.equal(button("AI Inbox", on("mail.google.com")), true);
+  assert.equal(button("Audio overview", on("drive.google.com")), true);
+  assert.equal(button("Summarize this file", on("drive.google.com")), true);
+});
+
+test("hides YouTube AI dubbing and Google Vids generation tools", () => {
+  assert.equal(button("AI dubbing", on("www.youtube.com")), true);
+  assert.equal(button("Auto-dubbing", on("studio.youtube.com")), true);
+  assert.equal(button("Create AI videos", on("vids.google.com")), true);
+  assert.equal(button("AI voiceover", on("vids.google.com")), true);
+  assert.equal(button("AI avatars", on("vids.google.com")), true);
+});
+
+test("hides dedicated Google AI websites by default and can reveal them with their switches", () => {
+  for (const [host, feature] of [
+    ["gemini.google.com", "geminiApp"],
+    ["notebooklm.google.com", "notebooklmApp"],
+    ["aistudio.google.com", "aiStudioApp"],
+    ["labs.google", "labsApp"],
+    ["labs.google.com", "pomelliApp"],
+    ["stitch.withgoogle.com", "stitchApp"],
+    ["opal.google", "opalApp"],
+    ["jules.google", "julesApp"]
+  ]) {
+    assert.equal(matcher.shouldHidePage(on(host), { features: {} }), true, host);
+    assert.equal(matcher.shouldHidePage(on(host), { features: { [feature]: false } }), false, host);
+  }
+});
+
+test("each added Google feature has an independent hide switch", () => {
+  const cases = [
+    ["gmailInbox", "AI Inbox", on("mail.google.com")],
+    ["gmailVoice", "Gmail Live", on("mail.google.com")],
+    ["driveAudio", "Audio overview", on("drive.google.com")],
+    ["sheetsFunction", "AI function", on("docs.google.com", "/spreadsheets/d/x/edit")],
+    ["sheetsFill", "Fill with Gemini", on("docs.google.com", "/spreadsheets/d/x/edit")],
+    ["sheetsCanvas", "Canvas", on("docs.google.com", "/spreadsheets/d/x/edit")],
+    ["meetTranslation", "Speech translation", on("meet.google.com")],
+    ["chatGemini", "AI chat helper", on("chat.google.com")],
+    ["keepVoice", "Talk to Keep", on("keep.google.com")],
+    ["formsGemini", "Help me create a form", on("forms.google.com")],
+    ["youtubeAsk", "Ask YouTube", on("www.youtube.com")],
+    ["youtubeDubbing", "AI dubbing", on("www.youtube.com")],
+    ["studioAssistant", "Ask Studio", on("studio.youtube.com")],
+    ["mapsAsk", "Ask Maps", on("maps.google.com")],
+    ["photosAsk", "Ask Photos", on("photos.google.com")],
+    ["calendarGemini", "Ask Gemini", on("calendar.google.com")],
+    ["adsCreate", "AI asset generation", on("ads.google.com")],
+    ["cloudAssist", "Cloud Assist", on("console.cloud.google.com")],
+    ["developerAI", "AI code help", on("developers.google.com")],
+    ["analyticsAI", "Ask Advisor", on("analytics.google.com")],
+    ["otherAI", "AI-powered helper", on("docs.google.com", "/document/d/x/edit")],
+    ["vidsVideo", "Create AI videos", on("vids.google.com")],
+    ["vidsVoice", "AI voiceover", on("vids.google.com")],
+    ["vidsMedia", "AI image generation", on("vids.google.com")]
+  ];
+  for (const [feature, label, context] of cases) {
+    const element = makeElement({ tagName: "BUTTON", textContent: label });
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: true } }), true, feature + " on");
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: false } }), false, feature + " off");
+  }
+});
+
+
+test("service-level switches override feature switches without erasing individual choices", () => {
+  const gmail = makeElement({ tagName: "BUTTON", textContent: "Help me write" });
+  const context = on("mail.google.com");
+  assert.equal(matcher.shouldHideElement(gmail, context, { services: { gmail: false }, features: { compose: true } }), false);
+  assert.equal(matcher.shouldHideElement(gmail, context, { services: { gmail: true }, features: { compose: true } }), true);
+  assert.equal(matcher.shouldHideElement(gmail, context, { services: { gmail: true }, features: { compose: false } }), false);
+});
+
+test("service switches can reveal dedicated Google AI apps even when their feature switch stays on", () => {
+  assert.equal(matcher.shouldHidePage(on("gemini.google.com"), { services: { geminiApp: false }, features: { geminiApp: true } }), false);
+  assert.equal(matcher.shouldHidePage(on("gemini.google.com"), { services: { geminiApp: true }, features: { geminiApp: true } }), true);
+});
+
+
+test("hides Google Voice AI call notes and Workspace Studio AI flows", () => {
+  assert.equal(button("Take notes for me", on("voice.google.com")), true);
+  assert.equal(button("Describe a task for Gemini", on("studio.workspace.google.com")), true);
+  assert.equal(button("AI-powered steps", on("studio.workspace.google.com")), true);
+});
+
+test("hides more Google Labs AI apps by default and can reveal them individually", () => {
+  for (const [host, path, feature] of [
+    ["flow.google", "/", "flowApp"],
+    ["labs.google", "/fx/tools/flow", "flowApp"],
+    ["flowmusic.app", "/", "flowMusicApp"],
+    ["www.flowmusic.app", "/", "flowMusicApp"],
+    ["labs.google", "/projectgenie", "projectGenieApp"],
+    ["stax.withgoogle.com", "/", "staxApp"],
+    ["learnyourway.withgoogle.com", "/", "learnYourWayApp"],
+    ["research.google.com", "/p/vantage", "vantageApp"]
+  ]) {
+    const context = { hostname: host, pathname: path };
+    assert.equal(matcher.shouldHidePage(context, { features: {} }), true, host + path);
+    assert.equal(matcher.shouldHidePage(context, { features: { [feature]: false } }), false, host + path);
+  }
+});
+
+test("Google Voice and Workspace Studio features each have their own switches", () => {
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Take notes for me" }), on("voice.google.com"), { features: { voiceNotes: true } }), true);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Take notes for me" }), on("voice.google.com"), { features: { voiceNotes: false } }), false);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Describe a task for Gemini" }), on("studio.workspace.google.com"), { features: { workspaceStudioAI: true } }), true);
+  assert.equal(matcher.shouldHideElement(makeElement({ tagName: "BUTTON", textContent: "Describe a task for Gemini" }), on("studio.workspace.google.com"), { features: { workspaceStudioAI: false } }), false);
+});
+
+
+test("hides current AI-powered Google Labs experiments individually", () => {
+  for (const [host, path, feature] of [
+    ["labs.google", "/pillowfort", "pillowfortApp"],
+    ["labs.google", "/tabletop", "tabletopApp"],
+    ["labs.google", "/disco", "discoApp"],
+    ["labs.google", "/playground", "playgroundApp"],
+    ["labs.google", "/playwithputty", "puttyApp"],
+    ["labs.google", "/science", "labsScienceApp"],
+    ["stitch.google", "/loop/waitlist", "stitchLoopApp"]
+  ]) {
+    const context = { hostname: host, pathname: path };
+    assert.equal(matcher.shouldHidePage(context, { features: {} }), true, feature);
+    assert.equal(matcher.shouldHidePage(context, { features: { [feature]: false } }), false, feature);
+  }
+});
+
+
+test("hides Google Colab's AI coding partner and Data Science Agent", () => {
+  const colab = on("colab.research.google.com");
+  for (const label of ["Gemini", "Colab AI", "AI autocomplete", "AI-enabled autocomplete", "Help me code", "Explain code", "Generate code", "Fix errors", "Data Science Agent"]) {
+    assert.equal(button(label, colab), true, label);
+  }
+  assert.equal(button("Run cell", colab), false);
+});
+
+test("Colab AI and the CC family agent have separate controls", () => {
+  const colab = on("colab.research.google.com");
+  const label = makeElement({ tagName: "BUTTON", textContent: "Help me code" });
+  assert.equal(matcher.shouldHideElement(label, colab, { features: { colabAI: true } }), true);
+  assert.equal(matcher.shouldHideElement(label, colab, { features: { colabAI: false } }), false);
+
+  const cc = { hostname: "labs.google.com", pathname: "/cc/" };
+  assert.equal(matcher.shouldHidePage(cc, { features: { ccApp: true } }), true);
+  assert.equal(matcher.shouldHidePage(cc, { features: { ccApp: false } }), false);
+  assert.equal(matcher.shouldHidePage(cc, { services: { ccApp: false }, features: { ccApp: true } }), false);
+});
+
+test("hides the full official Workspace AI feature list for Gmail, Drive, Forms, Meet and Chat", () => {
+  const gmail = on("mail.google.com");
+  for (const label of ["Help me schedule", "AI Inbox", "AI Overview for Gmail search", "AI Overview for email threads", "Help me write", "Proofread", "Suggested replies"]) assert.equal(button(label, gmail), true, label);
+  const drive = on("drive.google.com");
+  for (const label of ["AI Overviews", "Ask Gemini", "Audio overviews for PDFs", "Catch me up", "Organize my files"]) assert.equal(button(label, drive), true, label);
+  const forms = on("forms.google.com");
+  for (const label of ["Generate questions", "Help me create a form", "Summarize responses"]) assert.equal(button(label, forms), true, label);
+  const meet = on("meet.google.com");
+  for (const label of ["Ask Gemini", "Generate a background", "Studio sound", "Studio look", "Studio lighting", "Take notes for me", "Translated captions", "Speech translation", "Adaptive audio"]) assert.equal(button(label, meet), true, label);
+  const chat = on("chat.google.com");
+  for (const label of ["Ask Gemini", "AI Overviews", "Answer questions", "Automatic Translation", "Summarize conversations", "Summarize this file"]) assert.equal(button(label, chat), true, label);
+});
+
+test("new official Workspace AI features have independent switches", () => {
+  const cases = [
+    ["gmailSchedule", "Help me schedule", on("mail.google.com")],
+    ["driveCatchup", "Catch me up", on("drive.google.com")],
+    ["driveOrganize", "Organize my files", on("drive.google.com")],
+    ["formsGenerateQuestions", "Generate questions", on("forms.google.com")],
+    ["formsSummarize", "Summarize responses", on("forms.google.com")],
+    ["meetAsk", "Ask Gemini", on("meet.google.com")],
+    ["meetBackground", "Generate a background", on("meet.google.com")],
+    ["meetStudioEffects", "Studio sound", on("meet.google.com")],
+    ["meetAdaptiveAudio", "Adaptive audio", on("meet.google.com")],
+    ["chatAsk", "Ask Gemini", on("chat.google.com")],
+    ["chatSummaries", "Summarize conversations", on("chat.google.com")],
+    ["chatFiles", "Summarize this file", on("chat.google.com")],
+    ["chatTranslation", "Automatic Translation", on("chat.google.com")]
+  ];
+  for (const [feature, label, context] of cases) {
+    const element = makeElement({ tagName: "BUTTON", textContent: label });
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: true } }), true, feature + " on");
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: false } }), false, feature + " off");
+  }
+});
+
+test("Google Labs Science and Mixboard have separate page switches", () => {
+  const science = { hostname: "labs.google", pathname: "/science" };
+  assert.equal(matcher.shouldHidePage(science, { features: { labsScienceApp: true } }), true);
+  assert.equal(matcher.shouldHidePage(science, { features: { labsScienceApp: false } }), false);
+});
+
+test("hides newly listed Docs, Sheets and Slides AI features with their own switches", () => {
+  const cases = [
+    ["docsCreate", "Create personalized documents", on("docs.google.com", "/document/d/x/edit")],
+    ["docsCreate", "Summarize a document", on("docs.google.com", "/document/d/x/edit")],
+    ["bottombar", "Write and edit", on("docs.google.com", "/document/d/x/edit")],
+    ["sheetsAnalyze", "Generate insights", on("docs.google.com", "/spreadsheets/d/x/edit")],
+    ["sheetsAnalyze", "Analyze data", on("docs.google.com", "/spreadsheets/d/x/edit")],
+    ["sidetools", "Generate and edit slides", on("docs.google.com", "/presentation/d/x/edit")],
+    ["gmailInbox", "AI Overview for Gmail search", on("mail.google.com")]
+  ];
+  for (const [feature, label, context] of cases) {
+    const element = makeElement({ tagName: "BUTTON", textContent: label });
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: true } }), true, feature + " on: " + label);
+    assert.equal(matcher.shouldHideElement(element, context, { features: { [feature]: false } }), false, feature + " off: " + label);
+  }
+});
+
+test("hides Google's AI virtual try-on on Search", () => {
+  const search = on("www.google.com", "/search");
+  const control = makeElement({ tagName: "BUTTON", textContent: "Try it on" });
+  assert.equal(matcher.shouldHideElement(control, search, { features: { shoppingTryOn: true } }), true);
+  assert.equal(matcher.shouldHideElement(control, search, { features: { shoppingTryOn: false } }), false);
+});
+
+test("hides Firebase Studio's legacy AI workspace by default until its own switch is disabled", () => {
+  const context = on("studio.firebase.google.com");
+  assert.equal(matcher.shouldHidePage(context, { features: { firebaseStudioApp: true } }), true);
+  assert.equal(matcher.shouldHidePage(context, { features: { firebaseStudioApp: false } }), false);
+  assert.equal(matcher.shouldHidePage(context, { services: { firebaseStudioApp: false }, features: { firebaseStudioApp: true } }), false);
+});
+
+test("hides Google Shopping AI virtual try-on on Search and Shopping hosts", () => {
+  for (const context of [on("www.google.com", "/shopping/tryon"), on("shopping.google.com", "/")]) {
+    const control = makeElement({ tagName: "BUTTON", textContent: "Try it on" });
+    assert.equal(matcher.shouldHideElement(control, context, { features: { shoppingTryOn: true } }), true);
+    assert.equal(matcher.shouldHideElement(control, context, { features: { shoppingTryOn: false } }), false);
+  }
+});
+
+test("Google Shopping service switch controls its AI try-on feature", () => {
+  const control = makeElement({ tagName: "BUTTON", textContent: "Try it on" });
+  assert.equal(matcher.shouldHideElement(control, on("shopping.google.com"), { features: { shoppingTryOn: true }, services: { shopping: true } }), true);
+  assert.equal(matcher.shouldHideElement(control, on("shopping.google.com"), { features: { shoppingTryOn: true }, services: { shopping: false } }), false);
+  assert.equal(matcher.shouldHideElement(control, on("www.google.com", "/shopping/tryon"), { features: { shoppingTryOn: true }, services: { shopping: true } }), true);
+});
+
+test("the Gemini agent and Workspace minis switch controls the new cross-app agent", () => {
+  const contexts = [
+    on("mail.google.com"), on("chat.google.com"), on("drive.google.com"),
+    on("docs.google.com", "/document/d/x/edit"),
+    on("docs.google.com", "/spreadsheets/d/x/edit"),
+    on("docs.google.com", "/presentation/d/x/edit")
+  ];
+  for (const context of contexts) {
+    for (const label of ["Gemini agent", "Gemini agents", "Minis", "Specialized coworker agents"]) {
+      const control = makeElement({ tagName: "BUTTON", textContent: label });
+      assert.equal(matcher.shouldHideElement(control, context, { features: { workspaceAgent: true } }), true, label + " on " + context.hostname);
+      assert.equal(matcher.shouldHideElement(control, context, { features: { workspaceAgent: false, otherAI: true } }), false, label + " off " + context.hostname);
+    }
+  }
+});
+
+test("detects panels through ARIA references and plain heading-led answer cards", () => {
+  const search = on("www.google.com", "/search");
+  const linkedPanel = makeElement({
+    tagName: "DIV",
+    attributes: { "aria-labelledby": "overview-title" },
+    references: { "overview-title": { textContent: "AI Overview" } },
+    textContent: "AI Overview An AI-generated answer to the search."
+  });
+  assert.equal(matcher.shouldHideElement(linkedPanel, search), true);
+
+  const plainSection = makeElement({
+    tagName: "SECTION",
+    textContent: "AI Overview\nAn AI-generated answer to the search.",
+    heading: { textContent: "AI Overview" }
+  });
+  assert.equal(matcher.shouldHideElement(plainSection, search), true);
+
+  const unstructuredSection = makeElement({
+    tagName: "SECTION",
+    textContent: "AI Overview is mentioned in this ordinary user-written content."
+  });
+  assert.equal(matcher.shouldHideElement(unstructuredSection, search), false);
+
+  const nestedHeadingPanel = makeElement({
+    tagName: "ARTICLE",
+    textContent: "A generated response with supporting links.",
+    heading: { textContent: "AI-generated answer" }
+  });
+  assert.equal(matcher.shouldHideElement(nestedHeadingPanel, search), true);
+
+  const genericDivPanel = makeElement({
+    tagName: "DIV",
+    textContent: "Generated answer content with supporting links and details.",
+    heading: { textContent: "AI Overview" }
+  });
+  assert.equal(matcher.shouldHideElement(genericDivPanel, search), true);
+
+  const shortAnswerPanel = makeElement({
+    tagName: "DIV",
+    textContent: "AI OverviewYes.",
+    heading: { textContent: "AI Overview" }
+  });
+  assert.equal(matcher.shouldHideElement(shortAnswerPanel, search), true);
+
+  const ordinaryDiv = makeElement({
+    tagName: "DIV",
+    textContent: "An ordinary article about Gemini and its history.",
+    heading: { textContent: "Gemini news" }
+  });
+  assert.equal(matcher.shouldHideElement(ordinaryDiv, search), false);
+
+  const ordinaryArticle = makeElement({
+    tagName: "ARTICLE",
+    textContent: "This article mentions Gemini in a discussion of Google products."
+  });
+  assert.equal(matcher.shouldHideElement(ordinaryArticle, search), false);
+});
+
+test("does not treat an ordinary unlabelled sidebar as an AI panel", () => {
+  const search = on("www.google.com", "/search");
+  const ordinaryAside = makeElement({
+    tagName: "ASIDE",
+    textContent: "A sidebar article discussing Gemini assistant research and AI summaries as an ordinary topic."
+  });
+  assert.equal(matcher.shouldHideElement(ordinaryAside, search), false);
+
+  const labelledAside = makeElement({
+    tagName: "ASIDE",
+    attributes: { "aria-label": "Gemini assistant sidebar" },
+    textContent: "Gemini assistant controls."
+  });
+  assert.equal(matcher.shouldHideElement(labelledAside, search), true);
+
+  const headingAside = makeElement({
+    tagName: "ASIDE",
+    textContent: "Gemini summary\nAn AI-generated answer.",
+    heading: { textContent: "Gemini summary" }
+  });
+  assert.equal(matcher.shouldHideElement(headingAside, search), true);
+});
+
+test("uses accessible names first and only falls back to tooltips for icon-only controls", () => {
+  const docs = on("docs.google.com", "/document/d/abc/edit");
+  const iconOnly = makeElement({
+    tagName: "BUTTON",
+    attributes: { title: "Ask Gemini" }
+  });
+  assert.equal(matcher.shouldHideElement(iconOnly, docs), true);
+
+  const ordinaryButtonWithTooltip = makeElement({
+    tagName: "BUTTON",
+    textContent: "Save",
+    attributes: { title: "Gemini" }
+  });
+  assert.equal(matcher.shouldHideElement(ordinaryButtonWithTooltip, docs), false);
+
+  const labelledOrdinaryButton = makeElement({
+    tagName: "BUTTON",
+    textContent: "Save",
+    attributes: { "aria-label": "Save", "data-tooltip": "Ask Gemini" }
+  });
+  assert.equal(matcher.shouldHideElement(labelledOrdinaryButton, docs), false);
+
+  const describedIcon = makeElement({
+    tagName: "BUTTON",
+    attributes: { "aria-describedby": "ai-help" },
+    references: { "ai-help": { textContent: "AI-powered writing assistant" } }
+  });
+  assert.equal(matcher.shouldHideElement(describedIcon, docs), true);
+});
+
+test("does not hide controls merely because ordinary text mentions Gemini or AI", () => {
+  const docs = on("docs.google.com", "/document/d/abc/edit");
+  for (const label of [
+    "Read about Gemini",
+    "Gemini news",
+    "Open the article about AI",
+    "Save this Gemini reference"
+  ]) {
+    assert.equal(button(label, docs), false, label);
+  }
+  assert.equal(button("Gemini", docs), true);
+  assert.equal(button("Ask Gemini", docs), true);
+  assert.equal(button("AI", docs), true);
+});
+
+test("hides the December 2026 Gemini agent and personal/team mini controls", () => {
+  const contexts = [
+    on("mail.google.com"),
+    on("chat.google.com"),
+    on("drive.google.com"),
+    on("docs.google.com", "/document/d/x/edit"),
+    on("docs.google.com", "/spreadsheets/d/x/edit"),
+    on("docs.google.com", "/presentation/d/x/edit")
+  ];
+  const labels = [
+    "Your Gemini agent",
+    "Personal mini",
+    "Team mini",
+    "Coworker minis",
+    "Coworker agent",
+    "Specialized agent",
+    "Mini agent",
+    "Mini agents",
+    "Create a personal mini",
+    "Manage team minis",
+    "Invite a coworker mini",
+    "Mention a mini",
+    "Select a mini",
+    "Choose a mini",
+    "Insert a mini",
+    "Assign a mini",
+    "Create a Gemini agent",
+    "Ask the Gemini agent",
+    "Delegate to Gemini",
+    "Delegate work to Gemini",
+    "Hand off work to Gemini",
+    "Send to Gemini"
+  ];
+  for (const context of contexts) {
+    for (const label of labels) {
+      const control = makeElement({ tagName: "BUTTON", textContent: label });
+      assert.equal(
+        matcher.shouldHideElement(control, context, { features: { workspaceAgent: true } }),
+        true,
+        label + " on " + context.hostname
+      );
+      assert.equal(
+        matcher.shouldHideElement(control, context, { features: { workspaceAgent: false, otherAI: true } }),
+        false,
+        label + " respects the Workspace agent switch"
+      );
+    }
+  }
+});
+
+test("hides the new AI Inbox task and catch-up sections with the Gmail Inbox switch", () => {
+  const gmail = on("mail.google.com");
+  for (const label of [
+    "AI Inbox",
+    "Suggested to-dos",
+    "Suggested to-do",
+    "Topics to catch up on",
+    "Topic to catch up on",
+    "Bundled for you",
+    "Priority tasks"
+  ]) {
+    const control = makeElement({ tagName: "BUTTON", textContent: label });
+    assert.equal(
+      matcher.shouldHideElement(control, gmail, { features: { gmailInbox: true } }),
+      true,
+      label + " is hidden"
+    );
+    assert.equal(
+      matcher.shouldHideElement(control, gmail, { features: { gmailInbox: false } }),
+      false,
+      label + " respects the Gmail Inbox switch"
+    );
+  }
+  assert.equal(button("To-do list", gmail), false);
+  assert.equal(button("Topics", gmail), false);
+});
+
+test("hides automated Google Meet recap cards in Chat without hiding ordinary recap text", () => {
+  const chat = on("chat.google.com");
+  for (const label of [
+    "Automated meeting recap",
+    "Meeting recap",
+    "Meeting recaps",
+    "Recap from Google Meet",
+    "Recaps from Meet"
+  ]) {
+    const control = makeElement({ tagName: "BUTTON", textContent: label });
+    assert.equal(
+      matcher.shouldHideElement(control, chat, { features: { chatSummaries: true } }),
+      true,
+      label + " is hidden"
+    );
+    assert.equal(
+      matcher.shouldHideElement(control, chat, { features: { chatSummaries: false } }),
+      false,
+      label + " respects the Chat summaries switch"
+    );
+  }
+
+  const recapCard = makeElement({
+    tagName: "ARTICLE",
+    textContent: "Meeting recap Key decisions and assigned next steps.",
+    heading: { textContent: "Meeting recap" }
+  });
+  assert.equal(matcher.shouldHideElement(recapCard, chat), true);
+  assert.equal(matcher.shouldHideElement(recapCard, chat, { features: { chatSummaries: false } }), false);
+
+  const ordinaryMessage = makeElement({
+    tagName: "ARTICLE",
+    textContent: "I posted my own meeting recap in this conversation."
+  });
+  assert.equal(matcher.shouldHideElement(ordinaryMessage, chat), false);
+  assert.equal(button("Meeting recap", on("docs.google.com", "/document/d/x/edit")), false);
+});
+

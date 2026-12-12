@@ -4,17 +4,33 @@
   const matcher = globalThis.HideGeminiMatcher;
   if (!matcher || !document.documentElement) return;
 
+  const storageSelection = globalThis.HideGeminiStorage
+    ? globalThis.HideGeminiStorage.getStorageArea(globalThis.chrome)
+    : null;
   const HIDDEN_ATTRIBUTE = "data-hide-gemini-google-workspace";
-  const PAGE_CONTEXT = Object.freeze({
-    hostname: globalThis.location ? globalThis.location.hostname : "",
-    pathname: globalThis.location ? globalThis.location.pathname : "/"
-  });
+  const HIDDEN_PAGE_ATTRIBUTE = "data-hide-google-ai-page";
+  function getPageContext() {
+    return {
+      hostname: globalThis.location ? globalThis.location.hostname : "",
+      pathname: globalThis.location ? globalThis.location.pathname : "/"
+    };
+  }
+
+  let lastPageKey = "";
   const OBSERVED_ATTRIBUTES = [
     "aria-label",
+    "aria-labelledby",
+    "aria-describedby",
+    "aria-description",
+    "id",
     "title",
     "data-tooltip",
     "data-original-title",
     "data-tooltip-text",
+    "data-tooltip-content",
+    "data-tooltip-label",
+    "data-title",
+    "data-label",
     "role"
   ];
   const CANDIDATE_SELECTOR = [
@@ -34,18 +50,35 @@
     '[role="alertdialog"]',
     '[role="complementary"]',
     "section",
+    "article",
     "aside",
     "[aria-label]",
+    "[aria-labelledby]",
+    "[aria-describedby]",
+    "[aria-description]",
     "[title]",
     "[data-tooltip]",
     "[data-original-title]",
-    "[data-tooltip-text]"
+    "[data-tooltip-text]",
+    "[data-tooltip-content]",
+    "[data-tooltip-label]",
+    "[data-title]",
+    "[data-label]"
   ].join(",");
+
+  let settings = { globalGemini: true, services: {} };
+
+  function updatePageVisibility() {
+    const shouldHidePage = typeof matcher.shouldHidePage === "function" &&
+      matcher.shouldHidePage(getPageContext(), settings);
+    if (shouldHidePage) document.documentElement.setAttribute(HIDDEN_PAGE_ATTRIBUTE, "true");
+    else document.documentElement.removeAttribute(HIDDEN_PAGE_ATTRIBUTE);
+  }
 
   function updateElement(element) {
     if (!element || element.nodeType !== Node.ELEMENT_NODE) return;
 
-    if (matcher.shouldHideElement(element, PAGE_CONTEXT)) {
+    if (matcher.shouldHideElement(element, getPageContext(), settings)) {
       if (element.getAttribute(HIDDEN_ATTRIBUTE) !== "true") {
         element.setAttribute(HIDDEN_ATTRIBUTE, "true");
       }
@@ -55,10 +88,35 @@
     if (element.hasAttribute(HIDDEN_ATTRIBUTE)) element.removeAttribute(HIDDEN_ATTRIBUTE);
   }
 
+  function updateHeadingPanelContainers(root) {
+    if (!root || root.nodeType !== Node.ELEMENT_NODE) return;
+    const headingSelector = "h1, h2, h3, h4, [role='heading']";
+    const headings = [];
+    if (typeof root.matches === "function" && root.matches(headingSelector)) headings.push(root);
+    root.querySelectorAll(headingSelector).forEach((heading) => headings.push(heading));
+
+    for (const heading of headings) {
+      const headingText = (heading.textContent || "").replace(/\s+/g, " ").trim();
+      if (!headingText) continue;
+      let current = heading.parentElement;
+      for (let depth = 0; current && depth < 4; depth += 1, current = current.parentElement) {
+        if (String(current.tagName || "").toLowerCase() !== "div") continue;
+        const panelText = (current.textContent || "").replace(/\s+/g, " ").trim();
+        // Skip a wrapper that contains only the heading. Prefer the nearest
+        // small container that also holds the answer, and never walk up to the
+        // page-wide main/body container.
+        if (panelText.length <= headingText.length + 1 || panelText.length > 15000) continue;
+        updateElement(current);
+        break;
+      }
+    }
+  }
+
   function scan(root) {
     if (!root || root.nodeType !== Node.ELEMENT_NODE) return;
     updateElement(root);
     root.querySelectorAll(CANDIDATE_SELECTOR).forEach(updateElement);
+    updateHeadingPanelContainers(root);
   }
 
   function nearestCandidate(element) {
@@ -66,25 +124,95 @@
     return element.closest(CANDIDATE_SELECTOR) || element;
   }
 
-  scan(document.documentElement);
+  function addLabelledCandidates(node, roots) {
+    let current = node && node.nodeType === Node.ELEMENT_NODE ? node : node && node.parentElement;
+    const referencedIds = new Set();
+    while (current) {
+      if (current.id) referencedIds.add(current.id);
+      current = current.parentElement;
+    }
+
+    if (referencedIds.size === 0) return;
+    const selectors = [];
+    for (const id of referencedIds) {
+      const escapedId = globalThis.CSS.escape(id);
+      selectors.push(`[aria-labelledby~=${escapedId}]`);
+      selectors.push(`[aria-describedby~=${escapedId}]`);
+    }
+    document.querySelectorAll(selectors.join(", ")).forEach((candidate) => roots.add(candidate));
+  }
+
+  function loadSettings() {
+    if (!storageSelection) {
+      updatePageVisibility();
+      scan(document.documentElement);
+      return;
+    }
+    storageSelection.area.get('hideGeminiSettings', (stored) => {
+      if (chrome.runtime && chrome.runtime.lastError) return;
+      settings = globalThis.HideGeminiStorage.mergeSettings(stored && stored.hideGeminiSettings, {
+        globalGemini: true,
+        services: {},
+        features: {}
+      });
+      updatePageVisibility();
+      scan(document.documentElement);
+    });
+  }
+  loadSettings();
+  if (storageSelection && globalThis.chrome && chrome.storage && chrome.storage.onChanged) {
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area !== storageSelection.name || !changes.hideGeminiSettings) return;
+      settings = globalThis.HideGeminiStorage.mergeSettings(changes.hideGeminiSettings.newValue, {
+        globalGemini: true,
+        services: {},
+        features: {}
+      });
+      updatePageVisibility();
+      scan(document.documentElement);
+    });
+  }
+
+  function refreshForRouteChange() {
+    const context = getPageContext();
+    const pageKey = context.hostname + context.pathname;
+    if (pageKey === lastPageKey) return;
+    lastPageKey = pageKey;
+    updatePageVisibility();
+    scan(document.documentElement);
+  }
+
+  lastPageKey = getPageContext().hostname + getPageContext().pathname;
+  globalThis.addEventListener("popstate", refreshForRouteChange);
+  globalThis.addEventListener("hashchange", refreshForRouteChange);
+  globalThis.addEventListener("pageshow", refreshForRouteChange);
 
   const observer = new MutationObserver((records) => {
+    refreshForRouteChange();
     const rootsToScan = new Set();
 
     for (const record of records) {
       if (record.type === "childList") {
+        // A referenced label can be replaced with textContent, which produces a childList
+        // mutation on the label element rather than a characterData mutation on its text node.
+        addLabelledCandidates(record.target, rootsToScan);
         for (const addedNode of record.addedNodes) {
-          if (addedNode.nodeType === Node.ELEMENT_NODE) rootsToScan.add(addedNode);
+          if (addedNode.nodeType === Node.ELEMENT_NODE) {
+            rootsToScan.add(addedNode);
+            addLabelledCandidates(addedNode, rootsToScan);
+          }
         }
         const parent = nearestCandidate(record.target.nodeType === Node.ELEMENT_NODE
           ? record.target
           : record.target.parentElement);
         if (parent) rootsToScan.add(parent);
       } else if (record.type === "attributes") {
+        addLabelledCandidates(record.target, rootsToScan);
         rootsToScan.add(record.target);
       } else if (record.type === "characterData") {
         const parent = nearestCandidate(record.target.parentElement);
         if (parent) rootsToScan.add(parent);
+        addLabelledCandidates(record.target, rootsToScan);
       }
     }
 

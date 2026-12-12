@@ -1,17 +1,68 @@
 # Changelog
 
-## Unreleased - Expanded Google service coverage
+## 1.4.0 - Expanded Google AI controls and settings
 
-- Expanded Google Search matching to every domain in Google's published supported-domain list, including apex and `www` hosts, while limiting injection to the homepage, `/search` and `/ai` routes.
-- Added YouTube, YouTube Studio, Google Analytics, Google Ads, Google Cloud Console, and Google Developers.
-- Preserved the existing Gmail, Drive, Docs, Sheets, Slides, Calendar, Meet, Chat, Keep, Sites, and Forms coverage.
-- Added service-specific matching for the requested AI controls across Search, Gmail, YouTube, Drive, Docs, Sheets, Slides, Meet, Chat, YouTube Studio, Analytics, Ads, Cloud Console and Google Developers.
-- Added detection for explicitly labelled AI answer/summary panels and semantic panel headings, plus new AI writing, replies, inbox, catch-up, audio overview, image/table/slide generation, note-taking, video, thumbnail, asset-generation and code-assist controls.
-- Kept generic controls and normal Calendar invitations/RSVP actions visible; Google Ads itself is not hidden as a whole.
-- Added automated tests for the expanded features, product-specific matching, semantic panels, ordinary content and Calendar RSVP protection.
-- Updated manual test steps and privacy/coverage documentation.
+- Added a right-aligned **More** dropdown at the end of the README, with Contributing, Security, Licensing and Code of Conduct links in that order.
+- Added the Code of Conduct and a clear licensing-status notice to both the current main branch and the 1.4.0 development branch. No licence terms have been selected or invented.
+- Added automated documentation checks for the README menu order, linked policy files and licensing-status wording.
+- Hardened saved-settings loading so invalid top-level values and null/array feature or service maps fall back safely to the default switches while preserving valid saved choices.
+- Added storage regression tests for partial preferences, malformed maps, defaults preservation and unknown saved fields.
+- Narrowed AI-panel detection so an ordinary unlabelled `aside` is not treated as an AI panel; recognised heading-led and accessibility-labelled AI sidebars remain supported. The focused matcher tests cover all three cases.
 
-This expansion is not a public release. The manifest and package versions remain at `0.1.0` until a release is prepared and verified.
+- Added icon-led, keyboard-accessible dropdown headings for every individual AI feature group in the popup and full settings page; added local service icons beside all 48 service switches, with expansion state preserved while settings are saved.
+- Added automated browser checks for group icons, dropdown expand/collapse behaviour and unchanged service/feature switch counts, including the separate Vivaldi test.
+
+- Added a dedicated full-size options page that shares the same 48 service and 88 feature switches as the toolbar popup.
+- Kept already-open popup and full settings views synchronised through browser storage change events; update checkbox states in place so changing settings does not discard keyboard focus.
+- Reduced dynamic accessibility-label lookups to a single targeted, deduplicated selector for changed element IDs instead of rescanning every labelled element; added source-contract and browser regression coverage.
+- Added source-contract and six-browser interaction checks for two-way settings synchronisation and focus retention.
+- Aligned the development manifest and package metadata to version `1.4.0`; this is not a public store release.
+- Added original 16, 32, 48 and 128 pixel extension icons, a Chrome Web Store listing draft and a reproducible package script.
+- Added a GitHub-hosted six-browser compatibility matrix for Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The source-validation job creates one release ZIP and SHA-256 sidecar; all six browser jobs download and verify that exact same ZIP before testing it against their respective browser packages.
+- Updated the GitHub Node setup action to the immutable stable v7.1.0 release and added a regression check for its full commit pin.
+- Normalised release ZIP file timestamps and sorted archive paths before hashing so repeated packaging of the same file contents has a stable archive layout.
+- Added the required 440×280 Chrome Web Store small promotional image source and an automated PNG render. The Chrome job captures two genuine 1280×800 settings screenshots; all listing images are uploaded in one artifact.
+- Added genuine 1280×800 settings-page screenshots captured from the real extension UI in Chrome Actions and uploaded as a reviewable artifact.
+- Expanded the privacy policy and Chrome Web Store listing to disclose local processing of page addresses, accessible descriptions and the text of clearly labelled AI panels, and to explain the single-purpose consent and Limited Use boundaries.
+- Added a browser storage adapter that uses sync storage when supported and falls back to local extension storage when sync is unavailable.
+- Removed Arc from the intended desktop Chromium browser targets; automated vendor-browser checks are separate from live Google-page and post-publication store-install verification.
+
+- Expanded the popup from the original 12 controls to 88 individually configurable feature switches grouped by Google product.
+- Added 48 independent Google service switches, a master **Hide all AI** switch, and an **Other clearly labelled AI controls** catch-all switch.
+- Added Google Shopping's AI virtual try-on on Search and Shopping pages, plus Firebase Studio as a legacy browser-based AI development environment.
+- Added a separate shared switch for the new Gemini agent and specialised minis across Gmail, Chat, Drive, Docs, Sheets and Slides.
+- Added coverage for Gmail Help me schedule, Drive Catch me up and Organize my files, Docs personalized documents and summaries, Sheets generated insights, Slides generated and edited slides, Meet backgrounds/Studio effects/adaptive audio, Chat answers/summaries/files/translation and Forms question generation/response summaries.
+- Added Google Maps Ask Maps and Gemini navigation, Google Photos Ask Photos and AI creation/editing, YouTube AI dubbing, Google Vids AI video/voice/image features, and Google Labs.
+- Added Google Voice AI call notes and Gemini-built automation flows in Workspace Studio.
+- Added Google Colab's AI chat, code help, autocompletion and Data Science Agent controls, plus a separate CC household-agent web-page switch.
+- Added individual hiding for Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Literature Insights, Hypothesis Generation, Computational Discovery and Stitch Loop.
+- Added dedicated page hiding for Gemini, NotebookLM, Google AI Studio, Google Labs, Pomelli, Stitch, Opal, Jules, Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Google Labs Science tools and Stitch Loop with individual switches to reveal each site again.
+- Removed Mixboard from the catalogue after its announced shutdown on September 28, 2026.
+- Documented Firebase Studio's shutdown date of March 22, 2027; existing workspaces only remain available until then.
+- Documented the browser-level AI controls that must be switched off separately in Chrome Settings; a normal extension cannot change Chrome's own toolbar or on-device AI settings.
+- Documented that Ask Photos is currently unavailable on the web, so its native mobile feature cannot be hidden by this desktop extension.
+- Added Jules as a legacy AI app target. Google made Jules read-only on November 11, 2026 and announced its wind-down for December 31, 2026.
+- Updated the settings labels for Jules and Firebase Studio to show their actual remaining access windows and shutdown dates.
+- Preserved ordinary Calendar invitation titles and RSVP actions while targeting explicitly labelled Calendar AI controls.
+- Expanded accessible-name detection to follow `aria-labelledby` and `aria-describedby` references and to recognise additional Google tooltip attributes and dynamic attribute changes.
+- Added best-effort detection for common heading-led AI answer cards in plain sections, articles and small generic `div` containers even when Google omits a standard ARIA role or labelled region.
+- Reduced the heading-led panel text threshold so a recognised AI answer card is still hidden when Google returns only a short answer.
+- Added browser-by-operating-system availability and local installation guidance for the six intended Chromium targets; clarified that Arc is not a 1.4.0 target and Firefox instructions apply only to the older 0.1.0 main-branch build.
+- Updated Edge, Brave, Vivaldi, Opera One and Opera GX installation guidance with current vendor instructions. For Opera, follow the current **Add to Opera** prompt and install a helper only if the browser itself requires it; documented Opera GX Linux availability.
+- Made title and tooltip values fallback labels for icon-only controls, so unrelated tooltip text no longer overrides an ordinary accessible name or visible action label.
+- Narrowed brand matching so an incidental sentence or button label that merely mentions Gemini or AI is not hidden unless it names a recognised AI action or is an exact AI/Gemini control label.
+- Added regression tests for accessible-name references, plain heading-led panels, tooltip priority and ordinary Gemini/AI mentions.
+- Extended the shared Workspace agent switch to cover the Gemini agent, personal/team/coworker minis, mini agents, invitation/mention controls and explicit delegation/handoff labels announced in December 2026.
+- Added Gmail AI Inbox sub-section detection for Suggested to-dos, Topics to catch up on, Bundled for you and Priority tasks.
+- Added Google Chat detection for automated Google Meet recap cards and meeting recap headings, while protecting ordinary user-written recap text.
+- Updated the settings and documentation label to Google's current **Gemini Notebook** name while retaining the `notebooklm.google.com` host and switch.
+- Expanded unit and headless Chromium fixtures to cover the new Workspace agent, AI Inbox and Chat recap surfaces.
+- Made the package script copy and individually verify each required icon before creating the extension ZIP.
+- Added exact host permissions for the additional Google AI products rather than broad all-site access.
+- Documented the limitation that an extension cannot alter Chrome's native toolbar or internal Settings UI.
+- Expanded automated tests for new product features, independent switches, dedicated AI pages and ordinary actions.
+
+This is development work, not a public release. The development manifest and package metadata are version `1.4.0`; `main` remains on the separate public `0.1.0` code until the draft pull request is reviewed and merged.
 
 ## 0.1.0 - Initial independent implementation
 
@@ -19,6 +70,6 @@ This expansion is not a public release. The manifest and package versions remain
 - Added narrowly scoped Google Workspace site matching.
 - Added Gemini-labelled control detection and dynamic-page observation.
 - Added automated tests, privacy and security notes, and repository-local validation automation.
-- No browser permissions, analytics, telemetry, external requests or remote code are used.
+- No analytics, telemetry, advertising or remote code are used.
 
-This is an initial development version. Current Google Workspace UI coverage still requires manual browser verification.
+This is an initial development version. Current Google UI coverage requires manual browser verification.

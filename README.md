@@ -1,77 +1,163 @@
 # Hide Gemini in Google Workspace
 
-Hide Gemini in Google Workspace is an independent, free desktop browser-extension project. The current 0.1.0 main-branch build includes Chromium and Firefox installation instructions; the planned 1.4.0 development branch targets Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX. It hides Gemini-labelled controls on supported Google Workspace pages so the surrounding Google interface is less distracting.
+A free Manifest V3 browser extension that hides Google’s visible AI controls and AI-generated interface panels. The 1.4.0 release is being prepared for one Google Chrome Web Store listing and six desktop Chromium browsers: Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX. Other browser families are reserved for separate future extension projects.
 
-This repository is separate from every other project. Its source code, version numbers, releases, documentation, testing, and maintenance belong to this repository alone.
+The only planned store listing is the **Google Chrome Web Store**. No separate extension-store listings are planned. See [STORE_LISTING.md](STORE_LISTING.md) for the prepared listing draft.
 
-## Current version and release status
+This repository is completely independent. Its source code, issues, version history, settings, releases and maintenance stay in this repository alone.
 
-- **Repository version: `0.1.0`** in both `manifest.json` and `package.json`. This is an unreleased development version, not a published store release.
-- The `main` branch contains the current service-specific content-script implementation. It does not yet include the toolbar popup or individually configurable switches.
-- **Draft work is separate:** [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) now proposes development version `1.4.0`, combining the toolbar popup with a full-size settings page, 48 service/app switches and 88 individual AI feature switches. It remains a draft and has not been merged into `main`; none of those new settings are part of the current `main` build.
-- The original `1.4.0` handoff called for a dedicated settings page and 12 configurable features. The draft branch now includes the full settings page and expands the feature catalogue to 88 controls. This work is still under review; no `1.4.0` public release has been made.
-- The latest recorded GitHub Actions validation for the current `main` documentation and code was [run #48795349799](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48795349799) on 11 December 2026. JavaScript syntax checks passed and all 25 automated tests passed (0 failures). The underlying implementation was last changed in commit [`7dc44f5`](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/commit/7dc44f5e466e6fd0c409b783d72ae34b25970228); the later commits updated documentation only.
-- Manual testing in current Chrome and Firefox has not yet been completed. The project is not being described as approved or published by either browser's extension store.
+## Current status
 
-## What the current implementation does
+- Development version: `1.4.0` in the development branch's manifest and package metadata. This is not a public release.
+- The 1.4.0 extension implementation is in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on `feature/in-popup-ai-toggles`. The `main` branch has received only the agreed README, contributor, Code of Conduct and licensing-status documentation updates; the 1.4.0 extension implementation remains unmerged.
+- The branch includes the full settings page, 48 Google service switches, 88 individual AI feature switches, the icon-led service rows and collapsible icon-led feature groups.
+- GitHub Actions is configured for JavaScript syntax checks, unit tests, one hash-verified release ZIP and a six-browser matrix that downloads and tests that same ZIP. The repository is public and PR #5 is ready for review. The latest PR run we inspected, [run #526](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48919197841), was skipped while the PR was still a draft. The standard GitHub-hosted runner is now working: [run #528](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48919226757) completed successfully on `main`, including syntax checks and `npm test`. However, `main` is still version `0.1.0` and its older workflow does not build the 1.4.0 ZIP or run the six-browser matrix. The current 1.4.0 feature head still has no associated workflow run. Start **Actions → Validate extension → Run workflow** and select `feature/in-popup-ai-toggles` to validate the actual release branch. No 1.4.0 test, package or browser pass is claimed until those jobs complete successfully. All seven GitHub-maintained Actions references in the feature workflow are pinned to verified full commit SHAs.
+- Earlier focused source verification on 12 December 2026, before the later settings-merge change, used an isolated JavaScript harness against the branch's actual files: 83 checks passed, none failed, and one package integration test that launches a real Node child process to verify an on-disk SHA-256 sidecar was not run in that harness. The 16 manifest checks include regressions for the detailed privacy disclosure and strict single-purpose data use. A separate two-view storage simulation passed 7/7 checks for the 48/88 control counts, bidirectional updates, retained focus and master-switch partial state. A further isolated Node test run passed **2/2** focused content-script lookup checks, including deduplicated ancestor IDs and one combined ARIA-reference selector. The new Playwright and Vivaldi dynamic-label browser regressions have been added but have not run. These results are not a full `npm test` run and do not verify the real release package build or six-browser matrix.
+- Follow-up checks after the saved-settings fix passed **8/8** focused storage tests in an isolated Node harness, syntax-parsed all 16 JavaScript source/test/build files, and confirmed that the Manifest V3 manifest and package metadata both report `1.4.0`, declare only the `storage` API permission and contain 1,536 unique HTTPS match patterns. The focused matcher test file also passed **54/54** checks after narrowing detection of ordinary unlabelled sidebar content. These focused checks are not a full `npm test` run, a real release ZIP build or a six-browser validation.
+- The matrix uses local synthetic Google-page fixtures. It does not prove live Google-page coverage or installation from a published Chrome Web Store listing. Real-page checks and post-publication store-install checks remain outstanding.
+- See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for every remaining release gate.
 
-The content script checks accessible labels, titles, tooltips and interactive control text. Matching is **service-specific**: the same word can be hidden on one Google product and left alone on another. It also hides selected, clearly labelled AI panels when a semantic section, region, dialog or sidebar starts with a recognised AI feature heading. The content script watches page changes so controls and panels added or updated after the initial scan can be detected.
+## Toolbar popup, full settings page, 48 service switches and 88 feature switches
 
-### AI features covered
+The toolbar popup is the quick-control page. It includes the master switch, all 48 Google service switches and all 88 individual feature switches. Select **Open full settings** to open the dedicated, full-size options page. Both views share the same browser storage, listen for changes made in the other settings view and update supported pages that are already open. When both views are open, their switches update in place without rebuilding the interface.
 
-| Google service | AI controls and panels targeted |
+- **Hide all AI** turns every service and feature switch on or off.
+- The **Google services** section has a separate switch for each supported Google product. Turning a service off makes all AI controls on that service visible, without changing its individual feature settings.
+- Every Google service row has a small matching local pictogram on the left, with the service name beside it and the switch on the right.
+- The **Individual AI features** section lets people choose each AI control separately. A feature switch can only hide something while its service switch is on.
+- Individual feature controls are organised under icon-led, expandable group headings. Select a heading to open or close the switches belonging to that group. The same layout appears in the toolbar popup and full settings page.
+- Each individual switch controls a named AI feature or group of closely related controls.
+- **On means hide it. Off means show it.**
+- New installations default to hiding all listed features.
+- A final catch-all switch hides other visible controls that are clearly labelled AI, Gemini or artificial intelligence.
+- The extension uses browser sync storage when available and falls back to local extension storage when sync is unavailable. In browsers using local storage, preferences stay within that browser profile and are not synchronised across browsers or devices. The extension does not operate its own account or sync server.
+- Changes are applied to open supported Google pages without requiring a page refresh.
+
+The 88 individual feature switches cover:
+
+| Google product | Individual controls |
 |---|---|
-| Google Search | AI Mode, AI Overviews, labelled AI answer/response panels, AI tools, model picker, Google Labs link, and clearly labelled AI promotions |
-| Gmail | Gemini controls, email/conversation/search summaries, Help me write, Proofread and AI editing, Suggested replies, AI Inbox, Automate/Studio, and clear upgrade offers |
-| YouTube | Ask AI, Ask YouTube, video summaries and AI discovery |
-| Google Drive | AI Overviews, file/folder summaries, catch-up suggestions, Audio Overviews, AI search and prompt suggestions, and upgrade offers |
-| Google Docs | Gemini controls/sidebar, Help me write, Proofread/editing, AI summaries, image and table/column generation, floating prompts, AI search suggestions, and Listen to this tab |
-| Google Sheets | Gemini controls/sidebar, AI tables/columns, analysis suggestions, Canvas, writing/editing, summaries, floating prompts and AI search suggestions |
-| Google Slides | Gemini controls/sidebar, slide/image generation, writing/editing, summaries, Turn into video, floating prompts, AI search suggestions and Listen to this tab |
-| Google Meet | Take notes for me, in-person AI notes, meeting summaries and Summary so far |
-| Google Chat | Gemini-labelled controls, including Ask Gemini |
-| YouTube Studio | Ask Studio, channel assistant, catch-ups, inspiration/brainstorming and AI thumbnails |
-| Google Analytics | Gemini controls and Ask Advisor/Ask Adviser |
-| Google Ads | Gemini/Advisor controls, AI asset generation and the AI ad-creation assistant |
-| Google Cloud Console | Gemini controls and Code Assist |
-| Google Developers | AI summaries, Gemini controls, AI code help, Side Panel Chat, Code Explain and Search Summaries |
+| Shared Google AI controls | Gemini side panels, Ask Gemini buttons, the Gemini agent, personal/team minis and agent hand-off actions, and other clearly labelled AI controls |
+| Google Search | AI Overviews and answers, AI Mode, Personal Intelligence |
+| Gmail | Help me write, proofreading and AI replies, AI Inbox, Suggested to-dos, Topics to catch up on, Bundled for you and summaries, Gmail Live and voice AI, Help me schedule, Gemini agent and personal/team minis |
+| Google Drive | Ask Gemini, Gemini context-menu actions, AI Overviews and file summaries, audio overviews, Catch me up, Organize my files, Gemini agent and minis |
+| Google Docs | AI writing and editing, Refine, AI menu entries, generated audio, personalized documents, summaries, AI content and images, Gemini agent and minis |
+| Google Sheets | AI function, AI columns, Fill with Gemini, enhanced Smart Fill, Canvas, AI analysis and generated insights, Gemini agent and minis |
+| Google Slides | AI side tools, generated and edited slides, generated images and visuals, video generation and background removal, Gemini agent and minis |
+| Google Meet | Ask Gemini, AI meeting notes and summaries, speech translation and translated captions, generated backgrounds, Studio effects and adaptive audio |
+| Google Chat | Ask Gemini, AI Overviews, answers, conversation and file summaries, automated Meet recap cards, action items, automatic translation, Gemini agent and personal/team minis |
+| Google Keep | Voice-based AI note creation and Gemini writing |
+| Google Forms | Create forms with Gemini, generate questions and summarize responses |
+| YouTube | Ask YouTube, AI video summaries and AI dubbing |
+| YouTube Studio | Ask Studio, creator assistant, AI titles and thumbnails |
+| Google Maps | Ask Maps and Gemini navigation |
+| Google Photos | AI photo and video creation and editing on the web. Ask Photos is currently not available on the web. |
+| Google Shopping | AI virtual try-on for clothing in Search and Shopping results |
+| Google Calendar | Gemini and AI scheduling or summaries |
+| Google Ads | AI ad creation and generated assets |
+| Google Cloud | Gemini, Cloud Assist and Code Assist |
+| Google Developers and Analytics | AI coding help, AI summaries and Ask Advisor |
+| Google Voice | AI call notes, call summaries and transcription |
+| Google Colab | Gemini chat, AI autocompletion, code generation and explanation, error fixing, Data Science Agent |
+| Workspace Studio | Gemini-built automation flows and AI-powered workflow steps |
+| Google Vids | AI video creation, voiceovers, avatars, images, music and background removal |
+| Standalone Google AI apps | Gemini, Gemini Notebook (formerly NotebookLM), Google AI Studio, Google Labs and Firebase Studio (legacy) |
+| Google Labs apps | Pomelli, Stitch, Opal, Jules (legacy), CC, Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop |
 
-Google Ads is **not** hidden as a whole website. The extension targets the AI tools and panels so the normal advertising account and campaign interface remains available. Google Calendar is also not given Gmail's AI-specific matching rules; ordinary invitations and RSVP actions are intended to stay visible.
+The standalone AI destinations and experiments are hidden behind a notice by default. Turn their individual feature switches off to open them normally, or turn off the corresponding service switch. The service switch takes precedence and leaves the entire destination visible.
 
-The matcher avoids broad words such as “AI”, “Ask”, “Search”, “Write”, “Reply” or “Create” by themselves. Some labels such as a standalone “Upgrade” are only targeted on the relevant product pages, not across Google generally.
+Firebase Studio is a legacy web AI development environment. Google disabled new workspace creation and new sign-ups on June 22, 2026, disabled workspace sharing on December 2, 2026, and plans to shut the service down on March 22, 2027. The extension's switch is for existing workspaces only. See Google's [Firebase Studio release notes](https://firebase.google.com/support/release-notes/firebase-studio) and [sunset and migration guide](https://firebase.google.com/docs/studio/migrating-project).
 
-### Current supported websites
+Mixboard is not included because Google took it offline on September 28, 2026. Google announced that Jules will wind down on December 31, 2026; Jules became read-only on November 11, 2026. Its switch is retained as a legacy destination, not as a claim that Jules is an active, fully available service. See the [Jules turndown announcement](https://jules.google/docs/changelog/2026-10-29).
 
-The current `manifest.json` grants page access to these Google hosts:
+## How detection works
 
-| Google service | Host coverage |
+The detector checks accessible names and DOM text in interactive controls and candidate interface elements. It reads direct ARIA labels, text connected through `aria-labelledby` and `aria-describedby`, common tooltip attributes, and text inside accessibility-labelled elements or recognised AI-panel candidates. Some candidate text may be inside collapsed or currently hidden interface elements. Tooltip and title text are fallback sources for icon-only controls; they do not override an ordinary accessible name such as **Save** or **Reply**. It also recognises common AI answer-panel headings in ARIA-labelled containers, plain sections/articles and small generic `div` containers, including cards with only a short answer after the recognised heading. Current targeted labels include the Gemini agent and personal/team minis, Gmail AI Inbox sections such as Suggested to-dos and Topics to catch up on, and automated meeting recap cards in Google Chat. The extension watches for relevant label, tooltip, text and page changes after the page loads.
+
+It aims to hide **visible AI features**, not ordinary actions. For example, a normal Search, Write, Reply, Save or Create button is not hidden just because it uses one of those words or has an unrelated Gemini tooltip. An exact AI/Gemini control label or a label naming a recognised AI feature is hidden. An incidental mention such as **Read about Gemini** is not enough by itself. Ordinary Calendar invitations and RSVP actions remain protected.
+
+Google changes page layouts and names frequently. These improvements cover more common accessible-name and panel patterns, but they cannot identify a control whose interface exposes no useful label, heading, relationship or feature text. The catch-all AI switch remains a safety net rather than a guarantee.
+
+## Supported Google websites
+
+The current manifest grants access only to the listed Google-owned service hosts and Search routes, plus the official Google Flow Music hosts `flowmusic.app` and `www.flowmusic.app`. It does not grant general access to every website.
+
+| Google product | Website coverage |
 |---|---|
-| Google Search | Search homepage, `/search` results and `/ai` AI Mode routes on every domain in Google's published supported-domain list (both apex and `www` hosts) |
+| Google Search | Search homepage, `/search` and `/ai` routes on the 187 domains in Google's published supported-domain list, apex and `www` hosts |
 | Gmail | `mail.google.com` |
-| Google Drive | `drive.google.com` |
-| Google Docs, Sheets and Slides | `docs.google.com` |
-| Google Calendar | `calendar.google.com` |
-| Google Meet | `meet.google.com` |
-| Google Chat | `chat.google.com` |
-| Google Keep | `keep.google.com` |
-| Google Sites | `sites.google.com` |
-| Google Forms | `forms.google.com` |
-| YouTube | `www.youtube.com`, `youtube.com`, `m.youtube.com` |
+| Drive | `drive.google.com` |
+| Docs, Sheets and Slides | `docs.google.com` |
+| Calendar | `calendar.google.com` |
+| Meet | `meet.google.com` |
+| Chat | `chat.google.com` |
+| Keep | `keep.google.com` |
+| Sites | `sites.google.com` |
+| Forms | `forms.google.com` |
+| YouTube | `youtube.com`, `www.youtube.com`, `m.youtube.com` |
 | YouTube Studio | `studio.youtube.com` |
 | Google Analytics | `analytics.google.com` |
 | Google Ads | `ads.google.com` |
 | Google Cloud Console | `console.cloud.google.com` |
 | Google Developers | `developers.google.com` |
+| Google Maps | `maps.google.com` |
+| Google Photos | `photos.google.com` |
+| Google Shopping | `shopping.google.com`, plus `/shopping` routes on Google's Search domains |
+| Gemini | `gemini.google.com` |
+| Gemini Notebook (formerly NotebookLM) | `notebooklm.google.com` |
+| Google AI Studio | `aistudio.google.com` |
+| Google Labs | `labs.google` (including its named experiment paths, including `/science`) |
+| Google Vids | `vids.google.com` |
+| Google Voice | `voice.google.com` |
+| Google Colab | `colab.research.google.com` |
+| CC family agent | `labs.google.com/cc` |
+| Google Labs Science tools | `labs.google/science` |
+| Firebase Studio (legacy) | `studio.firebase.google.com` |
+| Workspace Studio | `studio.workspace.google.com` |
+| Google Flow | `flow.google`, plus its Labs route |
+| Google Flow Music | `flowmusic.app` |
+| Stax | `stax.withgoogle.com` |
+| Learn Your Way | `learnyourway.withgoogle.com` |
+| Vantage | `research.google.com/p/vantage` |
+| Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench | Their named paths on `labs.google` |
+| Stitch Loop | `stitch.google` |
+| Project Genie | `labs.google/projectgenie` |
+| Pomelli | `labs.google.com` |
+| Stitch | `stitch.withgoogle.com` |
+| Opal | `opal.google` |
+| Jules (legacy) | `jules.google` |
 
-The manifest includes every domain currently published by Google at [google.com/supported_domains](https://www.google.com/supported_domains), with both the apex and `www` hostname forms. For each domain, access is restricted to the Search homepage, `/search` routes and `/ai` routes; it does not grant access to every page on those domains. Google has announced that it is redirecting country-code Search domains to `google.com`, but legacy and still-listed regional addresses are included for coverage. This list follows Google's published list and may need updating if Google adds domains. Unrelated websites and Google account sign-in pages are not added.
+Google Search access is restricted to the homepage, `/search`, `/ai` and `/shopping` routes on each listed domain. The extension does not receive broad access to all Google pages or unrelated sites. Google's [published Search domain list](https://www.google.com/supported_domains) may change.
 
-The 1.4.0 handoff's 12 individually configurable switches and options page are still separate work and are not claimed as implemented here.
+## Chrome's built-in AI controls
 
-## Desktop browser support
+A browser extension cannot remove Chrome's own address-bar buttons, toolbar controls, browser Settings, on-device models or Gemini account permissions. These are separate Chrome or Gemini settings and must be changed directly. Their availability and labels can vary by Chrome version, operating system and staged rollout.
 
-The planned 1.4.0 release in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) uses one Chromium Manifest V3 extension package. These are the named desktop browser targets for that release.
+1. **Hide AI Mode in the address bar:** right-click the address bar and turn off **Always show AI Mode**. This hides AI Mode and the related **Add tabs and more** entry point. See [Use AI Mode in Chrome](https://support.google.com/chrome/answer/16704170).
+2. **Hide the Gemini toolbar button:** open Chrome **Settings → AI innovations → Gemini in Chrome**. Under **Preferences**, turn off **Show Gemini at the top of the browser**. You can also turn off the Mac menu-bar or Windows system-tray option if it appears. See [Manage Gemini in Chrome](https://support.google.com/chrome/answer/16283624).
+3. **Turn off Chrome's on-device generative AI models:** open **Settings → AI innovations** and switch **On-device AI** off. Google says this removes downloaded on-device models and prevents them being downloaded again while the setting is off. This does not turn off every AI feature: features that use cloud services may still work. See [Manage on-device Generative AI models in Chrome](https://support.google.com/chrome/answer/16961953).
+4. **Turn off Gemini media understanding:** open Chrome's Gemini settings at chrome://settings/ai/gemini and turn off **Media understanding**, where that setting is available. This is a Chrome feature setting, not a switch in this extension. See [Use Gemini in Chrome](https://support.google.com/chrome/answer/16283624).
+5. **Disconnect Gemini Connected Apps:** in Gemini in Chrome, open **More → Settings & help → Personal Intelligence → Connected Apps**, then turn off the apps you do not want connected. Google notes that disconnecting an app here applies across Gemini Apps, including Gemini in Chrome; it is not limited to this extension. See [Customize your Gemini in Chrome experience](https://support.google.com/chrome/answer/16988996).
 
-The operating-system columns show where each browser vendor provides a desktop version. They do **not** mean that this extension has already passed manual testing in that browser.
+These controls are separate from the extension. The extension does not change Chrome settings, disconnect Google apps, disable Google's AI models or change your Google account.
+
+## Install for local testing
+
+### Chromium-based desktop browsers
+
+For Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX:
+
+1. Download or clone this repository.
+2. Open the browser's extensions management page. This is usually `chrome://extensions`; Microsoft Edge uses `edge://extensions`.
+3. Turn on **Developer mode**.
+4. Select **Load unpacked**.
+5. Choose the repository folder containing `manifest.json`.
+
+For Opera One and Opera GX, follow the current steps shown by Opera. Opera's official help currently describes installing the **Install Chrome extensions** add-on from Opera's add-ons store before selecting **Add to Opera** on the Chrome Web Store. The exact flow can change between browser versions; use a helper only when Opera's current instructions require it. Local unpacked testing uses the browser's extensions management page.
+
+## Supported desktop browsers and operating systems
+
+The planned release is one Chromium Manifest V3 extension package, with one Google Chrome Web Store listing. The named desktop browser targets and their vendor-published operating-system availability are:
 
 | Browser | Chrome Web Store / extension installation | macOS | Windows | Linux |
 |---|---|:---:|:---:|:---:|
@@ -82,120 +168,79 @@ The operating-system columns show where each browser vendor provides a desktop v
 | [Opera One](https://www.opera.com/download) | Chrome Web Store; follow the current **Add to Opera** installation flow ([Opera guidance](https://help.opera.com/en/latest/customization/)) | Yes | Yes | Yes |
 | [Opera GX](https://www.opera.com/gx/linux) | Chrome Web Store; follow the current **Add to Opera** installation flow ([Opera guidance](https://help.opera.com/en/latest/customization/)) | Yes | Yes | Yes |
 
-**Important compatibility notes**
+Yes means the browser vendor provides a desktop version for that operating system. The GitHub Actions matrix checks the Linux vendor builds of Edge, Brave, Vivaldi, Opera One and Opera GX, plus Google's official Chrome for Testing build on the stable Chrome engine. Live Google-page checks and post-publication installation from the Chrome Web Store in retail Chrome remain outstanding.
 
-- Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX are the six named browser targets for the planned Chromium release.
-- Opera's help page still describes the **Install Chrome Extensions** add-on, while Opera forum moderators have also explained that newer Opera builds can install Chrome Web Store extensions directly. The exact route can vary by version, so follow the current **Add to Opera** prompt and only install a helper if the current browser's own instructions require it ([Opera help](https://help.opera.com/en/latest/customization/), [Opera forum guidance](https://forums.opera.com/topic/72036/duplicated-install-chrome-extensions-is-no-longer-available-in-opera-extensions-store/2?lang=en-GB)).
-- Opera GX is now officially available on Linux as well as macOS and Windows ([Opera GX for Linux](https://www.opera.com/gx/linux), [Opera's Linux announcement](https://press.opera.com/2026/03/19/opera-gx-gaming-browser-lands-on-linux/)).
-- [Arc](https://arc.net/) and standalone Chromium builds are **not** targets for the planned release.
-- **Firefox is not a Chrome Web Store-compatible browser** and is not one of the six 1.4.0 Chrome Web Store targets. It is tracked with Safari and other non-Chrome Web Store browsers in the future-candidate list below. Firefox uses Mozilla's own add-on distribution and signing system; Chrome Web Store packages cannot be installed directly in Firefox. The 1.4.0 manifest includes Firefox-specific Gecko metadata, but a Firefox-specific package, API-compatibility review, manual testing and Mozilla signing/distribution are still required. See [Mozilla's WebExtensions guidance](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions) and [add-on signing requirements](https://support.mozilla.org/en-US/kb/add-on-signing-in-firefox).
-- A browser's ability to install Chrome Web Store extensions does not, by itself, prove that this particular extension works correctly in it.
+**Compatibility notes:** Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX are the six named targets for the planned 1.4.0 Chromium release. Arc and standalone Chromium builds are not targets. Firefox, Safari and other non-Chromium families are reserved for separate future extension projects, not this 1.4.0 release. A browser's ability to install Chrome Web Store extensions does not prove that this extension itself works correctly there.
 
-### Browser testing status
+The Chrome Web Store is the only planned extension-store listing. Edge, Brave and Vivaldi each document Chrome Web Store installation. Opera's official help currently says to install the **Install Chrome extensions** add-on from Opera's add-ons store before choosing **Add to Opera** in the Chrome Web Store. Follow the instructions shown by the exact Opera version being tested ([Opera help](https://help.opera.com/en/latest/customization/)). Opera GX is officially available on Linux as well as macOS and Windows ([Opera GX for Linux](https://www.opera.com/gx/linux), [Opera's Linux announcement](https://press.opera.com/2026/03/19/opera-gx-gaming-browser-lands-on-linux/)).
 
-GitHub Actions runs a synthetic, headless Chromium smoke test. It does not test the extension in six separate desktop browser products or against live Google accounts and pages.
+Arc and standalone Chromium builds are not targets. Firefox, Safari and other non-Chromium browser families are not part of this release. They are reserved for separate future extension projects, with their own packages, testing and distribution.
 
-Manual testing in current Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX has **not yet been completed**. Firefox 1.4.0 is a separate candidate and has not been approved or tested. Record each browser's exact version, operating system, installation method and result before describing that browser as verified.
+## Future separate browser projects (not part of 1.4.0)
 
-## Future browser compatibility candidates (separate extension stores)
+These browsers are recorded as possible **separate future extension projects or ports**. They are not targets for the current 1.4.0 release, are not included in its Chrome Web Store package, and are not being described as supported. Each future version would need its own compatible build, testing and distribution route.
 
-The browsers below are recorded for **future evaluation and possible separate releases**. They are not part of the planned 1.4.0 Chrome Web Store package, and none is approved or verified for this extension yet. Their operating-system availability is the browser's current desktop availability, not a promise that this extension will work there.
-
-| Future browser candidate | macOS | Windows | Linux | Extension distribution route to investigate |
+| Future browser project | macOS | Windows | Linux | Separate distribution route to investigate |
 |---|:---:|:---:|:---:|---|
 | [Mozilla Firefox](https://www.mozilla.org/firefox/) | Yes | Yes | Yes | Mozilla Add-ons or a separately signed Firefox package. |
 | [Apple Safari](https://www.apple.com/safari/) | Yes | No | No | Safari Web Extension packaged inside a macOS app; App Store or Developer ID-signed and notarized distribution. |
-| [Zen Browser](https://zen-browser.app/) | Yes | Yes | Yes | Firefox-compatible WebExtension through [Mozilla Add-ons](https://addons.mozilla.org/); test Zen-specific behaviour. |
-| [LibreWolf](https://librewolf.net/) | Yes | Yes | Yes | Firefox-compatible add-ons; verify Mozilla Add-ons availability, package signing and browser-specific restrictions. |
-| [Waterfox](https://www.waterfox.com/) | Yes | Yes | Yes | Firefox WebExtensions through [Mozilla Add-ons](https://addons.mozilla.org/) or a trusted XPI package. |
-| [Floorp](https://floorp.app/) | Yes | Yes | Yes | Firefox-family extension route; verify Mozilla Add-ons installation and API compatibility in Floorp. |
+| [Zen Browser](https://zen-browser.app/) | Yes | Yes | Yes | A separate Firefox-compatible WebExtension build through [Mozilla Add-ons](https://addons.mozilla.org/), followed by Zen-specific testing. |
+| [LibreWolf](https://librewolf.net/) | Yes | Yes | Yes | A separate Firefox-compatible add-on build; verify Mozilla Add-ons availability, signing and browser-specific restrictions. |
+| [Waterfox](https://www.waterfox.com/) | Yes | Yes | Yes | A separate Firefox WebExtension build through [Mozilla Add-ons](https://addons.mozilla.org/) or a trusted XPI package. |
+| [Floorp](https://floorp.app/) | Yes | Yes | Yes | A separate Firefox-family extension build; verify Mozilla Add-ons installation and API compatibility in Floorp. |
 
-**Separate work required:** Firefox-family browsers can share a Firefox-compatible WebExtension build where their APIs allow it, but each named browser still needs installation and feature testing. Safari needs its own packaging, signing and distribution workflow; Apple documents how to convert existing WebExtensions and distribute Safari extensions through the App Store or Developer ID-signed macOS apps ([Safari Web Extensions](https://developer.apple.com/documentation/safariservices/safari-web-extensions), [distribution](https://developer.apple.com/documentation/safariservices/distributing-your-safari-web-extension)). Zen documents that it installs extensions from Mozilla Add-ons ([Zen extension guide](https://docs.zen-browser.app/user-manual/extensions)); Waterfox documents Mozilla Add-ons and XPI installation ([Waterfox guide](https://www.waterfox.com/support/addons-help/)).
-
-[Arc](https://arc.net/) is **not** included in this separate-store list: although it is not currently a project target, it is Chromium-based and can use Chrome extensions. Standalone Chromium distributions also need to be assessed individually because Chrome Web Store availability can vary by build.
-
-**Not planned for extension support:** Tor Browser is deliberately excluded from the future list. The Tor Project strongly discourages adding extensions because they can weaken privacy protections and make users easier to identify ([Tor Project guidance](https://support.torproject.org/tor-browser/features/plugins/)).
-
-For official installation guidance, see [Microsoft Edge](https://support.microsoft.com/en-us/edge/add-turn-off-or-remove-extensions-in-microsoft-edge), [Brave](https://brave.com/learn/using-chrome-extensions-in-brave/), [Vivaldi](https://help.vivaldi.com/desktop/appearance-customization/extensions/) and [Opera](https://help.opera.com/en/latest/customization/).
-
-## Install for local testing
-
-### Chromium-based browsers
-
-For Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX:
-
-1. Download or clone this repository.
-2. Open the browser's extensions management page. This is usually `chrome://extensions`; Edge uses `edge://extensions`.
-3. Turn on **Developer mode**.
-4. Select **Load unpacked**.
-5. Choose the repository folder containing `manifest.json`.
-
-For Opera and Opera GX, Chrome Web Store installation may require the official **Install Chrome Extensions** add-on from Opera's add-ons store. Local unpacked installation uses the browser's extensions management page.
-
-### Google Chrome
-
-1. Download or clone this repository.
-2. Open `chrome://extensions`.
-3. Turn on **Developer mode**.
-4. Select **Load unpacked**.
-5. Choose the repository folder containing `manifest.json`.
-
-### Mozilla Firefox (current 0.1.0 main-branch build only)
-
-These temporary-install instructions apply to the current 0.1.0 build on main. Firefox is not part of the planned 1.4.0 Chromium / Chrome Web Store release.
-
-1. Download or clone this repository.
-2. Open `about:debugging#/runtime/this-firefox`.
-3. Select **Load Temporary Add-on**.
-4. Choose this repository's `manifest.json` file.
-
-A temporary Firefox add-on is removed when Firefox restarts. Public Firefox distribution requires a signed add-on.
+The operating-system columns describe the browsers' desktop availability only. They do not promise that this extension works in those browsers. These projects will be considered after the Chrome Web Store release is complete.
 
 ## Privacy and permissions
 
-The current `main` manifest requests no additional browser API permissions and declares no separate `host_permissions` list. Page access is limited to the explicit Google host and route patterns in the content-script matches in `manifest.json`. The extension has no background worker and does not use extension storage, account access, analytics, telemetry, advertising, crash reporting, remote AI, external network requests, or remotely hosted code.
+The extension requests only the browser's `storage` permission for the popup preferences. The manifest does not declare a separate `host_permissions` list or request broad all-sites access; page access is defined by the explicit, service-specific content-script match patterns in `manifest.json`. It does not operate a project account, subscription, telemetry, advertising, analytics, crash reporting or remote AI service. It does not send page text, emails, documents, messages or files to an extension server.
 
-Page access is limited to the Google host patterns listed in `manifest.json`. The extension examines interface-control labels and text in the current page to identify matching controls. It does not need or intentionally collect the contents of emails, documents, chats, calendars, or files.
+The extension uses the browser's sync storage when that API is available and falls back to local extension storage when it is not. Preferences saved through local storage stay within that browser profile and are not synchronised between browsers or devices. The extension does not run its own sync server, make network requests or load remotely hosted code.
 
-See [PRIVACY.md](PRIVACY.md) for the full privacy explanation.
+See [PRIVACY.md](PRIVACY.md) for details.
+
+## Help and support
+
+For customer help, troubleshooting and safe bug-reporting instructions, read [SUPPORT.md](SUPPORT.md). Customers can use the linked GitHub Issues page to ask for help or report a problem. Do not post passwords, account details, private Google content or security vulnerabilities in public issues.
 
 ## Tests and development
 
 No third-party npm packages are required. Use Node.js 20 or newer.
 
-Run the automated test suite:
+Run the automated checks:
 
 ```sh
 npm test
 ```
 
-Additional manual browser checks are documented in [TESTING.md](TESTING.md). Contribution requirements are in [CONTRIBUTING.md](CONTRIBUTING.md), and vulnerability reporting guidance is in [SECURITY.md](SECURITY.md).
+The GitHub Actions validation job checks JavaScript syntax, runs the unit tests, builds one release ZIP with normalised file timestamps and sorted archive paths, verifies its contents and writes its SHA-256 sidecar. All six browser jobs download that same artifact, verify its checksum and test the exact same ZIP in Google's official Chrome for Testing build and the current Linux vendor builds of Edge, Brave, Vivaldi, Opera One and Opera GX. Each browser test checks the popup, options page and service/feature switches against local synthetic fixtures. The Chrome job also creates two genuine 1280×800 settings screenshots and renders the required 440×280 Chrome Web Store promotional image. These assets are uploaded together as the `chrome-web-store-listing-assets` artifact. The tests do not sign in to Google, inspect live Google pages or verify installation from the published store listing. See [TESTING.md](TESTING.md).
 
-## Known limitations
+## Important limitations
 
-- Google can change its interface, labels, tooltips, and page structure at any time.
-- A control whose accessible label, tooltip, title, or interactive text does not include a recognised feature name may not be detected. AI panels are hidden only when their semantic container or accessible name exposes a supported heading; unlabelled or differently structured AI answer panels may remain visible.
-- Broad text matching can hide a control whose label contains “Gemini” even if that particular control is not an AI action; selectors and behaviour need ongoing review.
-- The current implementation does not provide per-feature settings, an options page, or instant user-controlled toggles. Those remain separate from this host-coverage expansion.
-- Automated tests cannot prove that every current Google interface variant is correctly handled. Manual testing is required in each supported browser.
-- Hiding a page control does not disable Gemini in a Google account, change Google's services, or alter data stored by Google.
+- This extension hides visible controls and panels. It does not disable Google's underlying AI services, models, account settings or server-side processing.
+- Google Chrome's native browser toolbar and internal Settings UI cannot be changed by a normal extension. Use the Chrome setting above to hide its Gemini toolbar button.
+- Unlabelled features, AI that works invisibly in the background, or a new Google interface that does not expose recognisable labels may not be detected.
+- Google may change or rename features. The catch-all switch is a safety net, not a guarantee that every possible AI feature will always be found.
+- The extension is intended for desktop browsers. It does not modify Google's native mobile apps or on-device AI apps. Google's Ask Photos and Translate AI conversation practice are currently mobile-app features; Dreambeans, AI Edge Foresight and AI Edge Eloquent are native mobile/on-device experiences. Google's Antigravity is a local desktop IDE, not a website. These cannot be controlled from a desktop browser extension.
+- Browser compatibility must be verified separately in Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. Arc is not a target.
 
-## Preparing for public release
+## Chrome Web Store release checklist
 
-Before submitting the planned Chromium release to the Chrome Web Store, the project needs:
+Before the one Chrome Web Store listing is submitted, all of the following must be complete:
 
-1. The intended feature set implemented and reflected consistently in the source code and manifest.
-2. The version in `manifest.json`, `package.json`, documentation, and release notes aligned.
-3. Automated checks passing and current manual testing recorded for each browser in the supported browser matrix.
-4. Store-ready extension icons, screenshots, descriptions, support details, and a privacy disclosure that matches the actual code.
-5. A review of every requested host permission and every supported Google product.
-6. A clean, reproducible release package containing only the files required by the extension.
+1. Automated tests pass on the exact release commit, the reproducible package is built and verified, and the six-browser vendor-package matrix passes in GitHub Actions.
+2. Live Google-page checks are recorded separately for Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. After publication, installation from the actual Chrome Web Store listing is also checked separately in each browser. Browser availability or the ability to install another Chrome Web Store item is not proof that this extension works correctly.
+3. The listing prominently explains that the extension locally processes the current supported page address and visible interface text to identify AI controls, and explains what is and is not transmitted.
+4. The Chrome Web Store Privacy practices declarations match the actual manifest, source code and PRIVACY.md, including the limited local use of website content and page-address information.
+5. The privacy policy is published at the linked public URL and the link is tested.
+6. Upload at least one genuine 1280×800 or 640×400 screenshot from the real extension (two 1280×800 settings screenshots are generated in the Chrome job). Do not use synthetic Google pages, mock-ups or fabricated testimonials as product screenshots.
+7. The 128×128 PNG store icon is present in the ZIP, the name, description, category, support details and permission justifications are checked, and the archive contains only required release files.
+8. The developer dashboard account, distribution settings and final listing details are completed by the account owner.
 
-The aim is to publish the extension as one free Chrome Web Store listing. Store approval and availability are determined by Google's review process; publication is not claimed until it has actually been approved.
-
+The extension has not been submitted to the Chrome Web Store. A store listing or approval is not claimed until Google has reviewed and approved it. See STORE_LISTING.md for the prepared listing copy and outstanding dashboard items.
 ## Project independence
 
-This is a standalone repository: [conz20/Hide-Gemini-in-Google-Workspace](https://github.com/conz20/Hide-Gemini-in-Google-Workspace). Its code, issues, pull requests, version history, releases, validation, documentation, and maintenance stay here. See [PROJECT_BOUNDARIES.md](PROJECT_BOUNDARIES.md).
+This is a standalone repository: [conz20/Hide-Gemini-in-Google-Workspace](https://github.com/conz20/Hide-Gemini-in-Google-Workspace). Its source, code, issues, branches, pull requests, release history, documentation, validation and maintenance remain here.
 
 ## Licensing status
 

@@ -2,66 +2,123 @@
 
 ## Automated checks
 
-Run the built-in Node.js test suite:
+Run:
 
 ```sh
 npm test
 ```
 
-The tests cover service-specific AI controls for Search, Gmail, Drive, Docs, Sheets, Slides, Meet, YouTube, YouTube Studio, Google Ads, Cloud Console and Google Developers; semantic AI panel headings; host isolation; normal page content; Calendar invitations and RSVP actions; minimal permissions; and Firefox's no-data-collection declaration.
+The suite covers the 88 popup feature switches, 48 service switches, local service/group icons, accessible collapsible feature groups and expand/collapse behaviour, full-page collapsed-state styling, service-aware detection, shared and catch-all AI controls, Search domain restrictions, supported host access, Calendar RSVP protection, dedicated AI page blocking, popup structure, storage permissions and JavaScript syntax. It also checks that the README's right-aligned **More** dropdown links to Contributing, Security, Licensing and Code of Conduct in the agreed order, and that those policy documents exist and describe the current licensing status accurately. The source-contract checks are in `tests/settings-ui.test.js`; browser interaction checks are in the Chromium and Vivaldi browser tests. The browser tests also keep the toolbar popup and full settings page open together, change a feature in the options page and a service in the popup, and confirm that both views update without losing keyboard focus.
 
-## Manual Chrome check
+Storage tests also verify that partially saved preferences keep their valid values, missing values are filled from defaults, and invalid top-level settings or null/array feature and service maps are safely ignored.
 
-1. Open `chrome://extensions`.
-2. Turn on **Developer mode**.
-3. Choose **Load unpacked** and select this repository folder.
-4. Open Google Search using several regional addresses from Google's published supported-domain list, including both apex and `www` forms where available. Confirm the homepage, `/search` results and `/ai` routes are covered. Then open Gmail, YouTube, Drive, Docs, Sheets, Slides, Meet and Chat.
-5. Also open YouTube Studio, Analytics, Google Ads, Cloud Console and Google Developers.
-6. Confirm the listed AI controls and labelled AI panels are hidden. Confirm ordinary page content, normal navigation, unrelated controls, email content and Calendar invitations/RSVP actions remain visible.
-7. Repeat on Calendar, Keep, Sites and Forms to ensure the existing coverage still works.
-8. Refresh each page and confirm controls added after page load are also detected.
-9. Check the browser extension page for manifest or content-script errors.
+The content-script performance guard also requires dynamic `aria-labelledby` / `aria-describedby` updates to use one deduplicated ID-token selector instead of scanning every labelled element. The Playwright browser test and separate Vivaldi browser test each change a referenced AI label to ordinary text and confirm that its control becomes visible again. The matcher regression tests also cover `aria-labelledby` and `aria-describedby` references, tooltip fallback for icon-only controls, heading-led answer cards without explicit ARIA roles, and ordinary buttons whose tooltip or visible text merely mentions Gemini. A real accessible name or ordinary visible label takes priority over unrelated tooltip text. Further regression tests cover the Gemini agent, personal/team/coworker minis and hand-off labels; Gmail AI Inbox sections (Suggested to-dos, Topics to catch up on, Bundled for you and Priority tasks); and automated meeting recap cards in Chat. They also protect normal to-do labels and ordinary meeting-recap text. A short-answer AI Overview fixture also verifies that generic cards with very little generated text are not missed. Manual browser checks should record the exact browser version, operating system and installation method; a browser's Chrome Web Store compatibility alone is not proof that this extension works there. Non-Chromium browser variants are separate future projects and are outside the 1.4.0 test scope.
 
-## Manual Firefox check (1.4.0 compatibility candidate)
+## Popup and preference checks
 
-Firefox cannot install the Chrome Web Store package directly. It uses Mozilla Add-ons and Mozilla's add-on signing process. The 1.4.0 manifest contains Gecko-specific metadata, but that alone does not prove full Firefox compatibility or approve a Firefox release.
+1. Open the extension popup from the browser toolbar.
+2. Confirm the popup is one scrollable quick-control page with **Hide all AI**, Google services and Individual AI features.
+3. Select **Open full settings** and confirm the dedicated options page opens in its own tab with the same switches.
+4. Confirm every Google service row has its own small local icon on the left, followed by the service name and its switch. Confirm every individual AI feature group starts with an icon and group name, and its heading opens/closes the switches beneath it. Check that the same layout works in the popup and full settings page.
+5. Turn one service off and confirm all AI features on that service become visible. Turn it back on; its individual feature choices should still be remembered.
+6. Turn one individual feature off and confirm only that AI feature becomes visible. Other switches should continue hiding their own features.
+7. Check the shared **Gemini agent and minis** switch on Gmail, Chat, Docs, Sheets, Slides and Drive. Turn it off and confirm Gemini agents, personal/team minis and explicit agent hand-off controls appear while other enabled AI features remain hidden.
+8. Turn on **Other clearly labelled AI controls** and confirm a newly labelled test control such as **AI-powered helper** is hidden. Turn that switch off and confirm the test control is visible.
+9. Keep the popup and options page open together. Change a feature switch in the options page and confirm the popup updates immediately; then change a service switch in the popup and confirm the options page updates immediately. Confirm keyboard focus stays on the switch being changed. Close and reopen both views; confirm all choices are retained.
+10. Turn **Hide all AI** off, then on again. Confirm all service and feature switches move with the master setting.
 
-1. Use a separate Firefox test profile and the 1.4.0 development branch/package.
-2. Open `about:debugging#/runtime/this-firefox`.
-3. Choose **Load Temporary Add-on** and select the Firefox test package's `manifest.json`.
-4. Check for unsupported manifest keys or APIs, permission differences, popup/options-page errors and storage behaviour.
-5. Repeat the expanded Google service checks above, including dynamic page changes and ordinary controls that must remain visible.
-6. Check the browser console and extension manager for errors.
-7. Record the Firefox version, operating system, package revision, test date and pass/fail result.
+## Google product checks
 
-Do not list Firefox as a Chrome Web Store browser. Before public Firefox distribution, prepare and validate a Firefox-compatible package and submit it through Mozilla's signing/review process for Mozilla Add-ons (or another supported Mozilla-signed distribution channel). Keep Firefox results separate from the six Chrome Web Store targets.
+On each product, confirm the listed AI features are hidden when their switches are on and visible when switched off:
 
-## Manual checks for the planned 1.4.0 Chromium release
+- Search: AI Overviews, AI Mode, Personal Intelligence.
+- Gmail: Help me write, proofreading, suggested replies, AI Inbox, Suggested to-dos, Topics to catch up on, Bundled for you, summaries, voice features, Help me schedule and Gemini agent/minis.
+- Drive: Ask Gemini, file/folder summaries, AI Overviews, audio overviews, Catch me up, Organize my files and context-menu entries.
+- Docs: writing, editing, Refine, personalized documents, document summaries, image/content generation, menu entries and generated audio.
+- Sheets: AI function, AI columns, Fill with Gemini, Smart Fill, Canvas, analysis and generated insights.
+- Slides: AI side tools, generated/edited slides, image generation, background removal and video generation.
+- Meet: Ask Gemini, Take notes for me, meeting summaries, speech translation, translated captions, generated backgrounds, Studio effects and adaptive audio.
+- Chat, Keep and Forms: Ask Gemini, AI Overviews, answers, conversation/file summaries, automated Meet recap cards, translation, the Gemini agent/minis, voice notes, question generation and response summaries.
+- YouTube and Studio: Ask YouTube, AI summaries, dubbing, Ask Studio and AI titles/thumbnails.
+- Maps and Photos: Ask Maps, Gemini navigation and AI photo/video tools. Ask Photos itself is mobile-only and is not web-testable.
+- Shopping: Google AI virtual Try-on on shopping.google.com and Google Search /shopping routes.
+- Calendar, Ads, Cloud, Developers and Analytics: AI scheduling, generated ad assets, Cloud Assist, Code Assist, AI summaries and Ask Advisor.
+- Vids: AI video, voiceover, avatar, image, music and background tools.
+- Google Voice and Workspace Studio: AI call notes, Gemini-built flows and AI-powered steps.
+- Google Colab: Gemini chat, AI autocompletion, generated/explained code, error fixing and Data Science Agent.
+- CC: the CC household-agent web page.
+- Google Labs tools: Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Literature Insights, Hypothesis Generation, Computational Discovery and Stitch Loop.
+- Standalone AI websites: Gemini, Gemini Notebook (formerly NotebookLM), Google AI Studio, Google Labs, Firebase Studio (legacy), Pomelli, Stitch, Opal, Jules, CC, Google Flow, Flow Music, Project Genie, Stax, Learn Your Way, Vantage, Pillowfort, Tabletop, Disco, Playground, Play with Putty, Co-Scientist Workbench and Stitch Loop should display the extension's hidden-page notice until their individual switch is turned off. Firebase Studio is scheduled to shut down on March 22, 2027; only existing workspaces remain usable.
 
-The planned release targets Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX using one Chromium Manifest V3 codebase and one planned Chrome Web Store listing. Test each browser separately; passing in Chrome does not automatically verify the other browsers.
+Also confirm that ordinary page content, normal navigation, ordinary Search/Write/Reply/Create actions, normal Colab notebook actions, email content and Calendar invitations/RSVP actions remain available. Ask Photos and Translate AI conversation practice are mobile-only and cannot be browser-tested here. Mixboard is shut down and is no longer in the active feature catalogue.
 
-For each target browser:
+## Automated six-browser compatibility matrix
 
-1. Record the browser name, exact version, operating system and date.
-2. Install the development build using the browser's supported unpacked-extension method, or install the test listing from the Chrome Web Store when one exists.
-3. For Edge, choose **Allow extensions from other stores** if prompted, then install the item from the Chrome Web Store. For Brave and Vivaldi, use the browser's own Chrome Web Store installation flow. For Opera One and Opera GX, follow the current **Add to Opera** prompt; Opera's help page and forum guidance describe different setup flows across versions, so install a helper add-on only if the current browser's own instructions require it.
-4. Confirm the extension loads and that its popup and full settings page open.
-5. Repeat the Google service checks above, including dynamic page changes and normal controls that must remain visible.
-6. Check the browser's extension manager and developer console for manifest, permission, storage or content-script errors.
-7. Record pass/fail, screenshots or relevant error details. Do not mark a browser verified based only on its Chromium engine or its ability to install Chrome Web Store items.
+GitHub Actions installs the current stable vendor package separately for each of these desktop browsers on a GitHub-hosted Ubuntu runner:
 
-## Future browser compatibility checks (separate stores)
+| Browser | Vendor package | Test |
+|---|---|---|
+| Google Chrome | Google's official Chrome for Testing build on the Stable channel | Packaged ZIP extension smoke test |
+| Microsoft Edge | `microsoft-edge-stable` | Unpacked extension smoke test |
+| Brave | `brave-browser` | Unpacked extension smoke test |
+| Vivaldi | `vivaldi-stable` | Unpacked extension smoke test |
+| Opera One | `opera-stable` | Unpacked extension smoke test |
+| Opera GX | `opera-gx-stable` | Unpacked extension smoke test |
 
-These are future evaluation targets, not approved release browsers. They are not part of the six-browser Chrome Web Store release check.
+Google Chrome CI uses Google's official **Chrome for Testing** stable-engine build because the retail Chrome stable build blocks command-line extension loading used by automation. The test uses the same Chrome engine and release channel; installation from the published Chrome Web Store listing must still be checked in retail Chrome after publication. Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX use their official vendor builds. The extension is loaded unpacked for the local test; Opera's Chrome Web Store helper flow is not simulated. The source-validation job builds the release ZIP once and writes `dist/SHA256SUMS.txt`. It uploads the ZIP and checksum as one immutable workflow artifact. Each of the six browser jobs downloads that same artifact, verifies the SHA-256 sidecar with `sha256sum --check`, unpacks the one ZIP into a clean test profile and records the exact browser version in its job log. It runs the same extension checks separately in each installed browser: loading the packaged Manifest V3 extension, opening the popup and full settings page, checking all 48 service and 88 feature switches, and verifying that AI-labelled fixture controls are hidden while ordinary controls remain available. It also checks dynamic labels, settings changes and the privacy notice.
 
-### Firefox and Firefox-family browsers
+The test pages are local synthetic fixtures. They are not live Google pages, do not sign in to Google and do not prove that every current Google interface is covered. A successful unpacked test is not the same as installing the published item from the Chrome Web Store.
 
-Evaluate Firefox, Zen Browser, LibreWolf, Waterfox and Floorp separately. Where supported, start with the same Firefox-compatible WebExtension source, but check each browser's manifest handling, permissions, content-script injection, storage, popup/options pages and site access rules. Install through Mozilla Add-ons or a browser-supported local XPI/unpacked method as appropriate. Record the exact browser version, OS, package revision and result. Passing in Firefox does not automatically verify its forks or derivatives.
+The Chrome job captures two genuine screenshots of the extension's own settings page at **1280×800** and renders the required **440×280 PNG small promotional image** from the editable `store-assets/promo.svg` artwork. All three files are uploaded together as the `chrome-web-store-listing-assets` GitHub Actions artifact, retained for 90 days (subject to repository retention settings). The screenshot images show the actual extension UI, not fabricated Google pages.
 
-### Apple Safari
+To run the browser test locally with a Playwright-managed Chromium build:
 
-Safari requires a Safari Web Extension build packaged inside a macOS app. Use Apple's Web Extension conversion/packaging tools, then test in Safari on macOS. Check content scripts, permissions, toolbar popup, settings page and dynamic page changes. Public distribution requires an appropriately signed and notarized app and Apple's App Store or Developer ID distribution process. Do not treat the Chrome Web Store ZIP as a Safari installation package.
+```sh
+npx playwright install chromium
+RUN_BROWSER_E2E=1 node --test tests/browser-extension.test.js
+```
 
-## Limits of current verification
+For a locally installed Chromium-based browser, set `BROWSER_EXECUTABLE_PATH` to its executable and `BROWSER_LABEL` to its product name before running the same test.
 
-Automated tests and the headless Chromium smoke test do not prove that every current Google interface variant has been recognised, or that the extension works in every Chromium browser. Some AI response panels do not expose a stable heading or accessible label and may remain visible. Google changes its interface over time. Manual checks in each intended desktop browser are required before calling the release fully verified.
+
+## Search host checks
+
+Use several domains from Google's published [supported Search domain list](https://www.google.com/supported_domains). Confirm that access is limited to the homepage, `/search`, `/ai` and `/shopping` routes on apex and `www` hosts.
+
+## Manual checks for the six Chrome Web Store target browsers
+
+**Manual live-page result:** individual manual testing has not yet been completed for any of the six 1.4.0 targets. The automated vendor-browser matrix is a separate check and does not count as manual live-page verification. Do not describe Opera GX or any other browser as manually verified until its own result is recorded.
+
+| Browser | Exact version and operating system | Installation method | Result |
+|---|---|---|---|
+| Google Chrome | Not yet recorded | Not yet tested | Not tested |
+| Microsoft Edge | Not yet recorded | Not yet tested | Not tested |
+| Brave | Not yet recorded | Not yet tested | Not tested |
+| Vivaldi | Not yet recorded | Not yet tested | Not tested |
+| Opera One | Not yet recorded | Not yet tested | Not tested |
+| Opera GX | Not yet recorded | Not yet tested | Not tested |
+
+For pre-release testing, use the exact unpacked build from the candidate release commit:
+
+1. Install the unpacked extension using each browser's own extensions page and developer-mode / load-unpacked feature.
+2. Confirm that the extension loads without manifest, permission or content-script errors.
+3. Open the toolbar popup. Confirm the master control, all 48 Google service switches and all 88 feature switches load.
+4. Select **Open full settings**. Confirm the full settings page opens and shows the same saved preferences.
+5. Turn one service switch off and on. Confirm only the relevant service's AI controls are revealed and hidden again.
+6. Turn individual features off and on. Confirm the chosen feature changes without resetting unrelated switches.
+7. Confirm settings persist after closing and reopening the popup and after restarting the browser.
+8. Check representative pages from Search, Gmail, Drive, Docs, Sheets, Slides, Meet, Chat, YouTube, Google Flow Music and other listed Google services. Confirm labelled AI controls are hidden and ordinary navigation, document, email and calendar actions remain available.
+9. Check dynamic page changes and inspect the browser's extension manager and developer console for errors.
+10. Record the browser's exact version, operating system, package commit, installation method, date, result and any relevant error details.
+
+For Edge, allow extensions from other stores when prompted and follow Microsoft's Chrome Web Store installation steps. Brave and Vivaldi have their own Chrome Web Store installation guidance. For Opera One and Opera GX, follow Opera's current instructions; its official help currently describes installing **Install Chrome extensions** from the Opera add-ons store before selecting **Add to Opera** in the Chrome Web Store. Use the method actually required by the tested browser version, and record it.
+
+After the Chrome Web Store listing is published, separately verify that the item can be installed from the live listing in each of the six browsers. A successful unpacked test or the ability to install another Chrome Web Store item does not prove that this extension works correctly. Keep the six results separate. In particular, **Opera GX must have its own test result** and must not inherit Opera One's result.
+
+## Chrome's native AI controls
+
+A normal extension cannot change Chrome's address-bar or toolbar controls, Settings pages or on-device AI models. Follow the README steps to hide Chrome AI Mode, the Gemini toolbar icon and on-device generative models in Chrome Settings. This is a separate manual check.
+
+## Verification limits
+
+Automated tests exercise representative HTML and accessibility patterns, but they cannot prove that every current Google interface variant has been recognised. Google may rename, move or rebuild controls; a control or panel with no useful accessible name, tooltip, heading or associated label may still remain visible. Manual checks on current live Google pages in Chrome and the other intended Chromium browsers are required before the release is described as fully verified.
