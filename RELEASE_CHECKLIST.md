@@ -18,12 +18,12 @@ The 1.4.0 implementation was merged into `main` through [pull request #5](https:
 - [x] Both the toolbar popup and full settings page use the same renderer and saved preferences.
 - [x] Both open settings views listen for browser storage changes and update existing switches in place; the save callback does not rebuild the interface and discard focus.
 - [x] Chrome, Edge, Brave, Opera One and Opera GX confirmed live two-way popup/options synchronization and keyboard-focus retention. Vivaldi passed a popup/options-page smoke test with the expected controls; its synthetic page-fixture checks are not claimed.
-- [x] All 48 Google service rows display bundled local SVG artwork beside their names and switches. A distinct verified product mark is used where available; the general Google mark is used where a service or experiment has no separate verified mark.
-- [x] Each individual AI feature group has an icon-led heading and a dropdown chevron.
+- [x] All 48 Google service rows display locally bundled SVG artwork beside their names and switches. The current files are community-sourced Simple Icons artwork, not Google-provided or Google-approved versions of the May 2026 Workspace icon refresh. See `GOOGLE_BRAND_ASSET_REVIEW.md`.
+- [x] Each individual AI feature group has a labelled heading and dropdown chevron. Any current group artwork is interim community-sourced artwork, not an official Google-approved product icon.
 - [x] Group headings are real keyboard-accessible buttons with `aria-expanded` and `aria-controls`.
 - [x] Expanding and collapsing a group only hides or shows that group's own feature switches. It does not change saved feature preferences.
 - [x] The popup is fixed at 360×600 pixels and contains one independently scrollable vertical list. The full settings page is a normal-flowing, single-column page capped at 720 pixels wide; its footer no longer overlaps the list.
-- [x] Existing totals remain 48 service switches and 88 individual feature switches across 26 expandable feature groups. All 26 groups start collapsed.
+- [x] Existing totals remain 48 service switches and 88 individual feature switches across 26 expandable feature groups. All 26 groups start expanded so all switches are visible beneath their headings.
 - [x] Unit/source-contract tests cover the local product-icon map, bundled icon files, popup size and scrollbar, dropdown structure, accessible attributes, grouped switch placement and full-page single-column styling.
 - [x] A source-contract test requires exactly 26 expandable feature groups, matching the 88 feature switches.
 - [x] Browser smoke tests cover the service icons and expand/collapse interaction in the supported-browser test flows.
@@ -83,10 +83,10 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 - [x] The packaged extension contains the required 128×128 PNG icon.
 - [x] Editable source exists for the 440×280 small promotional image.
 - [x] The workflow contains a step to render the promotional image as PNG.
-- [x] The Chrome job captures two genuine 1280×800 screenshots of the full settings UI. The first shows the vertical service list; the second shows expanded feature groups and their switches.
+- [x] The Chrome job captures two 360×600 popup previews (service list and expanded individual feature groups) and two 1280×800 screenshots of the full settings UI.
 - [x] The Chrome job captures an actual 360×600 toolbar-popup preview for review. It was generated and visually inspected in PR #10 run #598. This additional preview is not a Chrome Web Store listing screenshot.
 - [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #588, artifact ID `16603545456`).
-- [x] Visually inspect both 1280×800 settings screenshots and the 440×280 promotional PNG from run #588; they show the redesigned vertical lists and real Google product marks and match the packaged settings interface. Uploading them to the Chrome Web Store dashboard remains an owner step.
+- [x] Visually inspect the generated popup and full-settings screenshots and the 440×280 promotional PNG from the successful PR validation run; they show the real extension interface and current interim service artwork. Uploading accepted listing screenshots to the Chrome Web Store dashboard remains an owner step.
 - [x] Check the prepared listing draft against the verified 1.4.0 package; it accurately describes the 48 services, 88 feature switches, local processing and browser-test limits. Reconfirm the final dashboard preview against the uploaded ZIP before submission.
 
 ## Privacy and customer support links
@@ -124,3 +124,14 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 ## Scope guard
 
 The 1.4.0 release targets only Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX on desktop. Firefox, Safari, Arc and other browser families are separate future projects, not part of this release.
+
+## Google product artwork approval
+
+- [x] Research the Google Workspace icon redesign announced on 26 May 2026 and Google's published rules for product-icon use in compatibility contexts.
+- [x] Record that the current bundled SVGs are community-sourced Simple Icons artwork, not an official Google asset pack or Google-approved copy of the current Workspace icons.
+- [ ] The owner must complete the relevant Google Partner Marketing Hub application and request approval for product-icon use in this extension's service-selection interface.
+- [ ] Obtain the official current assets Google approves for this exact use. Do not assume the internal-communications branding ZIP alone authorises use in a public browser extension.
+- [ ] Replace the interim community artwork only with assets approved for this use. For products with no approved icon, keep the product name as text rather than using an unrelated Google mark or drawing a lookalike.
+- [ ] Update asset attribution, product-to-icon mapping tests, screenshots and the packaged release, then rerun the full test suite and six-browser matrix.
+
+See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the official source links and the asset replacement requirements.

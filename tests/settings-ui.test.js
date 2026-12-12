@@ -12,8 +12,11 @@ const options = fs.readFileSync(path.join(root, "options.html"), "utf8");
 const popupStyles = fs.readFileSync(path.join(root, "popup.css"), "utf8");
 const optionsStyles = fs.readFileSync(path.join(root, "options.css"), "utf8");
 
-test("Google service rows use bundled genuine Google product logos", () => {
+test("Google service rows use bundled service artwork with an interim-asset disclosure", () => {
   assert.match(script, /const SERVICE_ICONS = \{/);
+  assert.match(script, /Interim community-sourced Simple Icons artwork; not Google-approved 2026 Workspace product assets/);
+  const attribution = fs.readFileSync(path.join(root, "assets", "service-icons", "ATTRIBUTION.md"), "utf8");
+  assert.match(attribution, /certified or approved copies of Google's refreshed May 2026 Google Workspace product icons/);
   assert.match(script, /function makeServiceIcon\(id\)/);
   assert.match(script, /assets\/service-icons\//);
   assert.match(script, /copy\.append\(makeServiceIcon\(id\), textCopy\)/);
@@ -94,7 +97,7 @@ test("open popup and settings views keep their switches in sync without rebuildi
   assert.doesNotMatch(script.slice(saveStart, saveEnd), /\brender\(\)/, "Saving a switch must not rebuild the complete settings UI and discard keyboard focus.");
 });
 
-test("every product icon referenced by the service map is bundled locally", () => {
+test("every interim service icon referenced by the service map is bundled locally", () => {
   const mapStart = script.indexOf("const SERVICE_ICONS = {");
   const mapEnd = script.indexOf("\n};", mapStart);
   assert.ok(mapStart >= 0 && mapEnd > mapStart, "The product icon map must exist.");
@@ -107,8 +110,9 @@ test("every product icon referenced by the service map is bundled locally", () =
   }
 });
 
-test("feature groups start collapsed so the compact popup opens as a readable list", () => {
-  assert.match(script, /const collapsedGroups = new Set\(GROUPS\.map\(/);
+test("all 26 individual feature groups open expanded by default", () => {
+  assert.match(script, /const collapsedGroups = new Set\(\)/);
+  assert.match(script, /heading\.setAttribute\("aria-expanded", String\(!collapsedGroups\.has\(groupId\)\)\)/);
   assert.match(script, /content\.hidden = collapsedGroups\.has\(groupId\)/);
 });
 

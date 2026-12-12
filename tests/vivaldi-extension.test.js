@@ -88,15 +88,20 @@ test("loads the packaged extension in Vivaldi and verifies popup and options con
     assert.ok(firstPopupGroupId);
     assert.equal(await popup.$eval("#" + firstPopupContentId, (element) => element.getAttribute("role")), "group");
     assert.equal(await popup.$eval("#" + firstPopupContentId, (element) => element.getAttribute("aria-labelledby")), firstPopupGroupId);
-    assert.equal(await firstPopupGroup.evaluate((element) => element.getAttribute("aria-expanded")), "false");
-    await firstPopupGroup.press("Enter");
     assert.equal(await firstPopupGroup.evaluate((element) => element.getAttribute("aria-expanded")), "true");
-    await firstPopupGroup.press("Space");
+    const allPopupGroupsExpanded = await popup.$$eval(".feature-group-toggle", (headings) => headings.every((heading) => {
+      const content = document.getElementById(heading.getAttribute("aria-controls"));
+      return heading.getAttribute("aria-expanded") === "true" && content && !content.hidden;
+    }));
+    assert.equal(allPopupGroupsExpanded, true, "All 26 groups should expose their individual switches in Vivaldi.");
+    await firstPopupGroup.press("Enter");
     assert.equal(await firstPopupGroup.evaluate((element) => element.getAttribute("aria-expanded")), "false");
-    await groupToggles[0].click();
-    assert.equal(await groupToggles[0].evaluate((element) => element.getAttribute("aria-expanded")), "true");
+    await firstPopupGroup.press("Space");
+    assert.equal(await firstPopupGroup.evaluate((element) => element.getAttribute("aria-expanded")), "true");
     await groupToggles[0].click();
     assert.equal(await groupToggles[0].evaluate((element) => element.getAttribute("aria-expanded")), "false");
+    await groupToggles[0].click();
+    assert.equal(await groupToggles[0].evaluate((element) => element.getAttribute("aria-expanded")), "true");
     console.log("[vivaldi-test] popup ready with 48 services and 88 features");
     assert.equal(await popup.$eval(".privacy-notice", (element) => element.textContent.includes("page address")), true);
 
@@ -115,13 +120,14 @@ test("loads the packaged extension in Vivaldi and verifies popup and options con
     const optionsGroups = await options.$$(".feature-group-toggle");
     assert.equal(optionsGroups.length, 26);
     const firstOptionsContentId = await optionsGroups[0].evaluate((element) => element.getAttribute("aria-controls"));
-    assert.equal(await optionsGroups[0].evaluate((element) => element.getAttribute("aria-expanded")), "false");
-    await optionsGroups[0].click();
     assert.equal(await optionsGroups[0].evaluate((element) => element.getAttribute("aria-expanded")), "true");
     assert.equal(await options.$eval("#" + firstOptionsContentId, (element) => getComputedStyle(element).display !== "none"), true);
     await optionsGroups[0].click();
     assert.equal(await optionsGroups[0].evaluate((element) => element.getAttribute("aria-expanded")), "false");
     assert.equal(await options.$eval("#" + firstOptionsContentId, (element) => getComputedStyle(element).display === "none"), true);
+    await optionsGroups[0].click();
+    assert.equal(await optionsGroups[0].evaluate((element) => element.getAttribute("aria-expanded")), "true");
+    assert.equal(await options.$eval("#" + firstOptionsContentId, (element) => getComputedStyle(element).display !== "none"), true);
     assert.equal(await options.$$eval("#services img.service-icon", (items) => items.length), 48);
     console.log("[vivaldi-test] Vivaldi popup and options-page smoke checks passed; page-level fixture checks run in the other five browsers.");
   } finally {

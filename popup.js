@@ -198,8 +198,11 @@ const SERVICE_LIST = [
 
 
 const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
-const collapsedGroups = new Set(GROUPS.map(([name]) => "feature-group-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")));
+// Keep every feature group open on first load so all individual switches are immediately visible.
+const collapsedGroups = new Set();
 
+// Interim community-sourced Simple Icons artwork; not Google-approved 2026 Workspace product assets.
+// See GOOGLE_BRAND_ASSET_REVIEW.md before replacing these files with approved artwork.
 const SERVICE_ICONS = {
   search: "google", shopping: "google", gmail: "gmail", drive: "googledrive",
   docs: "googledocs", sheets: "googlesheets", slides: "googleslides",
