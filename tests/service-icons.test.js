@@ -16,6 +16,18 @@ function getIconMappings() {
     .map((match) => ({ id: match[1], file: match[2] }));
 }
 
+test("all bundled SVG service artwork uses explicit colours, never black or currentColor", () => {
+  const iconDirectory = path.join(__dirname, "..", "assets", "service-icons");
+  const svgFiles = fs.readdirSync(iconDirectory).filter((file) => file.endsWith(".svg"));
+  assert.ok(svgFiles.length > 0, "expected bundled SVG service artwork");
+
+  for (const file of svgFiles) {
+    const svg = fs.readFileSync(path.join(iconDirectory, file), "utf8");
+    assert.doesNotMatch(svg, /fill\s*=\s*["']currentColor["']/i, file + " must not inherit currentColor");
+    assert.doesNotMatch(svg, /fill\s*=\s*["'](?:#000(?:000)?|black)["']/i, file + " must not render as black");
+  }
+});
+
 test("all mapped Google product icons are bundled locally and have safe SVG content", () => {
   const mappings = getIconMappings();
   assert.ok(mappings.length >= 25, "Include the verified product logos available for the service list.");
