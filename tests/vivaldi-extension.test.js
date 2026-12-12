@@ -119,7 +119,7 @@ test("loads the packaged extension in Vivaldi and checks its service and feature
     const groupToggles = await popup.$$(".feature-group-toggle");
     assert.equal(groupToggles.length, 26, "Vivaldi should display all 26 feature groups.");
     assert.equal(await popup.$$eval("#services svg.group-icon", (items) => items.length), 48);
-    assert.equal(await popup.$eval(".feature-group-toggle svg.group-icon", (items) => items.length), groupToggles.length);
+    assert.equal(await popup.$$eval(".feature-group-toggle svg.group-icon", (items) => items.length), groupToggles.length);
     const firstPopupGroup = groupToggles[0];
     const firstPopupGroupId = await firstPopupGroup.evaluate((element) => element.id);
     const firstPopupContentId = await firstPopupGroup.evaluate((element) => element.getAttribute("aria-controls"));
