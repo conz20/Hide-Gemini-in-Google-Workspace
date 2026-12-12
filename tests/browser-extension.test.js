@@ -77,7 +77,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       "Unexpected popup feature controls: " + JSON.stringify(popupFeatureIds)
     );
     const groupToggles = popup.locator(".feature-group-toggle");
-    assert.ok(await groupToggles.count() >= 20, "Every feature category should have a labelled dropdown group.");
+    assert.equal(await groupToggles.count(), 26, "All 26 feature categories should have a labelled dropdown group.");
     assert.equal(await groupToggles.first().locator("svg.group-icon").count(), 1);
     assert.ok(await groupToggles.first().getAttribute("aria-controls"));
     const firstPopupGroup = groupToggles.first();
@@ -279,7 +279,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     await optionsPage.waitForFunction(() => document.querySelector("#service-gmail")?.checked === true);
     assert.equal(await optionsPage.locator(".privacy-notice").count(), 1);
     const optionsGroupToggles = optionsPage.locator(".feature-group-toggle");
-    assert.ok(await optionsGroupToggles.count() >= 20);
+    assert.equal(await optionsGroupToggles.count(), 26);
     assert.equal(await optionsPage.locator("#services svg.group-icon").count(), 48);
     const firstOptionsGroup = optionsGroupToggles.first();
     const firstOptionsContentId = await firstOptionsGroup.getAttribute("aria-controls");
