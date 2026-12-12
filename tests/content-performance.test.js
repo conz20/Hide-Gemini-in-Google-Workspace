@@ -46,7 +46,7 @@ test("deduplicates ancestor IDs and resolves matching ARIA references in one loo
     }
   };
   const addLabelledCandidates = vm.runInNewContext(
-    labelledCandidateLookup + "\\naddLabelledCandidates",
+    labelledCandidateLookup + "\naddLabelledCandidates",
     sandbox
   );
   const parent = { id: "outer:wrapper", parentElement: null };
