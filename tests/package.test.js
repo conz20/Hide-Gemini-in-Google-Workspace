@@ -112,13 +112,12 @@ test("release package includes bundled product images and Google-served site fav
 });
 
 
-test("store promotional artwork uses the original neutral monograms and palette", () => {
+test("store promotional artwork references real local product images and the extension palette", () => {
   const promo = fs.readFileSync(path.join(__dirname, "..", "store-assets", "promo.svg"), "utf8");
-  for (const monogram of ["GM", "DR", "DC", "SH", "MT", "YT"]) {
-    assert.match(promo, new RegExp(">" + monogram + "<"), "Missing neutral service monogram: " + monogram);
+  for (const icon of ["gmail-2026.svg", "drive-2026.svg", "docs-2026.svg", "sheets-2026.svg", "meet-2026.svg", "youtube.svg"]) {
+    assert.ok(promo.includes('data-service-icon="' + icon + '"'), "Missing local product image: " + icon);
   }
   assert.match(promo, /#176b5b/);
-  assert.match(promo, /#e8f1ee/);
-  assert.doesNotMatch(promo, /#1a73e8|#ea4335|#4285f4|#0f9d58|#ff0033|<path\b|<polygon\b|<image\b/i,
-    "The promotional image must not contain Google-style product marks, brand blue, or remote images.");
+  assert.doesNotMatch(promo, />(?:GM|DR|DC|SH|MT|YT)</, "The promo must not use the old initials badges.");
+  assert.doesNotMatch(promo, /<image\b|\shref=/i, "The promo must not load remote images.");
 });
