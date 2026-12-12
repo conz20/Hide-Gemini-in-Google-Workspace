@@ -93,27 +93,22 @@ test("loads the extension in the selected Chromium-based browser and verifies li
 
     await popup.waitForFunction(() => {
       const images = [...document.querySelectorAll("#services img.service-icon")];
-      return images.length === 30 && images.every((image) => image.complete && image.naturalWidth > 0);
+      return images.length === 49 && images.every((image) => image.complete && image.naturalWidth > 0);
     }, { timeout: 15000 });
-    const serviceIconState = await popup.locator("#services .service-icon, #services .service-icon-fallback").evaluateAll((markers) => ({
-      total: markers.length,
-      images: markers.filter((marker) => marker.tagName === "IMG").length,
-      fallbacks: markers.filter((marker) => marker.classList.contains("service-icon-fallback")).length,
-      allDecorative: markers.every((marker) => marker.getAttribute("aria-hidden") === "true"),
-      localImages: markers.filter((marker) => marker.tagName === "IMG").every((image) =>
-        new URL(image.src).pathname.includes("/assets/service-icons/")),
-      fallbackLabels: markers.filter((marker) => marker.classList.contains("service-icon-fallback"))
-        .every((marker) => marker.textContent.trim().length >= 2)
+    const serviceIconState = await popup.locator("#services img.service-icon").evaluateAll((images) => ({
+      total: images.length,
+      allDecorative: images.every((image) => image.getAttribute("aria-hidden") === "true" && image.alt === ""),
+      localImages: images.every((image) => new URL(image.src).pathname.includes("/assets/service-icons/")),
+      allLoaded: images.every((image) => image.complete && image.naturalWidth > 0)
     }));
-    assert.equal(serviceIconState.total, 49, "Each service and the shared controls should have an icon or fallback.");
-    assert.equal(serviceIconState.images, 30, "29 service rows plus shared Workspace controls should use local product images.");
-    assert.equal(serviceIconState.fallbacks, 19, "Only the rows without a verified matching icon should use neutral fallbacks.");
-    assert.equal(serviceIconState.allDecorative, true, "Markers should be decorative because service names are already visible.");
+    assert.equal(serviceIconState.total, 49, "Every service and shared Workspace controls should display an image.");
+    assert.equal(serviceIconState.allDecorative, true, "Images should be decorative because service names are already visible.");
     assert.equal(serviceIconState.localImages, true, "Every product image should load from the extension package, not a remote host.");
-    assert.equal(serviceIconState.fallbackLabels, true, "Every remaining fallback should contain a readable short label.");
+    assert.equal(serviceIconState.allLoaded, true, "Every SVG and PNG image must load successfully.");
+    assert.equal(await popup.locator("#services .service-icon-fallback").count(), 0, "No service should be left with a text badge.");
     assert.equal(await popup.evaluate(() => chrome.runtime.id), extensionId);
     assert.equal(await popup.locator("#services input[id^=\"service-\"]").count(), 48);
-    assert.equal(await popup.locator("#services .product-service .service-icon, #services .product-service .service-icon-fallback").count(), 49, "Every Google product or service should have its own local icon.");
+    assert.equal(await popup.locator("#services .product-service img.service-icon").count(), 49, "Every Google product or service should have its own local icon.");
     const popupFeatureIds = await popup.locator("#services input[id^=\"feature-\"]").evaluateAll((elements) =>
       elements.map((element) => element.id)
     );
@@ -124,7 +119,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     );
     const groupToggles = popup.locator(".product-options-toggle");
     assert.equal(await groupToggles.count(), 49, "The shared controls and all 48 products/services should have their own dropdown.");
-    assert.equal(await popup.locator("#product-shared .service-icon").count(), 1);
+    assert.equal(await popup.locator("#product-shared img.service-icon").count(), 1);
     assert.ok(await groupToggles.first().getAttribute("aria-controls"));
     const firstPopupGroup = groupToggles.first();
     const firstPopupGroupId = await firstPopupGroup.getAttribute("id");
@@ -399,7 +394,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(await optionsPage.locator(".privacy-notice").count(), 1);
     const optionsGroupToggles = optionsPage.locator(".product-options-toggle");
     assert.equal(await optionsGroupToggles.count(), 49);
-    assert.equal(await optionsPage.locator("#services .product-service .service-icon, #services .product-service .service-icon-fallback").count(), 49);
+    assert.equal(await optionsPage.locator("#services .product-service img.service-icon").count(), 49);
     const firstOptionsGroup = optionsGroupToggles.first();
     const firstOptionsContentId = await firstOptionsGroup.getAttribute("aria-controls");
     assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "true", "The full settings page should also start with its feature groups expanded.");
