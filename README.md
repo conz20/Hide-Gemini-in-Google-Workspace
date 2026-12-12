@@ -32,7 +32,7 @@ The toolbar popup is the quick-control page, fixed to a compact **360×600-pixel
 - Turning a product's **Hide all** switch off turns off the individual feature switches in that product. You can then turn any single feature back on without turning the others back on. The product switch shows a partial state when only some individual options are on.
 - Google Search and Google Shopping have separate virtual try-on switches. The four controls that apply across multiple Workspace apps are grouped separately under **Across Google Workspace**.
 - Every product row displays a distinct, locally generated neutral monogram badge beside its name. These badges do not reproduce Google product marks, and no third-party service-logo files are included in the extension package.
-- Product dropdowns start expanded, and each can be closed or reopened. The toolbar popup and full settings page use the same vertical product list.
+- Product dropdowns start expanded, and each can be closed or reopened. The toolbar popup and full settings page use the same vertical product list, ordered as Search and shopping, Gmail, YouTube, Creator tools, Maps, Photos, Google Workspace, Business, Analytics, Developer tools, Cloud, Google AI apps, and Labs and experiments.
 - **On means hide it. Off means show it.**
 - New installations default to hiding all listed features.
 - A final catch-all switch hides other visible controls that are clearly labelled AI, Gemini or artificial intelligence.
