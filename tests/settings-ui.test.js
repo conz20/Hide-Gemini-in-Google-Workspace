@@ -66,7 +66,7 @@ test("defines exactly 26 expandable feature groups", () => {
   const groupsStart = script.indexOf("const GROUPS = [");
   const groupsEnd = script.indexOf("\n\nconst KEY", groupsStart);
   assert.ok(groupsStart >= 0 && groupsEnd > groupsStart, "Feature groups must be declared.");
-  const groupDeclarations = script.slice(groupsStart, groupsEnd).match(/^  \\["[^"]+", \\[/gm) || [];
+  const groupDeclarations = script.slice(groupsStart, groupsEnd).match(/^  \["[^"]+", \[/gm) || [];
   assert.equal(groupDeclarations.length, 26);
 });
 
