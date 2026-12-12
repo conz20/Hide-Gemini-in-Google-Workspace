@@ -10,8 +10,8 @@ This repository is completely independent. Its source code, issues, version hist
 
 - Version: `1.4.0` is merged into `main`. It is not yet a public Chrome Web Store release.
 - The 1.4.0 implementation was merged into `main` through [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on 12 December 2026. The source is merged, but the store listing has not been submitted or published.
-- The toolbar popup is a compact 360×600-pixel extension window with one vertical scrolling list. The full settings page is a normal flowing, single-column page capped at 720 pixels wide. All 48 service rows use bundled local Google product marks; no remote image requests are made. All 26 feature groups start collapsed, keeping the popup tidy.
-- GitHub Actions verified the redesigned `main` build in [run #588](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48942449541): all 7 jobs passed. The complete test suite reported 106 tests, 104 passed, 0 failed and 2 skipped because browser checks run separately. The actual 1.4.0 ZIP includes all 23 bundled Google product SVG marks, passed archive-integrity and SHA-256 verification, and was tested as the same package in Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. Chrome, Edge, Brave, Opera One and Opera GX ran the page-fixture and live settings-sync checks; Vivaldi passed the popup/options-page smoke test. The screenshots were regenerated from the real extension UI, with product marks and vertical lists. Standard GitHub-hosted Ubuntu runners were used; no paid or self-hosted runners were used.
+- The toolbar popup is a compact 360×600-pixel extension window with one vertical scrolling list. Service rows are compact, with descriptions hidden in the toolbar popup and retained on the full settings page. The full settings page is a normal flowing, single-column page capped at 720 pixels wide. All service artwork is bundled locally; product-specific marks are used where a verified mark exists, with the general Google mark used for services and experiments without a distinct product mark. No remote image requests are made. All 26 feature groups start collapsed, keeping the popup tidy.
+- GitHub Actions verified the redesigned `main` build in [run #588](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48942449541): all 7 jobs passed. The complete test suite reported 106 tests, 104 passed, 0 failed and 2 skipped because browser checks run separately. The actual 1.4.0 ZIP includes 26 bundled SVG marks, passed archive-integrity and SHA-256 verification, and was tested as the same package in Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. Chrome, Edge, Brave, Opera One and Opera GX ran the page-fixture and live settings-sync checks; Vivaldi passed the popup/options-page smoke test. The screenshots were regenerated from the real extension UI, with product marks and vertical lists. Standard GitHub-hosted Ubuntu runners were used; no paid or self-hosted runners were used.
 - Earlier screenshots, package artifacts and isolated test results are superseded by the redesigned UI, corrected package and final validation in run #588.
 - The exact package from run #588 was independently downloaded and verified: `hide-gemini-in-google-workspace-1.4.0.zip` passed ZIP integrity and its SHA-256 matched `e02d265a3c6f8d31f29b1c86aa520495f14ac00790d8c300e17db6b5d403a0ba`. The packaged manifest reports version `1.4.0`, declares only the `storage` API permission and contains 1,536 unique HTTPS content-script match patterns.
 - The browser matrix uses local synthetic Google-page fixtures, not live Google accounts. Chrome, Edge, Brave, Opera One and Opera GX ran the full page-level hiding and live-settings checks. Vivaldi passed its popup/options-page smoke test. Real Google-page checks and post-publication store-install checks remain outstanding.
@@ -24,7 +24,7 @@ The toolbar popup is the quick-control page, fixed to a compact **360×600-pixel
 
 - **Hide all AI** turns every service and feature switch on or off.
 - The **Google services** section has a separate switch for each supported Google product. Turning a service off makes all AI controls on that service visible, without changing its individual feature settings.
-- Every Google service row has a genuine Google product mark bundled locally on the left, with the service name beside it and the switch on the right. The extension makes no network request to display these icons.
+- Every Google service row has bundled local artwork on the left, the service name beside it and its switch on the right. Where a service has its own verified mark, that mark is shown; services and experiments without a distinct mark use the general Google mark. The extension makes no network request to display these icons.
 - The **Individual AI features** section lets people choose each AI control separately. A feature switch can only hide something while its service switch is on.
 - Individual feature controls are organised under icon-led, expandable group headings. All groups start closed; select a heading to open or close the switches belonging to that group. The same single-column list appears in the toolbar popup and full settings page.
 - Each individual switch controls a named AI feature or group of closely related controls.
@@ -214,7 +214,7 @@ Run the automated checks:
 npm test
 ```
 
-The GitHub Actions validation job checks JavaScript syntax, runs the unit tests, builds one release ZIP with normalised file timestamps and sorted archive paths, verifies its contents and writes its SHA-256 sidecar. All six browser jobs download that same artifact, verify its checksum and test the exact same ZIP in Google's official Chrome for Testing build and the current Linux vendor builds of Edge, Brave, Vivaldi, Opera One and Opera GX. Each browser test checks the popup, options page and service/feature switches against local synthetic fixtures. The Chrome job also creates two genuine 1280×800 settings screenshots and renders the required 440×280 Chrome Web Store promotional image. These assets are uploaded together as the `chrome-web-store-listing-assets` artifact. The tests do not sign in to Google, inspect live Google pages or verify installation from the published store listing. See [TESTING.md](TESTING.md).
+The GitHub Actions validation job checks JavaScript syntax, runs the unit tests, builds one release ZIP with normalised file timestamps and sorted archive paths, verifies its contents and writes its SHA-256 sidecar. All six browser jobs download that same artifact, verify its checksum and test the exact same ZIP in Google's official Chrome for Testing build and the current Linux vendor builds of Edge, Brave, Vivaldi, Opera One and Opera GX. Each browser test checks the popup, options page and service/feature switches against local synthetic fixtures. The Chrome job creates two genuine 1280×800 settings screenshots, captures an additional 360×600 toolbar-popup preview, and renders the required 440×280 Chrome Web Store promotional image. These assets are uploaded together as the `chrome-web-store-listing-assets` artifact. The tests do not sign in to Google, inspect live Google pages or verify installation from the published store listing. See [TESTING.md](TESTING.md).
 
 ## Important limitations
 
@@ -247,14 +247,3 @@ This is a standalone repository: [conz20/Hide-Gemini-in-Google-Workspace](https:
 
 The extension is free to use, but this repository has not been assigned an open-source software licence. Free use does not grant general rights to copy, modify or redistribute the source code. See [LICENSING.md](LICENSING.md) for the current status.
 
-<div align="right">
-<details>
-<summary>More</summary>
-
-- [Contributing](CONTRIBUTING.md)
-- [Security](SECURITY.md)
-- [Licensing](LICENSING.md)
-- [Code of Conduct](CODE_OF_CONDUCT.md)
-
-</details>
-</div>
