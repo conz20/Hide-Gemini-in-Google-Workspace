@@ -91,3 +91,22 @@ test("uses defaults when the saved settings value is not a plain object", () => 
   assert.deepEqual(mergeSettings(["invalid"], defaults), defaults);
 });
 
+
+test("migrates the old Search and Shopping virtual try-on preference into the new Search switch", () => {
+  const defaults = { features: { searchTryOn: true, shoppingTryOn: true }, services: {} };
+  assert.deepEqual(mergeSettings({ features: { shoppingTryOn: false } }, defaults).features, {
+    searchTryOn: false,
+    shoppingTryOn: false
+  });
+  assert.deepEqual(mergeSettings({ features: { shoppingTryOn: true } }, defaults).features, {
+    searchTryOn: true,
+    shoppingTryOn: true
+  });
+});
+
+test("keeps Search and Shopping virtual try-on switches independent after migration", () => {
+  const result = mergeSettings({
+    features: { shoppingTryOn: false, searchTryOn: true }
+  }, { features: { searchTryOn: true, shoppingTryOn: true }, services: {} });
+  assert.deepEqual(result.features, { searchTryOn: true, shoppingTryOn: false });
+});
