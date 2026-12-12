@@ -53,21 +53,28 @@ async function waitForHidden(page, selector) {
 }
 
 async function installFixture(page, url, html) {
-  await page.setRequestInterception(true);
-  page.on("request", async (request) => {
-    try {
-      if (request.isNavigationRequest() && request.frame() === page.mainFrame() && request.url().startsWith(url)) {
-        await request.respond({ status: 200, headers: { "content-type": "text/html; charset=utf-8" }, body: html });
-      } else {
-        await request.continue();
+  const client = await page.target().createCDPSession();
+  await client.send("Page.enable");
+  let onFrameNavigated;
+  const mainFrameReady = new Promise((resolve) => {
+    onFrameNavigated = (event) => {
+      if (!event.frame.parentId) {
+        client.off("Page.frameNavigated", onFrameNavigated);
+        resolve(event.frame.id);
       }
-    } catch {}
+    };
+    client.on("Page.frameNavigated", onFrameNavigated);
   });
-  await withTimeout(
-    page.goto(url, { waitUntil: "domcontentloaded", timeout: 15000 }),
-    "Vivaldi fixture navigation " + url,
-    20000
-  );
+  try {
+    const navigation = await client.send("Page.navigate", { url });
+    const frameId = await withTimeout(mainFrameReady, "Vivaldi fixture origin " + url, 15000);
+    await client.send("Page.stopLoading").catch(() => {});
+    await client.send("Page.setDocumentContent", { frameId: navigation.frameId || frameId, html });
+    await page.waitForFunction(() => document.readyState !== "loading", { timeout: 5000 });
+  } finally {
+    client.off("Page.frameNavigated", onFrameNavigated);
+    await client.detach().catch(() => {});
+  }
 }
 
 test("loads the packaged extension in Vivaldi and checks its service and feature controls", {
