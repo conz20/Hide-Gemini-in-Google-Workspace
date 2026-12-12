@@ -382,6 +382,11 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         path: path.join(screenshotDir, "toolbar-popup-preview-360x600.png"),
         fullPage: false
       });
+      await popup.locator("#features").evaluate((element) => element.scrollIntoView({ block: "start" }));
+      await popup.screenshot({
+        path: path.join(screenshotDir, "toolbar-popup-features-360x600.png"),
+        fullPage: false
+      });
       await optionsPage.setViewportSize({ width: 1280, height: 800 });
       await optionsPage.evaluate(() => window.scrollTo(0, 0));
       await optionsPage.screenshot({
@@ -393,11 +398,13 @@ test("loads the extension in the selected Chromium-based browser and verifies li
         path: path.join(screenshotDir, "settings-features-1280x800.png"),
         fullPage: false
       });
-      const popupPng = fs.readFileSync(path.join(screenshotDir, "toolbar-popup-preview-360x600.png"));
-      assert.equal(popupPng.toString("hex", 0, 8), "89504e470d0a1a0a", "Toolbar popup preview must be a PNG");
-      assert.equal(popupPng.readUInt32BE(16), 360, "Toolbar popup preview width");
-      assert.equal(popupPng.readUInt32BE(20), 600, "Toolbar popup preview height");
-      assert.ok(popupPng.length > 5000, "Toolbar popup preview must contain the rendered extension UI");
+      for (const filename of ["toolbar-popup-preview-360x600.png", "toolbar-popup-features-360x600.png"]) {
+        const popupPng = fs.readFileSync(path.join(screenshotDir, filename));
+        assert.equal(popupPng.toString("hex", 0, 8), "89504e470d0a1a0a", filename + " must be a PNG");
+        assert.equal(popupPng.readUInt32BE(16), 360, filename + " width");
+        assert.equal(popupPng.readUInt32BE(20), 600, filename + " height");
+        assert.ok(popupPng.length > 5000, filename + " must contain the rendered extension UI");
+      }
       for (const filename of ["settings-services-1280x800.png", "settings-features-1280x800.png"]) {
         const png = fs.readFileSync(path.join(screenshotDir, filename));
         assert.equal(png.toString("hex", 0, 8), "89504e470d0a1a0a", filename + " must be a PNG");
