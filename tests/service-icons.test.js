@@ -97,6 +97,13 @@ test("the 19 PNG service mappings resolve to 10 distinct site and app icon files
   }
 });
 
+test("site and app image downloads reject non-square or out-of-range PNGs", () => {
+  const source = fs.readFileSync(faviconFetchScript, "utf8");
+  assert.match(source, /width !== height/, "Every downloaded site/app image must be square.");
+  assert.match(source, /width < 16 \|\| height < 16 \|\| width > 1024 \|\| height > 1024/,
+    "Downloaded images must stay within the supported size range.");
+});
+
 test("the favicon build script creates all 10 host PNGs without contacting the network in tests", () => {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "hide-gemini-favicons-"));
   const fakeBin = path.join(tempDir, "bin");
