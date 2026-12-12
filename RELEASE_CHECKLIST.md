@@ -135,3 +135,14 @@ The 1.4.0 release targets only Google Chrome, Microsoft Edge, Brave, Vivaldi, Op
 - [ ] Update asset attribution, product-to-icon mapping tests, screenshots and the packaged release, then rerun the full test suite and six-browser matrix.
 
 See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the official source links and the asset replacement requirements.
+
+
+## Google trademark, extension title and product identity
+
+- [ ] Resolve the current extension title, **Hide Gemini in Google Workspace**, against Google's Chrome Web Store Branding Guidelines. Obtain written permission for the exact title, or have the owner choose a neutral name that does not incorporate Google trademarks. Do not silently rename the product.
+- [ ] If the name changes, update `manifest.json`, `STORE_LISTING.md`, README references, screenshots/promotional artwork and all title assertions together; rebuild and retest the package.
+- [ ] Review all Google trademark references in the store listing. Use accurate compatibility wording, apply ™ as required, and include Google's required trademark attribution. Verify each product mark's proper trademark name and attribution.
+- [ ] Review the complete interface palette, fonts, extension icons, screenshots and promotional artwork against Google's guidance not to use or imitate Google's brand colours, fonts or visual identity. Approve a distinct original identity or obtain specific written permission for any Google brand elements retained.
+- [ ] Re-run the full test suite, package checksum validation and six-browser matrix after any approved title, attribution or visual identity change.
+
+See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the source guidance and decision details. The present title and palette have not been recorded as approved by Google.
