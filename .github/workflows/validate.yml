@@ -63,7 +63,7 @@ jobs:
             dist/*.zip
             dist/SHA256SUMS.txt
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
 
   # The six-browser matrix runs only for review-ready PRs or an intentional manual run.
   # It is not repeated for main pushes after the PR has already passed.
