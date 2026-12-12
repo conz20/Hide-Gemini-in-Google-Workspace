@@ -96,7 +96,7 @@ test("release package includes bundled product images and Google-served site fav
   assert.match(script, /new Set\(Object\.values\(config\.serviceFavicons\)\)/);
   assert.match(script, /assets\/service-icons\/\$\{site_icon\}/);
   assert.equal(Object.keys(faviconConfig.serviceFavicons).length, 19);
-  assert.equal(new Set(Object.values(faviconConfig.serviceFavicons)).size, 10);
+  assert.equal(new Set(Object.values(faviconConfig.serviceFavicons)).size, 11);
   assert.match(fetchScript, /https:\/\/www\.google\.com\/s2\/favicons/);
   assert.match(fetchScript, /searchParams\.set\("alt", "404"\)/);
   assert.match(fetchScript, /searchParams\.set\("sz", "128"\)/);

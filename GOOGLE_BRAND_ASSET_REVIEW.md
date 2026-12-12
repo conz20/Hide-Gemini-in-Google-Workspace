@@ -5,7 +5,7 @@
 All **48 service rows** and the shared Workspace controls now have local image markers:
 
 - **30 product SVG files** cover 29 individual service rows plus the shared Workspace section.
-- **19 service rows** use **10 distinct Google-hosted site favicons**. Rows sharing a website hostname share that hostname's favicon.
+- **19 service rows** use **11 distinct Google-hosted site favicons**. Rows sharing a website hostname share that hostname's favicon.
 - No text-monogram fallback is used in the popup or full settings page.
 - All images are bundled into the extension ZIP. The popup makes no network requests when opened.
 

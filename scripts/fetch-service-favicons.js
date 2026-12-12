@@ -19,8 +19,8 @@ if (serviceSources.length !== 19) {
 }
 
 const hosts = [...new Set(serviceSources.map(([, hostname]) => hostname))];
-if (hosts.length !== 10) {
-  throw new Error("Expected 10 distinct Google service hostnames; found " + hosts.length + ".");
+if (hosts.length !== 11) {
+  throw new Error("Expected 11 distinct Google service hostnames; found " + hosts.length + ".");
 }
 
 const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -132,14 +132,14 @@ async function run() {
 
   if (failures.length) {
     throw new Error(
-      "Could not prepare all 10 Google site favicons:\n" +
+      "Could not prepare all 11 Google site favicons:\n" +
       failures.map((error) => "- " + error.message).join("\n")
     );
   }
 
   const pngFiles = fs.readdirSync(destination).filter((name) => name.endsWith(".png"));
   if (pngFiles.length !== hosts.length) {
-    throw new Error("Expected 10 unique PNG favicons; found " + pngFiles.length + ".");
+    throw new Error("Expected 11 unique PNG favicons; found " + pngFiles.length + ".");
   }
   process.stdout.write("Prepared all " + pngFiles.length + " unique Google site favicons.\n");
 }
