@@ -391,7 +391,9 @@
 
     if (matchesAny(text, WORKSPACE_AGENT_PATTERNS)) return "workspaceAgent";
     if (service === "search" || service === "shopping") {
-      if (/Try\s+it\s+on|Virtual\s+try[- ]?on/i.test(text)) return "shoppingTryOn";
+      if (/Try\s+it\s+on|Virtual\s+try[- ]?on/i.test(text)) {
+        return service === "search" ? "searchTryOn" : "shoppingTryOn";
+      }
       if (/AI\s+Mode/i.test(text)) return "aimode";
       if (/AI\s+Overview|AI[-\s]+answer|AI[-\s]+response/i.test(text)) return "overview";
       if (/Personal\s+Intelligence/i.test(text)) return "searchPersonal";
