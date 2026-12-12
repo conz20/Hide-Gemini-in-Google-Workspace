@@ -123,3 +123,13 @@ test("the master Hide all switch includes every service and every individual fea
   assert.match(script, /settings\.services\[id\] = \(SERVICE_FEATURE_IDS\[id\] \|\| \[\]\)\.length \? true : master\.checked/);
   assert.match(script, /masterLabel\.textContent = "Hide all"/);
 });
+
+test("individual feature labels and descriptions stack as separate readable lines", () => {
+  const featureCopyRule = popupStyles.match(/\.product-options-content \.feature-copy\{([^}]*)\}/);
+  assert.ok(featureCopyRule, "Feature rows need a dedicated layout rule.");
+  assert.match(featureCopyRule[1], /display:\s*flex/);
+  assert.match(featureCopyRule[1], /flex-direction:\s*column/, "Feature label and description must not sit side by side.");
+  assert.match(featureCopyRule[1], /align-items:\s*flex-start/);
+  assert.match(featureCopyRule[1], /gap:\s*[1-9]\d*px/, "A visible gap must separate the feature label and description.");
+  assert.match(popupStyles, /\.product-options-content \.feature-copy small\{[^}]*line-height:/);
+});
