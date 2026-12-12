@@ -217,3 +217,11 @@ test("the thirteen display categories contain every existing service exactly onc
   assert.equal(new Set(categoryIds).size, 48);
   assert.deepEqual([...categoryIds].sort(), [...serviceIds].sort());
 });
+
+
+test("uses the AI Feature Hider name in both settings views", () => {
+  assert.ok(popup.includes("<title>AI Feature Hider — Quick settings</title>"));
+  assert.ok(options.includes("<title>AI Feature Hider — Full settings</title>"));
+  assert.ok(popup.includes("<h1>AI Feature Hider</h1>"));
+  assert.ok(options.includes("<h1>AI Feature Hider</h1>"));
+});

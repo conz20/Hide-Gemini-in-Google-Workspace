@@ -1,6 +1,6 @@
-# Workspace Service Controls
+# AI Feature Hider
 
-A free Manifest V3 browser extension that hides Google’s visible AI controls and AI-generated interface panels. The 1.4.0 implementation is merged into `main` and is prepared for one Google Chrome Web Store listing and six desktop Chromium browsers: Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX. Other browser families are reserved for separate future extension projects.
+A free, independent Manifest V3 browser extension for use with Google Workspace™ and other supported Google services. AI Feature Hider hides visible Gemini™ controls and selected clearly labelled AI panels. The proposed Chrome Web Store title is **AI Feature Hider for Google Workspace™**. It is not made, approved or sponsored by Google.
 
 The only planned store listing is the **Google Chrome Web Store**. No separate extension-store listings are planned. See [STORE_LISTING.md](STORE_LISTING.md) for the prepared listing draft.
 
@@ -12,8 +12,8 @@ This repository is completely independent. Its source code, issues, version hist
 - **Latest main validation:** [GitHub Actions run #752](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332) completed successfully. All seven jobs passed: source/tests/package build, Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera One and Opera GX.
 - **Service images:** all 48 service rows plus the shared Workspace row have image mappings. The 49 mappings use 39 unique local image files: 29 SVGs and 10 PNGs. Labs experiments on the same hostname share that site's favicon. The extension loads local files only at runtime.
 - **Permissions:** the packaged manifest requests only `storage`; it has no broad host permission. Its content-script match patterns are restricted to the supported HTTPS service hosts and routes.
-- **Final package:** [Actions artifact #16621040780](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332/artifacts/16621040780). The inner 1.4.0 ZIP SHA-256 is `aa088857dbcbe6da6226fae19e75a8d799ed77281fa25f3ffe8f3e5e2f3d1ae2`.
-- **Store artwork:** [Actions artifact #16620699032](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332/artifacts/16620699032) contains the 440×280 promotional PNG and four extension screenshots. The promo uses the same local Gmail, Drive, Docs, Sheets, Meet and YouTube artwork as the extension.
+- **Earlier package and artwork:** artifacts from the pre-rename build are historical only. They do not contain the final AI Feature Hider title and must not be submitted.
+- **Current candidate:** PR #29 updates the extension name, store listing, settings headings and package filename. Its updated package and screenshots still need a fresh complete CI run.
 - **Not yet published:** the Chrome Web Store listing has not been submitted or approved, and no public GitHub release tag has been created. The browser matrix uses automated local page fixtures; it is not a substitute for real Google-page checks or post-publication installation tests.
 - **Owner release gates:** retain written permission for any third-party product marks used (or remove marks not covered), confirm the privacy/support links while signed out, complete the developer-dashboard privacy and distribution declarations, and submit the listing. See [STORE_LISTING.md](STORE_LISTING.md), [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 

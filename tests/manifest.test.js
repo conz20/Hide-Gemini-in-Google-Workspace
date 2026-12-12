@@ -199,7 +199,8 @@ const supportedSearchDomains = [
 
 test("uses Manifest V3 and the expected extension identity", () => {
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.name, "Workspace Service Controls");
+  assert.equal(manifest.name, "AI Feature Hider for Google Workspace™");
+  assert.equal(manifest.short_name, "AI Feature Hider");
   assert.equal(manifest.version, "1.4.0");
 });
 

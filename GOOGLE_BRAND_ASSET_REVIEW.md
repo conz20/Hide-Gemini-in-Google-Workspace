@@ -79,18 +79,19 @@ Additional official guidance:
 
 ## Extension name and Chrome Web Store trademark requirements
 
-A separate issue from product-icon approval must be resolved before submitting the listing.
+The proposed Chrome Web Store title is **AI Feature Hider for Google Workspace™**. The extension's own product name is **AI Feature Hider**; the words “for Google Workspace™” are a compatibility reference, not part of Google's brand and not a claim that Google created, approved or sponsors the extension.
 
-The extension display name in `manifest.json` and the prepared Chrome Web Store listing is now **Workspace Service Controls**. This neutral title does not include Google trademarks or confusingly similar wording, addressing the specific extension-title concern in Google's Chrome Web Store Branding Guidelines. The manifest short name is **Workspace Controls**.
+Google's Chrome Web Store Branding Guidelines say not to use Google trademarks as an extension or developer name without written permission. They also say that a compatible product may refer to the Google product using wording such as **for**, **for use with**, or **compatible with**, with the ™ symbol and proper attribution. Google's Google Workspace Marketplace guidance expressly illustrates that compatibility references may appear in an application title. This supports the proposed descriptive title, but it is not a legal safe harbour, individual permission or assurance that Google will accept the listing.
 
-The neutral title does not grant permission to reproduce third-party product marks, nor does it imply Google sponsorship or endorsement. The owner must retain and verify written permission for any Google product artwork used in the extension, or remove/replace any marks not covered by that permission. Continue to follow Google's compatibility wording and trademark-attribution requirements in the store listing.
+The short description uses **Gemini™** as a compatibility/product reference: “Hide Gemini™ buttons, side panels and other visible AI controls across supported Google services.” The listing includes trademark attribution for Gemini, Google Workspace, Google and YouTube. Do not use Google or Gemini as the extension's own brand name, developer name, logo or domain. Keep the extension's icon, interface and promotional design visibly independent and never imply Google endorsement.
 
-When the listing refers to supported Google products, follow Google's current Chrome Web Store wording requirements: describe the relationship accurately using terms such as **for**, **for use with**, or **compatible with**, apply the appropriate ™ symbol to the Google trademark, and include the required attribution line where the trademark is referenced. Google's example attribution is: “Google Maps is a trademark of Google LLC. Use of this trademark is subject to Google Permissions.” Confirm the correct trademark names and attribution wording for each mark before submission.
+This naming guidance does **not** grant permission to reproduce third-party product marks, logos, icons, favicons or screenshots. The owner must retain and verify written permission for every bundled Google product artwork asset and confirm that it covers this extension and public distribution. Remove or replace any asset not covered by permission. This is a separate release gate.
 
 Sources:
 - [Chrome Web Store — Branding Guidelines](https://developer.chrome.com/docs/webstore/branding)
+- [Google Workspace Marketplace — Branding Guidelines](https://developers.google.com/workspace/marketplace/terms/branding)
 - [Google Brand Resource Center — Guidance](https://about.google/brand-resource-center/guidance/)
-- [Google Partner Marketing Hub — Product compatibility](https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/)
+- [Google Brand Resource Center — Trademark list](https://about.google/brand-resource-center/trademark-list/)
 
 ## Product colour and visual identity review
 

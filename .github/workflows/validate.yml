@@ -61,7 +61,7 @@ jobs:
       - name: Upload extension package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: hide-gemini-chrome-web-store-package
+          name: ai-feature-hider-chrome-web-store-package
           path: |
             dist/*.zip
             dist/SHA256SUMS.txt
@@ -116,7 +116,7 @@ jobs:
       - name: Download the single validated release package
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: hide-gemini-chrome-web-store-package
+          name: ai-feature-hider-chrome-web-store-package
           path: dist
 
       - name: Verify package checksum and unpack the exact tested ZIP

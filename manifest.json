@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Workspace Service Controls",
-  "short_name": "Workspace Controls",
+  "name": "AI Feature Hider for Google Workspace™",
+  "short_name": "AI Feature Hider",
   "version": "1.4.0",
-  "description": "Choose which visible AI controls and labelled AI panels to hide on supported websites.",
+  "description": "Hide Gemini™ buttons, side panels and other visible AI controls across supported Google services.",
   "content_scripts": [
     {
       "matches": [

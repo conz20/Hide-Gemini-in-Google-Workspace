@@ -9,7 +9,7 @@ Verified on **13 December 2026 (Australia/Sydney)**. The current implementation 
 - [x] PR #26 merged: refreshed Gemini, Google AI Studio and Gemini Notebook artwork with explicit colours.
 - [x] PR #27 merged: local images for all 48 service rows and the shared Workspace row, plus corrected Flow artwork and Chrome Web Store promo.
 - [x] GitHub Actions [run #752](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332) completed successfully. All seven jobs passed: source/tests/package build, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
-- [x] Main package artifact [#16621040780](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332/artifacts/16621040780) downloaded and checked. Inner ZIP: `hide-gemini-in-google-workspace-1.4.0.zip`. SHA-256: `aa088857dbcbe6da6226fae19e75a8d799ed77281fa25f3ffe8f3e5e2f3d1ae2`.
+- [x] Main package artifact [#16621040780](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332/artifacts/16621040780) downloaded and checked. Inner ZIP: `workspace-service-controls-1.4.0.zip`. SHA-256: `aa088857dbcbe6da6226fae19e75a8d799ed77281fa25f3ffe8f3e5e2f3d1ae2`.
 - [x] Package integrity verified. All 49 image mappings resolve to 39 unique local image files (29 SVGs and 10 PNGs). No remote image requests are made by the extension at runtime.
 - [x] Manifest checked: only the `storage` API permission is declared; no broad host permission is declared.
 - [x] Store image artifact [#16620699032](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332/artifacts/16620699032) generated and checked. It contains the 440×280 promotional PNG and four screenshots, including 1280×800 settings screenshots.
@@ -19,8 +19,11 @@ Verified on **13 December 2026 (Australia/Sydney)**. The current implementation 
 
 - [ ] Perform real Google-page checks in all six target browsers, recording browser version, operating system and installation method. The automated matrix uses local synthetic page fixtures; it does not log into or test real Google accounts.
 - [ ] Confirm the written approval document covers the exact service marks, icons and public extension distribution. The repository records that the owner said approval exists, but the approval document has not been added to the repository or reviewed here.
-- [x] Set the extension title to **Workspace Service Controls**, a neutral name that does not contain Google trademarks.
-- [ ] Review Google trademark wording in the store listing. Apply the required ™ symbols, compatibility wording and trademark attribution wherever needed.
+- [x] Set the proposed Chrome Web Store title to **AI Feature Hider for Google Workspace™**; keep **AI Feature Hider** as the extension's own product name.
+- [x] Update the popup and full settings page headings and browser titles to **AI Feature Hider**.
+- [x] Use compatibility wording (“for Google Workspace™”), Gemini™ in the short description, and trademark attribution in the listing.
+- [x] Align the title and description with published Chrome Web Store compatibility-reference wording. This is not Google's approval or a guarantee against a legal objection.
+- [ ] Verify the owner's written permission covers every bundled Google product image/icon and public distribution; replace any asset not covered.
 - [ ] Open the privacy and support URLs in a signed-out browser and confirm they work.
 - [ ] In the developer account, confirm 2-Step Verification, current contact information and support details.
 - [ ] Complete the Chrome Web Store Privacy practices declarations to match the final ZIP and `PRIVACY.md`, including Web browsing activity, Website content and stored settings/preferences where the dashboard requests them.
@@ -168,11 +171,11 @@ See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the officia
 
 ## Google trademark, extension title and product identity
 
-- [x] Update `manifest.json`, `STORE_LISTING.md`, README, promotional artwork and the manifest title assertion to use **Workspace Service Controls**.
+- [x] Update `manifest.json`, `STORE_LISTING.md`, README, promotional artwork and the manifest title assertion to for **AI Feature Hider for Google Workspace™**.
 - [ ] Rebuild the package and rerun the full test suite and six-browser matrix with the renamed extension before submission.
 - [ ] Review all Google trademark references in the store listing. Use accurate compatibility wording, apply ™ as required, and include Google's required trademark attribution. Verify each product mark's proper trademark name and attribution.
 - [x] Replace the familiar Google-like blue accents and blue-tinted panels with an original deep-teal and warm-neutral palette; keep Arial/system sans-serif rather than using a Google brand font. Google's guidance says not to use Google's brand colours or brand fonts.
 - [x] Review the current service-row treatment: product images and official-site/app identifiers appear only beside the matching service names; the extension retains its own teal/warm-neutral palette and independent layout. The final package screenshot review is recorded with PR #27's validation artifacts.
 - [ ] Re-run the full test suite, package checksum validation and six-browser matrix after the neutral-name update and final listing wording changes.
 
-See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for source guidance and history. The extension title is now neutral; separate permission for any third-party product marks remains an owner responsibility. The teal and warm-neutral palette remain the extension's own visual identity; service images are used only for identification and must remain within the scope of the owner's written permission.
+See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for source guidance and history. The proposed title is a compatibility reference rather than a Google-branded product name; trademark review and written artwork permission remain separate owner responsibilities. The teal and warm-neutral palette remain the extension's own visual identity; service images are used only for identification and must remain within the scope of the owner's written permission.
