@@ -81,7 +81,7 @@ For a locally installed Chromium-based browser, set `BROWSER_EXECUTABLE_PATH` to
 
 ## Search host checks
 
-Use several domains from Google's published [supported Search domain list](https://www.google.com/supported_domains). Confirm that access is limited to the homepage, `/search` and `/ai` routes on apex and `www` hosts.
+Use several domains from Google's published [supported Search domain list](https://www.google.com/supported_domains). Confirm that access is limited to the homepage, `/search`, `/ai` and `/shopping` routes on apex and `www` hosts.
 
 ## Manual checks for the six Chrome Web Store target browsers
 
