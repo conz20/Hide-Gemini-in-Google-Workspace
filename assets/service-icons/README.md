@@ -42,7 +42,7 @@ The popup uses locally bundled product images and site favicons so icons are ava
 | Workspace Studio | `google-workspace.svg` | parent Workspace identity |
 | Google Colab | `colab.svg` | `colab-google` |
 
-## Google-hosted site favicons for the remaining services
+## Site and app images for the remaining services
 
 The remaining 19 service rows use **10 distinct site/app images**. Nine are favicons from official service websites; Google Flow uses the square app icon shown on Google’s official TestFlight listing. Rows on the same hostname deliberately share the same favicon; these are not 19 separate product-logo files.
 
