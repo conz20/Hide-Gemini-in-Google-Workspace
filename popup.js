@@ -198,9 +198,6 @@ const SERVICE_LIST = [
 
 
 const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
-// Keep every feature group open on first load so all individual switches are immediately visible.
-const collapsedGroups = new Set();
-
 // Interim community-sourced Simple Icons artwork; not Google-approved 2026 Workspace product assets.
 // See GOOGLE_BRAND_ASSET_REVIEW.md before replacing these files with approved artwork.
 const SERVICE_ICONS = {
@@ -230,36 +227,10 @@ function makeServiceIcon(id) {
   return icon;
 }
 
-function groupIconId(label) {
-  const name = label.toLowerCase();
-  if (name.includes("search")) return "search";
-  if (name.includes("gmail")) return "gmail";
-  if (name.includes("drive")) return "drive";
-  if (name.includes("docs")) return "docs";
-  if (name.includes("sheets")) return "sheets";
-  if (name.includes("slides")) return "slides";
-  if (name.includes("meet")) return "meet";
-  if (name.includes("chat")) return "chat";
-  if (name.includes("keep")) return "keep";
-  if (name.includes("forms")) return "forms";
-  if (name.includes("youtube")) return "youtube";
-  if (name.includes("maps")) return "maps";
-  if (name.includes("photos")) return "photos";
-  if (name.includes("calendar")) return "calendar";
-  if (name.includes("ads")) return "ads";
-  if (name.includes("cloud")) return "cloud";
-  if (name.includes("analytics")) return "analytics";
-  if (name.includes("vids")) return "vids";
-  if (name.includes("colab")) return "colab";
-  if (name.includes("gemini")) return "geminiApp";
-  return "google";
-}
-
 const serviceIds = SERVICE_LIST.map(([id]) => id);
 const defaults = () => ({ features: Object.fromEntries(featureIds.map((id) => [id, true])), services: Object.fromEntries(serviceIds.map((id) => [id, true])) });
 const master = document.getElementById("master");
 const serviceList = document.getElementById("services");
-const list = document.getElementById("features");
 const status = document.getElementById("status");
 const openOptionsButton = document.getElementById("open-options");
 if (openOptionsButton && chrome.runtime && typeof chrome.runtime.openOptionsPage === "function") {
