@@ -4,6 +4,16 @@
 
 **Status:** the 1.4.0 source implementation is merged into `main`, and the verified package and listing assets are ready for owner submission. The Chrome Web Store listing has not been submitted or approved. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the remaining account-owner steps.
 
+## Final verified files — 13 December 2026
+
+- Main-branch verification: [GitHub Actions run #752](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332), all seven jobs passed.
+- Extension ZIP: [Actions artifact #16621040780](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332/artifacts/16621040780).
+- Inner ZIP filename: `hide-gemini-in-google-workspace-1.4.0.zip`.
+- Inner ZIP SHA-256: `aa088857dbcbe6da6226fae19e75a8d799ed77281fa25f3ffe8f3e5e2f3d1ae2`.
+- Listing assets: [Actions artifact #16620699032](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332/artifacts/16620699032).
+- Required images include the 440×280 small promotional PNG and two 1280×800 settings screenshots. Two 360×600 popup screenshots are also included as supplementary assets.
+- All seven post-merge jobs passed against the exact final `main` commit. The Chrome Web Store listing remains a draft; no submission or publication is claimed.
+
 ## Listing information
 
 **Name:** Hide Gemini in Google Workspace
