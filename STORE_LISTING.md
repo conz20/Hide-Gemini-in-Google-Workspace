@@ -1,19 +1,18 @@
 # Chrome Web Store listing draft
 
-> **Owner review required before submission:** the proposed listing title is `AI Feature Hider for Google Workspace™`. The extension's own product name is `AI Feature Hider`; “for Google Workspace™” is a compatibility reference, not a claim that Google made, approved or sponsors the extension. This wording follows Google's published Chrome Web Store compatibility-reference guidance, but it is not Google's approval or a guarantee against a trademark objection. The owner must retain and verify written permission for all bundled Google product artwork. The current candidate package and listing images have been rebuilt and passed all seven automated jobs in run #774; complete the owner-only store checks before submission. See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+> **Owner review required before submission:** the proposed listing title is `AI Feature Hider for Google Workspace™`. The extension's own product name is `AI Feature Hider`; “for Google Workspace™” is a compatibility reference, not a claim that Google made, approved or sponsors the extension. This wording follows Google's published Chrome Web Store compatibility-reference guidance, but it is not Google's approval or a guarantee against a trademark objection. The owner must retain and verify written permission for all bundled Google product artwork. The current `main` package and listing images were rebuilt and passed all seven automated jobs in run #777; complete the owner-only store checks before submission. See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
-**Status:** the 1.4.0 source implementation and AI Feature Hider identity are merged into `main`. PR #30 contains the final repository-link and release-documentation cleanup. Its candidate passed all seven jobs in run #774; the ZIP and listing images have been downloaded and checked. The Chrome Web Store listing has not been submitted or approved. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the remaining account-owner steps.
+**Status:** the 1.4.0 source implementation, AI Feature Hider identity and repository-link cleanup are merged into `main`. Post-merge GitHub Actions run #777 passed all seven jobs. The exact main-branch package and listing images have been downloaded and checked. The Chrome Web Store listing has not been submitted or approved. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the remaining account-owner steps.
 
-## Candidate release files — PR #30 validation, run #774, 13 December 2026
+## Verified main-branch release files — run #777, 13 December 2026
 
-- Candidate commit: `d29cfeb255175b3554ec46df55e05b9a8673509e`.
-- GitHub Actions run #774: all seven jobs passed; 125 Node test entries (123 passed, 0 failed, 2 skipped).
-- Package artifact: [#16623745567](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990224159/artifacts/16623642021).
+- Main commit: `88e1f20b7536139f11f99aa4006a884b81a8f7ca`.
+- GitHub Actions run #777: all seven jobs passed; 125 Node test entries (123 passed, 0 failed, 2 skipped).
+- Package artifact: [#16624021515](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990729428/artifacts/16624021515).
 - Inner ZIP: `ai-feature-hider-1.4.0.zip`.
-- SHA-256: `a82d0d1c72998a5a17b350c616f64b5871ad7e6a399e3d6120e0a10bc2b00a2f` (verified against `SHA256SUMS.txt`).
-- Store images: [artifact #16623261422](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990224159/artifacts/16622898179); includes the required 440×280 promo PNG, two 1280×800 settings screenshots and two 360×600 popup previews.
-- This is the PR-validated candidate package with the renamed privacy links. The Chrome Web Store listing remains a draft. No submission or approval is claimed.
-
+- SHA-256: `475b9113e588395b35b0a309c06c8f30cd48d51a30eb8393d93ebd6312ebad16` (verified against `SHA256SUMS.txt`).
+- Store images: [artifact #16623876673](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990729428/artifacts/16623876673); includes the required 440×280 promo PNG, two 1280×800 settings screenshots and two 360×600 popup previews.
+- The package and images are the exact artifacts produced by the post-merge `main` workflow. The Chrome Web Store listing remains a draft; no submission or approval is claimed.
 ## Listing information
 
 **Name:** AI Feature Hider for Google Workspace™
