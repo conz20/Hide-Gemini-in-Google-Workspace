@@ -67,6 +67,8 @@ test("all browser jobs consume the one checksum-verified release artifact", () =
   assert.match(validateJob, /dist\/SHA256SUMS\.txt/);
   assert.match(validateJob, /retention-days: 90/);
 
+  assert.match(workflow, /pull_request:[\s\S]*?paths-ignore:[\s\S]*?- '\*\*\/\*\.md'/, "Documentation-only PR edits should not start redundant CI runs.");
+
   assert.match(browserMatrix, /needs: validate/);
   assert.match(browserMatrix, /actions\/download-artifact@v\d+/);
   assert.match(browserMatrix, /sha256sum --check SHA256SUMS\.txt/);
