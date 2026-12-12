@@ -255,11 +255,11 @@ const SERVICE_MONOGRAMS = {
 };
 
 function makeServiceMonogram(id) {
-  const badge = document.createElement("span");
-  badge.className = "service-monogram";
-  badge.textContent = SERVICE_MONOGRAMS[id] || "•";
-  badge.setAttribute("aria-hidden", "true");
-  return badge;
+  const icon = document.createElement("span");
+  icon.className = "service-monogram";
+  icon.textContent = SERVICE_MONOGRAMS[id] || "•";
+  icon.setAttribute("aria-hidden", "true");
+  return icon;
 }
 
 const serviceIds = SERVICE_LIST.map(([id]) => id);
