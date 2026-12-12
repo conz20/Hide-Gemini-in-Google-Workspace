@@ -1,5 +1,7 @@
 # Chrome Web Store listing draft
 
+> **Owner review required before submission:** the current draft title is `Hide Gemini in Google Workspace`. Google's Chrome Web Store Branding Guidelines restrict using Google trademarks in an extension name without written permission. The title is not represented as approved. Before submission, obtain written permission for this exact title or have the owner choose a neutral name. Also review all Google trademark wording/attribution and the extension's colours and visual identity against Google's current guidance. See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+
 **Status:** the 1.4.0 source implementation is merged into `main`, and the verified package and listing assets are ready for owner submission. The Chrome Web Store listing has not been submitted or approved. See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for the remaining account-owner steps.
 
 ## Listing information
