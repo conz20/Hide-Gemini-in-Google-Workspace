@@ -11,7 +11,7 @@ This repository is completely independent. Its source code, issues, version hist
 - Development version: `1.4.0` in the development branch's manifest and package metadata. This is not a public release.
 - All pending 1.4.0 implementation work is in [draft pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on `feature/in-popup-ai-toggles`; `main` has not been changed.
 - The branch includes the full settings page, 48 Google service switches, 88 individual AI feature switches, the icon-led service rows and collapsible icon-led feature groups.
-- GitHub Actions is configured for JavaScript syntax checks, unit tests, one hash-verified release ZIP and a six-browser matrix that downloads and tests that same ZIP. The last attempt to allocate GitHub-hosted runners failed before any step (run [#424](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48900698868)). The latest inspected run, [#440](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48907904902), was deliberately skipped because the PR is still a draft. A skipped run is neither a test failure nor a passing result. Automated validation is still unverified until GitHub-hosted runners execute on a review-ready PR.
+- GitHub Actions is configured for JavaScript syntax checks, unit tests, one hash-verified release ZIP and a six-browser matrix that downloads and tests that same ZIP. The last attempt to allocate GitHub-hosted runners failed before any step (run [#424](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48900698868)). The latest inspected run, [#443](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48908494736), was deliberately skipped because the PR is still a draft. A skipped run is neither a test failure nor a passing result. Automated validation is still unverified until GitHub-hosted runners execute on a review-ready PR.
 - The matrix uses local synthetic Google-page fixtures. It does not prove live Google-page coverage or installation from a published Chrome Web Store listing. Real-page checks and post-publication store-install checks remain outstanding.
 - See [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for every remaining release gate.
 
@@ -125,7 +125,7 @@ The current manifest grants access only to the listed Google-owned service hosts
 | Opal | `opal.google` |
 | Jules (legacy) | `jules.google` |
 
-Google Search access is restricted to the homepage, `/search` and `/ai` routes on each listed domain. The extension does not receive broad access to all Google pages or unrelated sites. Google's [published Search domain list](https://www.google.com/supported_domains) may change.
+Google Search access is restricted to the homepage, `/search`, `/ai` and `/shopping` routes on each listed domain. The extension does not receive broad access to all Google pages or unrelated sites. Google's [published Search domain list](https://www.google.com/supported_domains) may change.
 
 ## Chrome's built-in AI controls
 
@@ -207,7 +207,7 @@ Run the automated checks:
 npm test
 ```
 
-The GitHub Actions validation job checks JavaScript syntax, runs the unit tests, builds one release ZIP and writes its SHA-256 sidecar. All six browser jobs download that same artifact, verify its checksum and test the exact same ZIP in Google's official Chrome for Testing build and the current Linux vendor builds of Edge, Brave, Vivaldi, Opera One and Opera GX. Each browser test checks the popup, options page and service/feature switches against local synthetic fixtures. The Chrome job also creates two genuine 1280×800 settings screenshots and renders the required 440×280 Chrome Web Store promotional image. These assets are uploaded together as the `chrome-web-store-listing-assets` artifact. The tests do not sign in to Google, inspect live Google pages or verify installation from the published store listing. See [TESTING.md](TESTING.md).
+The GitHub Actions validation job checks JavaScript syntax, runs the unit tests, builds one release ZIP with normalised file timestamps and sorted archive paths, verifies its contents and writes its SHA-256 sidecar. All six browser jobs download that same artifact, verify its checksum and test the exact same ZIP in Google's official Chrome for Testing build and the current Linux vendor builds of Edge, Brave, Vivaldi, Opera One and Opera GX. Each browser test checks the popup, options page and service/feature switches against local synthetic fixtures. The Chrome job also creates two genuine 1280×800 settings screenshots and renders the required 440×280 Chrome Web Store promotional image. These assets are uploaded together as the `chrome-web-store-listing-assets` artifact. The tests do not sign in to Google, inspect live Google pages or verify installation from the published store listing. See [TESTING.md](TESTING.md).
 
 ## Important limitations
 
