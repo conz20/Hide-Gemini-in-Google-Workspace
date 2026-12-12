@@ -32,7 +32,7 @@ The 1.4.0 implementation was merged into `main` through [pull request #5](https:
 ## Code and package gates
 
 - [x] PR #5 was squash-merged into `main` after all seven final-head workflow jobs passed.
-- [x] Run `npm test` successfully: 106 tests, 104 passed, 0 failed and 2 browser E2E entries skipped by the unit-test command because they run separately in the browser jobs.
+- [x] Run `npm test` successfully on the post-merge build: 108 test entries, 106 passed, 0 failed and 2 skipped; the six browser validation jobs ran separately.
 - [x] Run the real package build successfully on the redesigned main build; the 1.4.0 ZIP includes all bundled service SVG artwork and passed archive-integrity validation.
 - [x] The workflow creates one release ZIP and SHA-256 sidecar, then shares the same verified artifact, including all bundled product marks, with all six browser jobs.
 - [x] The package script normalises staged file timestamps, sorts archive paths and strips extra ZIP metadata before writing the archive.
