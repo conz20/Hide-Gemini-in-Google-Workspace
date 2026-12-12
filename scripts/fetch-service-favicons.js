@@ -118,6 +118,10 @@ async function fetchOne(hostname) {
   const sourcePath = outputPath + ".source";
   const convertedPath = outputPath + ".converted.png";
   const candidates = [
+    ...(hostname === "flow.google" ? [{
+      label: "Google Flow Beta app icon from Apple TestFlight",
+      url: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cc/83/72/cc8372f7-fc0b-dba6-69bd-bcc7a1346d07/AppIcon-0-0-1x_U007emarketing-0-0-0-8-0-0-0-0-85-220.png/512x512bb.png"
+    }] : []),
     {
       label: "Google's S2 favicon service",
       url: (() => {
@@ -128,10 +132,6 @@ async function fetchOne(hostname) {
         return url.toString();
       })()
     },
-    ...(hostname === "flow.google" ? [{
-      label: "Google Flow Beta app icon from Apple TestFlight",
-      url: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cc/83/72/cc8372f7-fc0b-dba6-69bd-bcc7a1346d07/AppIcon-0-0-1x_U007emarketing-0-0-0-8-0-0-0-0-85-220.png/512x512bb.png"
-    }] : []),
     { label: "the site's favicon.ico", url: "https://" + hostname + "/favicon.ico" },
     { label: "the site's favicon.png", url: "https://" + hostname + "/favicon.png" },
     { label: "the site's apple-touch-icon.png", url: "https://" + hostname + "/apple-touch-icon.png" },
