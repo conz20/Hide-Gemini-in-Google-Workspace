@@ -200,6 +200,21 @@ const SERVICE_LIST = [
 ];
 
 
+// Presentation groups only; original service keys and saved preferences stay unchanged.
+const SERVICE_CATEGORIES = [
+  { id: "workspace", label: "Google Workspace", description: "Everyday work, communication and collaboration.", services: ["gmail", "drive", "docs", "sheets", "slides", "calendar", "meet", "chat", "keep", "sites", "forms", "vids", "workspaceStudio", "voice"] },
+  { id: "search", label: "Search and shopping", description: "Search results, AI answers and shopping assistance.", services: ["search", "shopping"] },
+  { id: "media", label: "Video and media", description: "YouTube, creator tools and media features.", services: ["youtube", "youtubeStudio"] },
+  { id: "maps", label: "Maps and photos", description: "Places, navigation and personal media.", services: ["maps", "photos"] },
+  { id: "business", label: "Business, analytics and development", description: "Advertising, cloud, developer tools and data analysis.", services: ["ads", "cloud", "developers", "analytics", "colab"] },
+  { id: "ai-apps", label: "Google AI apps", description: "Standalone AI destinations and tools.", services: ["geminiApp", "notebooklmApp", "aiStudioApp", "labsApp", "firebaseStudioApp"] },
+  { id: "labs", label: "Labs and experiments", description: "Experimental creative, research and agent tools.", services: ["pomelliApp", "stitchApp", "opalApp", "julesApp", "flowApp", "flowMusicApp", "projectGenieApp", "staxApp", "learnYourWayApp", "vantageApp", "pillowfortApp", "tabletopApp", "discoApp", "playgroundApp", "puttyApp", "stitchLoopApp", "labsScienceApp", "ccApp"] }
+];
+const categorizedServiceIds = SERVICE_CATEGORIES.flatMap((category) => category.services);
+if (categorizedServiceIds.length !== SERVICE_LIST.length || new Set(categorizedServiceIds).size !== SERVICE_LIST.length || SERVICE_LIST.some(([id]) => !categorizedServiceIds.includes(id))) {
+  throw new Error("Every service must appear in exactly one display category.");
+}
+
 const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
 // Original neutral text badges; these are interface identifiers, not product logos.
 const SERVICE_MONOGRAMS = {
@@ -302,6 +317,25 @@ function globalPartiallyHidden() {
   return !states.every((state) => state === true) &&
     states.some((state) => state === null || state === true);
 }
+function visibilityLabel(states) {
+  if (states.length && states.every((state) => state === true)) return "All hidden";
+  if (states.every((state) => state === false)) return "All visible";
+  return "Some hidden";
+}
+
+function syncVisibilityLabels() {
+  for (const id of serviceIds) {
+    const label = document.querySelector('[data-service-visibility="' + id + '"]');
+    if (label) label.textContent = visibilityLabel([productHideState(id)]);
+  }
+  for (const category of SERVICE_CATEGORIES) {
+    const label = document.querySelector('[data-category-visibility="' + category.id + '"]');
+    if (label) label.textContent = visibilityLabel(category.services.map((id) => productHideState(id)));
+  }
+  const sharedLabel = document.querySelector('[data-service-visibility="shared"]');
+  if (sharedLabel) sharedLabel.textContent = visibilityLabel([groupHideState(SERVICE_FEATURE_IDS.shared || [])]);
+}
+
 function syncControlsFromSettings() {
   master.checked = allHidden();
   master.indeterminate = globalPartiallyHidden();
@@ -322,6 +356,7 @@ function syncControlsFromSettings() {
     const input = document.getElementById("feature-" + id);
     if (input) input.checked = settings.features[id] !== false;
   }
+  syncVisibilityLabels();
 }
 function applyStoredSettings(saved) {
   settings = globalThis.HideGeminiStorage.mergeSettings(saved, defaults());
@@ -436,7 +471,11 @@ function renderFeatureRows(container, ids, serviceId = null) {
   }
 }
 
-function renderProductGroup(id, label, description, featureIdsForProduct, isShared = false) {
+function productStateForDisplay(id, ids, isShared) {
+  return isShared ? groupHideState(ids) : productHideState(id);
+}
+
+function renderProductGroup(id, label, description, featureIdsForProduct, isShared = false, target = serviceList) {
   const group = document.createElement("section");
   group.className = "product-group";
   group.id = "product-" + id;
@@ -452,7 +491,11 @@ function renderProductGroup(id, label, description, featureIdsForProduct, isShar
   name.textContent = label;
   const detail = document.createElement("small");
   detail.textContent = description;
-  textCopy.append(name, detail);
+  const visibility = document.createElement("span");
+  visibility.className = "visibility-status";
+  visibility.dataset.serviceVisibility = id;
+  visibility.textContent = visibilityLabel([productStateForDisplay(id, featureIdsForProduct, isShared)]);
+  textCopy.append(name, detail, visibility);
   copy.append(textCopy);
 
   const masterControl = document.createElement("div");
@@ -525,7 +568,33 @@ function renderProductGroup(id, label, description, featureIdsForProduct, isShar
     else collapsedProducts.delete(id);
   });
   group.append(dropdown, content);
-  serviceList.append(group);
+  target.append(group);
+}
+
+function renderServiceCategory(category) {
+  const section = document.createElement("section");
+  section.className = "service-category";
+  section.dataset.serviceCategory = category.id;
+  const heading = document.createElement("div");
+  heading.className = "category-heading";
+  const copy = document.createElement("div");
+  copy.className = "category-heading-copy";
+  const title = document.createElement("h3");
+  title.textContent = category.label;
+  const description = document.createElement("p");
+  description.textContent = category.description;
+  copy.append(title, description);
+  const statusLabel = document.createElement("span");
+  statusLabel.className = "category-visibility";
+  statusLabel.dataset.categoryVisibility = category.id;
+  statusLabel.textContent = visibilityLabel(category.services.map((id) => productHideState(id)));
+  heading.append(copy, statusLabel);
+  section.append(heading);
+  for (const id of category.services) {
+    const item = SERVICE_LIST.find((entry) => entry[0] === id);
+    renderProductGroup(item[0], item[1], item[2], SERVICE_FEATURE_IDS[id] || [], false, section);
+  }
+  serviceList.append(section);
 }
 
 function render() {
@@ -541,9 +610,8 @@ function render() {
     true
   );
 
-  for (const [id, label, description] of SERVICE_LIST) {
-    renderProductGroup(id, label, description, SERVICE_FEATURE_IDS[id] || []);
-  }
+  for (const category of SERVICE_CATEGORIES) renderServiceCategory(category);
+  syncVisibilityLabels();
 }
 
 function save() {
