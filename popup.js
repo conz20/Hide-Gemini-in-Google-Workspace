@@ -202,7 +202,8 @@ const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
 const collapsedGroups = new Set();
 
 // Interim community-sourced Simple Icons artwork; not Google-approved 2026 Workspace product assets.
-// See GOOGLE_BRAND_ASSET_REVIEW.md before replacing these files with approved artwork.\nconst SERVICE_ICONS = {
+// See GOOGLE_BRAND_ASSET_REVIEW.md before replacing these files with approved artwork.
+const SERVICE_ICONS = {
   search: "google", shopping: "google", gmail: "gmail", drive: "googledrive",
   docs: "googledocs", sheets: "googlesheets", slides: "googleslides",
   calendar: "googlecalendar", meet: "googlemeet", chat: "googlechat",
