@@ -75,7 +75,7 @@ test("all 89 existing feature switches are assigned exactly once to a product or
 
   assert.equal(featureIds.length, 89);
   assert.equal(assignedIds.length, 89);
-  assert.equal(new Set(assignedIds).size, 88, "No individual feature should appear under more than one product.");
+  assert.equal(new Set(assignedIds).size, 89, "No individual feature should appear under more than one product.");
   assert.deepEqual([...assignedIds].sort(), [...featureIds].sort());
 });
 
