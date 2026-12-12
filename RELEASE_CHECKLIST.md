@@ -2,13 +2,35 @@
 
 **Release state: IMPLEMENTATION COMPLETE — OWNER SUBMISSION PENDING**
 
-The 1.4.0 implementation was merged into `main` through [pull request #5](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/5) on 12 December 2026. All seven checks passed on the redesigned `main` build in [workflow run #662](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48952642925). The code is merged but has not been submitted to or published by the Chrome Web Store.
+Verified on **13 December 2026 (Australia/Sydney)**. The current implementation is merged into `main` at `e862e8f5cd4154f07290c8f4d43d4c3339a10a18`.
 
-The final original-palette correction was merged through [PR #18](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/18). The exact PR source commit passed [validation run #669](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48954256982) before merge: all 7 jobs passed, including all six browser targets; `npm test` reported 110 entries, 108 passed, 0 failed and 2 skipped.
+## Final main-branch verification
 
-The neutral-monogram replacement and refreshed promotional image were merged to `main` through [PR #20](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/20) on 12 December 2026 (merge commit `2f3ef74655cecdef88b7add0200c7c090518e9c3`). The exact pre-merge source commit passed [validation run #676](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48957607962): all 7 jobs passed, including all six browser targets; `npm test` reported 111 entries, 109 passed, 0 failed and 2 skipped. The verified package SHA-256 is `175e77c78d009d334c14cfa31e16fdcd676b4e0ed2bd382a8f4496cb847ce5b5`. The package and screenshots were downloaded and reviewed; the promo and UI badges are legible and use the original teal/warm-neutral identity. The post-merge `main` workflow run #679 was queued when this checklist update was prepared.
+- [x] PR #26 merged: refreshed Gemini, Google AI Studio and Gemini Notebook artwork with explicit colours.
+- [x] PR #27 merged: local images for all 48 service rows and the shared Workspace row, plus corrected Flow artwork and Chrome Web Store promo.
+- [x] GitHub Actions [run #752](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332) completed successfully. All seven jobs passed: source/tests/package build, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
+- [x] Main package artifact [#16621040780](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332/artifacts/16621040780) downloaded and checked. Inner ZIP: `hide-gemini-in-google-workspace-1.4.0.zip`. SHA-256: `aa088857dbcbe6da6226fae19e75a8d799ed77281fa25f3ffe8f3e5e2f3d1ae2`.
+- [x] Package integrity verified. All 49 image mappings resolve to 39 unique local image files (29 SVGs and 10 PNGs). No remote image requests are made by the extension at runtime.
+- [x] Manifest checked: only the `storage` API permission is declared; no broad host permission is declared.
+- [x] Store image artifact [#16620699032](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48983869332/artifacts/16620699032) generated and checked. It contains the 440×280 promotional PNG and four screenshots, including 1280×800 settings screenshots.
+- [x] README and release notes record the final merged state and exact package checksum.
 
-The all-service image implementation is included in PR #27. It replaces the previous initials placeholders with 49 image mappings, keeps the refreshed coloured Gemini/AI Studio/Notebook artwork merged through PR #26, bundles the final images into the 1.4.0 ZIP, and keeps image loading offline at runtime. The PR #27 final-head validation and package screenshot review are the release evidence for this update.
+## Still required before Chrome Web Store submission
+
+- [ ] Perform real Google-page checks in all six target browsers, recording browser version, operating system and installation method. The automated matrix uses local synthetic page fixtures; it does not log into or test real Google accounts.
+- [ ] Confirm the written approval document covers the exact service marks, icons and public extension distribution. The repository records that the owner said approval exists, but the approval document has not been added to the repository or reviewed here.
+- [ ] Resolve the extension title, **Hide Gemini in Google Workspace**, under Google's Chrome Web Store Branding Guidelines. Obtain written permission for this exact title or have the owner choose a neutral title. Do not silently rename the extension.
+- [ ] Review Google trademark wording in the store listing. Apply the required ™ symbols, compatibility wording and trademark attribution wherever needed.
+- [ ] Open the privacy and support URLs in a signed-out browser and confirm they work.
+- [ ] In the developer account, confirm 2-Step Verification, current contact information and support details.
+- [ ] Complete the Chrome Web Store Privacy practices declarations to match the final ZIP and `PRIVACY.md`, including Web browsing activity, Website content and stored settings/preferences where the dashboard requests them.
+- [ ] Confirm single-purpose wording, website access and permission declarations match `manifest.json`, `PRIVACY.md` and the submitted ZIP.
+- [ ] Choose countries/regions and distribution settings in the developer dashboard.
+- [ ] Upload the exact verified ZIP and accepted listing images from artifact #16620699032.
+- [ ] Review Google's final preview and submit the listing for review.
+- [ ] Address any review feedback and wait for approval.
+- [ ] After publication, test installation and updates from the live listing in retail Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
+- [ ] Only after publication, record the public listing URL, published version and release date.
 
 ## Documentation and project policies
 
@@ -17,7 +39,7 @@ The all-service image implementation is included in PR #27. It replaces the prev
 - [x] The licensing status is documented on both branches. No software licence has been selected, so the project is not described as open source and no licence terms have been invented.
 - [x] The contributor guide links to the Code of Conduct and licensing status.
 - [x] Checked relative links across the 12 Markdown files in the development branch; all 10 distinct local link targets resolve to repository files.
-- [x] Run `tests/documentation.test.js` as part of the complete `npm test` suite on the redesigned main build; it passed in run #662.
+- [x] Run `tests/documentation.test.js` as part of the complete `npm test` suite on the redesigned main build; it passed in run #752.
 
 ## Settings interface acceptance
 
@@ -32,9 +54,9 @@ The all-service image implementation is included in PR #27. It replaces the prev
 - [x] Product settings are arranged vertically: 48 product/service Hide all switches plus 89 individual feature switches, grouped beneath each matching product. The four cross-product Workspace controls have their own shared group. All dropdowns start expanded.
 - [x] Unit/source-contract tests cover all 49 image mappings, 39 unique bundled image files, safe SVG content, square PNG validation, the 10 distinct site/app image sources, local-only runtime image loading, popup size and scrollbar, dropdown structure, accessibility, grouped switch placement and full-page single-column styling.
 - [x] Source-contract tests require all 89 individual feature switches to be assigned exactly once to the correct product or shared group.
-- [x] Individual feature names and explanations appear on separate lines with clear spacing in the full settings page; the compact toolbar popup continues to hide descriptions. The regression test and browser layout assertion passed in PR #15, and the final main build passed in run #662.
+- [x] Individual feature names and explanations appear on separate lines with clear spacing in the full settings page; the compact toolbar popup continues to hide descriptions. The regression test and browser layout assertion passed in PR #15, and the final main build passed in run #752.
 - [x] Browser smoke tests require all 49 service and shared Workspace images to load from the packaged extension, and cover expand/collapse interaction in the supported-browser test flows.
-- [x] The complete test suite and all six browser jobs passed on the redesigned main build in run #662.
+- [x] The complete test suite and all six browser jobs passed on the redesigned main build in run #752.
 
 ## Code and package gates
 
@@ -51,7 +73,7 @@ The all-service image implementation is included in PR #27. It replaces the prev
 - [x] The matcher leaves ordinary unlabelled `aside` content visible while retaining recognised AI sidebars; the complete 54-case matcher test file passed in an isolated harness.
 - [x] Parsed all 16 JavaScript source, test and build files from the current branch; no syntax errors were found.
 - [x] Parsed the manifest and package metadata: both report version `1.4.0`, the manifest declares only `storage`, contains no broad host permission or all-sites match, and its 1,536 HTTPS match patterns are unique.
-- [x] Run the expanded storage regression tests and complete suite on the redesigned main build; the complete suite passed in run #662.
+- [x] Run the expanded storage regression tests and complete suite on the redesigned main build; the complete suite passed in run #752.
 - [x] Confirm the exact ZIP tested by the browser matrix is the same verified 1.4.0 package artifact intended for owner review and store submission; all 49 image mappings resolve to local files inside the ZIP, with no remote image requests at runtime.
 - [x] Verify `SHA256SUMS.txt` against the package locally and in all six browser jobs; retain the workflow artifacts for 90 days.
 - [x] Confirm the manifest and package both report version `1.4.0`; no public release tag has been created.
@@ -61,20 +83,20 @@ The all-service image implementation is included in PR #27. It replaces the prev
 
 The automated matrix uses GitHub-hosted Ubuntu runners. It tests the packaged extension with local synthetic Google-page fixtures. Chrome automation uses Google's Chrome for Testing stable-engine build rather than the retail Chrome Web Store install flow.
 
-- [x] GitHub Actions validation job passed on the redesigned main build in run #662.
+- [x] GitHub Actions validation job passed on the redesigned main build in run #752.
 - [x] Google Chrome matrix job passed (Chrome for Testing stable-engine build).
 - [x] Microsoft Edge matrix job passed.
 - [x] Brave matrix job passed.
 - [x] Vivaldi popup/options-page compatibility smoke test passed. Page-fixture content-script checks are not claimed for Vivaldi.
 - [x] Opera One matrix job passed.
 - [x] Opera GX matrix job passed.
-- [x] The browser jobs recorded their browser executable/version information in their logs; see run #662.
+- [x] The browser jobs recorded their browser executable/version information in their logs; see run #752.
 - [ ] Perform real Google-page checks in all six target browsers, recording browser version, operating system and installation method.
 - [ ] After Chrome Web Store publication, separately test installation and updates from the live listing in retail Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
 
 **Current runner and CI status (12 December 2026):** The repository is public and uses standard `ubuntu-latest` GitHub-hosted runners. No paid larger runners or self-hosted runners were used.
 
-The redesigned main build was validated in [run #662](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48952642925). All seven jobs passed: source/tests/package validation, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The complete Node test suite reported 109 tests, 107 passed, 0 failed and 2 skipped because browser checks run separately. The 1.4.0 ZIP contains the bundled local service SVG artwork, passed ZIP integrity validation and was checksum-verified by the browser jobs. All six browser jobs downloaded and tested the same package.
+The redesigned main build was validated in [run #752](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48952642925). All seven jobs passed: source/tests/package validation, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The complete Node test suite reported 109 tests, 107 passed, 0 failed and 2 skipped because browser checks run separately. The 1.4.0 ZIP contains the bundled local service SVG artwork, passed ZIP integrity validation and was checksum-verified by the browser jobs. All six browser jobs downloaded and tested the same package.
 
 Chrome, Edge, Brave, Opera One and Opera GX ran the synthetic Google-page hiding and live popup/options settings-sync checks. Vivaldi passed the popup/options-page compatibility smoke test with all 48 product/service and 89 feature controls. The matrix uses synthetic pages, not live Google accounts. Live Google-page checks and macOS/Windows testing remain separate manual checks.
 
