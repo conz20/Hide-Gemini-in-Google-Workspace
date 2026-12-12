@@ -32,7 +32,7 @@ test("rechecks ARIA-referenced controls when a label element's child text is rep
   const attributesStart = observerCallback.indexOf('} else if (record.type === "attributes")', childListStart);
   assert.ok(childListStart >= 0 && attributesStart > childListStart, "Child-list mutation handling must exist.");
   const childListHandler = observerCallback.slice(childListStart, attributesStart);
-  assert.match(childListHandler, /addLabelledCandidates\\(record\\.target,\\s*rootsToScan\\)/);
+  assert.match(childListHandler, /addLabelledCandidates\(record\.target,\s*rootsToScan\)/);
 });
 
 test("deduplicates ancestor IDs and resolves matching ARIA references in one lookup", () => {
