@@ -91,3 +91,14 @@ The current interface stylesheet includes the colours `#1a73e8` and `#174ea6`, a
 Before public release, review the full product palette, typography, extension icon, screenshots and promotional artwork. The owner should approve a clearly original Brightdesk-free independent identity (this is not a Brightdesk project) that is recognisably separate from Google, or obtain specific written permission for any Google brand elements that remain. Do not assume a blue hex value is authorised merely because it is common UI blue.
 
 The goal is to keep the extension's own identity prominent, make its independent status clear, and avoid implying that Google created, sponsors or endorses it.
+
+
+## Verified interim artwork inventory (run #662)
+
+The exact 1.4.0 ZIP produced by post-merge workflow run #662 was downloaded and checked against its SHA-256 sidecar. The package contains **26 local SVG files** under `assets/service-icons/`:
+
+`firebase.svg`, `gmail.svg`, `google.svg`, `googleads.svg`, `googleanalytics.svg`, `googlecalendar.svg`, `googlechat.svg`, `googlecloud.svg`, `googlecolab.svg`, `googledocs.svg`, `googledrive.svg`, `googleearth.svg`, `googleforms.svg`, `googlegemini.svg`, `googlejules.svg`, `googlekeep.svg`, `googlelens.svg`, `googlemaps.svg`, `googlemeet.svg`, `googlephotos.svg`, `googlesearchconsole.svg`, `googlesheets.svg`, `googleslides.svg`, `notebooklm.svg`, `youtube.svg`, and `youtubestudio.svg`.
+
+There are 48 product/service controls, so some rows use a shared/general symbol or reuse an available mapped asset; 26 is the number of packaged SVG files, not the number of distinct official Google marks. All 26 remain community-sourced interim artwork and are not approved Google 2026 product icons.
+
+The checked inner ZIP SHA-256 from run #662 is `425664b1fde8eda128714847929841974eba3a868d0f0a1926330a8df876a4f5`. The workflow package artifact is [#16607512866](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48952642925/artifacts/16607512866).
