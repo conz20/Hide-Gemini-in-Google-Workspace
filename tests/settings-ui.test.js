@@ -51,8 +51,8 @@ test("each product has a visible Hide all label and an accessible individual-opt
   assert.match(popupStyles, /\.product-options-content\[hidden\]/);
 });
 
-test("Search, Shopping, Gmail and Drive have their own individual feature switches", () => {
-  assert.match(script, /search: \["overview", "aimode", "searchPersonal"\]/);
+test("Search and Shopping have separate virtual try-on toggles; Gmail and Drive retain their own controls", () => {
+  assert.match(script, /search: \["overview", "aimode", "searchPersonal", "searchTryOn"\]/);
   assert.match(script, /shopping: \["shoppingTryOn"\]/);
   assert.match(script, /gmail: \["compose", "gmailInbox", "gmailVoice", "gmailSchedule"\]/);
   assert.match(script, /drive: \["drivechip", "drivemenu", "driveOverview", "driveAudio", "driveCatchup", "driveOrganize"\]/);
@@ -60,7 +60,7 @@ test("Search, Shopping, Gmail and Drive have their own individual feature switch
   assert.match(script, /serviceList\.append\(group\)/);
 });
 
-test("all 88 existing feature switches are assigned exactly once to a product or shared controls", () => {
+test("all 89 existing feature switches are assigned exactly once to a product or shared controls", () => {
   const definitionsStart = script.indexOf("const GROUPS = [");
   const definitionsEnd = script.indexOf("\n\nconst KEY", definitionsStart);
   assert.ok(definitionsStart >= 0 && definitionsEnd > definitionsStart);
@@ -73,8 +73,8 @@ test("all 88 existing feature switches are assigned exactly once to a product or
   const mapping = script.slice(mappingStart, mappingEnd);
   const assignedIds = [...mapping.matchAll(/"([A-Za-z][A-Za-z0-9]+)"/g)].map((match) => match[1]);
 
-  assert.equal(featureIds.length, 88);
-  assert.equal(assignedIds.length, 88);
+  assert.equal(featureIds.length, 89);
+  assert.equal(assignedIds.length, 89);
   assert.equal(new Set(assignedIds).size, 88, "No individual feature should appear under more than one product.");
   assert.deepEqual([...assignedIds].sort(), [...featureIds].sort());
 });
