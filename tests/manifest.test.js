@@ -335,7 +335,7 @@ test("popup is one scrollable page with service-level and feature-level switches
   assert.match(options, /id="master"/);
   assert.match(options, /id="services"/);
   assert.doesNotMatch(options, /id="features"/);
-  assert.ok(options.includes("Google products and individual AI features"));
+  assert.ok(options.includes("Choose what to hide and what to keep visible"));
   assert.ok(options.includes('src="src/storage.js"'));
 });
 test("popup includes the expanded feature settings for Google Workspace and Labs", () => {

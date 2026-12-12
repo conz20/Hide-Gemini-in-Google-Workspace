@@ -55,7 +55,8 @@ test("Search and Shopping have separate virtual try-on toggles; Gmail and Drive 
   assert.match(script, /gmail: \["compose", "gmailInbox", "gmailVoice", "gmailSchedule"\]/);
   assert.match(script, /drive: \["drivechip", "drivemenu", "driveOverview", "driveAudio", "driveCatchup", "driveOrganize"\]/);
   assert.match(script, /group\.append\(dropdown, content\)/);
-  assert.match(script, /serviceList\.append\(group\)/);
+  assert.match(script, /target\.append\(group\)/);
+  assert.match(script, /serviceList\.append\(section\)/);
 });
 
 test("all 89 existing feature switches are assigned exactly once to a product or shared controls", () => {
@@ -148,4 +149,48 @@ test("the extension uses its own accent palette instead of Google's brand blue",
     "The switch state must use the extension accent token.");
   assert.match(popupStyles, /color:\s*var\(--accent-deep\)/,
     "Links and focus states must use the extension's darker accent token.");
+});
+
+
+test("service list is organised into clear product families with an explicit visibility summary", () => {
+  assert.match(script, /const SERVICE_CATEGORIES = \[/);
+  assert.match(script, /function visibilityLabel\(/);
+  assert.match(script, /All hidden|Some hidden|All visible/);
+  assert.match(script, /function renderServiceCategory\(/);
+  assert.match(script, /category-heading/);
+  assert.match(script, /category-visibility/);
+  assert.match(script, /for \(const category of SERVICE_CATEGORIES\)/);
+  assert.match(script, /renderServiceCategory\(category\)/);
+});
+
+test("service categories preserve all 48 services exactly once and keep the shared controls separate", () => {
+  assert.match(script, /const SERVICE_CATEGORIES = \[/);
+  assert.match(script, /id: "workspace"/);
+  assert.match(script, /id: "search"/);
+  assert.match(script, /id: "media"/);
+  assert.match(script, /id: "maps"/);
+  assert.match(script, /id: "business"/);
+  assert.match(script, /id: "ai-apps"/);
+  assert.match(script, /id: "labs"/);
+  assert.match(script, /const categorizedServiceIds = SERVICE_CATEGORIES\.flatMap/);
+  assert.match(script, /assert|throw/);
+});
+
+
+test("the seven display categories contain every existing service exactly once", () => {
+  const serviceStart = script.indexOf("const SERVICE_LIST = [");
+  const serviceEnd = script.indexOf("\n];", serviceStart);
+  const serviceBlock = script.slice(serviceStart, serviceEnd);
+  const serviceIds = [...serviceBlock.matchAll(/^\s*\["([A-Za-z][A-Za-z0-9]*)",/gm)].map((match) => match[1]);
+
+  const categoryStart = script.indexOf("const SERVICE_CATEGORIES = [");
+  const categoryEnd = script.indexOf("\n];", categoryStart);
+  const categoryBlock = script.slice(categoryStart, categoryEnd);
+  const categoryIds = [...categoryBlock.matchAll(/services:\s*\[([^\]]*)\]/g)]
+    .flatMap((match) => [...match[1].matchAll(/"([^"]+)"/g)].map((item) => item[1]));
+
+  assert.equal(serviceIds.length, 48);
+  assert.equal(categoryIds.length, 48);
+  assert.equal(new Set(categoryIds).size, 48);
+  assert.deepEqual([...categoryIds].sort(), [...serviceIds].sort());
 });
