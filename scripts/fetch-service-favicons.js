@@ -150,7 +150,7 @@ async function fetchOne(hostname) {
       const info = validatePng(sourcePath, hostname);
       fs.renameSync(sourcePath, outputPath);
       process.stdout.write(
-        "Fetched favicon for " + hostname + " from " + candidate.label +
+        "Fetched image for " + hostname + " from " + candidate.label +
         " (" + info.width + "x" + info.height + ", " + info.bytes + " bytes).\n"
       );
       return outputPath;
@@ -161,7 +161,7 @@ async function fetchOne(hostname) {
         fs.renameSync(convertedPath, outputPath);
         fs.rmSync(sourcePath, { force: true });
         process.stdout.write(
-          "Fetched and converted favicon for " + hostname + " from " + candidate.label +
+          "Fetched and converted image for " + hostname + " from " + candidate.label +
           " (" + info.width + "x" + info.height + ", " + info.bytes + " bytes).\n"
         );
         return outputPath;
@@ -173,7 +173,7 @@ async function fetchOne(hostname) {
   fs.rmSync(sourcePath, { force: true });
   fs.rmSync(convertedPath, { force: true });
   throw new Error(
-    "Could not retrieve a usable favicon for " + hostname + ":\n" +
+    "Could not retrieve a usable image for " + hostname + ":\n" +
     errors.map((error) => "- " + error).join("\n")
   );
 }
@@ -198,16 +198,16 @@ async function run() {
 
   if (failures.length) {
     throw new Error(
-      "Could not prepare all 10 Google site favicons:\n" +
+      "Could not prepare all 10 site/app PNG images:\n" +
       failures.map((error) => "- " + error.message).join("\n")
     );
   }
 
   const pngFiles = fs.readdirSync(destination).filter((name) => name.endsWith(".png"));
   if (pngFiles.length !== hosts.length) {
-    throw new Error("Expected 10 unique PNG favicons; found " + pngFiles.length + ".");
+    throw new Error("Expected 10 unique site/app PNG images; found " + pngFiles.length + ".");
   }
-  process.stdout.write("Prepared all " + pngFiles.length + " unique Google site favicons.\n");
+  process.stdout.write("Prepared all " + pngFiles.length + " unique site/app PNG images.\n");
 }
 
 run().catch((error) => {
