@@ -292,7 +292,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       return control && control.getAttribute("data-hide-gemini-google-workspace") === "true";
     });
     await popup.locator("#service-gmail").uncheck();
-    await optionsPage.waitForFunction(() => document.querySelector("#feature-compose")?.checked === false);
+    await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === false);
     await gmail.waitForFunction(() => {
       const control = document.querySelector("#help-me-write");
       return control && !control.hasAttribute("data-hide-gemini-google-workspace");
@@ -300,7 +300,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(await aiControl.isVisible(), true);
 
     // A child option must work independently after the product-wide Hide all switch is off.
-    await optionsPage.locator("#feature-compose").check();
+    await popup.locator("#feature-compose").check();
     await gmail.waitForFunction(() => {
       const control = document.querySelector("#help-me-write");
       return control && control.getAttribute("data-hide-gemini-google-workspace") === "true";
@@ -365,7 +365,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     await optionsPage.waitForFunction(() => document.querySelector("#feature-compose")?.checked === true);
     await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === false);
     assert.equal(await optionsPage.evaluate(() => document.activeElement?.id), "feature-compose", "A settings update must keep keyboard focus in the options page.");
-    await optionsPage.locator("#feature-compose").check();
+    await popup.locator("#feature-compose").check();
     await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === true);
 
     await popup.locator("#service-gmail").uncheck();
