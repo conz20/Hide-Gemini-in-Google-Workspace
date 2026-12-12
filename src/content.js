@@ -163,9 +163,11 @@
   if (storageSelection && globalThis.chrome && chrome.storage && chrome.storage.onChanged) {
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area !== storageSelection.name || !changes.hideGeminiSettings) return;
-      settings = Object.assign({ globalGemini: true, services: {} }, changes.hideGeminiSettings.newValue || {});
-      settings.services = Object.assign({}, settings.services || {});
-      settings.features = Object.assign({}, settings.features || {});
+      settings = globalThis.HideGeminiStorage.mergeSettings(changes.hideGeminiSettings.newValue, {
+        globalGemini: true,
+        services: {},
+        features: {}
+      });
       updatePageVisibility();
       scan(document.documentElement);
     });
