@@ -22,7 +22,7 @@ The matcher regression tests also cover `aria-labelledby` and `aria-describedby`
 6. Turn one individual feature off and confirm only that AI feature becomes visible. Other switches should continue hiding their own features.
 7. Check the shared **Gemini agent and minis** switch on Gmail, Chat, Docs, Sheets, Slides and Drive. Turn it off and confirm Gemini agents, personal/team minis and explicit agent hand-off controls appear while other enabled AI features remain hidden.
 8. Turn on **Other clearly labelled AI controls** and confirm a newly labelled test control such as **AI-powered helper** is hidden. Turn that switch off and confirm the test control is visible.
-9. Change a switch in the options page and confirm the popup reflects the same change. Close and reopen both views; confirm all choices are retained.
+9. Keep the popup and options page open together. Change a feature switch in the options page and confirm the popup updates immediately; then change a service switch in the popup and confirm the options page updates immediately. Confirm keyboard focus stays on the switch being changed. Close and reopen both views; confirm all choices are retained.
 10. Turn **Hide all AI** off, then on again. Confirm all service and feature switches move with the master setting.
 
 ## Google product checks
