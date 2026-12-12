@@ -93,7 +93,7 @@ Official guidance: [GitHub Actions billing and usage](https://docs.github.com/en
 - [ ] Verify that the `SUPPORT.md` URL in the listing is publicly accessible in a signed-out browser, or replace it with another public support URL.
 - [ ] Open both public URLs in a signed-out browser to verify that customers and reviewers can access them.
 
-**Important:** this source repository is private. The current links to `PRIVACY.md` and the repository Issues page are not public customer links. Do not make this source repository public just to expose those pages. A separate public policy/support location must be chosen and approved by the owner.
+**Important:** GitHub file and Issues URLs in this repository are public only when the repository is public. The owner has approved either repository visibility. Use this repository's `PRIVACY.md`, `SUPPORT.md` and Issues page if it is made public; otherwise provide separate public HTTPS pages. Do not submit until the exact URLs open in a signed-out browser.
 
 ## Chrome Web Store account and submission
 
