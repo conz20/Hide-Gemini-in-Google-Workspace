@@ -150,9 +150,11 @@
     }
     storageSelection.area.get('hideGeminiSettings', (stored) => {
       if (chrome.runtime && chrome.runtime.lastError) return;
-      settings = Object.assign({ globalGemini: true, services: {} }, stored.hideGeminiSettings || {});
-      settings.services = Object.assign({}, settings.services || {});
-      settings.features = Object.assign({}, settings.features || {});
+      settings = globalThis.HideGeminiStorage.mergeSettings(stored && stored.hideGeminiSettings, {
+        globalGemini: true,
+        services: {},
+        features: {}
+      });
       updatePageVisibility();
       scan(document.documentElement);
     });
