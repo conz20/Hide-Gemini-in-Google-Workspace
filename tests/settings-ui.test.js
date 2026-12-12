@@ -45,7 +45,7 @@ test("each product has a visible Hide all label and an accessible individual-opt
   assert.match(script, /dropdown\.setAttribute\("aria-controls"/);
   assert.match(script, /content\.setAttribute\("role", "group"\)/);
   assert.match(script, /content\.setAttribute\("aria-labelledby", dropdown\.id\)/);
-  assert.match(script, /renderFeatureRows\\(content, featureIdsForProduct, isShared \\? null : id\\)/);
+  assert.match(script, /renderFeatureRows\(content, featureIdsForProduct, isShared \? null : id\)/);
   assert.match(script, /dropdown\.addEventListener\("click"/);
   assert.match(popupStyles, /\.product-options-toggle\[aria-expanded="true"\]/);
   assert.match(popupStyles, /\.product-options-content\[hidden\]/);
@@ -120,6 +120,6 @@ test("the icon map references only valid local SVG assets", () => {
 
 test("the master Hide all switch includes every service and every individual feature", () => {
   assert.match(script, /for \(const id of featureIds\) settings\.features\[id\] = master\.checked/);
-  assert.match(script, /for \(const id of serviceIds\) settings\.services\[id\] = master\.checked/);
+  assert.match(script, /settings\.services\[id\] = \(SERVICE_FEATURE_IDS\[id\] \|\| \[\]\)\.length \? true : master\.checked/);
   assert.match(script, /masterLabel\.textContent = "Hide all"/);
 });
