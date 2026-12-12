@@ -390,10 +390,11 @@ function renderProductGroup(id, label, description, featureIdsForProduct, isShar
 
   const masterControl = document.createElement("div");
   masterControl.className = "product-master-control";
-  const masterLabel = document.createElement("span");
+  const masterLabel = document.createElement("label");
   masterLabel.className = "hide-all-label";
   masterLabel.textContent = "Hide all";
   const toggleId = isShared ? "shared-hide-all" : "service-" + id;
+  masterLabel.htmlFor = toggleId;
   const allProductFeaturesHidden = featureIdsForProduct.every((featureId) => settings.features[featureId] !== false);
   const serviceEnabled = isShared ? true : settings.services[id] !== false;
   const masterToggle = makeSwitch(
