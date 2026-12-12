@@ -87,7 +87,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     );
     assert.equal(await popup.evaluate(() => chrome.runtime.id), extensionId);
     assert.equal(await popup.locator("#services input[type=checkbox]").count(), 48);
-    assert.equal(await popup.locator("#services svg.group-icon").count(), 48, "Every Google service should have its own local icon.");
+    assert.equal(await popup.locator("#services img.service-icon").count(), 48, "Every Google service should have its own local icon.");
     const popupFeatureIds = await popup.locator("#features input[type=checkbox]").evaluateAll((elements) =>
       elements.map((element) => element.id)
     );
@@ -98,7 +98,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     );
     const groupToggles = popup.locator(".feature-group-toggle");
     assert.equal(await groupToggles.count(), 26, "All 26 feature categories should have a labelled dropdown group.");
-    assert.equal(await groupToggles.first().locator("svg.group-icon").count(), 1);
+    assert.equal(await groupToggles.first().locator("img.service-icon").count(), 1);
     assert.ok(await groupToggles.first().getAttribute("aria-controls"));
     const firstPopupGroup = groupToggles.first();
     const firstPopupGroupId = await firstPopupGroup.getAttribute("id");
@@ -329,7 +329,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(await optionsPage.locator(".privacy-notice").count(), 1);
     const optionsGroupToggles = optionsPage.locator(".feature-group-toggle");
     assert.equal(await optionsGroupToggles.count(), 26);
-    assert.equal(await optionsPage.locator("#services svg.group-icon").count(), 48);
+    assert.equal(await optionsPage.locator("#services img.service-icon").count(), 48);
     const firstOptionsGroup = optionsGroupToggles.first();
     const firstOptionsContentId = await firstOptionsGroup.getAttribute("aria-controls");
     assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "false");
