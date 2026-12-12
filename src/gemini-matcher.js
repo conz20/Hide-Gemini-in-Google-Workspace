@@ -347,8 +347,8 @@
   function isPanelLike(element) {
     const tag = String(element && element.tagName || "").toLowerCase();
     const role = String(readAttribute(element, "role") || "").toLowerCase();
-    return PANEL_ROLES.has(role) || tag === "aside" || Boolean(readAttribute(element, "aria-labelledby")) ||
-      ((tag === "section" || tag === "article") && hasRecognisedPanelHeading(element)) ||
+    return PANEL_ROLES.has(role) || Boolean(readAttribute(element, "aria-labelledby")) ||
+      ((tag === "section" || tag === "article" || tag === "aside") && hasRecognisedPanelHeading(element)) ||
       (tag === "div" && hasRecognisedPanelHeading(element, false));
   }
   function elementText(element) {
