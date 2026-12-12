@@ -78,9 +78,14 @@ Official guidance: [GitHub Actions billing and usage](https://docs.github.com/en
 
 ## Privacy and customer support links
 
-- [x] The in-product notices disclose local page-address and website-content processing.
+- [x] The Chrome Web Store listing prominently describes the page hostname/path and candidate interface text used by the single-purpose hiding feature.
+- [x] The in-product notices in the popup and full settings page describe the same local page-address and website-content processing, including candidate text in collapsed or currently hidden labelled elements.
 - [x] The privacy policy describes the data used, the single purpose, local processing, browser-managed settings storage and non-sharing.
 - [x] The privacy policy explicitly states adherence to the Chrome Web Store User Data Policy, including its Limited Use requirements.
+- [ ] Recheck the final package against Google's 1 July 2026 policy update: every data practice must be prominently disclosed, and each data use must be strictly necessary for the disclosed single purpose.
+- [ ] Confirm the extension uses page host/path and candidate interface text only to hide the named AI controls/panels; do not add collection or use for unrelated purposes.
+- [ ] Confirm that any future change to data handling is prominently disclosed to users before the new practice begins.
+- [ ] Confirm the extension does not bypass AI-service safety guardrails, usage restrictions or other protective measures; it must only hide the selected visible controls and panels.
 - [ ] Publish the privacy policy at a public, customer-accessible HTTPS URL.
 - [ ] Publish or select a public customer-support URL.
 - [ ] Replace the private-repository privacy URL in the developer dashboard and in both `popup.html` and `options.html` with the final public policy URL.
