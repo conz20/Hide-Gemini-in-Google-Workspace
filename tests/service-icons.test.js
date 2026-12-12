@@ -65,7 +65,7 @@ test("the 30 existing product SVG assets are bundled locally and contain safe SV
   }
 });
 
-test("the 19 PNG service mappings resolve to 10 distinct Google site favicons", () => {
+test("the 19 PNG service mappings resolve to 10 distinct site and app icon files", () => {
   const mappings = getIconMappings().filter((entry) => entry.file.endsWith(".png"));
   const sources = faviconConfig.serviceFavicons;
   const uniqueHosts = [...new Set(Object.values(sources))];
@@ -151,7 +151,7 @@ test("the favicon build script creates all 10 host PNGs without contacting the n
     assert.equal(result.status, 0, result.stderr);
     const requests = fs.readFileSync(curlLog, "utf8");
     assert.match(requests, /https:\/\/stitch\.withgoogle\.com\/favicon\.ico/);
-    assert.match(requests, /https:\/\/www\.gstatic\.com\/aitestkitchen\/website\/flow\/favicon\/flow_favicon_b\.png/);
+    assert.match(requests, /https:\/\/is1-ssl\.mzstatic\.com\/image\/thumb\/Purple221\/v4\/cc\/83\/72\/cc8372f7-fc0b-dba6-69bd-bcc7a1346d07\/AppIcon-0-0-1x_U007emarketing-0-0-0-8-0-0-0-0-85-220\.png\/512x512bb\.png/);
     const pngFiles = fs.readdirSync(outputDir).filter((name) => name.endsWith(".png"));
     const hosts = [...new Set(Object.values(faviconConfig.serviceFavicons))];
     assert.equal(pngFiles.length, 10);
