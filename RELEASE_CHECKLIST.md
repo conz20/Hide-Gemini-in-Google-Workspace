@@ -6,7 +6,7 @@ The 1.4.0 implementation was merged into `main` through [pull request #5](https:
 
 The final original-palette correction was merged through [PR #18](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/18). The exact PR source commit passed [validation run #669](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48954256982) before merge: all 7 jobs passed, including all six browser targets; `npm test` reported 110 entries, 108 passed, 0 failed and 2 skipped.
 
-The neutral-monogram replacement and refreshed promotional image were merged to `main` through [PR #20](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/20) on 12 December 2026 (merge commit `2f3ef74655cecdef88b7add0200c7c090518e9c3`). The exact pre-merge source commit passed [validation run #676](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48957607962): all 7 jobs passed, including all six browser targets; `npm test` reported 111 entries, 109 passed, 0 failed and 2 skipped. The verified package SHA-256 is `175e77c78d009d334c14cfa31e16fdcd676b4e0ed2bd382a8f4496cb847ce5b5`. The package and screenshots were downloaded and reviewed; the promo and UI badges are legible and use the original teal/warm-neutral identity. The post-merge `main` workflow run #679 was queued when this checklist update was prepared.
+The neutral-monogram replacement and refreshed promotional image were merged to `main` through [PR #20](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/pull/20) on 12 December 2026 (merge commit `2f3ef74655cecdef88b7add0200c7c090518e9c3`). The exact pre-merge source commit passed [validation run #676](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48957607962): all 7 jobs passed, including all six browser targets; `npm test` reported 111 entries, 109 passed, 0 failed and 2 skipped. The verified package SHA-256 is `175e77c78d009d334c14cfa31e16fdcd676b4e0ed2bd382a8f4496cb847ce5b5`. The package and screenshots were downloaded and reviewed; the promo and UI badges are legible and use the original teal/warm-neutral identity. The post-merge `main` workflow was subsequently validated in run #681 on commit `7f0651006bceb58796f494a94ec2eb406b58d4d7`; all seven jobs passed. The latest package and listing-artifact IDs are recorded in the current runner section below.
 
 ## Documentation and project policies
 
@@ -66,7 +66,7 @@ The automated matrix uses GitHub-hosted Ubuntu runners. It tests the packaged ex
 - [x] Vivaldi popup/options-page compatibility smoke test passed. Page-fixture content-script checks are not claimed for Vivaldi.
 - [x] Opera One matrix job passed.
 - [x] Opera GX matrix job passed.
-- [x] The browser jobs recorded their browser executable/version information in their logs; see run #662.
+- [x] The browser jobs recorded their browser executable/version information in their logs; see the latest run #681 as well as historical run #662.
 - [ ] Perform real Google-page checks in all six target browsers, recording browser version, operating system and installation method.
 - [ ] After Chrome Web Store publication, separately test installation and updates from the live listing in retail Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
 
@@ -76,7 +76,7 @@ The redesigned main build was validated in [run #662](https://github.com/conz20/
 
 Chrome, Edge, Brave, Opera One and Opera GX ran the synthetic Google-page hiding and live popup/options settings-sync checks. Vivaldi passed the popup/options-page compatibility smoke test with all 48 product/service and 89 feature controls. The matrix uses synthetic pages, not live Google accounts. Live Google-page checks and macOS/Windows testing remain separate manual checks.
 
-The latest rebuilt package is artifact ID `16607848988`, and its regenerated Chrome Web Store listing-assets artifact is ID `16608057219`. Both were produced by PR validation run #669 and are retained for 90 days. The package artifact includes the ZIP and its SHA-256 sidecar. The downloaded inner 1.4.0 ZIP was independently checked against the sidecar; its SHA-256 is `8a7eb7daabd2d9ead3c3adccfeafb38adf002843cdc57999e8228304ec66d8a4`. The package includes the original deep-teal and warm-neutral palette.
+The latest post-merge `main` build was validated by [workflow run #681](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48958169957) on commit `7f0651006bceb58796f494a94ec2eb406b58d4d7`. All seven jobs passed: source/tests/package validation plus Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The Node test suite reported 111 entries (109 passed, 0 failed, 2 skipped). The latest package artifact is [#16610122145](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48958169957/artifacts/16610122145); the corresponding listing-assets artifact is [#16610096624](https://github.com/conz20/Hide-Gemini-in-Google-Workspace/actions/runs/48958169957/artifacts/16610096624). I downloaded the package artifact, inspected its inner extension ZIP and independently confirmed that `SHA256SUMS.txt` matches `175e77c78d009d334c14cfa31e16fdcd676b4e0ed2bd382a8f4496cb847ce5b5`. The package remains version `1.4.0`, requests only `storage`, has no separate `host_permissions`, contains 1,536 unique HTTPS content-script matches and no SVG artwork. The workflow uses standard GitHub-hosted `ubuntu-latest` runners; no paid larger or self-hosted runners were used.
 
 ### Runner recovery checks (no paid or self-hosted runner)
 
@@ -91,8 +91,8 @@ If a new ready-for-review run still does not appear after a fresh pull-request s
 - [x] The workflow contains a step to render the promotional image as PNG.
 - [x] The Chrome job captures two 360×600 popup previews (service list and expanded individual feature groups) and two 1280×800 screenshots of the full settings UI.
 - [x] The Chrome job captures an actual 360×600 toolbar-popup preview for review. It was generated and visually inspected in PR #10 run #598. This additional preview is not a Chrome Web Store listing screenshot.
-- [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact (run #669, artifact ID `16608057219`).
-- [x] Visually inspect the regenerated popup and full-settings screenshots and the 440×280 promotional PNG from PR #20 validation run #676. Confirm the badges are legible at 360×600 and 1280×800 and that the promo uses the same neutral monograms and palette. Uploading accepted listing screenshots to the Chrome Web Store dashboard remains an owner step.
+- [x] Download the successful Chrome job's `chrome-web-store-listing-assets` artifact from the latest main validation (run #681, artifact ID `16610096624`).
+- [x] Visually inspect the latest run #681 popup and full-settings screenshots and the 440×280 promotional PNG. Confirmed that the two settings screenshots are 1280×800, the two popup previews are 360×600, the promotional image is 440×280, and the original neutral monograms and teal/warm-neutral palette are legible. Uploading accepted listing screenshots to the Chrome Web Store dashboard remains an owner step.
 - [x] Check the prepared listing draft against the verified 1.4.0 package; it accurately describes the 48 products/services, 89 individual feature switches, local processing and browser-test limits. Reconfirm the final dashboard preview against the uploaded ZIP before submission.
 
 ## Privacy and customer support links
@@ -144,7 +144,10 @@ See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the officia
 
 ## Google trademark, extension title and product identity
 
-- [ ] Resolve the current extension title, **Hide Gemini in Google Workspace**, against Google's Chrome Web Store Branding Guidelines. Obtain written permission for the exact title, or have the owner choose a neutral name that does not incorporate Google trademarks. Do not silently rename the product.
+- [ ] **Original-name track:** prepare and submit an owner-controlled request for written Google permission covering the exact current title, **Hide Gemini in Google Workspace**, and retain Google's written response. No permission is currently recorded.
+- [ ] **Neutral-name fallback track:** separately prepare a shortlist of original names, check Chrome Web Store/search and trademark conflicts, and present the options for owner approval. No alternative name is currently selected or approved.
+- [x] Keep the existing manifest title and store-listing draft unchanged while both naming tracks are prepared; do not silently rename the product.
+- [ ] Before submission, complete one approved route: use the current title only if written permission is obtained, or apply an owner-approved neutral name consistently across the manifest, package metadata, store listing, README, screenshots and tests. Do not submit while neither route is resolved.
 - [ ] If the name changes, update `manifest.json`, `STORE_LISTING.md`, README references, screenshots/promotional artwork and all title assertions together; rebuild and retest the package.
 - [ ] Review all Google trademark references in the store listing. Use accurate compatibility wording, apply ™ as required, and include Google's required trademark attribution. Verify each product mark's proper trademark name and attribution.
 - [x] Replace the familiar Google-like blue accents and blue-tinted panels with an original deep-teal and warm-neutral palette; keep Arial/system sans-serif rather than using a Google brand font. Google's guidance says not to use Google's brand colours or brand fonts.
