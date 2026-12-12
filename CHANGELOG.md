@@ -12,6 +12,7 @@
 - Aligned the development manifest and package metadata to version `1.4.0`; this is not a public store release.
 - Added original 16, 32, 48 and 128 pixel extension icons, a Chrome Web Store listing draft and a reproducible package script.
 - Added a GitHub-hosted six-browser compatibility matrix for Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The source-validation job creates one release ZIP and SHA-256 sidecar; all six browser jobs download and verify that exact same ZIP before testing it against their respective browser packages.
+- Updated the GitHub Node setup action to the immutable stable v7.1.0 release and added a regression check for its full commit pin.
 - Normalised release ZIP file timestamps and sorted archive paths before hashing so repeated packaging of the same file contents has a stable archive layout.
 - Added the required 440×280 Chrome Web Store small promotional image source and an automated PNG render. The Chrome job captures two genuine 1280×800 settings screenshots; all listing images are uploaded in one artifact.
 - Added genuine 1280×800 settings-page screenshots captured from the real extension UI in Chrome Actions and uploaded as a reviewable artifact.
