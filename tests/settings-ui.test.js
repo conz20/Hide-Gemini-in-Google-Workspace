@@ -55,7 +55,8 @@ test("Search and Shopping have separate virtual try-on toggles; Gmail and Drive 
   assert.match(script, /gmail: \["compose", "gmailInbox", "gmailVoice", "gmailSchedule"\]/);
   assert.match(script, /drive: \["drivechip", "drivemenu", "driveOverview", "driveAudio", "driveCatchup", "driveOrganize"\]/);
   assert.match(script, /group\.append\(dropdown, content\)/);
-  assert.match(script, /serviceList\.append\(group\)/);
+  assert.match(script, /target\.append\(group\)/);
+  assert.match(script, /serviceList\.append\(section\)/);
 });
 
 test("all 89 existing feature switches are assigned exactly once to a product or shared controls", () => {
