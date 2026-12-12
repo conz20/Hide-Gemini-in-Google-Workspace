@@ -198,7 +198,8 @@ const SERVICE_LIST = [
 
 
 const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
-const collapsedGroups = new Set(GROUPS.map(([name]) => "feature-group-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")));
+// Keep every feature group open on first load so all individual switches are immediately visible.
+const collapsedGroups = new Set();
 
 const SERVICE_ICONS = {
   search: "google", shopping: "google", gmail: "gmail", drive: "googledrive",
