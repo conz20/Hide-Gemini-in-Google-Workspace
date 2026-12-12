@@ -69,7 +69,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     await popup.waitForFunction(() => {
       const scroll = document.querySelector(".settings-scroll");
       return document.querySelectorAll("#services input[id^=service-]").length === 48 &&
-        document.querySelectorAll("#services input[id^=feature-]").length === 88 &&
+        document.querySelectorAll("#services input[id^=feature-]").length === 89 &&
         scroll && scroll.scrollHeight > scroll.clientHeight;
     }, null, { timeout: 15000 });
     const popupLayout = await popup.evaluate(() => {
@@ -107,7 +107,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     );
     assert.equal(
       popupFeatureIds.length,
-      88,
+      89,
       "Unexpected popup feature controls: " + JSON.stringify(popupFeatureIds)
     );
     const groupToggles = popup.locator(".product-options-toggle");
@@ -127,9 +127,9 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     }));
     assert.equal(initialPopupGroups, true, "All individual AI feature toggles must be visible under their group headings.");
     const initiallyVisibleFeatureSwitches = await popup.locator("#services input[id^=\"feature-\"]").evaluateAll((inputs) =>
-      inputs.length === 88 && inputs.every((input) => !input.closest(".product-options-content").hidden)
+      inputs.length === 89 && inputs.every((input) => !input.closest(".product-options-content").hidden)
     );
-    assert.equal(initiallyVisibleFeatureSwitches, true, "All 88 feature switches must be inside visible expanded groups.");
+    assert.equal(initiallyVisibleFeatureSwitches, true, "All 89 feature switches must be inside visible product dropdowns.");
     await firstPopupGroup.press("Enter");
     assert.equal(await firstPopupGroup.getAttribute("aria-expanded"), "false");
     await firstPopupGroup.press("Space");
