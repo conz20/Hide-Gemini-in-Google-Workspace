@@ -255,6 +255,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     });
     assert.equal(await gmail.locator("#dynamic-labelled-control").isVisible(), true);
 
+    await groupToggles.nth(2).click();
     await popup.locator("#feature-compose").uncheck();
     await gmail.waitForFunction(() => {
       const control = document.querySelector("#help-me-write");
@@ -315,6 +316,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
 
     // Both settings views remain open. A change in either view must update
     // the other view from browser-managed storage without requiring a reload.
+    await optionsPage.locator(".feature-group-toggle").nth(2).click();
     await optionsPage.locator("#feature-compose").uncheck();
     await popup.waitForFunction(() => document.querySelector("#feature-compose")?.checked === false);
     assert.equal(await optionsPage.evaluate(() => document.activeElement?.id), "feature-compose", "A settings update must keep keyboard focus in the options page.");

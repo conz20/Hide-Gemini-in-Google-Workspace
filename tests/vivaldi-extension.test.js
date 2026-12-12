@@ -80,22 +80,23 @@ test("loads the packaged extension in Vivaldi and verifies popup and options con
     assert.equal(await popup.$$eval("#features input[type=checkbox]", (items) => items.length), 88);
     const groupToggles = await popup.$$(".feature-group-toggle");
     assert.equal(groupToggles.length, 26, "Vivaldi should display all 26 feature groups.");
-    assert.equal(await popup.$$eval("#services svg.group-icon", (items) => items.length), 48);
-    assert.equal(await popup.$$eval(".feature-group-toggle svg.group-icon", (items) => items.length), groupToggles.length);
+    assert.equal(await popup.$$eval("#services img.service-icon", (items) => items.length), 48);
+    assert.equal(await popup.$$eval(".feature-group-toggle img.service-icon", (items) => items.length), groupToggles.length);
     const firstPopupGroup = groupToggles[0];
     const firstPopupGroupId = await firstPopupGroup.evaluate((element) => element.id);
     const firstPopupContentId = await firstPopupGroup.evaluate((element) => element.getAttribute("aria-controls"));
     assert.ok(firstPopupGroupId);
     assert.equal(await popup.$eval("#" + firstPopupContentId, (element) => element.getAttribute("role")), "group");
     assert.equal(await popup.$eval("#" + firstPopupContentId, (element) => element.getAttribute("aria-labelledby")), firstPopupGroupId);
-    await firstPopupGroup.press("Enter");
     assert.equal(await firstPopupGroup.evaluate((element) => element.getAttribute("aria-expanded")), "false");
-    await firstPopupGroup.press("Space");
+    await firstPopupGroup.press("Enter");
     assert.equal(await firstPopupGroup.evaluate((element) => element.getAttribute("aria-expanded")), "true");
-    await groupToggles[0].click();
-    assert.equal(await groupToggles[0].evaluate((element) => element.getAttribute("aria-expanded")), "false");
+    await firstPopupGroup.press("Space");
+    assert.equal(await firstPopupGroup.evaluate((element) => element.getAttribute("aria-expanded")), "false");
     await groupToggles[0].click();
     assert.equal(await groupToggles[0].evaluate((element) => element.getAttribute("aria-expanded")), "true");
+    await groupToggles[0].click();
+    assert.equal(await groupToggles[0].evaluate((element) => element.getAttribute("aria-expanded")), "false");
     console.log("[vivaldi-test] popup ready with 48 services and 88 features");
     assert.equal(await popup.$eval(".privacy-notice", (element) => element.textContent.includes("page address")), true);
 
@@ -114,13 +115,14 @@ test("loads the packaged extension in Vivaldi and verifies popup and options con
     const optionsGroups = await options.$$(".feature-group-toggle");
     assert.equal(optionsGroups.length, 26);
     const firstOptionsContentId = await optionsGroups[0].evaluate((element) => element.getAttribute("aria-controls"));
-    await optionsGroups[0].click();
     assert.equal(await optionsGroups[0].evaluate((element) => element.getAttribute("aria-expanded")), "false");
-    assert.equal(await options.$eval("#" + firstOptionsContentId, (element) => getComputedStyle(element).display === "none"), true);
     await optionsGroups[0].click();
     assert.equal(await optionsGroups[0].evaluate((element) => element.getAttribute("aria-expanded")), "true");
     assert.equal(await options.$eval("#" + firstOptionsContentId, (element) => getComputedStyle(element).display !== "none"), true);
-    assert.equal(await options.$$eval("#services svg.group-icon", (items) => items.length), 48);
+    await optionsGroups[0].click();
+    assert.equal(await optionsGroups[0].evaluate((element) => element.getAttribute("aria-expanded")), "false");
+    assert.equal(await options.$eval("#" + firstOptionsContentId, (element) => getComputedStyle(element).display === "none"), true);
+    assert.equal(await options.$$eval("#services img.service-icon", (items) => items.length), 48);
     console.log("[vivaldi-test] Vivaldi popup and options-page smoke checks passed; page-level fixture checks run in the other five browsers.");
   } finally {
     if (browser) await browser.disconnect().catch(() => {});
