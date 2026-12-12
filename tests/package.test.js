@@ -100,6 +100,9 @@ test("release package includes bundled product images and Google-served site fav
   assert.match(fetchScript, /https:\/\/www\.google\.com\/s2\/favicons/);
   assert.match(fetchScript, /searchParams\.set\("alt", "404"\)/);
   assert.match(fetchScript, /searchParams\.set\("sz", "128"\)/);
+  assert.match(fetchScript, /favicon\\.ico/);
+  assert.match(fetchScript, /apple-touch-icon\\.png/);
+  assert.match(fetchScript, /convertToPng/);
   assert.match(script, /THIRD_PARTY_NOTICES/);
   assert.match(script, /THESVG-MIT-LICENSE\.txt/);
   assert.match(script, /GILBARBARA-LOGOS-CC0\.txt/);

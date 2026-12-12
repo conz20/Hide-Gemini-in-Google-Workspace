@@ -91,18 +91,37 @@ test("the favicon build script creates all 10 host PNGs without contacting the n
   fs.mkdirSync(fakeBin, { recursive: true });
 
   const mockCurl = path.join(fakeBin, "curl");
+  const curlLog = path.join(tempDir, "curl-requests.txt");
   const mockCurlSource = [
     "#!/usr/bin/env node",
     'const fs = require("node:fs");',
     "const args = process.argv.slice(2);",
     'const outputIndex = args.indexOf("--output");',
+    "const url = args.find((argument) => argument.startsWith('https://')) || '';",
     "if (outputIndex < 0 || !args[outputIndex + 1]) process.exit(2);",
+    "if (process.env.FAVICON_CURL_LOG) fs.appendFileSync(process.env.FAVICON_CURL_LOG, url + '\\n');",
+    "if (url.includes('s2/favicons') && (url.includes('stitch.google') || url.includes('flow.google'))) process.exit(22);",
     "const png = Buffer.alloc(160);",
     "Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(png, 0);",
     "png.writeUInt32BE(16, 16);",
     "png.writeUInt32BE(16, 20);",
-    "fs.writeFileSync(args[outputIndex + 1], png);"
+    "if (url.includes('flow.google/favicon.ico')) fs.writeFileSync(args[outputIndex + 1], Buffer.from('mock-svg-or-ico-data'));",
+    "else fs.writeFileSync(args[outputIndex + 1], png);"
   ].join("\n");
+  const mockMagick = path.join(fakeBin, "magick");
+  const mockMagickSource = [
+    "#!/usr/bin/env node",
+    'const fs = require("node:fs");',
+    "const args = process.argv.slice(2);",
+    "const outputPath = args[args.length - 1];",
+    "const png = Buffer.alloc(160);",
+    "Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(png, 0);",
+    "png.writeUInt32BE(16, 16);",
+    "png.writeUInt32BE(16, 20);",
+    "fs.writeFileSync(outputPath, png);"
+  ].join("\n");
+  fs.writeFileSync(mockMagick, mockMagickSource);
+  fs.chmodSync(mockMagick, 0o755);
   fs.writeFileSync(mockCurl, mockCurlSource);
   fs.chmodSync(mockCurl, 0o755);
 
@@ -111,11 +130,15 @@ test("the favicon build script creates all 10 host PNGs without contacting the n
       encoding: "utf8",
       env: {
         ...process.env,
-        PATH: fakeBin + path.delimiter + (process.env.PATH || "")
+        PATH: fakeBin + path.delimiter + (process.env.PATH || ""),
+        FAVICON_CURL_LOG: curlLog
       }
     });
 
     assert.equal(result.status, 0, result.stderr);
+    const requests = fs.readFileSync(curlLog, "utf8");
+    assert.match(requests, /https:\/\/stitch\.google\/favicon\.ico/);
+    assert.match(requests, /https:\/\/flow\.google\/favicon\.ico/);
     const pngFiles = fs.readdirSync(outputDir).filter((name) => name.endsWith(".png"));
     const hosts = [...new Set(Object.values(faviconConfig.serviceFavicons))];
     assert.equal(pngFiles.length, 11);
