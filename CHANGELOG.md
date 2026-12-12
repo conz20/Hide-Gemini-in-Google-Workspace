@@ -7,6 +7,7 @@
 - Added separate Google Search and Google Shopping virtual try-on switches, including independent stored preferences and migration coverage.
 - Merged the final arrangement through PR #13 and validated the post-merge `main` build in workflow run #662: all seven jobs passed, with 109 automated test entries (107 passed, 0 failed, 2 skipped) and all six browser jobs successful.
 - Fixed individual feature rows so each feature name appears above its explanation with clear spacing in the full settings page; the compact popup continues to hide descriptions. Added source-level and browser-computed-layout regression checks, then verified all six browser targets in PR #15 and post-merge run #662.
+- Replaced the previous blue accent and blue-tinted settings surfaces with an original deep-teal and warm-neutral palette, while keeping the existing Arial/system typography, switch behaviour, focus states and layout. Added a regression test to prevent the previous palette from returning.
 
 - Initially added a right-aligned **More** dropdown at the end of the README; it was subsequently removed. Contributing, Security, Licensing and Code of Conduct remain available as separate root-level documents.
 - Added the Code of Conduct and a clear licensing-status notice to both the current main branch and the 1.4.0 development branch. No licence terms have been selected or invented.
