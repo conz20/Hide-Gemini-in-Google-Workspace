@@ -6,6 +6,8 @@
 - Added automated browser checks for group icons, dropdown expand/collapse behaviour and unchanged service/feature switch counts, including the separate Vivaldi test.
 
 - Added a dedicated full-size options page that shares the same 48 service and 88 feature switches as the toolbar popup.
+- Kept already-open popup and full settings views synchronised through browser storage change events; update checkbox states in place so changing settings does not discard keyboard focus.
+- Added source-contract and six-browser interaction checks for two-way settings synchronisation and focus retention.
 - Aligned the development manifest and package metadata to version `1.4.0`; this is not a public store release.
 - Added original 16, 32, 48 and 128 pixel extension icons, a Chrome Web Store listing draft and a reproducible package script.
 - Added a GitHub-hosted six-browser compatibility matrix for Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The source-validation job creates one release ZIP and SHA-256 sidecar; all six browser jobs download and verify that exact same ZIP before testing it against their respective browser packages.
