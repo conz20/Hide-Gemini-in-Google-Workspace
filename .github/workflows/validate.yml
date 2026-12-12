@@ -48,6 +48,7 @@ jobs:
           node --check tests/vivaldi-extension.test.js
           node --check tests/documentation.test.js
           node --check scripts/write-checksum.js
+          node --check scripts/capture-store-assets.js
           bash -n scripts/package.sh
           bash -n scripts/install-ci-browser.sh
 
