@@ -18,7 +18,7 @@
 
 **Name:** Workspace Service Controls
 
-**Short description:** Hide visible Google AI controls and labelled AI panels across supported Google services, including Google Flow Music.
+**Short description:** Hide selected AI controls on Google™ services and YouTube™.
 
 **Category:** Productivity
 
@@ -29,6 +29,8 @@
 **Public-link status:** GitHub confirms this repository is public. The privacy policy, support guide and Issues page are hosted here as public HTTPS pages. The owner should still open the exact links in a signed-out browser before submission. Keep the dashboard privacy URL and both in-product privacy links consistent.
 
 **Detailed description:**
+
+Workspace Service Controls is an independent extension for use with Google™ services and YouTube™. It is not affiliated with or endorsed by Google LLC.
 
 Workspace Service Controls helps you hide visible AI buttons, side panels, prompts and clearly labelled AI sections across supported services.
 
@@ -41,6 +43,8 @@ The extension does not disable Google's underlying AI services, change Google ac
 ## Single purpose
 
 Hide recognisable AI controls and selected AI panels on supported websites, so people can choose which visible AI entry points remain on screen.
+
+**Trademark attribution:** Google is a trademark of Google LLC. YouTube is a trademark of Google LLC. Use of these trademarks is subject to Google Permissions.
 
 ## Permission explanations
 
