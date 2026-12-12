@@ -407,3 +407,15 @@ test("discloses the official Google Flow Music host outside google domains", () 
     assert.ok(html.includes("Google Flow Music"), filename + " must name Google Flow Music in the privacy notice");
   }
 });
+
+
+test("labels Jules and Firebase Studio with their current legacy access windows", () => {
+  const popup = readFileSync(join(__dirname, "..", "popup.js"), "utf8");
+  const readme = readFileSync(join(__dirname, "..", "README.md"), "utf8");
+  assert.ok(popup.includes("read-only since November 11, 2026"));
+  assert.ok(popup.includes("December 31, 2026"));
+  assert.ok(popup.includes("New workspace creation and signup are disabled"));
+  assert.ok(popup.includes("March 22, 2027"));
+  assert.ok(readme.includes("Jules became read-only on November 11, 2026"));
+  assert.ok(readme.includes("disabled workspace sharing on December 2, 2026"));
+});
