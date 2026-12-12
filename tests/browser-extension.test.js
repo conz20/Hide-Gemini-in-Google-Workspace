@@ -91,17 +91,18 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.ok(popupDescriptions.length > 0, "Service and feature descriptions should remain available in the page markup.");
     assert.ok(popupDescriptions.every((display) => display === "none"), "The compact toolbar popup must hide description blocks instead of expanding each row.");
 
-    const serviceIconState = await popup.locator("#services .service-icon").evaluateAll((icons) => ({
-      uniqueMarks: new Set(icons.map((icon) => new URL(icon.src).pathname)).size,
-      allLoaded: icons.every((icon) => icon.complete && icon.naturalWidth > 0),
-      allLocal: icons.every((icon) => new URL(icon.src).protocol === "chrome-extension:")
+    const serviceMonogramState = await popup.locator("#services .service-monogram").evaluateAll((badges) => ({
+      labels: badges.map((badge) => badge.textContent.trim()),
+      allDecorative: badges.every((badge) => badge.getAttribute("aria-hidden") === "true"),
+      allReadable: badges.every((badge) => badge.textContent.trim().length >= 2)
     }));
-    assert.ok(serviceIconState.uniqueMarks >= 20, "The service list should use a broad range of real bundled Google product marks.");
-    assert.equal(serviceIconState.allLoaded, true, "Every service mark must load from its bundled SVG asset.");
-    assert.equal(serviceIconState.allLocal, true, "Service marks must be local assets, not remote images.");
+    assert.equal(serviceMonogramState.labels.length, 49, "Each service and the shared controls should have a monogram badge.");
+    assert.equal(new Set(serviceMonogramState.labels).size, 49, "Every monogram badge should be unique.");
+    assert.equal(serviceMonogramState.allDecorative, true, "Badges should be decorative because the service name is already visible.");
+    assert.equal(serviceMonogramState.allReadable, true, "Every badge should contain a readable short label.");
     assert.equal(await popup.evaluate(() => chrome.runtime.id), extensionId);
     assert.equal(await popup.locator("#services input[id^=\"service-\"]").count(), 48);
-    assert.equal(await popup.locator("#services .product-service img.service-icon").count(), 49, "Every Google product or service should have its own local icon.");
+    assert.equal(await popup.locator("#services .product-service .service-monogram").count(), 49, "Every Google product or service should have its own local icon.");
     const popupFeatureIds = await popup.locator("#services input[id^=\"feature-\"]").evaluateAll((elements) =>
       elements.map((element) => element.id)
     );
@@ -112,7 +113,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     );
     const groupToggles = popup.locator(".product-options-toggle");
     assert.equal(await groupToggles.count(), 49, "The shared controls and all 48 products/services should have their own dropdown.");
-    assert.equal(await popup.locator("#product-shared .service-icon").count(), 1);
+    assert.equal(await popup.locator("#product-shared .service-monogram").count(), 1);
     assert.ok(await groupToggles.first().getAttribute("aria-controls"));
     const firstPopupGroup = groupToggles.first();
     const firstPopupGroupId = await firstPopupGroup.getAttribute("id");
@@ -387,7 +388,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
     assert.equal(await optionsPage.locator(".privacy-notice").count(), 1);
     const optionsGroupToggles = optionsPage.locator(".product-options-toggle");
     assert.equal(await optionsGroupToggles.count(), 49);
-    assert.equal(await optionsPage.locator("#services .product-service img.service-icon").count(), 49);
+    assert.equal(await optionsPage.locator("#services .product-service .service-monogram").count(), 49);
     const firstOptionsGroup = optionsGroupToggles.first();
     const firstOptionsContentId = await firstOptionsGroup.getAttribute("aria-controls");
     assert.equal(await firstOptionsGroup.getAttribute("aria-expanded"), "true", "The full settings page should also start with its feature groups expanded.");
