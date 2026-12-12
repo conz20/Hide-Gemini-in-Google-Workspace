@@ -242,13 +242,13 @@ const SERVICE_CATEGORIES = [
     id: "ai-apps",
     label: "Google AI apps",
     description: "Standalone AI destinations and research apps.",
-    services: ["geminiApp", "notebooklmApp", "labsApp"]
+    services: ["geminiApp", "notebooklmApp"]
   },
   {
     id: "labs",
     label: "Labs and experiments",
     description: "Experimental creative, learning, research and agent projects.",
-    services: ["pomelliApp", "stitchApp", "opalApp", "julesApp", "flowApp", "flowMusicApp", "projectGenieApp", "staxApp", "learnYourWayApp", "vantageApp", "pillowfortApp", "tabletopApp", "discoApp", "playgroundApp", "puttyApp", "labsScienceApp", "stitchLoopApp", "ccApp"]
+    services: ["labsApp", "pomelliApp", "stitchApp", "opalApp", "julesApp", "flowApp", "flowMusicApp", "projectGenieApp", "staxApp", "learnYourWayApp", "vantageApp", "pillowfortApp", "tabletopApp", "discoApp", "playgroundApp", "puttyApp", "labsScienceApp", "stitchLoopApp", "ccApp"]
   }
 ];
 const categorizedServiceIds = SERVICE_CATEGORIES.flatMap((category) => category.services);
