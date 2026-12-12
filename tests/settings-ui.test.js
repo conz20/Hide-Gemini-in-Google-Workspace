@@ -163,17 +163,25 @@ test("service list is organised into clear product families with an explicit vis
   assert.match(script, /renderServiceCategory\(category\)/);
 });
 
-test("service categories preserve all 48 services exactly once and keep the shared controls separate", () => {
+test("service categories preserve all 48 services exactly once and keep shared controls separate", () => {
   assert.match(script, /const SERVICE_CATEGORIES = \[/);
-  assert.match(script, /id: "workspace"/);
-  assert.match(script, /id: "search"/);
-  assert.match(script, /id: "media"/);
-  assert.match(script, /id: "maps"/);
-  assert.match(script, /id: "business"/);
-  assert.match(script, /id: "ai-apps"/);
-  assert.match(script, /id: "labs"/);
-  assert.match(script, /const categorizedServiceIds = SERVICE_CATEGORIES\.flatMap/);
+  for (const id of ["workspace", "search", "media", "maps", "business", "developer", "ai-apps", "labs"]) {
+    assert.ok(script.includes(`id: "${id}"`), `Missing service category: ${id}`);
+  }
+  assert.match(script, /const categorizedServiceIds = SERVICE_CATEGORIES\\.flatMap/);
   assert.match(script, /assert|throw/);
+});
+
+test("everyday services appear before specialist Google tools in a clear user-facing order", () => {
+  const categoryStart = script.indexOf("const SERVICE_CATEGORIES = [");
+  const categoryEnd = script.indexOf("\\n];", categoryStart);
+  const categoryBlock = script.slice(categoryStart, categoryEnd);
+  const categoryIds = [...categoryBlock.matchAll(/id: "([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(categoryIds, [
+    "workspace", "search", "media", "maps", "business", "developer", "ai-apps", "labs"
+  ]);
+  assert.ok(categoryBlock.includes('services: ["gmail", "calendar", "drive", "docs", "sheets", "slides"'));
+  assert.ok(categoryBlock.includes('services: ["cloud", "developers", "aiStudioApp", "firebaseStudioApp", "colab"]'));
 });
 
 
