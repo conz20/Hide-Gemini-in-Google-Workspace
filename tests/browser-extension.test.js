@@ -65,6 +65,12 @@ test("loads the extension in the selected Chromium-based browser and verifies li
       throw new Error("Extension popup did not load. url=" + popup.url() + " body=" + state, { cause: error });
     }
     console.log("[browser-test] popup-ready");
+    await popup.waitForFunction(() =>
+      document.querySelectorAll("#services input[type=checkbox]").length === 48 &&
+      document.querySelectorAll("#features input[type=checkbox]").length === 88,
+      null,
+      { timeout: 15000 }
+    );
     assert.equal(await popup.evaluate(() => chrome.runtime.id), extensionId);
     assert.equal(await popup.locator("#services input[type=checkbox]").count(), 48);
     assert.equal(await popup.locator("#services svg.group-icon").count(), 48, "Every Google service should have its own local icon.");
