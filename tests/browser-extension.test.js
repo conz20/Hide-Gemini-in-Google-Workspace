@@ -273,6 +273,7 @@ test("loads the extension in the selected Chromium-based browser and verifies li
 
     await popup.locator("#service-gmail").uncheck();
     await optionsPage.waitForFunction(() => document.querySelector("#service-gmail")?.checked === false);
+    assert.equal(await popup.evaluate(() => document.activeElement?.id), "service-gmail", "A settings update must keep keyboard focus in the popup.");
     await popup.locator("#service-gmail").check();
     await optionsPage.waitForFunction(() => document.querySelector("#service-gmail")?.checked === true);
     assert.equal(await optionsPage.locator(".privacy-notice").count(), 1);
