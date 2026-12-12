@@ -8,7 +8,7 @@
 - Added a dedicated full-size options page that shares the same 48 service and 88 feature switches as the toolbar popup.
 - Aligned the development manifest and package metadata to version `1.4.0`; this is not a public store release.
 - Added original 16, 32, 48 and 128 pixel extension icons, a Chrome Web Store listing draft and a reproducible package script.
-- Added a GitHub-hosted six-browser compatibility matrix for Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX, using Google's official Chrome for Testing build on the Stable channel plus each other vendor's current Linux package, and testing the exact built ZIP.
+- Added a GitHub-hosted six-browser compatibility matrix for Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The source-validation job creates one release ZIP and SHA-256 sidecar; all six browser jobs download and verify that exact same ZIP before testing it against their respective browser packages.
 - Added the required 440×280 Chrome Web Store small promotional image source and an automated PNG render. The Chrome job captures two genuine 1280×800 settings screenshots; all listing images are uploaded in one artifact.
 - Added genuine 1280×800 settings-page screenshots captured from the real extension UI in Chrome Actions and uploaded as a reviewable artifact.
 - Expanded the privacy policy and Chrome Web Store listing to disclose local processing of page addresses, accessible descriptions and the text of clearly labelled AI panels, and to explain the single-purpose consent and Limited Use boundaries.
