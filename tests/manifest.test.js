@@ -352,7 +352,7 @@ test("every popup switch has a matching matcher entry and unique ID", () => {
   const serviceBlock = popup.slice(serviceStart, serviceEnd);
   const features = [...featureBlock.matchAll(/\["([A-Za-z][A-Za-z0-9]+)",\s*"/g)].map((match) => match[1]);
   const services = [...serviceBlock.matchAll(/^\s*\["([A-Za-z][A-Za-z0-9]+)",\s*"/gm)].map((match) => match[1]);
-  assert.equal(features.length, 88);
+  assert.equal(features.length, 114);
   assert.equal(new Set(features).size, features.length, "Feature IDs must be unique");
   assert.equal(services.length, 48);
   assert.equal(new Set(services).size, services.length, "Service IDs must be unique");
