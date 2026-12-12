@@ -2,29 +2,29 @@
 
 **Release state: IMPLEMENTATION COMPLETE — OWNER SUBMISSION PENDING**
 
-Verified on **13 December 2026 (Australia/Sydney)**. The final implementation, AI Feature Hider identity and repository-link cleanup are merged into `main` at `88e1f20b7536139f11f99aa4006a884b81a8f7ca`.
+Verified on **13 December 2026 (Australia/Sydney)**. The final implementation, AI Feature Hider identity and release-documentation cleanup are merged into `main` at `dd584888d5f06df52d048dc6444852155b564d2b`.
 
 ## Final main-branch verification
 
 - [x] PR #26 merged: refreshed Gemini, Google AI Studio and Gemini Notebook artwork with explicit colours.
 - [x] PR #27 merged: local images for all 48 service rows and the shared Workspace row, plus corrected Flow artwork and Chrome Web Store promo.
-- [x] GitHub Actions [run #777](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990729428) completed successfully on the current main commit. All seven jobs passed: source/tests/package build, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
-- [x] Main package artifact [#16624021515](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990729428/artifacts/16624021515) downloaded and checked. Inner ZIP: `ai-feature-hider-1.4.0.zip`. SHA-256: `475b9113e588395b35b0a309c06c8f30cd48d51a30eb8393d93ebd6312ebad16`; checksum sidecar verified successfully.
-- [x] Store image artifact [#16623876673](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990729428/artifacts/16623876673) downloaded and checked. It contains the 440×280 promo, two 1280×800 settings screenshots and two 360×600 popup previews.
+- [x] GitHub Actions [run #779](https://github.com/conz20/AI-Feature-Hider/actions/runs/48991346190) completed successfully on the current main commit. All seven jobs passed: source/tests/package build, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
+- [x] Main package artifact [#16623857245](https://github.com/conz20/AI-Feature-Hider/actions/runs/48991346190/artifacts/16623857245) downloaded and checked. Inner ZIP: `ai-feature-hider-1.4.0.zip`. SHA-256: `56c157d62a3007569a276cd0ea18bb5c7b85a3f574b2d8a3a32d3a82a1567cae`; checksum sidecar verified successfully.
+- [x] Store image artifact [#16624107670](https://github.com/conz20/AI-Feature-Hider/actions/runs/48991346190/artifacts/16624107670) downloaded and checked. It contains the 440×280 promo, two 1280×800 settings screenshots and two 360×600 popup previews.
 - [x] Package integrity verified. All 49 image mappings resolve to 39 unique local image files (29 SVGs and 10 PNGs). No remote image requests are made by the extension at runtime.
 - [x] Manifest checked: only the `storage` API permission is declared; no broad host permission is declared.
-- [x] The current run #777 store image artifact [#16623876673](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990729428/artifacts/16623876673) contains the 440×280 promotional PNG and four extension screenshots.
+- [x] The current run #779 store image artifact [#16624107670](https://github.com/conz20/AI-Feature-Hider/actions/runs/48991346190/artifacts/16624107670) contains the 440×280 promotional PNG and four extension screenshots.
 - [x] README and release notes record the final merged state and exact package checksum.
 
-## Final post-merge main verification — run #777
+## Final post-merge main verification — run #779
 
-- [x] PR #30 merged into `main` as commit `88e1f20b7536139f11f99aa4006a884b81a8f7ca`.
-- [x] Post-merge GitHub Actions run #777 passed all seven jobs: source/tests/package build plus Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
+- [x] PR #31 merged into `main` as commit `dd584888d5f06df52d048dc6444852155b564d2b`.
+- [x] Post-merge GitHub Actions run #779 passed all seven jobs: source/tests/package build plus Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
 - [x] The Node test suite reported 125 entries: 123 passed, 0 failed and 2 skipped.
-- [x] Main package artifact [#16624021515](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990729428/artifacts/16624021515) downloaded. Inner ZIP: `ai-feature-hider-1.4.0.zip`.
-- [x] SHA-256 verified against the artifact sidecar: `475b9113e588395b35b0a309c06c8f30cd48d51a30eb8393d93ebd6312ebad16`.
+- [x] Main package artifact [#16623857245](https://github.com/conz20/AI-Feature-Hider/actions/runs/48991346190/artifacts/16623857245) downloaded. Inner ZIP: `ai-feature-hider-1.4.0.zip`.
+- [x] SHA-256 verified against the artifact sidecar: `56c157d62a3007569a276cd0ea18bb5c7b85a3f574b2d8a3a32d3a82a1567cae`.
 - [x] Updated privacy-policy links inside both packaged settings views point to `https://github.com/conz20/AI-Feature-Hider/blob/main/PRIVACY.md`.
-- [x] Main store image artifact [#16623876673](https://github.com/conz20/AI-Feature-Hider/actions/runs/48990729428/artifacts/16623876673) downloaded. The promo is 440×280; both settings screenshots are 1280×800; both popup previews are 360×600.
+- [x] Main store image artifact [#16624107670](https://github.com/conz20/AI-Feature-Hider/actions/runs/48991346190/artifacts/16624107670) downloaded. The promo is 440×280; both settings screenshots are 1280×800; both popup previews are 360×600.
 ## Still required before Chrome Web Store submission
 
 - [ ] Perform real Google-page checks in all six target browsers, recording browser version, operating system and installation method. The automated matrix uses local synthetic page fixtures; it does not log into or test real Google accounts.
@@ -39,7 +39,7 @@ Verified on **13 December 2026 (Australia/Sydney)**. The final implementation, A
 - [ ] Complete the Chrome Web Store Privacy practices declarations to match the final ZIP and `PRIVACY.md`, including Web browsing activity, Website content and stored settings/preferences where the dashboard requests them.
 - [ ] Confirm single-purpose wording, website access and permission declarations match `manifest.json`, `PRIVACY.md` and the submitted ZIP.
 - [ ] Choose countries/regions and distribution settings in the developer dashboard.
-- [ ] Upload the exact verified main-branch ZIP from artifact #16624021515 and the approved listing images from artifact #16623876673.
+- [ ] Upload the exact verified main-branch ZIP from artifact #16623857245 and the approved listing images from artifact #16624107670.
 - [ ] Review Google's final preview and submit the listing for review.
 - [ ] Address any review feedback and wait for approval.
 - [ ] After publication, test installation and updates from the live listing in retail Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX.
@@ -109,11 +109,11 @@ The automated matrix uses GitHub-hosted Ubuntu runners. It tests the packaged ex
 
 **Current runner and CI status (12 December 2026):** The repository is public and uses standard `ubuntu-latest` GitHub-hosted runners. No paid larger runners or self-hosted runners were used.
 
-The final renamed main build was validated in [run #770](https://github.com/conz20/AI-Feature-Hider/actions/runs/48988090520). All seven jobs passed: source/tests/package validation, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The complete Node test suite and the separate six-browser matrix passed on the exact final main commit. The 1.4.0 ZIP contains the bundled local service artwork, passed ZIP integrity validation and was checksum-verified by the browser jobs. Its inner ZIP SHA-256 is `65c1a730ae8c37fac507b97f485af2328445c2de55fe628bc88bb88af2c9acc1`. All six browser jobs downloaded and tested the same package.
+The earlier renamed main build was validated in [run #770](https://github.com/conz20/AI-Feature-Hider/actions/runs/48988090520). All seven jobs passed: source/tests/package validation, Chrome, Edge, Brave, Vivaldi, Opera One and Opera GX. The complete Node test suite and the separate six-browser matrix passed on the exact final main commit. The 1.4.0 ZIP contains the bundled local service artwork, passed ZIP integrity validation and was checksum-verified by the browser jobs. Its inner ZIP SHA-256 is `65c1a730ae8c37fac507b97f485af2328445c2de55fe628bc88bb88af2c9acc1`. All six browser jobs downloaded and tested the same package.
 
 Chrome, Edge, Brave, Opera One and Opera GX ran the synthetic Google-page hiding and live popup/options settings-sync checks. Vivaldi passed the popup/options-page compatibility smoke test with all 48 product/service and 89 feature controls. The matrix uses synthetic pages, not live Google accounts. Live Google-page checks and macOS/Windows testing remain separate manual checks.
 
-The latest rebuilt package is artifact ID `16621993835`, and its regenerated Chrome Web Store listing-assets artifact is ID `16622144841`. Both were produced by post-merge run #770 and are retained for 90 days. The package artifact includes the ZIP and its SHA-256 sidecar. The downloaded inner 1.4.0 ZIP was independently checked against the sidecar; its SHA-256 is `8a7eb7daabd2d9ead3c3adccfeafb38adf002843cdc57999e8228304ec66d8a4`. The package includes the original deep-teal and warm-neutral palette.
+Run #770 was an earlier post-merge validation of the renamed implementation. Its package and store-image artifacts are superseded by the current run #779 artifacts recorded above.
 
 ### Runner recovery checks (no paid or self-hosted runner)
 
@@ -182,10 +182,10 @@ See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for the officia
 ## Google trademark, extension title and product identity
 
 - [x] Update `manifest.json`, `STORE_LISTING.md`, README, promotional artwork and the manifest title assertion for **AI Feature Hider for Google Workspace™**.
-- [x] Rebuilt the package and reran the full test suite and six-browser matrix with the renamed extension in run #777.
+- [x] Rebuilt the package and reran the full test suite and six-browser matrix with the renamed extension in run #779.
 - [ ] Review all Google trademark references in the store listing. Use accurate compatibility wording, apply ™ as required, and include Google's required trademark attribution. Verify each product mark's proper trademark name and attribution.
 - [x] Replace the familiar Google-like blue accents and blue-tinted panels with an original deep-teal and warm-neutral palette; keep Arial/system sans-serif rather than using a Google brand font. Google's guidance says not to use Google's brand colours or brand fonts.
 - [x] Review the current service-row treatment: product images and official-site/app identifiers appear only beside the matching service names; the extension retains its own teal/warm-neutral palette and independent layout. The final package screenshot review is recorded with PR #27's validation artifacts.
-- [x] Re-ran the full test suite, package checksum validation and six-browser matrix after the AI Feature Hider name and final listing wording changes (run #777).
+- [x] Re-ran the full test suite, package checksum validation and six-browser matrix after the AI Feature Hider name and final listing wording changes (run #779).
 
 See [GOOGLE_BRAND_ASSET_REVIEW.md](GOOGLE_BRAND_ASSET_REVIEW.md) for source guidance and history. The proposed title is a compatibility reference rather than a Google-branded product name; trademark review and written artwork permission remain separate owner responsibilities. The teal and warm-neutral palette remain the extension's own visual identity; service images are used only for identification and must remain within the scope of the owner's written permission.
