@@ -291,6 +291,7 @@ const featureIds = GROUPS.flatMap(([, items]) => items.map(([id]) => id));
 const SERVICE_ICON_FILES = {
   shared: "google-workspace.svg",
   search: "google.svg",
+  shopping: "shopping-google-com.png",
   gmail: "gmail-2026.svg",
   drive: "drive-2026.svg",
   docs: "docs-2026.svg",
@@ -314,55 +315,47 @@ const SERVICE_ICON_FILES = {
   geminiApp: "gemini.svg",
   notebooklmApp: "notebooklm.svg",
   aiStudioApp: "ai-studio.svg",
+  labsApp: "labs-google.png",
+  pomelliApp: "labs-google-com.png",
+  stitchApp: "stitch-withgoogle-com.png",
+  opalApp: "opal-google.png",
   julesApp: "jules.svg",
   firebaseStudioApp: "firebase-studio.svg",
   voice: "voice-2026.svg",
   workspaceStudio: "google-workspace.svg",
-  colab: "colab.svg"
-};
-
-const SERVICE_FALLBACK_LABELS = {
-  shopping: "SP",
-  labsApp: "LB",
-  pomelliApp: "PM",
-  stitchApp: "SI",
-  opalApp: "OP",
-  flowApp: "FL",
-  flowMusicApp: "FU",
-  projectGenieApp: "PG",
-  staxApp: "SX",
-  learnYourWayApp: "LY",
-  vantageApp: "VG",
-  pillowfortApp: "PF",
-  tabletopApp: "TB",
-  discoApp: "DI",
-  playgroundApp: "PY",
-  puttyApp: "PT",
-  labsScienceApp: "LS",
-  stitchLoopApp: "SL",
-  ccApp: "CC"
+  flowApp: "flow-google.png",
+  flowMusicApp: "flowmusic-app.png",
+  projectGenieApp: "labs-google.png",
+  staxApp: "stax-withgoogle-com.png",
+  learnYourWayApp: "learnyourway-withgoogle-com.png",
+  vantageApp: "research-google-com.png",
+  pillowfortApp: "labs-google.png",
+  tabletopApp: "labs-google.png",
+  discoApp: "labs-google.png",
+  playgroundApp: "labs-google.png",
+  puttyApp: "labs-google.png",
+  labsScienceApp: "labs-google.png",
+  stitchLoopApp: "stitch-withgoogle-com.png",
+  colab: "colab.svg",
+  ccApp: "labs-google.png"
 };
 
 function makeServiceIcon(id) {
   const file = SERVICE_ICON_FILES[id];
-  if (file) {
-    const icon = document.createElement("img");
-    icon.className = "service-icon";
-    icon.src = "assets/service-icons/" + file;
-    icon.alt = "";
-    icon.width = 24;
-    icon.height = 24;
-    icon.decoding = "async";
-    icon.setAttribute("aria-hidden", "true");
-    icon.setAttribute("draggable", "false");
-    return icon;
+  if (!file) {
+    throw new Error("No local icon is configured for service: " + id);
   }
 
-  const fallback = document.createElement("span");
-  fallback.className = "service-icon-fallback";
-  fallback.textContent = SERVICE_FALLBACK_LABELS[id] || "•";
-  fallback.setAttribute("aria-hidden", "true");
-  return fallback;
+  const icon = document.createElement("img");
+  icon.className = "service-icon";
+  icon.src = "assets/service-icons/" + file;
+  icon.alt = "";
+  icon.width = 24;
+  icon.height = 24;
+  icon.decoding = "async";
+  icon.setAttribute("aria-hidden", "true");
+  icon.setAttribute("draggable", "false");
+  return icon;
 }
 
 const serviceIds = SERVICE_LIST.map(([id]) => id);
