@@ -1,6 +1,6 @@
 # Privacy
 
-Hide Gemini in Google Workspace has one purpose: hide recognisable AI controls and selected AI interface panels on the Google pages listed in the extension manifest.
+AI Feature Hider is an independent browser extension with one purpose: hide recognisable AI controls and selected AI interface panels on the Google pages listed in the extension manifest.
 
 ## Information processed in the browser
 
